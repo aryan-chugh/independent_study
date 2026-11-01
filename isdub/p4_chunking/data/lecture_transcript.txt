@@ -1,0 +1,62 @@
+Good morning everyone, and welcome to the fifth lecture of this course on structural analysis.
+In the last class we looked at statically determinate beams and how to draw their free body diagrams.
+Today we will extend those ideas and learn how to compute the shear force and the bending moment at any section of a beam.
+Before we begin, let me quickly recall what we mean by a statically determinate structure.
+A structure is called statically determinate when the equations of equilibrium alone are sufficient to find all the support reactions.
+For a planar structure we have three equations of equilibrium.
+The sum of horizontal forces must be zero, the sum of vertical forces must be zero, and the sum of moments about any point must be zero.
+Now consider a simply supported beam of length L carrying a point load P at its mid span.
+The left support is a hinge and the right support is a roller.
+Because the loading is symmetric, each support carries half of the applied load.
+So the vertical reaction at each support is P by two.
+Let us now cut the beam at a distance x from the left support and look at the free body diagram of the left portion.
+On this cut face there will be an internal shear force V and an internal bending moment M.
+We follow the standard sign convention in which a shear force that tends to rotate the segment clockwise is taken as positive.
+Similarly, a bending moment that causes sagging, that is compression at the top fibre, is taken as positive.
+If x is less than L by two, the only external force on the left portion is the reaction P by two.
+Therefore the shear force in this region is constant and equal to P by two.
+Taking moments about the cut section, the bending moment is P x by two.
+This means the bending moment increases linearly from zero at the support to a maximum at the centre.
+At x equal to L by two the bending moment reaches its maximum value of P L by four.
+When x is greater than L by two, the load P also acts on the left portion.
+The shear force then becomes P by two minus P, which is minus P by two.
+So the shear force diagram has a sudden jump exactly at the point where the concentrated load is applied.
+The magnitude of this jump is equal to the magnitude of the applied load.
+This is a very general observation and you should remember it while drawing shear force diagrams.
+Now notice something interesting about these two diagrams.
+The slope of the bending moment diagram at any section is equal to the shear force at that section.
+In other words, the derivative of the bending moment with respect to x gives the shear force.
+Similarly, the derivative of the shear force gives the negative of the distributed load intensity.
+These differential relationships are extremely useful because they let us sketch the diagrams very quickly.
+Wherever the shear force changes sign, the bending moment has a local maximum or minimum.
+This is exactly why engineers look for the point of zero shear when they design a beam.
+Let us now take a second example with a uniformly distributed load.
+Suppose the same simply supported beam carries a load of intensity w per unit length over its entire span.
+The total load is w L and by symmetry each reaction is w L by two.
+At a section at distance x, the shear force is w L by two minus w x.
+This expression is linear in x, so the shear force diagram is a straight line.
+It starts at w L by two on the left support and decreases to minus w L by two on the right support.
+The shear force becomes zero exactly at the centre of the beam.
+The bending moment at the section is w L x by two minus w x square by two.
+This is a quadratic expression, so the bending moment diagram is a parabola.
+The maximum bending moment occurs at the centre and its value is w L square by eight.
+You will use this result many times in this course, so it is worth memorising.
+Let us compare the two cases for the same total load.
+If the total load W is concentrated at the centre, the maximum moment is W L by four.
+If the same total load is spread uniformly, the maximum moment is only W L by eight.
+So spreading the load reduces the maximum bending moment by half.
+This is one reason why loads in real structures are often distributed through slabs and secondary beams.
+Next, let us briefly discuss a cantilever beam.
+A cantilever is fixed at one end and completely free at the other end.
+At the fixed support there are three reactions, namely a horizontal force, a vertical force and a moment.
+For a cantilever with a point load at the free end, the shear force is constant along the entire length.
+The bending moment varies linearly and is maximum at the fixed support.
+Notice that for a cantilever the bending moment is negative, which means the beam is hogging.
+In reinforced concrete design this tells us that the steel must be placed near the top face.
+Why is that so?
+Because concrete is weak in tension and the top fibres of a hogging beam are in tension.
+These ideas connect structural analysis directly with structural design.
+In the next lecture we will study beams with overhangs and internal hinges.
+We will also see how to use influence lines to find the worst position of a moving load.
+Before that, please try the assignment problems on shear force and bending moment diagrams.
+Thank you, and see you in the next class.

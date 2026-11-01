@@ -1,0 +1,63 @@
+{
+  "_about": "Tier-1 hard-constraint STEM terms: always kept in English/Latin script. Conservative by design: ambiguous everyday words (class, model, value, current) are left to lecture-specific tiers.",
+  "computer_science": [
+    "algorithm", "data structure", "array", "linked list", "doubly linked list", "stack", "queue", "priority queue",
+    "heap", "min heap", "max heap", "binary tree", "binary search tree", "AVL tree", "red-black tree", "B-tree",
+    "trie", "hash table", "hash function", "hashing", "collision", "open addressing", "chaining", "graph",
+    "directed graph", "adjacency matrix", "adjacency list", "spanning tree", "minimum spanning tree", "pointer",
+    "recursion", "recursive function", "base case", "iteration", "for loop", "while loop", "compiler",
+    "interpreter", "operating system", "kernel", "process", "thread", "multithreading", "deadlock", "semaphore",
+    "mutex", "scheduler", "context switch", "cache", "cache miss", "virtual memory", "paging", "page fault",
+    "address space", "database", "SQL", "query", "primary key", "foreign key", "transaction", "normalization",
+    "API", "CPU", "GPU", "RAM", "CUDA", "register", "instruction set", "assembly language", "bit", "byte",
+    "bandwidth", "latency", "throughput", "protocol", "TCP", "UDP", "IP address", "router", "packet",
+    "encryption", "public key", "machine learning", "deep learning", "neural network", "convolutional neural network",
+    "recurrent neural network", "LSTM", "transformer", "attention mechanism", "self-attention", "backpropagation",
+    "gradient descent", "stochastic gradient descent", "learning rate", "loss function", "cost function",
+    "activation function", "ReLU", "sigmoid", "softmax", "overfitting", "underfitting", "regularization", "dropout",
+    "batch normalization", "epoch", "batch size", "hyperparameter", "training data", "training set", "test set",
+    "validation set", "classifier", "logistic regression", "linear regression", "decision tree", "random forest",
+    "support vector machine", "k-means", "clustering", "embedding", "tokenizer", "dataset", "feature vector",
+    "PageRank", "Dijkstra's algorithm", "Bellman-Ford", "Floyd-Warshall", "dynamic programming", "greedy algorithm",
+    "divide and conquer", "merge sort", "quick sort", "heap sort", "bubble sort", "binary search", "linear search",
+    "big O notation", "time complexity", "space complexity", "NP-complete", "Turing machine", "finite automaton",
+    "regular expression", "context-free grammar", "software", "hardware", "programming", "object-oriented programming",
+    "polymorphism", "source code", "debugging", "shortest path", "breadth-first search", "depth-first search"
+  ],
+  "mathematics": [
+    "matrix", "symmetric matrix", "identity matrix", "inverse matrix", "determinant", "eigenvalue", "eigenvector",
+    "vector", "scalar", "vector space", "linear transformation", "rank", "transpose", "orthogonal", "orthonormal basis",
+    "dot product", "cross product", "derivative", "partial derivative", "integral", "integration", "differentiation",
+    "differential equation", "ordinary differential equation", "partial differential equation", "Taylor series",
+    "Fourier series", "Fourier transform", "Laplace transform", "Z-transform", "polynomial", "logarithm", "exponential",
+    "function", "probability distribution", "random variable", "normal distribution", "Gaussian", "variance",
+    "standard deviation", "expectation", "Bayes' theorem", "conditional probability", "hypothesis testing", "theorem",
+    "lemma", "corollary", "proof by induction", "set theory", "subset", "permutation", "combination",
+    "binomial theorem", "complex number", "real number", "prime number", "modulo", "divergence", "curl", "Jacobian",
+    "Hessian", "Lagrange multiplier", "convex function", "linear programming", "Newton-Raphson method",
+    "interpolation", "Runge-Kutta", "Euler method", "sine", "cosine", "Cartesian coordinates", "polar coordinates",
+    "asymptote", "parabola", "hyperbola", "ellipse", "invertible", "time domain", "frequency domain", "convolution",
+    "stochastic", "Markov chain"
+  ],
+  "engineering": [
+    "beam", "cantilever beam", "simply supported beam", "truss", "bending moment", "shear force", "shear stress",
+    "normal stress", "strain", "Young's modulus", "modulus of elasticity", "Poisson's ratio", "moment of inertia",
+    "deflection", "torsion", "column", "buckling", "point load", "uniformly distributed load", "reaction force",
+    "free body diagram", "statically determinate", "statically indeterminate", "influence line", "stiffness",
+    "stiffness matrix", "finite element method", "degree of freedom", "slope deflection method",
+    "moment distribution method", "reinforced concrete", "yield stress", "factor of safety", "voltage", "resistor",
+    "capacitor", "inductor", "transistor", "diode", "MOSFET", "op-amp", "operational amplifier", "amplifier",
+    "circuit", "digital circuit", "Kirchhoff's current law", "Kirchhoff's voltage law", "Ohm's law", "impedance",
+    "frequency response", "sampling", "Nyquist rate", "low-pass filter", "high-pass filter", "transfer function",
+    "feedback", "control system", "PID controller", "microcontroller", "semiconductor", "thermodynamics", "entropy",
+    "enthalpy", "heat transfer", "fluid mechanics", "Reynolds number", "laminar", "turbulent", "viscosity",
+    "turbine", "compressor", "torque", "angular momentum", "boundary layer", "Bernoulli's equation", "logic gate",
+    "flip-flop", "multiplexer", "clock signal"
+  ],
+  "general_academic": [
+    "hypothesis", "methodology", "simulation", "coefficient", "approximation", "framework", "benchmark",
+    "prototype", "specification", "flowchart", "pseudocode", "notation", "formula", "axis", "unit vector",
+    "accuracy", "precision", "recall", "case study", "derivation", "dimensional analysis", "two dimensional",
+    "three dimensional", "optimization", "iteration count", "parameter", "trade-off", "bottleneck"
+  ]
+}

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isdub"
+version = "0.1.0"
+description = "Exploratory research trials for automated educational dubbing (IS: P1-P6)"
+authors = [{ name = "Aryan R Chugh", email = "aryan.chugh@students.iiit.ac.in" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<2.3",
+  "scipy>=1.10",
+  "soundfile>=0.12",
+  "opencv-python-headless>=4.8",
+  "pillow>=10",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+# Each extra is what one problem space needs beyond the core.
+llm = ["google-genai>=1.0"]
+nlp = ["spacy>=3.8,<3.9", "wordfreq>=3.1", "sacrebleu>=2.4"]
+audio = ["librosa>=0.10", "webrtcvad-wheels>=2.0.14"]
+lm = ["torch>=2.2", "transformers>=4.44"]
+ocr = ["easyocr>=1.7"]
+inpaint = ["simple-lama-inpainting>=0.1.2"]
+# uharfbuzz shapes Devanagari correctly (matra placement) for PDF text and width fitting.
+pdf = ["fpdf2>=2.7", "uharfbuzz>=0.39"]
+separation = ["demucs>=4.0"]
+tts = ["coqui-tts>=0.24"]
+dev = ["pytest>=7.4"]
+all = ["isdub[llm,nlp,audio,lm,pdf,dev]"]
+
+[project.scripts]
+isdub-report = "isdub.core.report:main"
+
+[tool.setuptools.packages.find]
+include = ["isdub*"]
+
+[tool.setuptools.package-data]
+isdub = ["*/data/*.json", "*/data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: needs model downloads or takes more than a few seconds",
+  "network: calls an external API",
+]
