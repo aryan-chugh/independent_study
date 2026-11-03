@@ -134,7 +134,9 @@ class RifeNcnnInterpolator:
         self.binary = binary or shutil.which("rife-ncnn-vulkan")
         if not self.binary:
             raise RuntimeError("rife-ncnn-vulkan not found on PATH; use backend 'dis' or install it")
-        self.model = model
+        # The release zip keeps its model folders next to the binary; -m is resolved against the cwd.
+        beside = os.path.join(os.path.dirname(self.binary), model)
+        self.model = beside if not os.path.isabs(model) and os.path.isdir(beside) else model
 
     def __call__(self, f0, f1, t):
         import cv2

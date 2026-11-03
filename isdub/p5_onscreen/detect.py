@@ -14,6 +14,8 @@ from typing import Protocol
 
 import numpy as np
 
+from ..core.device import default_device
+
 
 @dataclass
 class TextBox:
@@ -90,11 +92,13 @@ class EasyOCRDetector:
     name = "easyocr"
     recognises = True
 
-    def __init__(self, langs: tuple[str, ...] = ("en",), gpu: bool = False, min_conf: float = 0.3):
+    def __init__(self, langs: tuple[str, ...] = ("en",), gpu: bool | None = None, min_conf: float = 0.3):
         try:
             import easyocr
         except ImportError as e:
             raise ImportError("easyocr backend needs `pip install easyocr`; use detector 'opencv' instead") from e
+        if gpu is None:
+            gpu = default_device() == "cuda"
         self._reader = easyocr.Reader(list(langs), gpu=gpu)
         self.min_conf = min_conf
 

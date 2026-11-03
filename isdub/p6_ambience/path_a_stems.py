@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ..core.device import default_device
 from ..core.types import Segment
 from .common import detect_speech, speech_mask
 
@@ -77,7 +78,7 @@ def gated_ambience(
     return AmbienceResult(bed.astype(np.float32), sr, "gated", speech)
 
 
-def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str = "cpu") -> AmbienceResult:
+def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str | None = None) -> AmbienceResult:
     """Everything except the ``vocals`` stem of Demucs, back at ``sr``, mono."""
     try:
         import torch
@@ -98,8 +99,8 @@ def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str
     ref = wav.mean(0)
     mu, sd = ref.mean(), ref.std() + 1e-8
     with torch.no_grad():
-        src = apply_model(net, ((wav - mu) / sd)[None], device=device, split=True, overlap=0.25, progress=False)[0]
-    src = src * sd + mu
+        src = apply_model(net, ((wav - mu) / sd)[None], device=device or default_device(), split=True, overlap=0.25, progress=False)[0]
+    src = src.cpu() * sd + mu
     keep = [i for i, name in enumerate(net.sources) if name != "vocals"]
     bed = src[keep].sum(0).mean(0).numpy()
     bed = resample_poly(bed.astype(np.float64), sr // g, msr // g)[: len(y)]

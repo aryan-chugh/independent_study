@@ -31,6 +31,7 @@ import numpy as np
 
 from isdub.core.types import Word
 
+from ..core.device import default_device
 from .common import chunk_duration, clean_word, normalise_bounds, pauses_after
 from .dp import segment_dp
 
@@ -38,9 +39,10 @@ TERMINATORS = [".", "?", "!", "\n", "\n\n", " .", "...", ".\n"]
 
 
 class CausalBoundaryLM:
-    def __init__(self, model_name: str = "distilgpt2", window: int = 256, stride: int = 128, device: str = "cpu"):
+    def __init__(self, model_name: str = "distilgpt2", window: int = 256, stride: int = 128, device: str | None = None):
         if stride > window:
             raise ValueError("stride must be <= window")
+        device = device or default_device()
         self.model_name, self.window, self.stride, self.device = model_name, window, stride, device
         self.tok, self.model = _load(model_name, device)
         ids = set()
