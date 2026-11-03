@@ -10,8 +10,10 @@ Steps (each is skipped when its output already exists, so a re-queued job resume
 3. ``sentences.*``    sentence spans grouped exactly as P3 groups them
 4. ``translations.txt`` code-mixed Hindi, one line per sentence, via the chosen LLM
 5. ``styles.json``    P3 Path B style labels per sentence (same LLM)
-6. ``dub_flat/`` and ``dub_expressive/``  Indic Parler-TTS clips: one neutral
-   description vs. the Path B description per sentence
+6. ``dub_flat/`` and ``dub_expressive/``  Indic Parler-TTS clips (gated model, run in
+   its own venv via tts_parler.py): one neutral description vs. the Path B description
+   per sentence. Without Parler access, MMS-TTS makes ``dub_flat/`` only, from a
+   Devanagari-only rewrite of each line (``tts_text.txt``).
 7. ``dub_*.wav`` + ``dub_*_words.json``  clips laid out without overlap (each starts at
    its source start or right after the previous clip), with Whisper word timings
 8. ``segments.json``  P1 input: source span, translation, real dubbed duration and
@@ -31,7 +33,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 
 from isdub.core.audio import ffmpeg_bin, frame_rms, load_audio, save_audio  # noqa: E402
 from isdub.core.device import default_device  # noqa: E402
-from isdub.core.llm import LLMTranslator, get_llm  # noqa: E402
+from isdub.core.llm import HFLocalLLM, LLMTranslator, get_llm  # noqa: E402
 from isdub.core.types import Segment, Word, load_words_json  # noqa: E402
 from isdub.p1_isochrony.timing import pause_fractions_from_words  # noqa: E402
 from isdub.p3_prosody.analysis import group_sentences  # noqa: E402
@@ -86,6 +88,58 @@ def trim_silence(y: np.ndarray, sr: int, margin_db: float = 35.0, pad_s: float =
     return y[a:b]
 
 
+MMS_LANG = {"hi": "hin", "te": "tel", "od": "ory", "or": "ory", "ta": "tam", "bn": "ben", "mr": "mar",
+            "kn": "kan", "ml": "mal", "gu": "guj"}
+
+
+def devanagari_script(trans: list[str], llm, cache_path: str) -> list[str]:
+    """Rewrite code-mixed lines into native script only, for TTS engines that drop Latin text."""
+    if os.path.exists(cache_path):
+        with open(cache_path, encoding="utf-8") as f:
+            return [ln.strip() for ln in f if ln.strip()]
+    out = []
+    for t in trans:
+        prompt = ("Rewrite this sentence entirely in Devanagari script for a text-to-speech engine. "
+                  "Transliterate every English word phonetically as an Indian lecturer would say it "
+                  "(e.g. 'matrix' -> 'मैट्रिक्स', 'NPTEL' -> 'एन पी टी ई एल') and write digits as words. "
+                  "Change nothing else. Return only the sentence.\n\n" + t)
+        out.append(" ".join(llm.complete(prompt, max_tokens=512)[0].split()) or t)
+    with open(cache_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    return out
+
+
+def mms_tts(items: list[tuple[str, str]], lang: str) -> None:
+    """facebook/mms-tts-<lang> (VITS, ~36M params, CC-BY-NC): tiny, not gated, no style control."""
+    import torch
+    from transformers import AutoTokenizer, VitsModel
+
+    repo = f"facebook/mms-tts-{MMS_LANG.get(lang, lang)}"
+    dev = default_device()
+    model = VitsModel.from_pretrained(repo).to(dev).eval()
+    tok = AutoTokenizer.from_pretrained(repo)
+    for text, path in items:
+        inputs = tok(text, return_tensors="pt").to(dev)
+        with torch.no_grad():
+            wav = model(**inputs).waveform[0].cpu().numpy()
+        save_audio(path, wav, model.config.sampling_rate)
+    del model
+
+
+def free_gpu() -> None:
+    """Drop cached LLM weights and return memory to CUDA before the next big model."""
+    import gc
+
+    HFLocalLLM.unload_all()
+    gc.collect()
+    try:
+        import torch
+
+        torch.cuda.empty_cache()
+    except ImportError:
+        pass
+
+
 def write_json(path: str, obj) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
@@ -101,7 +155,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--tgt", default="hi")
     ap.add_argument("--speaker", default="Rohit", help="Indic Parler-TTS speaker name ('' for unnamed)")
     ap.add_argument("--gender", default="male")
-    ap.add_argument("--no-tts", action="store_true")
+    ap.add_argument("--tts", choices=["auto", "parler", "mms", "none"], default="auto",
+                    help="auto: Indic Parler-TTS when ISDUB_TTS_PY points at its venv, else MMS-TTS")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     P = lambda name: os.path.join(args.out, name)  # noqa: E731
@@ -120,6 +175,8 @@ def main(argv: list[str] | None = None) -> None:
         whisper = WhisperModel(args.whisper, device=default_device(), compute_type="int8")
         words = transcribe(P("audio.wav"), args.whisper, "en", model=whisper)
         write_json(P("words.json"), [w.__dict__ for w in words])
+        whisper = None
+        free_gpu()
     words = load_words_json(P("words.json"))
 
     groups = group_sentences(words)
@@ -149,28 +206,45 @@ def main(argv: list[str] | None = None) -> None:
     with open(P("styles.json"), encoding="utf-8") as f:
         styles = [SentenceStyle(**d) for d in json.load(f)]
 
-    if args.no_tts:
+    backend = args.tts
+    if backend == "auto":
+        backend = "parler" if os.environ.get("ISDUB_TTS_PY") else "mms"
+    if backend == "none":
+        free_gpu()
         return
-    from isdub.p3_prosody.path_c_cloning import IndicParlerTTS
+    if backend == "parler":
+        speaker = SpeakerProfile(gender=args.gender, name=args.speaker or None)
+        variants = {
+            "flat": [render_description(SentenceStyle("neutral", 0.1), speaker)] * len(sents),
+            "expressive": [render_description(st, speaker) for st in styles],
+        }
+        tts_text = trans
+    else:
+        # MMS has no style control (flat dub only) and reads Devanagari only, so English
+        # terms are transliterated first or they would silently vanish from the audio.
+        variants = {"flat": None}
+        tts_text = devanagari_script(trans, llm, P("tts_text.txt"))
+    free_gpu()  # an 11 GB card cannot hold the LLM and a TTS model together
+    log(f"TTS backend: {backend}")
 
-    speaker = SpeakerProfile(gender=args.gender, name=args.speaker or None)
-    variants = {
-        "flat": [render_description(SentenceStyle("neutral", 0.1), speaker)] * len(sents),
-        "expressive": [render_description(st, speaker) for st in styles],
-    }
-    tts = None
     for name, descs in variants.items():
         clip_dir = P(f"dub_{name}")
         os.makedirs(clip_dir, exist_ok=True)
-        for k, (text, desc) in enumerate(zip(trans, descs)):
-            path = os.path.join(clip_dir, f"{k:04d}.wav")
-            if not os.path.exists(path):
-                tts = tts or IndicParlerTTS()
-                tts.synthesize(text, desc, path)
-                y, sr = load_audio(path, sr=None)
-                save_audio(path, trim_silence(y, sr), sr)
-        log(f"{name}: {len(trans)} clips")
+        paths = [os.path.join(clip_dir, f"{k:04d}.wav") for k in range(len(sents))]
+        todo = [k for k, path in enumerate(paths) if not os.path.exists(path)]
+        if todo and backend == "parler":
+            jobs = P(f"dub_{name}_jobs.json")
+            write_json(jobs, [{"text": tts_text[k], "description": descs[k], "out": paths[k]} for k in todo])
+            subprocess.run([os.environ["ISDUB_TTS_PY"], os.path.join(os.path.dirname(__file__), "tts_parler.py"),
+                            jobs], check=True)
+        elif todo:
+            mms_tts([(tts_text[k], paths[k]) for k in todo], args.tgt)
+        for k in todo:
+            y, sr = load_audio(paths[k], sr=None)
+            save_audio(paths[k], trim_silence(y, sr), sr)
+        log(f"{name}: {len(paths)} clips ({len(todo)} new)")
 
+    free_gpu()
     if whisper is None:
         from faster_whisper import WhisperModel
 

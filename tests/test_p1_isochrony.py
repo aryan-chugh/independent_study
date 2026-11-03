@@ -132,3 +132,24 @@ def test_iterative_compresses_until_tolerance():
     target = mt.duration_fn(SENTENCES[src][0])
     r = mt.translate(src, target, "iterative")
     assert r.text == SENTENCES[src][0] and r.rounds >= 2
+
+
+@pytest.mark.slow
+def test_rife_torch_beats_linear_on_large_motion():
+    pytest.importorskip("torch")
+    cv2 = pytest.importorskip("cv2")
+    from isdub.p1_isochrony.path_b_interpolate import get_interpolator
+
+    try:
+        rife = get_interpolator("rife-torch")
+    except OSError as e:  # weights not downloadable here
+        pytest.skip(f"RIFE weights unavailable: {e}")
+
+    def frame(x):
+        f = np.full((128, 192, 3), 235, np.uint8)
+        cv2.circle(f, (int(x), 64), 20, (40, 120, 220), -1)
+        return f
+
+    f0, f1, f2 = frame(50), frame(75), frame(100)
+    err = lambda a: float(np.mean(np.abs(a.astype(float) - f1.astype(float))))  # noqa: E731
+    assert err(rife(f0, f2, 0.5)) < 0.5 * err(get_interpolator("linear")(f0, f2, 0.5))

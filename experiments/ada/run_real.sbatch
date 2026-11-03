@@ -13,13 +13,16 @@
 #   sbatch --export=ALL,REPO=$HOME/isdub_src experiments/ada/run_real.sbatch
 #
 # LECTURES: file with "name|source|minutes" lines (source = URL, ytsearch1:query or
-# a video path). LLM: Ollama model tag. ONLY: space-separated problem ids to run.
+# a video path). LLM / STUDENT_LLM: isdub LLM specs. ONLY: space-separated problem ids to run.
 # Results (JSONL, REPORT.md and small artifacts) are copied to ~/isdub_results/<job id>.
 set -uo pipefail
 REPO=${REPO:-$HOME/isdub_src}
-SCR=/ssd_scratch/$USER/isdub
-LLM_TAG=${LLM:-qwen2.5:7b-instruct}
-STUDENT_TAG=${STUDENT_LLM:-llama3.2:3b}
+SCR=$(bash "$REPO/experiments/ada/pick_scratch.sh" 40) || exit 1
+echo "[job] scratch $SCR ($(df -h --output=avail "$SCR" | tail -1) free)"
+# Models run in-process via transformers (hf: specs); openai: specs need a server you start yourself.
+# Qwen3-8B: Apache-2.0, not gated, far better Hindi than Qwen2.5-7B (which mistranslated in smoke runs).
+LLM_SPEC=${LLM:-hf:Qwen/Qwen3-8B@4bit}
+STUDENT_SPEC=${STUDENT_LLM:-hf:Qwen/Qwen2.5-3B-Instruct@4bit}
 ONLY=${ONLY:-"p1 p2 p3 p4 p5 p6"}
 LECTURES=${LECTURES:-$REPO/experiments/ada/lectures.txt}
 OUT=$SCR/runs/$SLURM_JOB_ID
@@ -31,15 +34,14 @@ source "$SCR/env.sh"
 cd "$REPO"
 python -c "import torch; print('[job] torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 
-ollama serve > "$SCR/ollama.log" 2>&1 &
-OLLAMA_PID=$!
-trap 'kill $OLLAMA_PID 2>/dev/null' EXIT
-for _ in $(seq 60); do curl -sf http://127.0.0.1:11434/api/version >/dev/null && break; sleep 2; done
-ollama pull "$LLM_TAG" && ollama pull "$STUDENT_TAG" || { echo "[job] ollama pull failed"; exit 1; }
-LLM_SPEC=openai:$LLM_TAG
+for SPEC in "$LLM_SPEC" "$STUDENT_SPEC"; do  # fetch weights up front so a bad name fails fast
+  [[ $SPEC == hf:* ]] || continue
+  R=${SPEC#hf:}; R=${R%@*}
+  python -c "import sys; from huggingface_hub import snapshot_download; snapshot_download(sys.argv[1])" "$R" >/dev/null     || { echo "[job] could not download $R"; exit 1; }
+done
 RIFE=""
 if rife-ncnn-vulkan -h >/dev/null 2>&1 && vulkaninfo --summary >/dev/null 2>&1; then RIFE=",rife"; fi
-echo "[job] LLM=$LLM_SPEC student=$STUDENT_TAG rife=${RIFE:-no}"
+echo "[job] LLM=$LLM_SPEC student=$STUDENT_SPEC rife=${RIFE:-no}"
 
 mkdir -p "$OUT" "$RESULTS"
 step() {  # step <problem> <name> <cmd...>: run, keep going on failure, log timing
@@ -56,16 +58,23 @@ while IFS='|' read -r NAME SOURCE MINUTES; do
   echo "[job] ===== lecture $NAME ($SOURCE, ${MINUTES} min)"
   python experiments/ada/prepare_lecture.py --source "$SOURCE" --minutes "$MINUTES" --out "$L" \
       --llm "$LLM_SPEC" 2>&1 | tee "$R/prepare.log" | grep -E "^\[prepare\]|Error|error" || true
-  [ -f "$L/segments.json" ] || { echo "[job] prepare failed for $NAME"; continue; }
+  [ -f "$L/translations.txt" ] || { echo "[job] prepare failed for $NAME (see $R/prepare.log)"; continue; }
+  # Steps that need the dub (P1, P3 dub eval, P6) are skipped if TTS failed; the rest still run.
+  HAVE_DUB=0; [ -f "$L/segments.json" ] && [ -f "$L/dub_flat.wav" ] && HAVE_DUB=1
+  echo "[job] dub available: $HAVE_DUB"
 
-  step p1 "$NAME-p1" python experiments/p1_isochrony.py --video "$L/video.mp4" --segments "$L/segments.json" \
-      --llm "$LLM_SPEC" --backends "dis,linear,ffmpeg-mci$RIFE" --out "$R/p1" --log "$R/p1.jsonl"
+  [ $HAVE_DUB = 1 ] && step p1 "$NAME-p1" python experiments/p1_isochrony.py --video "$L/video.mp4" \
+      --segments "$L/segments.json" --llm "$LLM_SPEC" --backends "dis,linear,rife-torch,ffmpeg-mci$RIFE" \
+      --out "$R/p1" --log "$R/p1.jsonl"
   step p2 "$NAME-p2" python experiments/p2_codemix.py --sentences "$L/sentences.txt" --translator "$LLM_SPEC" \
-      --llm "$LLM_SPEC" --student-llm "openai:$STUDENT_TAG" --out "$R/p2" --log "$R/p2.jsonl"
+      --llm "$LLM_SPEC" --student-llm "$STUDENT_SPEC" --out "$R/p2" --log "$R/p2.jsonl"
+  DUBS=(); DUB_WORDS=()
+  for V in flat expressive; do
+    [ -f "$L/dub_$V.wav" ] && { DUBS+=("$L/dub_$V.wav"); DUB_WORDS+=("$L/dub_${V}_words.json"); }
+  done
   step p3 "$NAME-p3" python experiments/p3_prosody.py --audio "$L/audio.wav" --words "$L/words.json" \
       --translations "$L/translations.txt" --llm "$LLM_SPEC" \
-      --tts-audio "$L/dub_flat.wav" "$L/dub_expressive.wav" \
-      --tts-words "$L/dub_flat_words.json" "$L/dub_expressive_words.json" \
+      ${DUBS[@]:+--tts-audio "${DUBS[@]}" --tts-words "${DUB_WORDS[@]}"} \
       $([ "${ACCEPT_COQUI_CPML:-0}" = 1 ] && echo --clone) --out "$R/p3"
   for LM in distilgpt2 HuggingFaceTB/SmolLM2-360M Qwen/Qwen2.5-0.5B; do
     step p4 "$NAME-p4-${LM//\//_}" python experiments/p4_chunking.py --words "$L/words.json" --audio "$L/audio.wav" \
@@ -73,12 +82,16 @@ while IFS='|' read -r NAME SOURCE MINUTES; do
   done
   step p5 "$NAME-p5" python experiments/p5_onscreen.py --video "$L/video.mp4" --detector easyocr \
       --translator "$LLM_SPEC" --inpaint telea,ns,lama --burn-in --out "$R/p5" --log "$R/p5.jsonl"
-  step p6 "$NAME-p6" python experiments/p6_ambience.py --audio "$L/video.mp4" --dub "$L/dub_flat.wav" --demucs \
-      --out "$R/p6"
-  # The P2 gold set gives a reference-based view of the same models.
-  step p2 "$NAME-p2-gold" python experiments/p2_codemix.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
-      --student-llm "openai:$STUDENT_TAG" --out "$R/p2-gold" --log "$R/p2-gold.jsonl"
+  [ $HAVE_DUB = 1 ] && step p6 "$NAME-p6" python experiments/p6_ambience.py --audio "$L/video.mp4" \
+      --dub "$L/dub_flat.wav" --demucs --out "$R/p6"
 done < "$LECTURES"
+
+# The bundled P2 gold set (gold keep-terms + reference Hinglish) scores the same models once per job.
+mkdir -p "$OUT/gold"
+OUT_SAVE=$OUT; OUT=$OUT/gold
+step p2 "p2-gold" python experiments/p2_codemix.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
+    --student-llm "$STUDENT_SPEC" --out "$OUT/p2" --log "$OUT/p2.jsonl"
+OUT=$OUT_SAVE
 
 echo "[job] collecting results"
 python - "$OUT" <<'EOF'

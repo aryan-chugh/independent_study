@@ -12,6 +12,9 @@ Backends
                  vLLM, llama.cpp server, OpenRouter, OpenAI (``OPENAI_API_KEY``,
                  ``OPENAI_BASE_URL``). This is the route to small local models
                  such as Qwen2.5-1.5B-Instruct or Llama-3.2-3B.
+* ``hf``       – a Hugging Face chat model run in-process with transformers
+                 (``hf:Qwen/Qwen2.5-7B-Instruct@4bit``); no server, works on a
+                 cluster node with only PyPI/HF access.
 * ``sarvam``   – Sarvam ``/translate`` (Mayura) for English→Indic MT
                  (``SARVAM_API_KEY``); exposed as a :class:`Translator`.
 * ``scripted`` – deterministic fake for tests and dry runs.
@@ -226,6 +229,83 @@ class OpenAICompatLLM(_CachedLLM):
         return outs, tin, tout
 
 
+class HFLocalLLM(_CachedLLM):
+    """A Hugging Face chat model run in-process with transformers; no server needed.
+
+    Spec ``hf:<repo>[@4bit|@8bit]``, e.g. ``hf:Qwen/Qwen2.5-7B-Instruct@4bit`` (~5.5 GB
+    VRAM via bitsandbytes NF4). Weights are shared by every instance in a process,
+    so a translator and a debate persona on the same model load it once.
+    """
+
+    name = "hf"
+    _loaded: dict[tuple[str, str | None], tuple[Any, Any]] = {}
+
+    def __init__(self, model: str, quant: str | None = None, **kw):
+        super().__init__(model + (f"@{quant}" if quant else ""), **kw)
+        self.repo, self.quant = model, quant
+
+    def _load(self):
+        key = (self.repo, self.quant)
+        if key not in HFLocalLLM._loaded:
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
+            from .device import default_device
+
+            cuda = default_device() == "cuda"
+            kw: dict[str, Any] = {"torch_dtype": torch.float16 if cuda else torch.float32}
+            if cuda:
+                kw["device_map"] = "auto"
+            if self.quant in ("4bit", "8bit"):
+                from transformers import BitsAndBytesConfig
+
+                kw["quantization_config"] = (
+                    BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                       bnb_4bit_compute_dtype=torch.float16)
+                    if self.quant == "4bit" else BitsAndBytesConfig(load_in_8bit=True))
+            tok = AutoTokenizer.from_pretrained(self.repo)
+            model = AutoModelForCausalLM.from_pretrained(self.repo, **kw).eval()
+            HFLocalLLM._loaded[key] = (tok, model)
+        return HFLocalLLM._loaded[key]
+
+    @classmethod
+    def unload_all(cls) -> None:
+        """Free GPU memory before another heavy model (TTS, ASR) is loaded."""
+        cls._loaded.clear()
+        try:
+            import gc
+
+            import torch
+
+            gc.collect()
+            torch.cuda.empty_cache()
+        except ImportError:  # pragma: no cover
+            pass
+
+    def _call(self, prompt, system, temperature, max_tokens, json_mode, n):
+        import torch
+
+        tok, model = self._load()
+        if json_mode:
+            prompt += "\n\nRespond with valid JSON only."
+        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        # Qwen3-style templates think out loud unless told not to; other templates ignore the flag.
+        ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
+                                      enable_thinking=False).to(model.device)
+        gen: dict[str, Any] = {"max_new_tokens": max_tokens, "num_return_sequences": n,
+                               "pad_token_id": tok.pad_token_id or tok.eos_token_id}
+        if temperature > 0:
+            gen.update(do_sample=True, temperature=temperature, top_p=0.95)
+        else:
+            gen.update(do_sample=False, temperature=None, top_p=None, top_k=None)
+        with torch.no_grad():
+            out = model.generate(ids, attention_mask=torch.ones_like(ids), **gen)
+        new = out[:, ids.shape[1]:]
+        texts = [tok.decode(o, skip_special_tokens=True).strip() for o in new]
+        tout = int((new != gen["pad_token_id"]).sum())
+        return texts, int(ids.shape[1]), tout
+
+
 class ScriptedLLM:
     """Deterministic fake. ``responder`` maps (prompt, system) -> completion.
 
@@ -338,6 +418,11 @@ def get_llm(spec: str, **kw) -> LLM:
         if not model:
             raise ValueError("openai backend needs a model, e.g. openai:qwen2.5:1.5b-instruct")
         return OpenAICompatLLM(model, **kw)
+    if backend == "hf":
+        repo, _, quant = model.partition("@")
+        if not repo:
+            raise ValueError("hf backend needs a model, e.g. hf:Qwen/Qwen2.5-7B-Instruct@4bit")
+        return HFLocalLLM(repo, quant or None, **kw)
     if backend == "scripted":
         return ScriptedLLM(lambda p, s: "")
     raise ValueError(f"unknown LLM backend {backend!r}")

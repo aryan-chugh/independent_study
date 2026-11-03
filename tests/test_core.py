@@ -105,3 +105,18 @@ def test_load_words_json_whisper_format(tmp_path):
                                                        "probability": 0.9}]}]}))
     w = load_words_json(str(p))
     assert w[0].text == "Hello" and w[0].prob == 0.9
+
+
+@pytest.mark.slow
+def test_hf_local_llm_tiny_model(tmp_path):
+    pytest.importorskip("transformers")
+    try:
+        m = llm.get_llm("hf:HuggingFaceTB/SmolLM2-135M-Instruct", cache=llm.DiskCache(str(tmp_path)))
+        before = llm.USAGE.snapshot()
+        out = m.complete("Say hello.", max_tokens=8, n=2, temperature=0.7)
+    except OSError as e:  # no network / model not cached
+        pytest.skip(f"model unavailable: {e}")
+    finally:
+        llm.HFLocalLLM.unload_all()
+    used = llm.USAGE.snapshot() - before
+    assert len(out) == 2 and used.calls == 1 and 0 < used.output_tokens <= 16

@@ -11,6 +11,8 @@ Backends
                    consistency weights to suppress occlusion ghosts. CPU-only,
                    ~10-30 ms/frame at 720p with the fast preset.
 * ``rife``       – RIFE via the ``rife-ncnn-vulkan`` binary (Vulkan, any GPU/iGPU).
+* ``rife-torch`` – RIFE v4.26 in PyTorch (CUDA or CPU), see :mod:`.rife_torch`; the
+                   route on clusters without Vulkan.
 * ``ffmpeg-mci`` – ffmpeg ``minterpolate`` motion-compensated interpolation,
                    applied per slowed segment.
 """
@@ -150,6 +152,20 @@ class RifeNcnnInterpolator:
             return cv2.imread(o)
 
 
+class RifeTorchInterpolator:
+    """RIFE v4.26 through PyTorch; weights load lazily on first use."""
+
+    name = "rife-torch"
+
+    def __init__(self, **kw):
+        from .rife_torch import RifeTorch
+
+        self._rife = RifeTorch(**kw)
+
+    def __call__(self, f0, f1, t):
+        return self._rife(f0, f1, t)
+
+
 def get_interpolator(name: str, **kw) -> Interpolator:
     if name == "linear":
         return LinearBlend()
@@ -157,6 +173,8 @@ def get_interpolator(name: str, **kw) -> Interpolator:
         return DISFlowInterpolator(**kw)
     if name == "rife":
         return RifeNcnnInterpolator(**kw)
+    if name == "rife-torch":
+        return RifeTorchInterpolator(**kw)
     raise ValueError(f"unknown interpolator {name!r} (ffmpeg-mci is handled by render_slowmo)")
 
 

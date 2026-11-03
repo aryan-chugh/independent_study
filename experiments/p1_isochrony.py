@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
     ap.add_argument("--segments", help="JSON list of segments with translations / dubbed durations")
     ap.add_argument("--llm", help="LLM spec for Path C, e.g. gemini:gemini-2.5-flash")
     ap.add_argument("--tgt", default="hi")
-    ap.add_argument("--backends", default="dis,linear", help="Path B backends: dis,linear,rife,ffmpeg-mci")
+    ap.add_argument("--backends", default="dis,linear", help="Path B backends: dis,linear,rife-torch,rife,ffmpeg-mci")
     ap.add_argument("--strategies", default=",".join(STRATEGIES))
     ap.add_argument("--gap-first", action="store_true", help="spend trailing silence before speeding up audio")
     ap.add_argument("--max-hold", type=float, default=0.3)
