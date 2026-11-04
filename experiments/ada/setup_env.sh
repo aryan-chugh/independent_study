@@ -39,7 +39,7 @@ source $SCR/venv/bin/activate
 EOF
 
 STAMP=$SCR/.env-v3-done
-if [ -f "$STAMP" ]; then echo "[setup] reusing $SCR"; exit 0; fi
+if [ -f "$STAMP" ]; then echo "[setup] reusing $SCR"; bash "$(dirname "$0")/setup_parler.sh" "$SCR"; exit 0; fi
 
 echo "[setup] python env"
 [ -x "$SCR/venv/bin/python" ] || uv venv "$SCR/venv" --python 3.10 -q  # a half-built env is resumed, not recreated
@@ -64,20 +64,6 @@ fi
 uv pip install --python "$PY" -q -c "$SCR/constraints.txt" "bitsandbytes>=0.45" "accelerate>=1.0"
 uv pip uninstall --python "$PY" -q parler-tts 2>/dev/null || true  # lived here in v2; now in venv-tts
 
-# Indic Parler-TTS pins transformers 4.46 and its weights are gated on Hugging Face, so it
-# gets its own small venv, built only when the saved token can open the repo.
-[[ $TOKEN_LINE == export* ]] && export HF_TOKEN_PATH=$HF_HOME_TOKEN
-if "$PY" -c "from huggingface_hub import auth_check; auth_check('ai4bharat/indic-parler-tts')" 2>/dev/null; then
-  echo "[setup] Indic Parler-TTS venv"
-  [ -x "$SCR/venv-tts/bin/python" ] || uv venv "$SCR/venv-tts" --python 3.10 -q
-  uv pip install --python "$SCR/venv-tts/bin/python" -q -r "$SCR/constraints.txt" \
-      --index-url https://download.pytorch.org/whl/cu124
-  uv pip install --python "$SCR/venv-tts/bin/python" -q -c "$SCR/constraints.txt" soundfile \
-      "parler-tts @ git+https://github.com/huggingface/parler-tts.git"
-else
-  echo "[setup] no Hugging Face access to ai4bharat/indic-parler-tts; dubs will use MMS-TTS"
-fi
-
 # ADA's ffmpeg module is built without libx264; imageio-ffmpeg (PyPI) ships one that has it.
 # ffprobe keeps coming from the module.
 uv pip install --python "$PY" -q imageio-ffmpeg
@@ -96,5 +82,6 @@ else
   echo "[setup] no NVIDIA Vulkan ICD on this node; RIFE (ncnn) skipped"
 fi
 
+bash "$(dirname "$0")/setup_parler.sh" "$SCR"
 touch "$STAMP"
 echo "[setup] done: source $SCR/env.sh"

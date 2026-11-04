@@ -57,6 +57,9 @@ while IFS='|' read -r NAME SOURCE MINUTES <&3; do
   [[ -z "$NAME" || "$NAME" == \#* ]] && continue
   L=$SCR/data/$NAME; R=$OUT/$NAME; mkdir -p "$R"
   echo "[job] ===== lecture $NAME ($SOURCE, ${MINUTES} min)"
+  # NEW_DUBS=1 keeps the video, transcript, translations and style tags but regenerates every dub
+  # (e.g. to replace flat MMS-TTS dubs with Indic Parler-TTS ones once a token is available).
+  [ "${NEW_DUBS:-0}" = 1 ] && rm -rf "$L"/dub_* "$L"/segments.json "$L"/tts_text.txt
   python experiments/ada/prepare_lecture.py --source "$SOURCE" --minutes "$MINUTES" --out "$L" \
       --llm "$LLM_SPEC" < /dev/null 2>&1 | tee "$R/prepare.log" | grep -E "^\[prepare\]|Error|error" || true
   [ -f "$L/translations.txt" ] || { echo "[job] prepare failed for $NAME (see $R/prepare.log)"; continue; }
