@@ -37,7 +37,8 @@ def load_audio(path: str, sr: int | None = 16000, mono: bool = True) -> tuple[np
     if sr:
         cmd += ["-ar", str(sr)]
     cmd += ["-"]
-    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    # stdin=DEVNULL: ffmpeg otherwise reads the caller's stdin (it ate a shell loop's input on ADA).
+    raw = subprocess.run(cmd, capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
     y = np.frombuffer(raw, dtype=np.float32).copy()
     if sr is None:
         sr = probe_sample_rate(path)

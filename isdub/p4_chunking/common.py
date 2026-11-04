@@ -29,8 +29,41 @@ def clean_word(text: str) -> str:
     return _PUNCT.sub("", text).lower()
 
 
+# Tokens that end in "." without ending a sentence. Lecture transcripts are full of them.
+ABBREVIATIONS = {
+    "dr.", "mr.", "mrs.", "ms.", "prof.", "st.", "sr.", "jr.", "vs.", "etc.", "i.e.", "e.g.", "cf.", "viz.",
+    "fig.", "figs.", "eq.", "eqs.", "eqn.", "no.", "nos.", "sec.", "ch.", "vol.", "pp.", "p.", "approx.",
+    "min.", "max.", "resp.", "ref.", "refs.", "al.", "inc.", "ltd.", "dept.", "univ.", "lec.", "mod.",
+}
+
+
 def ends_sentence(text: str) -> bool:
-    return text.rstrip("\"')]”’").endswith(SENT_END)
+    t = text.rstrip("\"')]”’")
+    if not t.endswith(SENT_END):
+        return False
+    low = t.lower().lstrip("\"'(“‘")
+    if low in ABBREVIATIONS:
+        return False
+    # Initials ("A.", "B.") and dotted acronyms ("U.S.") are not sentence ends either.
+    return not re.fullmatch(r"(?:[a-z]\.)+", low)
+
+
+def repair_timestamps(words: list[Word]) -> list[Word]:
+    """Monotonic, non-negative word timings, whatever the ASR produced.
+
+    Real ASR output has overlapping words, zero or negative durations and the odd
+    out-of-order timestamp; the DP's binary searches assume sorted times. Starts
+    are made non-decreasing, ends at least ``start + 10 ms`` and never earlier than
+    the previous end. Text and order are untouched, so word indices stay valid.
+    """
+    out: list[Word] = []
+    t_start = t_end = float("-inf")
+    for w in words:
+        s = max(float(w.start), t_start)
+        e = max(float(w.end), s + 0.01, t_end)
+        out.append(Word(w.text, round(s, 3), round(e, 3), w.prob))
+        t_start, t_end = s, e
+    return out
 
 
 def sentence_ends(words: list[Word]) -> list[int]:
@@ -57,6 +90,8 @@ def to_segments(words: list[Word], bounds: list[int]) -> list[Segment]:
 
 
 def normalise_bounds(bounds: list[int], n: int) -> list[int]:
+    if n <= 0:
+        return []
     b = sorted({int(x) for x in bounds if 0 <= x < n - 1})
     return b + [n - 1]
 

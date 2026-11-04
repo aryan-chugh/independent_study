@@ -25,7 +25,7 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from typing import Callable
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from ..core.llm import LLM, parse_json
 from ..core.text import script_of
@@ -106,9 +106,23 @@ class LLMAligner:
         data = parse_json(self.llm.complete(prompt, json_mode=True, max_tokens=200)[0], default={}) or {}
         out = {}
         for w, j in data.items() if isinstance(data, dict) else []:
-            if isinstance(j, int) and 0 <= j < len(toks):
-                out[str(w)] = j
+            k = _as_index(j)
+            if k is not None and 0 <= k < len(toks):
+                out[str(w)] = k
         return out
+
+
+def _as_index(v) -> int | None:
+    """LLMs answer 3, "3", 3.0 or "3.0" for the same index; booleans and junk are rejected."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    try:
+        f = float(str(v).strip())
+    except ValueError:
+        return None
+    return int(f) if f.is_integer() else None
 
 
 def _nearest_content(toks: list[str], j: int, used: set[int]) -> int | None:
@@ -130,6 +144,7 @@ def align_emphasis(
     aligner: Callable[[str, str, list[str]], dict[str, int]] | None = None,
 ) -> list[EmphasisMark]:
     """Map emphasised source tokens ``[(index, level)]`` onto target token indices."""
+    target = clean_target(target)
     toks = target.split()
     if not toks:
         return []
@@ -142,7 +157,7 @@ def align_emphasis(
                     if k not in used and script_of(t) == "latn" and clean_token(t) == w), None)
         method = "retained-term"
         if hit is None and lexicon and w in lexicon:
-            variants = lexicon[w]
+            variants = [v for v in lexicon[w] if v]  # an empty variant would match every token
             hit = next((k for k, t in enumerate(toks)
                         if k not in used and any(strip_punct(t).startswith(v) for v in variants)), None)
             method = "lexicon"
@@ -153,9 +168,10 @@ def align_emphasis(
         marks.append(EmphasisMark(src_tokens[i], hit, method, level))
     if pending and aligner is not None:
         mapping = aligner(" ".join(src_tokens), target, [src_tokens[i] for i, _ in pending])
+        by_clean = {clean_token(str(k)): v for k, v in mapping.items()}
         still = []
         for i, level in pending:
-            k = mapping.get(src_tokens[i], mapping.get(clean_token(src_tokens[i])))
+            k = mapping.get(src_tokens[i], by_clean.get(clean_token(src_tokens[i])))
             if k is not None and k not in used:
                 used.add(k)
                 marks.append(EmphasisMark(src_tokens[i], k, "llm", level))
@@ -169,6 +185,55 @@ def align_emphasis(
             used.add(k)
             marks.append(EmphasisMark(src_tokens[i], k, "position", level))
     return sorted(marks, key=lambda m: m.tgt_index)
+
+
+def align_sentences(src: list[str], tgt: list[str], *, var_per_char: float = 6.8) -> list[list[int]]:
+    """Monotone sentence alignment when a translator merged or split sentences.
+
+    Gale & Church (1993) length-based DP over 1-1, 2-1 and 1-2 beads (character
+    lengths, the src->tgt length ratio estimated from the two texts themselves).
+    Returns, for every translation line, the source sentence indices it renders,
+    e.g. ``[[0], [1, 2], [3]]`` when lines 1 and 2 were merged.
+    """
+    from math import erf, log, sqrt
+
+    if not src or not tgt:
+        return [[] for _ in tgt]
+    ls = [len("".join(s.split())) for s in src]
+    lt = [len("".join(t.split())) for t in tgt]
+    c = sum(lt) / max(sum(ls), 1)
+    prior = {(1, 1): 0.89, (2, 1): 0.0445, (1, 2): 0.0445}
+
+    def cost(l1: int, l2: int, bead: tuple[int, int]) -> float:
+        delta = (l2 - l1 * c) / sqrt(max(l1, 1) * var_per_char * c)
+        p = max(2 * (1 - 0.5 * (1 + erf(abs(delta) / sqrt(2)))), 1e-12)
+        return -log(prior[bead]) - log(p)
+
+    n, m = len(src), len(tgt)
+    INF = float("inf")
+    D = [[INF] * (m + 1) for _ in range(n + 1)]
+    back: dict[tuple[int, int], tuple[int, int]] = {}
+    D[0][0] = 0.0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if D[i][j] == INF:
+                continue
+            for di, dj in prior:
+                a, b = i + di, j + dj
+                if a <= n and b <= m:
+                    v = D[i][j] + cost(sum(ls[i:a]), sum(lt[j:b]), (di, dj))
+                    if v < D[a][b]:
+                        D[a][b], back[(a, b)] = v, (i, j)
+    if D[n][m] == INF:  # counts too far apart for 2-1/1-2 beads: fall back to proportional mapping
+        return [[min(n - 1, int(j * n / m))] for j in range(m)]
+    out: list[list[int]] = [[] for _ in range(m)]
+    a, b = n, m
+    while (a, b) != (0, 0):
+        i, j = back[(a, b)]
+        for k in range(j, b):
+            out[k] = list(range(i, a))
+        a, b = i, j
+    return out
 
 
 # --------------------------------------------------------------------------- rendering
@@ -201,13 +266,28 @@ def prosody_attrs(s: SentenceProsody, base: SpeakerBaseline, cfg: SSMLConfig) ->
     return attrs
 
 
+# Code points XML 1.0 forbids (\x00, \x0c, \x1b ... leak in from PDF/OCR text); one of them
+# makes the whole SSML document unparseable. They become spaces, everywhere a target line is
+# tokenised, so token indices from alignment and rendering always agree.
+_XML_INVALID = dict.fromkeys([*(c for c in range(0x20) if c not in (0x09, 0x0A, 0x0D)), 0xFFFE, 0xFFFF], " ")
+
+
+def clean_target(text: str) -> str:
+    return text.translate(_XML_INVALID)
+
+
+def xml_text(text: str) -> str:
+    """Escape for XML character data after removing forbidden code points."""
+    return escape(clean_target(text))
+
+
 def render_sentence(target: str, marks: list[EmphasisMark], attrs: dict[str, str], cfg: SSMLConfig,
                     contour: str | None = None) -> str:
-    toks = target.split()
+    toks = clean_target(target).split()
     by_idx = {m.tgt_index: m for m in marks}
     out = []
     for k, t in enumerate(toks):
-        et = escape(t)
+        et = xml_text(t)
         m = by_idx.get(k)
         if m is None:
             out.append(et)
@@ -220,18 +300,20 @@ def render_sentence(target: str, marks: list[EmphasisMark], attrs: dict[str, str
     if contour and cfg.dialect == "azure":
         attrs = {**attrs, "contour": contour}
     if attrs:
-        a = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        a = " ".join(f"{k}={quoteattr(v)}" for k, v in attrs.items())
         body = f"<prosody {a}>{body}</prosody>"
     return f"<s>{body}</s>"
 
 
 def wrap_speak(inner: str, cfg: SSMLConfig) -> str:
+    # quoteattr, not escape: a voice name or language tag containing a quote would
+    # otherwise end the attribute early and break the document.
     if cfg.dialect == "azure":
         voice = cfg.voice or "hi-IN-MadhurNeural"
-        inner = f'<voice name="{escape(voice)}">{inner}</voice>'
+        inner = f"<voice name={quoteattr(voice)}>{inner}</voice>"
         return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
-                f'xml:lang="{cfg.lang}">{inner}</speak>')
-    return f'<speak xml:lang="{cfg.lang}">{inner}</speak>'
+                f"xml:lang={quoteattr(cfg.lang)}>{inner}</speak>")
+    return f"<speak xml:lang={quoteattr(cfg.lang)}>{inner}</speak>"
 
 
 def validate_ssml(ssml: str) -> bool:

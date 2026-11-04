@@ -4,7 +4,9 @@ Tier 1  static expert glossary (hard constraints)
 Tier 2  one zero-shot LLM call over the whole transcript for lecture-specific terms
         (or the deterministic keyness extractor, ``tier2="keyness"``)
 Tier 3  code-mixed MT with the combined term set enforced (masking by default)
-Tier 4  verification: flag any term from the source missing in the output
+Tier 4  verification: flag any term from the source missing in the output and any
+        line the MT left in English (duplicated placeholders are repaired, and logged
+        on the output rather than flagged)
 """
 from __future__ import annotations
 
@@ -70,5 +72,7 @@ def hybrid_translate(
         res = translate_constrained(translator, s, keep, method=method, tgt=tgt)
         outputs.append(res)
         for t in res.missing_terms:
-            flags.append({"segment": i, "term": t, "src": s, "out": res.out})
+            flags.append({"segment": i, "kind": "missing_term", "term": t, "src": s, "out": res.out})
+        if res.untranslated:  # the BTP failure "silently dubbing the English text"
+            flags.append({"segment": i, "kind": "untranslated", "term": None, "src": s, "out": res.out})
     return HybridResult(outputs, tier1, tier2_terms, failed, flags)

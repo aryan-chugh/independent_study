@@ -120,7 +120,9 @@ def load_results(log_path: str) -> list[TrialResult]:
     with open(log_path, encoding="utf-8") as f:
         for line in f:
             if line.strip():
-                out.append(TrialResult(**json.loads(line)))
+                row = json.loads(line)
+                # Other writers (stress suites, older runs) may add fields; keep what we know.
+                out.append(TrialResult(**{k: v for k, v in row.items() if k in TrialResult.__dataclass_fields__}))
     return out
 
 

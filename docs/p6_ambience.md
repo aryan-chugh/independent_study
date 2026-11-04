@@ -58,9 +58,17 @@ Over 0.3, 0.6 and 1.0 s rooms the blind RT60 lands within 20 %, with typical err
 
 ## Trade-offs and limitations
 
-- **Gated (Path A)** keeps real events such as coughs and chalk, but it can only repeat what it heard in pauses. Long wall-to-wall speech falls back to the quietest 10 % of frames.
-- **Demucs (Path A)** is the highest fidelity option but is slow on CPU and needs to be checked for vocal residue with `leak_db`.
-- **Path B** gives a perfectly stationary bed with no events. It sounds clean but generic. Its RT60 estimate needs offsets with at least 15 dB of dynamic range above the noise floor, and it falls back to 0.5 s otherwise.
+- **Gated (Path A)** keeps real events such as coughs and chalk, but it can only repeat what it heard in pauses.
+  - With less than 1 s of pauses (wall-to-wall speech), the in-fill is noise shaped by a minimum-statistics floor estimate. This replaced the quietest 10 % of frames, which still carried the voice.
+- **Demucs (Path A)** is the highest fidelity option, but it is slow on CPU and needs checking for vocal residue with `leak_db`.
+  - `info["vocals_fraction"]` reports whether it heard a voice at all. It assigns the synthetic test voice entirely to "other", so its synthetic numbers are inconclusive.
+- **Path B** gives a perfectly stationary bed with no events. It sounds clean but generic.
+  - RT60 comes from free decays.
+  - Below about 0.2 s, where no 100 ms decay run exists, it comes from offset T20s instead.
+  - Only when neither is available does it fall back to 0.5 s.
+  - A room measured below 0.15 s gets no reverb.
+- **Input handling:** every path accepts stereo `(n, ch)` or `(ch, n)`, removes DC, and handles source and dub at different sample rates (`dub_sr`, `bed_sr`).
+  - See [stress_p6.md](stress_p6.md) for the adversarial suite.
 - **Combination:** the natural production choice is Path A gated plus Path B reverb on the dry dub, using real room tone with matched reverberation.
 
 **References:**

@@ -48,16 +48,17 @@ step() {  # step <problem> <name> <cmd...>: run, keep going on failure, log timi
   local pid=$1 name=$2; shift 2
   [[ " $ONLY " == *" $pid "* ]] || return 0
   echo "[job] >>> $name"; local t0=$SECONDS
-  "$@" > "$OUT/$name.log" 2>&1; local rc=$?
+  "$@" < /dev/null > "$OUT/$name.log" 2>&1; local rc=$?
   echo "[job] <<< $name rc=$rc $((SECONDS - t0))s"; tail -n 25 "$OUT/$name.log"
 }
 
-while IFS='|' read -r NAME SOURCE MINUTES; do
+# fd 3, not stdin: a child that reads stdin (ffmpeg does) would swallow the remaining lectures.
+while IFS='|' read -r NAME SOURCE MINUTES <&3; do
   [[ -z "$NAME" || "$NAME" == \#* ]] && continue
   L=$SCR/data/$NAME; R=$OUT/$NAME; mkdir -p "$R"
   echo "[job] ===== lecture $NAME ($SOURCE, ${MINUTES} min)"
   python experiments/ada/prepare_lecture.py --source "$SOURCE" --minutes "$MINUTES" --out "$L" \
-      --llm "$LLM_SPEC" 2>&1 | tee "$R/prepare.log" | grep -E "^\[prepare\]|Error|error" || true
+      --llm "$LLM_SPEC" < /dev/null 2>&1 | tee "$R/prepare.log" | grep -E "^\[prepare\]|Error|error" || true
   [ -f "$L/translations.txt" ] || { echo "[job] prepare failed for $NAME (see $R/prepare.log)"; continue; }
   # Steps that need the dub (P1, P3 dub eval, P6) are skipped if TTS failed; the rest still run.
   HAVE_DUB=0; [ -f "$L/segments.json" ] && [ -f "$L/dub_flat.wav" ] && HAVE_DUB=1
@@ -84,7 +85,7 @@ while IFS='|' read -r NAME SOURCE MINUTES; do
       --translator "$LLM_SPEC" --inpaint telea,ns,lama --burn-in --out "$R/p5" --log "$R/p5.jsonl"
   [ $HAVE_DUB = 1 ] && step p6 "$NAME-p6" python experiments/p6_ambience.py --audio "$L/video.mp4" \
       --dub "$L/dub_flat.wav" --demucs --out "$R/p6"
-done < "$LECTURES"
+done 3< "$LECTURES"
 
 # The bundled P2 gold set (gold keep-terms + reference Hinglish) scores the same models once per job.
 mkdir -p "$OUT/gold"
@@ -92,6 +93,24 @@ OUT_SAVE=$OUT; OUT=$OUT/gold
 step p2 "p2-gold" python experiments/p2_codemix.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
     --student-llm "$STUDENT_SPEC" --out "$OUT/p2" --log "$OUT/p2.jsonl"
 OUT=$OUT_SAVE
+
+# ---- Stress ("make and break") suites with the real models; each keeps going if another fails.
+if [[ " $ONLY " == *" stress "* || "$ONLY" == "p1 p2 p3 p4 p5 p6" ]]; then
+  S=$OUT/stress; mkdir -p "$S"
+  OUT_SAVE=$OUT; OUT=$S
+  step stress "stress-p1" python experiments/stress_p1.py --out "$S/p1" --log "$S/stress_p1.jsonl"
+  step stress "stress-p2" python experiments/stress_p2.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
+      --out "$S/p2" --log "$S/stress_p2.jsonl"
+  step stress "stress-p3" python experiments/stress_p3.py --llm "$LLM_SPEC" --out "$S/p3"
+  for LM in distilgpt2 HuggingFaceTB/SmolLM2-360M Qwen/Qwen2.5-0.5B; do
+    step stress "stress-p4-${LM//\//_}" python experiments/stress_p4.py --lm "$LM" --out "$S/p4-${LM//\//_}" \
+        --log "$S/stress_p4_${LM//\//_}.jsonl"
+  done
+  step stress "stress-p5" python experiments/stress_p5.py --out "$S/p5" --log "$S/stress_p5.jsonl"
+  step stress "stress-p6" python experiments/stress_p6.py --demucs --out "$S/p6"
+  OUT=$OUT_SAVE
+  for f in "$S"/p*/summary.md "$S"/*/summary.md; do [ -f "$f" ] && cp "$f" "$S/$(basename "$(dirname "$f")")-summary.md"; done
+fi
 
 echo "[job] collecting results"
 python - "$OUT" <<'EOF'

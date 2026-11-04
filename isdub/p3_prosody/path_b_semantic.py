@@ -100,6 +100,7 @@ class SemanticProsodyTagger:
         self.llm = llm
         self.batch_size = batch_size
         self.context = context
+        self.failures = 0
 
     def _prompt(self, batch: list[str], offset: int) -> str:
         items = "\n".join(f"{offset + i}. {s}" for i, s in enumerate(batch))
@@ -113,31 +114,78 @@ class SemanticProsodyTagger:
         )
 
     def classify(self, sentences: list[str]) -> list[SentenceStyle]:
+        """Never raises because of the LLM: a failed call or unusable reply falls back to rules
+        for that batch (``self.failures`` counts them), so one OOM does not lose a lecture."""
         out: list[SentenceStyle | None] = [None] * len(sentences)
+        self.failures = 0
         for b in range(0, len(sentences), self.batch_size):
             batch = sentences[b : b + self.batch_size]
-            raw = self.llm.complete(self._prompt(batch, b), system=SYSTEM, json_mode=True, max_tokens=120 * len(batch))[0]
-            data = parse_json(raw, default={}) or {}
-            items = data.get("items", data if isinstance(data, list) else [])
-            for it in items if isinstance(items, list) else []:
-                try:
-                    i = int(it.get("i"))
-                except (TypeError, ValueError, AttributeError):
-                    continue
+            try:
+                raw = self.llm.complete(self._prompt(batch, b), system=SYSTEM, json_mode=True,
+                                        max_tokens=120 * len(batch))[0]
+            except Exception:  # noqa: BLE001 - OOM, timeouts, quota: degrade, do not crash
+                self.failures += 1
+                continue
+            for i, it in _items(parse_json(raw, default={})):
                 if not b <= i < b + len(batch):
                     continue
-                style = str(it.get("style", "neutral")).lower()
-                style = style if style in STYLES else "neutral"
-                try:
-                    intensity = float(it.get("intensity", 0.5))
-                except (TypeError, ValueError):
-                    intensity = 0.5
+                style = _style(it.get("style"), sentences[i])
                 present = {clean_token(t) for t in sentences[i].split()}
+                ew = it.get("emphasis_words") or []
+                ew = [ew] if isinstance(ew, str) else ew if isinstance(ew, list) else []
                 # Drop hallucinated words: every stressed word must occur in the sentence.
-                words = [w for w in it.get("emphasis_words", []) or []
-                         if isinstance(w, str) and all(clean_token(p) in present for p in w.split())]
-                out[i] = SentenceStyle(style, float(np.clip(intensity, 0, 1)), words[:3], "llm")
+                words = [w for w in ew if isinstance(w, str) and w.strip()
+                         and all(clean_token(p) in present for p in w.split())]
+                out[i] = SentenceStyle(style, _intensity(it.get("intensity")), words[:3], "llm")
         return [o if o is not None else rule_style(s) for o, s in zip(out, sentences)]
+
+
+# Labels models produce instead of the requested ones; anything else unknown falls back to rules.
+STYLE_SYNONYMS = {
+    "excited": "enthusiastic", "energetic": "enthusiastic", "passionate": "enthusiastic",
+    "explaining": "explanatory", "explanation": "explanatory", "instructive": "explanatory",
+    "emphasis": "emphatic", "emphasised": "emphatic", "emphasized": "emphatic", "stressed": "emphatic",
+    "question": "questioning", "inquisitive": "questioning", "curious": "questioning",
+    "warning": "cautionary", "serious": "cautionary", "caution": "cautionary",
+    "summary": "summarising", "summarizing": "summarising", "concluding": "summarising",
+    "calm": "neutral", "flat": "neutral",
+}
+
+
+def _items(data) -> list[tuple[int, dict]]:
+    """Accept {"items": [...]}, a bare list, or {"0": {...}, "1": {...}}; skip anything malformed."""
+    if isinstance(data, dict) and "items" not in data and data and all(isinstance(v, dict) for v in data.values()):
+        data = [{**v, "i": v.get("i", k)} for k, v in data.items()]
+    elif isinstance(data, dict):
+        data = data.get("items", [])
+    out = []
+    for it in data if isinstance(data, list) else []:
+        if not isinstance(it, dict):
+            continue
+        try:
+            f = float(str(it.get("i")).strip())
+        except (TypeError, ValueError):
+            continue
+        if f.is_integer():
+            out.append((int(f), it))
+    return out
+
+
+def _style(raw, sentence: str) -> str:
+    s = str(raw or "").strip().lower()
+    if s in STYLES:
+        return s
+    if s in STYLE_SYNONYMS:
+        return STYLE_SYNONYMS[s]
+    return rule_style(sentence).style
+
+
+def _intensity(raw) -> float:
+    try:
+        v = float(raw)
+    except (TypeError, ValueError):
+        return 0.5
+    return float(np.clip(v, 0.0, 1.0)) if np.isfinite(v) else 0.5
 
 
 # --------------------------------------------------------------------------- fusion

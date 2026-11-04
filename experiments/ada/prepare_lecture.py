@@ -58,7 +58,7 @@ def fetch_video(source: str, minutes: float, out: str) -> None:
         log(f"downloading {source}")
         subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bv*[height<=720]+ba/b[height<=720]/b",
                         "--merge-output-format", "mp4", "--no-playlist", "-o", raw, source], check=True)
-    subprocess.run([ffmpeg_bin(), "-y", "-v", "error", "-i", raw, "-t", str(minutes * 60),
+    subprocess.run([ffmpeg_bin(), "-nostdin", "-y", "-v", "error", "-i", raw, "-t", str(minutes * 60),
                     "-vf", "scale='min(1280,iw)':-2,fps=25", "-c:v", "libx264", "-crf", "20", "-preset", "fast",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "44100", out], check=True)
 
@@ -118,11 +118,22 @@ def mms_tts(items: list[tuple[str, str]], lang: str) -> None:
     dev = default_device()
     model = VitsModel.from_pretrained(repo).to(dev).eval()
     tok = AutoTokenizer.from_pretrained(repo)
+    sr = model.config.sampling_rate
     for text, path in items:
+        # MMS drops characters outside its vocabulary, so a line of digits or symbols can
+        # tokenise to nothing and crash the encoder; keep the timeline with brief silence.
         inputs = tok(text, return_tensors="pt").to(dev)
-        with torch.no_grad():
-            wav = model(**inputs).waveform[0].cpu().numpy()
-        save_audio(path, wav, model.config.sampling_rate)
+        wav = None
+        if inputs["input_ids"].shape[1] >= 2:
+            try:
+                with torch.no_grad():
+                    wav = model(**inputs).waveform[0].cpu().numpy()
+            except RuntimeError as e:
+                log(f"MMS failed on {text[:40]!r} ({str(e)[:60]}); using silence")
+        if wav is None:
+            log(f"no speakable text in {text[:40]!r}; using 0.4 s of silence")
+            wav = np.zeros(int(0.4 * sr), np.float32)
+        save_audio(path, wav, sr)
     del model
 
 

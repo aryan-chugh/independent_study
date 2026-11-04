@@ -61,6 +61,14 @@ class Rendition:
     words: list[Word]
     spans: list[tuple[float, float]]
     emph_global: list[int] = field(default_factory=list)
+    # Per-sample ground truth: the F0 actually synthesised (Hz) and where the voice is on.
+    f0_true: np.ndarray | None = None
+    voiced_true: np.ndarray | None = None
+
+    def truth_on_grid(self, sr: int, hop_s: float, n: int) -> tuple[np.ndarray, np.ndarray]:
+        """(F0 Hz, voiced bool) sampled at frame centres ``k * hop_s`` for ``n`` frames."""
+        idx = np.minimum((np.arange(n) * hop_s * sr).astype(int), len(self.f0_true) - 1)
+        return self.f0_true[idx], self.voiced_true[idx]
 
 
 @dataclass
@@ -98,8 +106,20 @@ def _render(
     flat: bool = False,
     base_f0: float = 120.0,
     sentence_gap: float = 0.45,
+    emph_st: float = 5.0,
+    emph_gain: float = 2.0,
+    emph_stretch: float = 1.35,
+    rate: float = 1.0,
+    drop_fundamental: bool = False,
+    level_jitter_db: float = 0.0,
+    invert: bool = False,
 ) -> Rendition:
-    word_gap = 0.05
+    """``rate`` > 1 speaks faster (uniform time compression of every word and pause);
+    ``drop_fundamental`` removes harmonic 1 (a classic octave-error trap for F0 trackers);
+    ``level_jitter_db`` gives every word a random loudness offset (natural, non-emphatic variation);
+    ``invert`` mirrors the pitch contour (rising declination, stress as dips): the shape opposite."""
+    word_gap = 0.05 / rate
+    sentence_gap = sentence_gap / rate
     plan = []  # (sentence index, word index, text, start, end, emphasised)
     t = 0.2
     spans = []
@@ -107,10 +127,10 @@ def _render(
         s0 = t
         for wi, w in enumerate(words):
             syl = english_syllables(w) if lang == "en" else count_syllables(w, lang)
-            dur = 0.17 * max(syl, 1) + 0.06
+            dur = (0.17 * max(syl, 1) + 0.06) / rate
             is_e = wi in emph[si]
             if is_e and not flat:
-                dur *= 1.35
+                dur *= emph_stretch
             plan.append((si, wi, w, t, t + dur, is_e))
             t += dur + word_gap
         spans.append((s0, t - word_gap))
@@ -126,19 +146,21 @@ def _render(
         i0, i1 = int(a * sr), int(b * sr)
         L = i1 - i0
         env = np.hanning(L) ** 0.3
-        level = 0.18
+        level = 0.18 * 10 ** (rng.normal(0, level_jitter_db) / 20) if level_jitter_db else 0.18
         if not flat:
             st[i0:i1] += rng.normal(0, 0.4)  # word-level micro-intonation
             if is_e:
-                st[i0:i1] += 5.0 * np.hanning(L)
-                level *= 2.0
+                st[i0:i1] += emph_st * np.hanning(L)
+                level *= emph_gain
             if questions[si] and wi == len(sents[si]) - 1:
                 st[i0:i1] += np.linspace(0, 6.0, L)
         amp[i0:i1] = level * env
+    if invert:
+        st = -st
     f0 = base_f0 * 2 ** (st / 12)
     phase = 2 * np.pi * np.cumsum(f0) / sr
     y = np.zeros(n)
-    for k in range(1, 40):
+    for k in range(2 if drop_fundamental else 1, 40):
         fk = k * f0
         g = _formant_gain(fk) / k * (fk < sr / 2 - 200)
         y += g * np.sin(k * phase)
@@ -146,7 +168,9 @@ def _render(
     y += rng.normal(0, 1e-3, n)
     words = [Word(w, a, b) for _, _, w, a, b, _ in plan]
     emph_global = [k for k, p in enumerate(plan) if p[5]]
-    return Rendition(y.astype(np.float32), words, spans, emph_global)
+    # Voiced truth: where the word envelope is non-negligible (the Hann^0.3 edges are near silent).
+    voiced = amp > 0.05 * amp.max() if amp.max() > 0 else amp > 0
+    return Rendition(y.astype(np.float32), words, spans, emph_global, f0_true=f0, voiced_true=voiced)
 
 
 def make_synthetic(sr: int = 16000, seed: int = 0, sentences: list[SynthSentence] | None = None) -> SyntheticP3:

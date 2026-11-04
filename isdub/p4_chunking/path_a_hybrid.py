@@ -24,7 +24,7 @@ import numpy as np
 
 from isdub.core.types import Segment, Word
 
-from .common import SyntaxFeatures, pauses_after, syntax_features
+from .common import SyntaxFeatures, pauses_after, repair_timestamps, syntax_features
 from .dp import segment_dp
 
 
@@ -67,6 +67,9 @@ def hybrid_chunk(
     nlp=None,
 ) -> tuple[list[int], dict]:
     cfg = cfg or HybridConfig()
+    if not words:
+        return [], {"n_candidates": 0, "crossing_at_cuts": 0}
+    words = repair_timestamps(words)
     syn = syntax or syntax_features(words, strip_punct=cfg.strip_punct, nlp=nlp)
     pz = pauses_after(words) if pauses is None else pauses
     cands = np.flatnonzero(pz[:-1] >= cfg.min_pause)

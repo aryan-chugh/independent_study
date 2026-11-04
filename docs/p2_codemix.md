@@ -91,3 +91,12 @@ What the smoke run already shows, and what to verify with real models:
 - Hinglish verbs (`train करना`, `resolve किया`) are kept by none of the selectors. Only debate or the MT's own code-mixed mode produces them.
 - Path C judges a term by its formal rendering. Colloquial transliterations (प्रोफ़ेसर) are invisible to it, so `professor` is wrongly kept. A transliteration-aware familiarity lookup is the fix.
 - Student studies with real undergraduates should replace the simulated Student, so that over-retention thresholds are calibrated on human judgements.
+
+## Stress testing
+
+`experiments/stress_p2.py` attacks every path with 28 adversarial cases. See [stress_p2.md](stress_p2.md) for the cases, results and the 13 bugs it found and fixed. The enforcement layer (`constrained.py`) now does the following:
+- protects inline code, maths and decimals;
+- repairs mangled or duplicated placeholders;
+- retries a dropped placeholder once before falling back;
+- strips MT commentary;
+- flags English that comes back untranslated.

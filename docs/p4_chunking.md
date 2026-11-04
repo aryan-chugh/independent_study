@@ -89,3 +89,9 @@ On real data without `--gold-words`, the gold ends are the ASR's own full stops.
 - The synthetic timing model is simple. Validate on real NPTEL faster-whisper output with hand-corrected punctuation.
 - Downstream chrF (chunked vs sentence-wise MT) is the metric that actually matters. Run it with a real LLM before choosing weights.
 - Try a punctuation-restoration model (e.g. a small token classifier) as a third Path B scorer. Then a DP over all three scores, parser crossing, LM completion and pause, is a natural final system.
+
+## Stress testing
+
+`experiments/stress_p4.py` runs every path over 13 adversarial transcripts: no punctuation, a 90 s run-on, filler traps, broken timestamps, abbreviations, multi-minute gaps, empty input, other targets and Hinglish. See [stress_p4.md](stress_p4.md) for the results and the bugs it fixed.
+
+All chunkers now repair timestamps on entry and handle empty input. They never emit a chunk longer than `max_dur`, except a single word longer than that limit. Path A parser+DP and the LM×pause DP have the fewest failures: no hard-constraint violations, and clean cuts of 0.96–0.97 on average.

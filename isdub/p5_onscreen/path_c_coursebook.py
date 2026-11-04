@@ -15,6 +15,7 @@ from typing import Callable
 from ..core.video import read_frame
 from .detect import Detector, TextBox
 from .keyframes import SlideTrack, detect_slides
+from .path_a_inpaint import is_target_script
 from .render import find_font
 
 
@@ -29,7 +30,8 @@ class CoursePage:
 
 def extract_pages(video: str, out_dir: str, detector: Detector, translate: Callable[[str], str], *,
                   track: SlideTrack | None = None,
-                  box_text: Callable[[int, list[TextBox]], list[TextBox]] | None = None) -> tuple[list[CoursePage], SlideTrack]:
+                  box_text: Callable[[int, list[TextBox]], list[TextBox]] | None = None,
+                  tgt: str = "hi") -> tuple[list[CoursePage], SlideTrack]:
     import cv2
 
     track = track or detect_slides(video)
@@ -46,8 +48,16 @@ def extract_pages(video: str, out_dir: str, detector: Detector, translate: Calla
             boxes = box_text(iv.keyframe, boxes)
         lines = [b.text for b in boxes if b.text.strip()]
         img = os.path.join(out_dir, f"slide_{iv.slide_id:03d}.jpg")
-        cv2.imwrite(img, frame, [cv2.IMWRITE_JPEG_QUALITY, 90])
-        pages[iv.slide_id] = CoursePage(iv.slide_id, img, [t], lines, [translate(x) for x in lines])
+        # cv2.imwrite returns False (no exception) on paths it cannot open, e.g.
+        # non-ASCII or >260-char paths on Windows; encode in memory, write with Python.
+        ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        if not ok:
+            raise RuntimeError(f"could not encode keyframe {iv.keyframe}")
+        with open(img, "wb") as f:
+            f.write(buf.tobytes())
+        # Lines already in the target script are carried over, not sent to MT.
+        pages[iv.slide_id] = CoursePage(iv.slide_id, img, [t], lines,
+                                        [x if is_target_script(x, tgt) else translate(x) for x in lines])
     return sorted(pages.values(), key=lambda p: p.times[0]), track
 
 

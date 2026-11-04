@@ -15,32 +15,46 @@ import numpy as np
 
 from isdub.core.types import Word
 
-from .common import chunk_duration, normalise_bounds, pauses_after, sentence_ends
+from .common import chunk_duration, normalise_bounds, pauses_after, repair_timestamps, sentence_ends
 
 
 def sentence_greedy(words: list[Word], target: float = 30.0, max_dur: float = 45.0) -> list[int]:
     n = len(words)
+    if n == 0:
+        return []
+    words = repair_timestamps(words)
     ends = [e for e in sentence_ends(words) if e < n - 1] + [n - 1]
     bounds: list[int] = []
+    pauses = pauses_after(words)
     s = 0
     while s < n:
         options = [e for e in ends if e >= s]
         e = min(options, key=lambda e: abs(chunk_duration(words, s, e) - target))
-        bounds.extend(_split_long(words, s, e, max_dur))
+        bounds.extend(_split_long(words, s, e, max_dur, pauses))
         s = e + 1
     return normalise_bounds(bounds, n)
 
 
-def _split_long(words: list[Word], s: int, e: int, max_dur: float) -> list[int]:
-    """Recursively split [s, e] at its longest pause until every piece fits."""
-    if chunk_duration(words, s, e) <= max_dur or e - s < 1:
-        return [e]
-    p = pauses_after(words)[s:e]
-    cut = s + int(np.argmax(p))
-    return _split_long(words, s, cut, max_dur) + _split_long(words, cut + 1, e, max_dur)
+def _split_long(words: list[Word], s: int, e: int, max_dur: float, pauses: np.ndarray | None = None) -> list[int]:
+    """Split [s, e] at its longest pause until every piece fits (iterative: a 50-minute
+    unpunctuated transcript would otherwise exceed Python's recursion limit)."""
+    p_all = pauses_after(words) if pauses is None else pauses
+    out, stack = [], [(s, e)]
+    while stack:
+        a, b = stack.pop()
+        if chunk_duration(words, a, b) <= max_dur or b - a < 1:
+            out.append(b)
+            continue
+        cut = a + int(np.argmax(p_all[a:b]))
+        stack.append((cut + 1, b))
+        stack.append((a, cut))
+    return sorted(out)
 
 
 def fixed_interval(words: list[Word], target: float = 30.0) -> list[int]:
+    if not words:
+        return []
+    words = repair_timestamps(words)
     t0 = words[0].start
     ends = np.array([w.end for w in words]) - t0
     bounds, k = [], 1
@@ -52,13 +66,25 @@ def fixed_interval(words: list[Word], target: float = 30.0) -> list[int]:
 
 def silence_greedy(words: list[Word], target: float = 30.0, min_dur: float = 20.0, max_dur: float = 40.0) -> list[int]:
     n = len(words)
+    if n == 0:
+        return []
+    words = repair_timestamps(words)
     p = pauses_after(words)
     bounds, s = [], 0
     while s < n - 1:
-        window = [i for i in range(s, n - 1) if min_dur <= chunk_duration(words, s, i) <= max_dur]
-        if not window:
-            break
-        cut = max(window, key=lambda i: p[i])
+        if chunk_duration(words, s, n - 1) <= max_dur:
+            break  # the rest fits in one chunk
+        window, last_fit = [], s
+        for i in range(s, n - 1):
+            d = chunk_duration(words, s, i)
+            if d > max_dur:
+                break
+            last_fit = i
+            if d >= min_dur:
+                window.append(i)
+        # Nothing lands in [min, max] (a long gap follows): cut before the gap rather
+        # than emit one oversized chunk for the rest of the lecture.
+        cut = max(window, key=lambda i: p[i]) if window else last_fit
         bounds.append(cut)
         s = cut + 1
     return normalise_bounds(bounds, n)

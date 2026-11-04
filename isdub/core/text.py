@@ -135,25 +135,65 @@ def english_syllables(word: str) -> int:
     return max(1, len(_EN_VOWELS.findall(w)))
 
 
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+_CV_ACRONYM = re.compile(r"^(?:[BCDFGHJKLMNPQRSTVWXYZ][AEIOU])+[BCDFGHJKLMNPQRSTVWXYZ]?$")
+
+
+def number_syllables(num: str) -> int:
+    """Spoken syllables of a number read aloud ("2024" -> do ha-zaar chau-bees = 5).
+
+    Hindi-style reading: 1-10 are one syllable, 11-99 about two; "sau" adds one,
+    "hazaar" two and "lakh" one. Decimals read the integer part, "point", then one
+    syllable per digit. Strings over seven digits (ids) are read digit by digit.
+    """
+    num = num.replace(",", "")
+    if "." in num:
+        whole, _, frac = num.partition(".")
+        return number_syllables(whole) + 1 + len(frac)
+    if len(num) > 7:
+        return len(num)
+
+    def below_100(n: int) -> int:
+        return 0 if n == 0 else 1 if n <= 10 else 2
+
+    n, out = int(num), 0
+    if n >= 100000:
+        out += below_100(n // 100000) + 1  # lakh
+        n %= 100000
+    if n >= 1000:
+        out += below_100(n // 1000) + 2  # hazaar
+        n %= 1000
+    if n >= 100:
+        out += below_100(n // 100) + 1  # sau
+        n %= 100
+    return max(1, out + below_100(n))
+
+
 def _is_acronym(tok: str) -> bool:
     return len(tok) >= 2 and tok.isupper() and tok.isalpha() and tok.isascii()
+
+
+def _acronym_syllables(tok: str) -> int:
+    """CUDA, NASA, RAM are read as words; GPU, FFT, NPTEL are spelled out (W = "double-u", 3)."""
+    if len(tok) >= 3 and _CV_ACRONYM.match(tok):
+        return max(1, len(_EN_VOWELS.findall(tok.lower())))
+    return sum(1 if c != "W" else 3 for c in tok)
 
 
 def count_syllables(text: str, lang: str = "hi") -> int:
     """Syllables in possibly code-mixed text. Latin tokens use English rules."""
     total = 0
     schwa = lang in SCHWA_DELETING
+    # Big-O notation is read "o of n": the "of" has no token of its own.
+    text = re.sub(r"\b([OΘΩ])\(", r"\1 of (", text)
+    total += sum(number_syllables(n) for n in _NUMBER.findall(text))
+    text = _NUMBER.sub(" ", text)
     for tok in tokens(text):
         sc = script_of(tok)
         if sc == "latn":
-            if _is_acronym(tok):
-                total += sum(1 if c != "W" else 3 for c in tok)  # spelled letter by letter
-            else:
-                total += english_syllables(tok)
+            total += _acronym_syllables(tok) if _is_acronym(tok) else english_syllables(tok)
         elif sc in INDIC_BLOCKS:
             total += indic_syllables(tok, schwa_deletion=schwa)
-        elif tok.isdigit():
-            total += 2 * len(tok)  # crude: digits are read as words
     return total
 
 

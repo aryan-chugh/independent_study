@@ -19,7 +19,7 @@ import numpy as np
 
 from ..core.device import default_device
 from ..core.types import Segment
-from .common import detect_speech, speech_mask
+from .common import detect_speech, prepare, speech_mask
 
 
 @dataclass
@@ -28,6 +28,7 @@ class AmbienceResult:
     sr: int
     method: str
     speech: list[Segment] = field(default_factory=list)
+    info: dict = field(default_factory=dict)
 
 
 def granular_texture(pool: np.ndarray, n: int, sr: int, grain_s: float = 0.4,
@@ -38,10 +39,14 @@ def granular_texture(pool: np.ndarray, n: int, sr: int, grain_s: float = 0.4,
     the texture has the pool's level and spectrum without amplitude ripple.
     """
     rng = rng or np.random.default_rng(0)
-    g = max(16, min(int(grain_s * sr), len(pool)))
-    hop = g // 2
+    pool = np.asarray(pool, np.float64)
+    if len(pool) < 2:
+        return np.zeros(n)
+    # The grain can never be longer than the pool (a 2.5 s clip used to crash here).
+    g = max(2, min(int(grain_s * sr), len(pool)))
+    hop = max(1, g // 2)
     w = np.sin(np.pi * (np.arange(g) + 0.5) / g)
-    out = np.zeros(n + g)
+    out = np.zeros(n + 2 * g)
     for start in range(0, n + hop, hop):
         off = rng.integers(0, len(pool) - g + 1)
         out[start : start + g] += pool[off : off + g] * w
@@ -57,25 +62,34 @@ def gated_ambience(
     tail_s: float = 0.3,
     fade_s: float = 0.05,
     grain_s: float = 0.4,
+    min_pool_s: float = 1.0,
     seed: int = 0,
 ) -> AmbienceResult:
-    """Speech-gated residual with granular in-fill (see module docstring)."""
-    y = np.asarray(y, np.float64)
+    """Speech-gated residual with granular in-fill (see module docstring).
+
+    Stereo input is folded to mono and DC is removed first. With less than
+    ``min_pool_s`` of non-speech audio (wall-to-wall speech) there is no real room
+    tone to reuse: the in-fill is then noise shaped by a minimum-statistics floor
+    estimate (as in Path B) instead of the old "quietest 10% of frames", which
+    were inter-syllable dips still carrying the lecturer's voice.
+    """
+    y = prepare(y, sr)
     speech = speech if speech is not None else detect_speech(y.astype(np.float32), sr)
     m = speech_mask(len(y), sr, speech, pre_s, tail_s)
     pool = y[~m]
-    if len(pool) < int(grain_s * sr):
-        # Wall-to-wall speech: fall back to the quietest 10% of 20 ms frames.
-        f = int(0.02 * sr)
-        frames = y[: len(y) // f * f].reshape(-1, f)
-        quiet = np.argsort((frames**2).mean(axis=1))[: max(1, len(frames) // 10)]
-        pool = frames[np.sort(quiet)].ravel()
-    tex = granular_texture(pool, len(y), sr, grain_s, np.random.default_rng(seed))
+    method = "gated"
+    if len(pool) >= min_pool_s * sr:
+        tex = granular_texture(pool, len(y), sr, grain_s, np.random.default_rng(seed))
+    else:
+        from .path_b_room_tone import noise_profile, synth_room_tone
+
+        tex = synth_room_tone(noise_profile(y, sr, speech), len(y), seed=seed).astype(np.float64)
+        method = "gated(min-stats in-fill)"
     # Smooth the gate so the switch between real and synthetic room tone is inaudible.
-    k = max(1, int(fade_s * sr))
+    k = max(1, min(int(fade_s * sr), len(y)))
     ramp = np.clip(np.convolve(m.astype(np.float64), np.ones(k) / k, mode="same"), 0.0, 1.0)
     bed = np.sqrt(1 - ramp) * y + np.sqrt(ramp) * tex
-    return AmbienceResult(bed.astype(np.float32), sr, "gated", speech)
+    return AmbienceResult(bed.astype(np.float32), sr, method, speech)
 
 
 def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str | None = None) -> AmbienceResult:
@@ -90,11 +104,12 @@ def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str
 
     from scipy.signal import resample_poly
 
+    y = prepare(y, sr)
     net = get_model(model)
     net.eval()
     msr = net.samplerate
     g = gcd(sr, msr)
-    x = resample_poly(np.asarray(y, np.float64), msr // g, sr // g).astype(np.float32)
+    x = resample_poly(y, msr // g, sr // g).astype(np.float32)
     wav = torch.from_numpy(np.stack([x, x]))
     ref = wav.mean(0)
     mu, sd = ref.mean(), ref.std() + 1e-8
@@ -104,7 +119,12 @@ def demucs_ambience(y: np.ndarray, sr: int, model: str = "htdemucs", device: str
     keep = [i for i, name in enumerate(net.sources) if name != "vocals"]
     bed = src[keep].sum(0).mean(0).numpy()
     bed = resample_poly(bed.astype(np.float64), sr // g, msr // g)[: len(y)]
-    return AmbienceResult(bed.astype(np.float32), sr, f"demucs[{model}]")
+    # Share of the signal Demucs called "vocals". Near zero means it did not hear a voice at
+    # all (e.g. synthetic test speech), and then the bed still contains the lecturer.
+    voc = [i for i, name in enumerate(net.sources) if name == "vocals"]
+    v = float(src[voc].pow(2).mean().sqrt()) if voc else 0.0
+    total = float(src.sum(0).pow(2).mean().sqrt()) + 1e-12
+    return AmbienceResult(bed.astype(np.float32), sr, f"demucs[{model}]", info={"vocals_fraction": v / total})
 
 
 def extract_ambience(y: np.ndarray, sr: int, method: str = "gated", **kw) -> AmbienceResult:

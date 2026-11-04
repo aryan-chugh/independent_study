@@ -41,38 +41,63 @@ def speechlike(dur: float, sr: int, rng: np.random.Generator, f0: float = 120.0)
     return x / (np.abs(x).max() + 1e-9) * syl * ramp
 
 
+def music_bed(n: int, rng: np.random.Generator, sr: int) -> np.ndarray:
+    """Slow sustained chords: tonal, non-stationary 'ambience' (a lecture with music behind it)."""
+    t = np.arange(n) / sr
+    out = np.zeros(n)
+    L = int(2.0 * sr)
+    for a in range(0, n, L):
+        sl = slice(a, min(n, a + L))
+        root = 110 * 2 ** (rng.integers(0, 12) / 12)
+        env = np.sin(np.pi * np.linspace(0, 1, sl.stop - sl.start)) ** 0.5
+        for semis in (0, 4, 7):
+            for h in range(1, 5):
+                f = root * 2 ** (semis / 12) * h
+                if f < sr / 2 - 200:
+                    out[sl] += env * np.sin(2 * np.pi * f * t[sl]) / h
+    return out / (np.std(out) + 1e-12)
+
+
 def make_classroom(sr: int = 16000, seconds: float = 10.0, rt60: float = 0.6, noise_db: float = -50.0,
-                   seed: int = 0) -> Classroom:
+                   seed: int = 0, *, gap: tuple[float, float] = (0.7, 1.1), room_kind: str = "pink",
+                   dub_seconds: float | None = None) -> Classroom:
+    """``gap`` is the pause range between speech bursts ((0.02, 0.06) = wall-to-wall speech);
+    ``room_kind="music"`` replaces room tone with chords; ``dub_seconds`` makes the dub longer/shorter."""
     rng = np.random.default_rng(seed)
     n = int(seconds * sr)
     dry = np.zeros(n)
     speech = []
-    t = 0.6
-    while t < seconds - 1.6:
+    t = 0.6 if gap[0] > 0.1 else 0.1
+    while t < seconds - (1.6 if gap[0] > 0.1 else 0.3):
         d = rng.uniform(0.8, 1.5)
         x = speechlike(d, sr, rng)
         i = int(t * sr)
+        x = x[: max(0, n - i)]
         dry[i : i + len(x)] += 0.3 * x
-        speech.append(Segment(t, t + d))
-        t += d + rng.uniform(0.7, 1.1)
+        speech.append(Segment(t, t + len(x) / sr))
+        t += d + rng.uniform(*gap)
     wet = signal.fftconvolve(dry, synth_ir(rt60, sr, seed=seed + 7, band_scale=None))[:n]
     wet *= np.sqrt(np.sum(dry**2) / max(np.sum(wet**2), 1e-12)) * 10 ** (-6 / 20)
-    room = pink_noise(n, rng, sr) * 10 ** (noise_db / 20)
+    base = music_bed(n, rng, sr) if room_kind == "music" else pink_noise(n, rng, sr)
+    room = base * 10 ** (noise_db / 20)
     room += 10 ** ((noise_db - 12) / 20) * np.sin(2 * np.pi * 50 * np.arange(n) / sr)  # mains hum
     # one chalk squeak in the first pause
-    sq_t = speech[0].end + 0.4
+    sq_t = speech[0].end + 0.4 if speech else 0.3
     i = int(sq_t * sr)
-    L = int(0.08 * sr)
+    L = min(int(0.08 * sr), max(0, n - i))
     tt = np.arange(L) / sr
     room[i : i + L] += 10 ** ((noise_db + 25) / 20) * np.sin(2 * np.pi * (2400 + 4000 * tt) * tt) * np.hanning(L)
     source = dry + wet + room
     # the dub: same voice model, different (longer) phrasing, completely dry
-    dub = np.zeros(n)
+    dub_s = dub_seconds or seconds
+    n_dub = int(dub_s * sr)
+    dub = np.zeros(n_dub)
     t = 0.4
-    while t < seconds - 1.8:
+    while t < dub_s - 1.8:
         d = rng.uniform(1.0, 1.8)
         x = speechlike(d, sr, rng, f0=110)
         i = int(t * sr)
+        x = x[: max(0, n_dub - i)]
         dub[i : i + len(x)] += 0.3 * x
         t += d + rng.uniform(0.3, 0.6)
     return Classroom(sr, source.astype(np.float32), room.astype(np.float32), speech, rt60, dub.astype(np.float32))

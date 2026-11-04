@@ -16,9 +16,11 @@ common.
 """
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 
 KEEP_POS = {"NOUN", "PROPN"}
+_LATIN = re.compile(r"[A-Za-zÀ-ÖØ-öø-ɏ]")
 _MOD_DEPS = {"amod", "compound", "nmod", "npadvmod"}
 
 
@@ -32,7 +34,8 @@ def load_spacy(name: str = "en_core_web_sm"):
 
 
 def _kept(tok) -> bool:
-    if not tok.is_alpha or tok.is_stop:
+    # Only Latin-script words can be "kept in English": Devanagari in Hinglish input is not a candidate.
+    if not tok.is_alpha or tok.is_stop or not _LATIN.search(tok.text):
         return False
     if tok.pos_ in KEEP_POS:
         return True
@@ -40,14 +43,29 @@ def _kept(tok) -> bool:
     return tok.pos_ in ("ADJ", "VERB") and tok.dep_ in _MOD_DEPS and tok.head.pos_ in KEEP_POS and tok.i < tok.head.i
 
 
+def _word_groups(doc) -> list[list]:
+    """Tokens grouped so hyphenated words stay whole: spaCy splits "eigen-values" into 3 tokens."""
+    groups: list[list] = []
+    for tok in doc:
+        prev = groups[-1][-1] if groups else None
+        joined = prev is not None and not prev.whitespace_ and (
+            (tok.text in ("-", "‐", "‑") and prev.is_alpha) or (prev.text in ("-", "‐", "‑") and tok.is_alpha))
+        if joined:
+            groups[-1].append(tok)
+        else:
+            groups.append([tok])
+    return groups
+
+
 def pos_keep_terms(text: str, *, nlp=None) -> list[str]:
-    """B1: contiguous runs of kept tokens become keep terms."""
+    """B1: contiguous runs of kept tokens become keep terms (a hyphenated word is kept whole)."""
     doc = (nlp or load_spacy())(text)
     terms, run = [], []
-    for tok in doc:
-        possessive = bool(run) and tok.dep_ == "case" and tok.text in ("'s", "’s")
-        if _kept(tok) or possessive:
-            run.append(tok)
+    for group in _word_groups(doc):
+        tok = group[0]
+        possessive = bool(run) and len(group) == 1 and tok.dep_ == "case" and tok.text in ("'s", "’s")
+        if possessive or any(_kept(t) for t in group if t.is_alpha):
+            run.extend(group)
             continue
         if run:
             terms.append(doc[run[0].i : run[-1].i + 1].text)

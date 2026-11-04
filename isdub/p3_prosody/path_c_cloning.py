@@ -58,10 +58,15 @@ def select_reference(
 ) -> ReferenceChoice:
     """Pick the best ``min_s``-``max_s`` second window as a cloning reference.
 
-    Score = expressiveness (semitone std of F0) + continuity (voiced fraction)
-    + cleanliness (median voiced energy above the file's noise floor, a cheap
-    SNR proxy) - penalties for long pauses and clipping. Every term is z-scored
-    across candidate windows so no weight tuning is needed.
+    Score = expressiveness (robust semitone spread of F0) + continuity (voiced
+    fraction) + cleanliness (local SNR: median voiced energy over the window's
+    own pause floor) - penalties for long pauses and clipping. Every term is
+    z-scored across candidate windows so no weight tuning is needed.
+
+    The SNR is measured *inside* each window: against a file-wide floor, speech
+    buried in babble looks louder, hence "cleaner", than the same speech alone.
+    The pitch spread is an interquantile range because octave errors in noisy
+    passages inflate a plain std and would make noise look expressive.
     """
     track = track or extract_prosody(y, sr, method="fastyin")
     total = len(y) / sr
@@ -72,7 +77,6 @@ def select_reference(
     else:
         starts = list(np.arange(0.0, total - win + 1e-9, hop_s))
     st = track.semitones()
-    floor = float(np.percentile(track.energy_db, 5))
     feats = []
     for a in starts:
         sl = track.frames(a, a + win)
@@ -80,8 +84,9 @@ def select_reference(
         voiced = seg[np.isfinite(seg)]
         n = max(sl.stop - sl.start, 1)
         clip = float(np.mean(np.abs(y[int(a * sr) : int((a + win) * sr)]) > 0.99))
+        floor = float(np.percentile(en, 10)) if en.size else 0.0
         feats.append((
-            float(np.std(voiced)) if voiced.size > 10 else 0.0,
+            float(np.subtract(*np.percentile(voiced, [90, 10])) / 2.56) if voiced.size > 10 else 0.0,
             float(np.median(en[np.isfinite(seg)]) - floor) if voiced.size else 0.0,
             voiced.size / n,
             clip,

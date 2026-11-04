@@ -40,7 +40,7 @@ python -m pytest -q -m "not slow" 2>&1 | tail -3
 echo "[smoke] yt-dlp:"
 while IFS='|' read -r N S M; do
   [[ -z "$N" || "$N" == \#* ]] && continue
-  python -m yt_dlp --skip-download --no-playlist --print "$N | %(id)s | %(title)s | %(duration_string)s | %(license)s" "$S" 2>&1 | tail -2
+  python -m yt_dlp --skip-download --no-playlist --print "$N | %(id)s | %(title)s | %(duration_string)s | %(license)s" "$S" < /dev/null 2>&1 | tail -2
 done < experiments/ada/lectures.txt
 # End-to-end on one minute of the first lecture: download, ASR, 4-bit LLM MT + style tags, Parler dubs.
 FIRST=$(grep -v '^#' experiments/ada/lectures.txt | head -1)

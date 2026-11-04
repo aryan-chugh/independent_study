@@ -47,6 +47,7 @@ class DebateRound:
     hard_words: list[str]
     too_english: list[str]
     comment: str = ""
+    parsed: bool = True      # the student's reply was usable JSON
 
     @property
     def disagreement(self) -> int:
@@ -59,6 +60,8 @@ class DebateTrace:
     rounds: list[DebateRound] = field(default_factory=list)
     final: str = ""
     consensus: bool = False
+    # consensus | max_rounds | no_actionable_feedback | translator_stalled | critique_unparseable | empty_source
+    stop_reason: str = ""
 
     @property
     def trajectory(self) -> list[int]:
@@ -89,14 +92,36 @@ def _revision_prompt(src: str, prev: str, crit: DebateRound, numbered: bool) -> 
     )
 
 
-def _critique(llm: LLM, src: str, trans: str, temperature: float) -> DebateRound:
-    raw = llm.complete(_student_prompt(src, trans), system=STUDENT_SYSTEM, temperature=temperature,
-                       json_mode=True, max_tokens=400)[0]
-    d = parse_json(raw, default={}) or {}
-    hard = [str(w) for w in d.get("hard_words", []) if str(w).strip()]
-    eng = [str(w) for w in d.get("too_english", []) if str(w).strip()]
-    approve = bool(d.get("approve", False)) and not hard and not eng
-    return DebateRound(trans, approve, hard, eng, str(d.get("comment", "")))
+def _word_list(v) -> list[str]:
+    """LLMs return lists, comma strings or null for the same field; iterating a string gives characters."""
+    if v is None:
+        return []
+    if isinstance(v, str):
+        v = re.split(r"[,;\n]", v)
+    elif not isinstance(v, (list, tuple)):
+        v = [v]
+    return [str(w).strip() for w in v if str(w).strip()]
+
+
+def _as_bool(v) -> bool:
+    if isinstance(v, str):
+        return v.strip().lower() in ("true", "yes", "1", "approve", "approved")
+    return bool(v)
+
+
+def _critique(llm: LLM, src: str, trans: str, temperature: float, retries: int = 1) -> DebateRound:
+    d = None
+    for _ in range(retries + 1):
+        raw = llm.complete(_student_prompt(src, trans), system=STUDENT_SYSTEM, temperature=temperature,
+                           json_mode=True, max_tokens=400)[0]
+        d = parse_json(raw, default=None)
+        if isinstance(d, dict):
+            break
+    if not isinstance(d, dict):
+        return DebateRound(trans, False, [], [], "unparseable critique", parsed=False)
+    hard, eng = _word_list(d.get("hard_words")), _word_list(d.get("too_english"))
+    approve = _as_bool(d.get("approve", False)) and not hard and not eng
+    return DebateRound(trans, approve, hard, eng, str(d.get("comment", "") or ""))
 
 
 def debate(
@@ -112,16 +137,34 @@ def debate(
     """Run one debate over ``src`` (a sentence, or numbered lines when ``numbered``)."""
     student_llm = student_llm or translator_llm
     trace = DebateTrace(src)
+    if not src.strip():
+        trace.stop_reason = "empty_source"
+        return trace
     trans = translator_llm.complete(_initial_prompt(src, numbered), system=TRANSLATOR_SYSTEM,
                                     temperature=translator_temperature)[0].strip()
+    trace.stop_reason = "max_rounds"
     for _ in range(max_rounds):
         crit = _critique(student_llm, src, trans, student_temperature)
         trace.rounds.append(crit)
         if crit.approve:
-            trace.consensus = True
+            trace.consensus, trace.stop_reason = True, "consensus"
             break
-        trans = translator_llm.complete(_revision_prompt(src, trans, crit, numbered), system=TRANSLATOR_SYSTEM,
-                                        temperature=translator_temperature)[0].strip()
+        # Revising without feedback just spends a call to get the same text back.
+        if not crit.parsed:
+            trace.stop_reason = "critique_unparseable"
+            break
+        if not crit.hard_words and not crit.too_english:
+            trace.stop_reason = "no_actionable_feedback"
+            break
+        revised = translator_llm.complete(_revision_prompt(src, trans, crit, numbered), system=TRANSLATOR_SYSTEM,
+                                          temperature=translator_temperature)[0].strip()
+        if not revised:
+            trace.stop_reason = "translator_stalled"  # empty revision: keep the last real draft
+            break
+        if revised == trans:
+            trace.stop_reason = "translator_stalled"
+            break
+        trans = revised
     trace.final = trans
     return trace
 
@@ -169,4 +212,6 @@ def debate_stats(traces: list[DebateTrace]) -> dict:
         "consensus_rate": sum(t.consensus for t in traces) / max(1, len(traces)),
         # Persona collapse: the student approves the very first draft.
         "first_round_approval": sum(bool(t.rounds) and t.rounds[0].approve for t in traces) / max(1, len(traces)),
+        "unparseable_critiques": sum(not r.parsed for t in traces for r in t.rounds),
+        "stalled": sum(t.stop_reason == "translator_stalled" for t in traces),
     }

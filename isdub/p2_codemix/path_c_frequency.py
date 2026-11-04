@@ -46,6 +46,7 @@ class WordfreqSource:
 
 
 _TOKEN = re.compile(r"[A-Za-z]+(?:'[a-z]+)?|[ऀ-ॿ]+")
+_LATIN_WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ɏ][A-Za-z0-9À-ÖØ-öø-ɏ'’.\-]*")
 
 
 class CorpusFrequency:
@@ -107,11 +108,24 @@ def candidate_terms(text: str, nlp=None) -> list[list[str]]:
     groups = []
     for chunk in doc.noun_chunks:
         toks = [t for t in chunk if t.pos_ not in ("DET", "PRON", "NUM") and not (t.is_stop and t.pos_ != "NOUN")]
-        if not toks:
-            continue
-        phrase = doc[toks[0].i : toks[-1].i + 1].text
-        words = [t.text for t in toks if t.is_alpha]
-        groups.append([phrase] + ([w for w in words if w != phrase] if len(words) > 1 else []))
+        # Only Latin-script words can be "kept in English"; Devanagari in a Hinglish
+        # sentence and symbols like "^" are not candidates. Split the chunk where they occur.
+        runs, cur = [], []
+        for t in toks:
+            if _LATIN_WORD.fullmatch(t.text):
+                if cur and t.i != cur[-1].i + 1:
+                    runs.append(cur)
+                    cur = []
+                cur.append(t)
+            elif cur:
+                runs.append(cur)
+                cur = []
+        if cur:
+            runs.append(cur)
+        for run in runs:
+            phrase = doc[run[0].i : run[-1].i + 1].text
+            words = [t.text for t in run if t.is_alpha]
+            groups.append([phrase] + ([w for w in words if w != phrase] if len(words) > 1 else []))
     return groups
 
 

@@ -22,7 +22,9 @@ from .terms import TermMatcher, load_lexicon, normalize_token
 
 PROMPT_COMPLIANCE = 0.85
 _SENT = re.compile(r"⟦T\d+⟧")
-_PIECE = re.compile(r"⟦T\d+⟧|[A-Za-z0-9]+(?:['’][A-Za-z]+)?|[ऀ-ॿ]+|[^\sA-Za-z0-9ऀ-ॿ]")
+_L = "A-Za-z0-9À-ÖØ-öø-ɏ"  # Latin incl. accented letters (Schrödinger), as a real MT keeps them
+_WORDPIECE = re.compile(rf"[{_L}]+(?:['’][{_L}]+)?")
+_PIECE = re.compile(rf"⟦T\d+⟧|[{_L}]+(?:['’][{_L}]+)?|[ऀ-ॿ]+|[^\s{_L}ऀ-ॿ]")
 _NUMBERED = re.compile(r"^\s*(\d+)\.\s+")
 
 
@@ -52,7 +54,7 @@ def fake_translate_line(text: str, keep_terms: list[str] | None = None, strict: 
         for piece in _PIECE.findall(text[pos:seg_end]):
             if _SENT.fullmatch(piece) or re.fullmatch(r"[ऀ-ॿ]+", piece):
                 out.append(piece)
-            elif re.fullmatch(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?", piece):
+            elif _WORDPIECE.fullmatch(piece):
                 hi = _lookup(piece)
                 if hi is None:
                     out.append(piece)          # unknown word: left in English, like real MT

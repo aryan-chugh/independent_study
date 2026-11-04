@@ -17,8 +17,9 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from ..core.video import FFmpegWriter, iter_frames, motion_energy, probe
+from ..core.video import iter_frames, motion_energy, probe
 from .timing import TimingPlan
+from .video_out import EvenFFmpegWriter
 
 
 @dataclass
@@ -41,9 +42,17 @@ class HoldSchedule:
     def total_hold_s(self) -> float:
         return sum(h.n_frames for h in self.holds) / self.fps
 
+    def extra_frames(self) -> dict[int, int]:
+        """Source frame -> copies to insert. Adjacent segments can hold the same
+        boundary frame, so counts are summed, never overwritten."""
+        extra: dict[int, int] = {}
+        for h in self.holds:
+            extra[h.frame] = extra.get(h.frame, 0) + h.n_frames
+        return extra
+
     def frame_map(self, n_src: int) -> list[int]:
         """Output frame index -> source frame index."""
-        extra = {h.frame: h.n_frames for h in self.holds}
+        extra = self.extra_frames()
         out: list[int] = []
         for i in range(n_src):
             out.append(i)
@@ -69,12 +78,21 @@ def plan_holds(
     non_pause_penalty: float = 3.0,
     search_radius_s: float = 0.12,
     smooth_frames: int = 5,
+    max_motion: float | None = None,
 ) -> HoldSchedule:
     """Place each segment's residual on low-motion frames at dubbed pauses.
 
     Every frame of the segment is a candidate, but frames that are not near a
     pause in the dubbed line pay ``non_pause_penalty`` x their motion cost, so
     they are only used once pause candidates are exhausted.
+
+    ``max_motion`` is an absolute ceiling on the smoothed motion energy (mean
+    absolute grey-level change per frame on the 160-px thumbnails of
+    :func:`motion_energy`): busier frames are never held and their time is
+    reported as unabsorbed, for slow motion or the audio side to take. It has
+    to be absolute: costs are ranked per clip, so on a clip that pans the whole
+    time the least-bad frame still ranks as "cheap". As a guide, sensor noise
+    on a still slide is ~0.1, a moving pointer ~0.5, a camera pan ~2.
     """
     m = smooth(motion, smooth_frames)
     scale = max(float(np.percentile(m, 95)) if len(m) else 1.0, 1e-3)
@@ -84,13 +102,17 @@ def plan_holds(
     radius = max(1, int(round(search_radius_s * fps)))
     holds: list[Hold] = []
     unabsorbed: dict[int, float] = {}
+    chosen: list[int] = []  # across segments: back-to-back lines must not clump holds either
+    carry = 0.0             # sub-frame rounding carried forward so the total stays frame-exact
 
     for st in plan.segments:
-        need = int(round(st.residual * fps))
+        exact = st.residual * fps + carry
+        need = max(0, int(round(exact)))
+        carry = exact - need
         if need <= 0:
             continue
         lo, hi = int(st.start * fps), min(int(st.end * fps), len(cost) - 1)
-        if hi <= lo:
+        if hi < lo:
             unabsorbed[st.index] = need / fps
             continue
         pause_frames: set[int] = set()
@@ -107,10 +129,11 @@ def plan_holds(
             if k not in pause_frames:
                 cands.append((float(cost[k]) * non_pause_penalty, k, False))
         cands.sort()
-        chosen: list[int] = []
         for c, k, at_pause in cands:
             if need <= 0:
                 break
+            if max_motion is not None and float(m[k]) > max_motion:
+                continue
             if any(abs(k - j) < spacing for j in chosen):
                 continue
             n = min(cap, need)
@@ -126,10 +149,10 @@ def plan_holds(
 def render_holds(video: str, schedule: HoldSchedule, out_path: str, audio: str | None = None) -> dict:
     """Write the retimed video by repeating held frames. Returns throughput stats."""
     info = probe(video)
-    extra = {h.frame: h.n_frames for h in schedule.holds}
+    extra = schedule.extra_frames()
     t0 = time.perf_counter()
     n_in = 0
-    with FFmpegWriter(out_path, info.fps, info.width, info.height, audio=audio) as wr:
+    with EvenFFmpegWriter(out_path, info.fps, info.width, info.height, audio=audio) as wr:
         for i, frame in iter_frames(video):
             wr.write(frame)
             for _ in range(extra.get(i, 0)):

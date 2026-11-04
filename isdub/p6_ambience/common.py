@@ -7,6 +7,45 @@ from ..core.audio import frame_rms, vad
 from ..core.types import Segment
 
 
+def to_mono(x: np.ndarray) -> np.ndarray:
+    """1-D float64. Accepts (n,), (n, ch) as soundfile returns, or (ch, n) as torch/librosa do."""
+    x = np.asarray(x, np.float64)
+    if x.ndim == 1:
+        return x
+    if x.ndim != 2:
+        raise ValueError(f"expected mono or (n, ch) / (ch, n) audio, got shape {x.shape}")
+    ch_axis = 1 if x.shape[1] <= x.shape[0] else 0
+    return x.mean(axis=ch_axis)
+
+
+def resample(x: np.ndarray, sr_from: int, sr_to: int) -> np.ndarray:
+    """Polyphase resampling (identity when the rates match)."""
+    if sr_from == sr_to:
+        return np.asarray(x, np.float64)
+    from math import gcd
+
+    from scipy.signal import resample_poly
+
+    g = gcd(int(sr_from), int(sr_to))
+    return resample_poly(np.asarray(x, np.float64), sr_to // g, sr_from // g)
+
+
+def dc_block(x: np.ndarray, sr: int, fc: float = 20.0) -> np.ndarray:
+    """Remove DC and subsonic rumble: an offset in the source would otherwise be copied into
+    the bed (Path A) or into the noise PSD's DC bin (Path B) and ride under the whole dub."""
+    from scipy import signal
+
+    if len(x) < 64:
+        return x - np.mean(x)
+    sos = signal.butter(2, fc, "high", fs=sr, output="sos")
+    return signal.sosfiltfilt(sos, x - np.mean(x))
+
+
+def prepare(x: np.ndarray, sr: int) -> np.ndarray:
+    """Mono, DC-free float64: what every P6 path works on."""
+    return dc_block(to_mono(x), sr)
+
+
 def speech_mask(n: int, sr: int, speech: list[Segment], pre_s: float = 0.0, post_s: float = 0.0) -> np.ndarray:
     """Boolean per-sample mask of speech, optionally widened (e.g. by a reverb tail)."""
     m = np.zeros(n, dtype=bool)
@@ -74,13 +113,18 @@ def mix_under(
     duck_db: float = 4.0,
     attack_s: float = 0.05,
     release_s: float = 0.4,
+    bed_sr: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Place ``bed`` under ``voice``: set its level relative to the voice's active
     level, then duck it by ``duck_db`` while the voice is speaking.
 
+    ``sr`` is the voice's (= the deliverable's) rate; a bed at another rate
+    (``bed_sr``) is resampled first, and stereo inputs are folded to mono.
     Returns ``(mix, bed_as_mixed)``. The bed is looped/trimmed to the voice length.
     """
-    bed = loop_to_length(np.asarray(bed, np.float64), len(voice), sr)
+    voice = to_mono(voice)
+    bed = dc_block(resample(to_mono(bed), bed_sr or sr, sr), sr)
+    bed = loop_to_length(bed, len(voice), sr)
     target = active_rms(voice, sr) * 10 ** (bed_level_db / 20)
     bed = bed * (target / max(rms(bed), 1e-12))
     if duck_db > 0:

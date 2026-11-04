@@ -94,7 +94,9 @@ class FFmpegWriter:
                "-s", f"{width}x{height}", "-r", f"{fps}", "-i", "-"]
         if audio:
             cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]
-        cmd += ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p", path]
+        # yuv420p needs even dimensions: pad an odd edge by one black pixel rather than fail.
+        pad = ["-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2"] if width % 2 or height % 2 else []
+        cmd += pad + ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p", path]
         self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         self.size = (width, height)
         self.frames = 0
@@ -120,7 +122,7 @@ class FFmpegWriter:
 def mux(video: str, audio: str, out: str) -> None:
     """Replace the audio track of ``video`` without re-encoding the picture."""
     subprocess.run([ffmpeg_bin(), "-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out], check=True)
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out], check=True, stdin=subprocess.DEVNULL)
 
 
 def motion_energy(path: str, max_side: int = 160) -> tuple[np.ndarray, float]:

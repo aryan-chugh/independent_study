@@ -50,7 +50,8 @@ The output is escaped and checked with `xml.etree`.
 | metric | meaning |
 |---|---|
 | `f0_corr` | Pearson r of per-sentence time-normalised F0 contours (semitones) |
-| `f0_corr_dtw`, `f0_dtw_dist` | r along the path, and mean step cost, after banded DTW of z-normalised contours (allows local re-timing) |
+| `f0_corr_dtw`, `f0_dtw_dist` | r along the path, and mean step cost, after banded, slope-constrained DTW (symmetric P=1, local slope ½–2) of z-normalised contours (allows local re-timing) |
+| `f0_corr_dtw_excess` | `f0_corr_dtw` minus the same score against *mismatched* sentences. Any two declining contours correlate after warping, so only the excess says the dub follows *this* sentence (identical ≈ +0.5, different sentences ≈ −0.1) |
 | `range_ratio` | dub ÷ source semitone std: how much expressiveness is retained (flat TTS ≈ 0) |
 | `dub_flatness_st` | dub semitone std |
 | `energy_corr` | time-normalised energy-contour correlation |
@@ -72,6 +73,15 @@ Synthetic speech (`synthetic.py`) has known stressed words, a question rise and 
 - alignment accuracy is 0.75 with retained-term plus position, and 1.0 with a lexicon or the LLM aligner;
 - style accuracy is 1.0 for the LLM tagger and 0.5 for rules;
 - DTW F0 correlation is 0.65 for the expressive dub against 0 for the flat one, and range ratio is 1.25 against 0.03.
+
+The adversarial suite (`experiments/stress_p3.py`, see [stress_p3.md](stress_p3.md)) found and fixed:
+- invalid SSML from quotes in voice names and from control characters;
+- crashes in the style tagger;
+- string indices from the LLM aligner being dropped;
+- cloning-reference selection preferring noisy audio;
+- DTW correlation inflated on unrelated contours.
+
+It also added `align_sentences` (Gale & Church) for translations that merge or split sentences.
 
 ## Expected trade-offs and limitations
 

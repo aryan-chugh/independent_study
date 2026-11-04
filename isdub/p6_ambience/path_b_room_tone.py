@@ -24,7 +24,7 @@ from scipy import signal
 
 from ..core.audio import frame_rms
 from ..core.types import Segment
-from .common import detect_speech, mix_under, rms, source_snr_db, speech_mask
+from .common import detect_speech, mix_under, prepare, resample, rms, source_snr_db, speech_mask, to_mono
 
 
 @dataclass
@@ -33,11 +33,35 @@ class NoiseProfile:
     psd: np.ndarray
     rms: float
     sr: int
+    method: str = "pauses"
+
+
+# Minimum statistics (Martin 2001): per frequency, the low quantile of the
+# time-smoothed periodogram follows the noise floor even while someone talks,
+# because speech energy at any one frequency comes and goes between syllables.
+_MS_SMOOTH = 5
+_MS_Q = 5.0
+
+
+def _min_stats(P: np.ndarray) -> np.ndarray:
+    k = min(_MS_SMOOTH, P.shape[1])
+    S = signal.lfilter(np.ones(k) / k, [1.0], P, axis=1)[:, k - 1 :] if P.shape[1] >= k else P
+    return np.percentile(S, _MS_Q, axis=1)
 
 
 def noise_profile(y: np.ndarray, sr: int, speech: list[Segment] | None = None, n_fft: int = 1024,
-                  tail_s: float = 0.3) -> NoiseProfile:
-    y = np.asarray(y, np.float64)
+                  tail_s: float = 0.3, min_pause_s: float = 1.0) -> NoiseProfile:
+    """Noise-floor spectrum and level of the room.
+
+    With at least ``min_pause_s`` of pauses the median spectrum of the pauses is
+    used. Wall-to-wall speech used to fall back to the quietest 10% of frames,
+    which are inter-syllable dips still full of voice and reverb (the stress suite
+    measured an 8 dB spectral-shape error); minimum statistics over all frames is
+    used instead, with its level calibrated by applying the same statistic to
+    noise of the estimated shape.
+    """
+    y = prepare(y, sr)
+    n_fft = int(min(n_fft, 2 ** np.floor(np.log2(max(len(y), 64)))))
     speech = speech if speech is not None else detect_speech(y.astype(np.float32), sr)
     m = speech_mask(len(y), sr, speech, 0.05, tail_s)
     f, _, Z = signal.stft(y, sr, nperseg=n_fft, noverlap=n_fft // 2, boundary=None, padded=False)
@@ -45,12 +69,14 @@ def noise_profile(y: np.ndarray, sr: int, speech: list[Segment] | None = None, n
     centres = np.arange(Z.shape[1]) * hop + n_fft // 2
     quiet = ~m[np.minimum(centres, len(m) - 1)]
     P = np.abs(Z) ** 2
-    if quiet.sum() < 4:  # wall-to-wall speech: quietest 10% of frames
-        e = P.sum(axis=0)
-        quiet = e <= np.percentile(e, 10)
-    psd = np.median(P[:, quiet], axis=1)
-    level = rms(y[~m]) if (~m).sum() > n_fft else float(np.sqrt(np.mean(y**2)) * 0.1)
-    return NoiseProfile(f, psd, level, sr)
+    if (~m).sum() >= min_pause_s * sr and quiet.sum() >= 4:
+        return NoiseProfile(f, np.median(P[:, quiet], axis=1), rms(y[~m]), sr, "pauses")
+    psd = _min_stats(P)
+    # Calibrate the level: the same statistic on unit-RMS noise of this shape.
+    probe = synth_room_tone(NoiseProfile(f, psd, 1.0, sr), max(len(y), 4 * n_fft), seed=123, mod_depth=0.0)
+    _, _, Zp = signal.stft(probe, sr, nperseg=n_fft, noverlap=n_fft // 2, boundary=None, padded=False)
+    ratio = np.median(psd[1:] / np.maximum(_min_stats(np.abs(Zp) ** 2)[1:], 1e-30))
+    return NoiseProfile(f, psd, float(np.sqrt(ratio)), sr, "minimum-statistics")
 
 
 def synth_room_tone(profile: NoiseProfile, n: int, *, seed: int = 0, mod_depth: float = 0.12,
@@ -89,7 +115,7 @@ def estimate_rt60(y: np.ndarray, sr: int, *, band: tuple[float, float] = (500.0,
     """
     hi = min(band[1], 0.45 * sr)
     sos = signal.butter(4, [band[0], hi], btype="band", fs=sr, output="sos")
-    yb = signal.sosfiltfilt(sos, np.asarray(y, np.float64))
+    yb = signal.sosfiltfilt(sos, to_mono(y))
     r, hop = frame_rms(yb, sr, frame_ms)
     # Smooth in the power domain (~50 ms): a noise-like reverb tail fluctuates by
     # several dB frame to frame, which would break up the decay runs.
@@ -118,6 +144,37 @@ def estimate_rt60(y: np.ndarray, sr: int, *, band: tuple[float, float] = (500.0,
         i = j + 1
     v = np.clip(np.array(vals), 0.1, 3.0)
     return RT60Estimate(float(np.percentile(v, percentile)) if v.size else float("nan"), int(v.size), v)
+
+
+def offset_t20_rt60(y: np.ndarray, sr: int, speech: list[Segment], *, band: tuple[float, float] = (500.0, 4000.0),
+                    frame_ms: float = 5.0, max_s: float = 1.0) -> float:
+    """RT60 = 3 x the median time the band envelope takes to fall 20 dB after a speech offset.
+
+    The fallback for rooms too dry for :func:`estimate_rt60` (a 0.1 s room decays in
+    ~30 ms, shorter than the 100 ms run it requires). Without it the old code
+    assumed 0.5 s and put a hall reverb on a dry studio recording. NaN when no
+    offset falls 20 dB within ``max_s`` (wall-to-wall speech, music).
+    """
+    hi = min(band[1], 0.45 * sr)
+    yb = signal.sosfiltfilt(signal.butter(4, [band[0], hi], btype="band", fs=sr, output="sos"), y)
+    r, hop = frame_rms(yb, sr, frame_ms)
+    env = 20 * np.log10(r + 1e-12)
+    t20 = []
+    for s in speech:
+        e = int(s.end / hop)
+        if e < 4 or e >= len(env) - 2:
+            continue
+        # VAD ends lag the real offset by its hangover (~0.1-0.2 s, longer than a dry
+        # room's whole decay), so find the offset itself: the last frame within 6 dB
+        # of the loudest point in the 0.4 s before the VAD end.
+        lo = max(0, e - int(0.4 / hop))
+        top = env[lo : e + 1].max()
+        a = lo + int(np.flatnonzero(env[lo : e + 1] >= top - 6.0)[-1])
+        tail = env[a : min(len(env), a + int(max_s / hop))]
+        below = np.flatnonzero(tail <= top - 20.0)
+        if below.size:
+            t20.append((below[0] + 1) * hop)
+    return float(3 * np.median(t20)) if t20 else float("nan")
 
 
 def synth_ir(rt60: float, sr: int, *, seed: int = 0, predelay_ms: float = 8.0,
@@ -158,23 +215,42 @@ def add_reverb(dry: np.ndarray, sr: int, rt60: float, *, wet_db: float = -8.0, s
 class RoomToneResult:
     mix: np.ndarray
     bed: np.ndarray             # as mixed: levelled and ducked
-    raw_bed: np.ndarray         # generated room tone at the source's own level
+    raw_bed: np.ndarray         # generated room tone at the source's own level (dub rate)
     wet_voice: np.ndarray
     rt60: RT60Estimate
     profile: NoiseProfile
     bed_level_db: float
+    rt60_used: float = 0.0      # what the reverb was built with (0 = no reverb added)
+    rt60_source: str = ""       # "decays" | "offsets" | "default"
 
 
 def room_tone_ambience(source: np.ndarray, sr: int, dub: np.ndarray, *, speech: list[Segment] | None = None,
                        wet_db: float = -8.0, bed_level_db: float | None = None, duck_db: float = 3.0,
-                       default_rt60: float = 0.5, seed: int = 0) -> RoomToneResult:
-    """Full Path B: measure the lecture room, re-create it around the dry dub."""
-    speech = speech if speech is not None else detect_speech(np.asarray(source, np.float32), sr)
-    prof = noise_profile(source, sr, speech)
-    rt = estimate_rt60(source, sr)
-    rt60 = rt.rt60 if np.isfinite(rt.rt60) else default_rt60
-    wet = add_reverb(dub, sr, rt60, wet_db=wet_db, seed=seed)
-    bed = synth_room_tone(prof, len(dub), seed=seed)
-    level = -source_snr_db(source, sr, speech) if bed_level_db is None else bed_level_db
-    mix, bed_mixed = mix_under(wet, bed, sr, bed_level_db=level, duck_db=duck_db)
-    return RoomToneResult(mix, bed_mixed, bed, wet, rt, prof, level)
+                       default_rt60: float = 0.5, dry_rt60: float = 0.15, seed: int = 0,
+                       dub_sr: int | None = None) -> RoomToneResult:
+    """Full Path B: measure the lecture room, re-create it around the dry dub.
+
+    ``source`` and ``dub`` may be stereo and may have different rates (``dub_sr``);
+    the result is at the dub's rate. RT60 comes from free decays, else from
+    offset T20s, else ``default_rt60``; a room measured below ``dry_rt60`` gets no
+    reverb at all.
+    """
+    dub_sr = dub_sr or sr
+    src = prepare(source, sr)
+    dub = to_mono(dub)
+    speech = speech if speech is not None else detect_speech(src.astype(np.float32), sr)
+    prof = noise_profile(src, sr, speech)
+    rt = estimate_rt60(src, sr)
+    if np.isfinite(rt.rt60):
+        rt60, how = rt.rt60, "decays"
+    else:
+        t = offset_t20_rt60(src, sr, speech)
+        rt60, how = (t, "offsets") if np.isfinite(t) else (default_rt60, "default")
+    wet = dub.astype(np.float32) if rt60 < dry_rt60 else add_reverb(dub, dub_sr, rt60, wet_db=wet_db, seed=seed)
+    n_src = int(np.ceil(len(dub) * sr / dub_sr)) + 1
+    bed = resample(synth_room_tone(prof, n_src, seed=seed), sr, dub_sr)[: len(dub)]
+    bed = np.pad(bed, (0, len(dub) - len(bed)))
+    level = -source_snr_db(src, sr, speech) if bed_level_db is None else bed_level_db
+    mix, bed_mixed = mix_under(wet, bed, dub_sr, bed_level_db=level, duck_db=duck_db)
+    return RoomToneResult(mix, bed_mixed, bed.astype(np.float32), wet, rt, prof, level,
+                          0.0 if rt60 < dry_rt60 else float(rt60), how)

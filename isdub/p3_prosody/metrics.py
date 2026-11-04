@@ -8,6 +8,9 @@ register is not penalised, only a different *shape*.
 * ``f0_corr``        - Pearson r of time-normalised F0 contours (sentence mean)
 * ``f0_corr_dtw``    - Pearson r along the DTW path (shape similarity allowing local timing shifts)
 * ``f0_dtw_dist``    - mean per-step DTW distance of z-normalised contours (lower = closer)
+* ``f0_corr_dtw_excess`` - ``f0_corr_dtw`` minus the same score against mismatched
+                      sentences (null baseline); > 0 means the dub follows *this*
+                      sentence's contour, not just generic declination
 * ``range_ratio``    - dub / source semitone std: expressiveness retained (1.0 = same, <<1 = flat)
 * ``dub_flatness_st``- dub semitone std; monotone TTS sits around 0.5-1 st
 * ``energy_corr``    - Pearson r of time-normalised energy contours
@@ -68,12 +71,24 @@ def contour_correlation(src, dub, src_span=None, dub_span=None, n: int = 100, fe
     return _pearson(*pair, min_std=MIN_STD) if pair else 0.0
 
 
-def dtw(a: np.ndarray, b: np.ndarray, band: float = 0.2) -> tuple[float, np.ndarray]:
+def dtw(a: np.ndarray, b: np.ndarray, band: float = 0.2, constrained: bool = True) -> tuple[float, np.ndarray]:
     """Sakoe-Chiba banded DTW on 1-D sequences: (total cost, path as (i, j) rows).
+
+    ``constrained`` uses the symmetric P=1 step pattern (Sakoe & Chiba 1978):
+    local slope limited to [1/2, 2]. Unconstrained DTW can map one sample onto
+    long runs of the other, piling peaks onto peaks, so that *unrelated* pitch
+    contours reach r ~ 0.9 along the path (found by the P3 stress suite); the
+    slope limit removes most of that inflation and still follows real tempo
+    changes up to 2x. When the lengths differ by more than 2x the constrained
+    path cannot exist and the unconstrained one is returned.
 
     Plain NumPy/Python on purpose: librosa's numba DTW costs seconds of JIT
     warm-up per process, more than the ~150x150 alignments done here.
     """
+    if constrained:
+        res = _dtw_p1(a, b, band)
+        if res is not None:
+            return res
     n, m = len(a), len(b)
     r = max(int(band * max(n, m)), abs(n - m) + 1)
     cost = np.abs(a[:, None] - b[None, :])
@@ -90,6 +105,50 @@ def dtw(a: np.ndarray, b: np.ndarray, band: float = 0.2) -> tuple[float, np.ndar
         steps = ((D[i - 1, j - 1], i - 1, j - 1), (D[i - 1, j], i - 1, j), (D[i, j - 1], i, j - 1))
         _, i, j = min(steps, key=lambda s: s[0])
         path.append((i - 1, j - 1))
+    return float(D[n, m]), np.array(path[::-1])
+
+
+def _dtw_p1(a: np.ndarray, b: np.ndarray, band: float) -> tuple[float, np.ndarray] | None:
+    n, m = len(a), len(b)
+    if not (n <= 2 * m - 1 and m <= 2 * n - 1):
+        return None
+    c = np.abs(a[:, None] - b[None, :])
+    D = np.full((n + 1, m + 1), np.inf)
+    step = np.zeros((n + 1, m + 1), np.int8)
+    D[1, 1] = 2 * c[0, 0]
+    r = max(int(band * max(n, m)), abs(n - m) + 1)
+    for i in range(1, n + 1):
+        jc = round(i * m / n)
+        for j in range(max(1, jc - r), min(m, jc + r) + 1):
+            if i == 1 and j == 1:
+                continue
+            here = c[i - 1, j - 1]
+            best, k = D[i - 1, j - 1] + 2 * here, 0
+            # Paths start at (1, 1), so every predecessor must lie at index >= 1.
+            if i >= 2 and j >= 3:
+                v = D[i - 1, j - 2] + 2 * c[i - 1, j - 2] + here  # via (i, j-1)
+                if v < best:
+                    best, k = v, 1
+            if i >= 3 and j >= 2:
+                v = D[i - 2, j - 1] + 2 * c[i - 2, j - 1] + here  # via (i-1, j)
+                if v < best:
+                    best, k = v, 2
+            D[i, j], step[i, j] = best, k
+    if not np.isfinite(D[n, m]):
+        return None
+    i, j, path = n, m, []
+    while (i, j) != (1, 1):
+        path.append((i - 1, j - 1))
+        k = step[i, j]
+        if k == 0:
+            i, j = i - 1, j - 1
+        elif k == 1:
+            path.append((i - 1, j - 2))
+            i, j = i - 1, j - 2
+        else:
+            path.append((i - 2, j - 1))
+            i, j = i - 2, j - 1
+    path.append((0, 0))
     return float(D[n, m]), np.array(path[::-1])
 
 
@@ -150,6 +209,16 @@ def evaluate_dub(
         "range_ratio": float(np.mean(ratios)) if ratios else float("nan"),
         "dub_flatness_st": semitone_std(dub),
     }
+    if len(pairs) >= 3 and pairs[0][0] is not None:
+        # Any two declining sentence contours correlate after warping, so a raw DTW r of
+        # 0.7 says little. Compare each dub sentence with *other* source sentences: the
+        # excess over that null is what this dub tracks of this particular sentence.
+        null = []
+        for k in range(1, min(3, len(pairs) - 1) + 1):
+            for i in range(len(pairs)):
+                null.append(dtw_contour(src, dub, pairs[i][0], pairs[(i + k) % len(pairs)][1])[0])
+        out["f0_corr_dtw_null"] = float(np.mean(null))
+        out["f0_corr_dtw_excess"] = out["f0_corr_dtw"] - out["f0_corr_dtw_null"]
     if dub_words is not None and expected_emphasis is not None:
         out["dub_emph_recall"] = emphasis_recall(dub_words, expected_emphasis)
     return out

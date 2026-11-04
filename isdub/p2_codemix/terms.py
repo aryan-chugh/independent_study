@@ -20,12 +20,21 @@ from functools import lru_cache
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
-_WORD = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?")
+# Latin letters include accented ones: Schrödinger, Fréchet and Poincaré are one word each.
+_WORD = re.compile(r"[A-Za-z0-9À-ÖØ-öø-ɏ]+(?:['’][A-Za-zÀ-ÖØ-öø-ɏ]+)?")
 _IRREGULAR = {
     "matrices": "matrix", "vertices": "vertex", "indices": "index", "analyses": "analysis",
     "hypotheses": "hypothesis", "criteria": "criterion", "phenomena": "phenomenon", "axes": "axis",
     "theses": "thesis", "bases": "basis", "radii": "radius", "lemmata": "lemma", "automata": "automaton",
     "data": "data", "series": "series", "species": "species",
+    # -s-final singulars the suffix rules would mangle ("bias" -> "bia"), and their plurals.
+    "bias": "bias", "biases": "bias", "gas": "gas", "gases": "gas", "lens": "lens", "lenses": "lens",
+    "alias": "alias", "aliases": "alias", "atlas": "atlas", "atlases": "atlas", "canvas": "canvas",
+    "canvases": "canvas", "chaos": "chaos", "cosmos": "cosmos", "ethos": "ethos", "kudos": "kudos",
+    "bus": "bus", "buses": "bus", "virus": "virus", "viruses": "virus", "status": "status",
+    "statuses": "status", "campus": "campus", "campuses": "campus", "bonus": "bonus", "bonuses": "bonus",
+    "plus": "plus", "minus": "minus", "focus": "focus", "foci": "focus", "nucleus": "nucleus",
+    "nuclei": "nucleus", "locus": "locus", "loci": "locus", "stimulus": "stimulus", "stimuli": "stimulus",
 }
 
 
@@ -64,16 +73,31 @@ class TermMatch:
     end: int
 
 
+def _hyphen_joined(text: str, toks: list[tuple[str, int, int]]) -> bool:
+    """True when every gap between consecutive tokens is exactly one hyphen ("eigen-value")."""
+    return all(text[a[2] : b[1]] in ("-", "‐", "‑") for a, b in zip(toks, toks[1:]))
+
+
 class TermMatcher:
-    """Greedy longest-match multiword matcher over a fixed term list."""
+    """Greedy longest-match multiword matcher over a fixed term list.
+
+    Hyphenated and closed compounds are the same term ("eigen-values" ==
+    "eigenvalues"): a hyphenated term is also indexed under its joined form, and a
+    hyphen-joined run in the text is also looked up joined.
+    """
 
     def __init__(self, terms: list[str] | set[str]):
         self._by_key: dict[tuple[str, ...], str] = {}
         for t in terms:
             k = term_key(t)
-            if k:
-                self._by_key.setdefault(k, t)
+            if not k:
+                continue
+            self._by_key.setdefault(k, t)
+            toks = word_spans(t)
+            if len(toks) > 1 and _hyphen_joined(t, toks):
+                self._by_key.setdefault((normalize_token("".join(w for w, _, _ in toks)),), t)
         self.max_len = max((len(k) for k in self._by_key), default=0)
+        self.max_len = max(self.max_len, 4)  # hyphen-joined text runs up to 4 tokens
 
     def __len__(self) -> int:
         return len(self._by_key)
@@ -94,6 +118,11 @@ class TermMatcher:
                 if k in self._by_key:
                     hit = (n, self._by_key[k])
                     break
+                if n > 1 and _hyphen_joined(text, toks[i : i + n]):
+                    joined = (normalize_token("".join(t for t, _, _ in toks[i : i + n])),)
+                    if joined in self._by_key:
+                        hit = (n, self._by_key[joined])
+                        break
             if hit:
                 n, term = hit
                 s, e = toks[i][1], toks[i + n - 1][2]
@@ -142,42 +171,116 @@ def load_eval_set(path: str | None = None) -> list[dict]:
 # --------------------------------------------------------------------------- masking
 
 SENTINEL_FMT = "⟦T{}⟧"
-# Tolerate what MT systems do to placeholders: spaces inside, ASCII brackets, lowercase t.
-_SENTINEL_RE = re.compile(r"[⟦\[]\s*[Tt]\s*(\d+)\s*[⟧\]]")
+# What MT systems do to placeholders, all seen in practice: spaces inside, other
+# bracket shapes, lowercase t, full-width digits, the T transliterated (टी), or
+# the brackets dropped entirely ("T1").
+_OPEN, _CLOSE = r"⟦\[\(<{【〔«‹", r"⟧\]\)>}】〕»›"
+_T = r"(?:[Tt]|टी|ट)"
+_DIGITS = r"([0-9０-９०-९]+)"
+_SENTINEL_RE = re.compile(rf"[{_OPEN}]\s*{_T}\s*{_DIGITS}\s*[{_CLOSE}]")
+_BARE_RE = re.compile(rf"(?<![\w{_OPEN}]){_T}\s?{_DIGITS}(?![\w{_CLOSE}])")
 PLACEHOLDER_INSTRUCTION = (
     "Tokens such as ⟦T1⟧ are placeholders for English technical terms. Copy every placeholder "
     "unchanged into the translation, at the grammatically correct position, and add Hindi "
     "postpositions (का, को, में ...) after them as needed."
 )
 
+# Inline code, identifiers and maths must survive any MT verbatim, whatever the
+# code-mixing policy: x_i, numpy.array, O(n log n), f(x), 10^-3, kN/m.
+_CODE_RE = re.compile(
+    r"`[^`]+`"                                          # explicit inline code
+    r"|\b[A-Za-z]\w*(?:\.[A-Za-z_]\w*)+(?:\([^()]*\))?"  # dotted names, optional call
+    r"|\b[A-Za-z]+_\w+"                                  # snake_case / subscripts x_i
+    r"|\b[A-Z]\([^()]{1,24}\)"                           # O(n log n), T(n)
+    r"|\b\d+(?:\.\d+)?\s*\^\s*[-+]?\d+"                  # 10^-3
+    r"|\b[A-Za-z]{1,3}/[A-Za-z]{1,3}\b"                  # units kN/m, m/s
+    r"|\b\d+\.\d+\b"                                     # decimals: 3.14 must not become 3।14
+)
 
-def mask_terms(text: str, keep_terms: list[str]) -> tuple[str, dict[str, str]]:
-    """Replace protected spans with sentinels. Returns (masked_text, sentinel->surface)."""
-    if not keep_terms:
+
+def code_spans(text: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in _CODE_RE.finditer(text)]
+
+
+def _digit_value(s: str) -> int:
+    import unicodedata
+
+    return int("".join(str(unicodedata.digit(c)) for c in s))
+
+
+def mask_terms(text: str, keep_terms: list[str], *, exact_spans: list[tuple[int, int]] | None = None
+               ) -> tuple[str, dict[str, str]]:
+    """Replace protected spans with sentinels. Returns (masked_text, sentinel->surface).
+
+    ``exact_spans`` (e.g. :func:`code_spans`) are protected character-exactly and
+    win over term matches that overlap them.
+    """
+    spans = sorted(exact_spans or [])
+    if keep_terms:
+        for m in TermMatcher(keep_terms).find(text):
+            if not any(a < m.end and m.start < b for a, b in spans):
+                spans.append((m.start, m.end))
+    if not spans:
         return text, {}
-    matches = TermMatcher(keep_terms).find(text)
+    spans.sort()
     out, mapping, last = [], {}, 0
-    for i, m in enumerate(matches, 1):
-        tok = SENTINEL_FMT.format(i)
-        out.append(text[last : m.start])
+    for i, (s, e) in enumerate(spans, 1):
+        if s < last:  # overlapping exact spans: keep the first
+            continue
+        tok = SENTINEL_FMT.format(len(mapping) + 1)
+        out.append(text[last:s])
         out.append(tok)
-        mapping[tok] = m.surface
-        last = m.end
+        mapping[tok] = text[s:e]
+        last = e
     out.append(text[last:])
     return "".join(out), mapping
 
 
-def unmask_terms(text: str, mapping: dict[str, str]) -> tuple[str, list[str]]:
-    """Restore sentinels. Returns (text, surfaces whose sentinel did not come back)."""
-    seen: set[str] = set()
+@dataclass
+class UnmaskReport:
+    text: str
+    missing: list[str]       # surfaces whose sentinel never came back
+    duplicated: list[str]    # surfaces whose sentinel the MT emitted more than once
+    repaired: int            # sentinels recovered from a mangled form (not byte-exact)
+
+
+def unmask_report(text: str, mapping: dict[str, str]) -> UnmaskReport:
+    """Restore sentinels, tolerating mangled forms, and say exactly what went wrong."""
+    count: dict[str, int] = {}
+    repaired = 0
 
     def sub(m: re.Match) -> str:
-        tok = SENTINEL_FMT.format(m.group(1))
-        if tok in mapping:
-            seen.add(tok)
-            return mapping[tok]
-        return m.group(0)
+        nonlocal repaired
+        tok = SENTINEL_FMT.format(_digit_value(m.group(1)))
+        if tok not in mapping:
+            return m.group(0)
+        count[tok] = count.get(tok, 0) + 1
+        if count[tok] > 1:
+            # Each sentinel stands for exactly one source span, so a repeat is an MT error:
+            # keep the first occurrence, drop the copy (reported in ``duplicated``).
+            return ""
+        repaired += m.group(0) != tok
+        return mapping[tok]
 
     restored = _SENTINEL_RE.sub(sub, text)
-    missing = [mapping[t] for t in mapping if t not in seen]
-    return restored, missing
+    restored = re.sub(r"[ \t]{2,}", " ", restored)
+    if len(count) < len(mapping):  # bracket-less "T1" only for sentinels still unaccounted for
+        def bare(m: re.Match) -> str:
+            nonlocal repaired
+            tok = SENTINEL_FMT.format(_digit_value(m.group(1)))
+            if tok not in mapping or tok in count:
+                return m.group(0)
+            count[tok] = 1
+            repaired += 1
+            return mapping[tok]
+
+        restored = _BARE_RE.sub(bare, restored)
+    missing = [mapping[t] for t in mapping if t not in count]
+    duplicated = [mapping[t] for t, c in count.items() if c > 1]
+    return UnmaskReport(restored, missing, duplicated, repaired)
+
+
+def unmask_terms(text: str, mapping: dict[str, str]) -> tuple[str, list[str]]:
+    """Restore sentinels. Returns (text, surfaces whose sentinel did not come back)."""
+    r = unmask_report(text, mapping)
+    return r.text, r.missing

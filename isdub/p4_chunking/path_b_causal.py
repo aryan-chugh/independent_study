@@ -32,7 +32,7 @@ import numpy as np
 from isdub.core.types import Word
 
 from ..core.device import default_device
-from .common import chunk_duration, clean_word, normalise_bounds, pauses_after
+from .common import chunk_duration, clean_word, normalise_bounds, pauses_after, repair_timestamps
 from .dp import segment_dp
 
 TERMINATORS = [".", "?", "!", "\n", "\n\n", " .", "...", ".\n"]
@@ -104,7 +104,7 @@ _FUNCTION = {"the", "a", "an", "of", "to", "and", "or", "in", "on", "at", "for",
 
 def heuristic_boundary_probs(words: list[Word]) -> np.ndarray:
     """Model-free completion score: long pause, content-word ending, sentence-starter next."""
-    p = pauses_after(words)
+    p = pauses_after(repair_timestamps(words))
     toks = [clean_word(w.text) for w in words]
     z = np.empty(len(words))
     for i, t in enumerate(toks):
@@ -121,27 +121,44 @@ def fuse_with_pauses(probs: np.ndarray, words: list[Word], w_pause: float = 3.0,
     is the cheapest way to let each veto the other's false positives.
     """
     p = np.clip(probs, 1e-6, 1 - 1e-6)
-    z = np.log(p / (1 - p)) + w_pause * np.minimum(pauses_after(words), cap)
+    z = np.log(p / (1 - p)) + w_pause * np.minimum(pauses_after(repair_timestamps(words)), cap)
     return 1.0 / (1.0 + np.exp(-z))
 
 
 def threshold_chunk(words: list[Word], probs: np.ndarray, *, theta: float = 0.3, min_dur: float = 20.0,
                     max_dur: float = 45.0) -> list[int]:
+    """Streaming decoder: cut at the first confident word once ``min_dur`` is reached.
+
+    When ``max_dur`` would be exceeded first, cut at the best-scoring word seen in
+    the window, or, if no word got past ``min_dur`` (a long gap follows), right
+    before the overflow. Scanning restarts after every cut, so words between a
+    forced cut and the overflow point are considered for the next chunk.
+    """
     n = len(words)
+    if n == 0:
+        return []
+    words = repair_timestamps(words)
     bounds, s = [], 0
-    best_i, best_p = None, -1.0
-    for i in range(n - 1):
-        d = chunk_duration(words, s, i)
-        if d >= min_dur and probs[i] > best_p:
-            best_i, best_p = i, probs[i]
-        if d >= min_dur and probs[i] > theta:
-            cut = i
-        elif d >= max_dur:
-            cut = best_i if best_i is not None else i
-        else:
-            continue
+    while s < n - 1:
+        cut, best_i, best_p, last_fit, overflow = None, None, -1.0, s, False
+        for i in range(s, n - 1):
+            d = chunk_duration(words, s, i)
+            if d > max_dur:
+                overflow = True
+                break
+            last_fit = i
+            if d >= min_dur:
+                if probs[i] > theta:
+                    cut = i
+                    break
+                if probs[i] > best_p:
+                    best_i, best_p = i, probs[i]
+        if cut is None:
+            if not overflow and chunk_duration(words, s, n - 1) <= max_dur:
+                break  # end of stream: the tail fits
+            cut = best_i if best_i is not None else last_fit
         bounds.append(cut)
-        s, best_i, best_p = cut + 1, None, -1.0
+        s = cut + 1
     return normalise_bounds(bounds, n)
 
 
@@ -149,6 +166,7 @@ def lm_dp_chunk(words: list[Word], probs: np.ndarray, *, target: float = 30.0, m
                 max_dur: float = 45.0, w_syn: float = 1.0, w_pause: float = 0.05, w_dur: float = 1.0,
                 min_prob: float = 1e-3) -> list[int]:
     """B+DP: -log P(end) as the boundary cost of the Path A objective."""
+    words = repair_timestamps(words)
     pz = pauses_after(words)
     cands = np.flatnonzero(probs[:-1] >= min_prob)
     cost = w_syn * -np.log(np.clip(probs, 1e-9, 1.0)) + w_pause / (np.minimum(pz, 5.0) + 0.05)

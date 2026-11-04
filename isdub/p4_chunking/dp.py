@@ -19,6 +19,8 @@ import numpy as np
 
 from isdub.core.types import Word
 
+from .common import repair_timestamps
+
 
 def segment_dp(
     words: list[Word],
@@ -39,6 +41,7 @@ def segment_dp(
     n = len(words)
     if n == 0:
         return []
+    words = repair_timestamps(words)  # the binary searches below need sorted times
     for cands, mx in ((candidates, max_dur), (range(n - 1), max_dur), (range(n - 1), float("inf"))):
         res = _solve(words, cands, boundary_cost, target, min_dur, mx, w_dur, chunk_cost)
         if res is not None:

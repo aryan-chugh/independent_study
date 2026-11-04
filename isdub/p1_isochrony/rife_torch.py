@@ -112,7 +112,13 @@ def _build():
 
 
 def weights_path(cache_dir: str | None = None) -> str:
-    """Download (once) and extract ``flownet.pkl``; returns its local path."""
+    """Download (once) and extract ``flownet.pkl``; returns its local path.
+
+    ``ISDUB_RIFE_WEIGHTS`` points at an existing ``flownet.pkl`` and skips the download.
+    """
+    env = os.environ.get("ISDUB_RIFE_WEIGHTS")
+    if env and os.path.exists(env):
+        return env
     from huggingface_hub import hf_hub_download
 
     cache_dir = cache_dir or os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")),

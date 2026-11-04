@@ -105,12 +105,20 @@ def hold_metrics(s: HoldSchedule) -> dict:
 
 
 def duration_fit(results: Sequence[ConstrainedResult], tol: float = 0.10) -> dict:
-    ratios = np.array([r.ratio for r in results])
+    """Duration error with invalid outputs counted as total failures (error 1.0).
+
+    An empty line "fits" any target with ratio 0, so averaging only valid
+    results would reward a model that gives up; ``dur_err_mean`` charges them.
+    """
+    valid = [getattr(r, "valid", True) for r in results]
+    ratios = np.array([r.ratio if v else 0.0 for r, v in zip(results, valid)])
+    errs = np.where(valid, np.abs(ratios - 1), 1.0)
     fids = [r.fidelity for r in results if r.fidelity is not None]
     out = {
-        "dur_err_mean": float(np.mean(np.abs(ratios - 1))),
-        "pct_within_tol": 100.0 * float(np.mean(np.abs(ratios - 1) <= tol)),
-        "ratio_mean": float(ratios.mean()),
+        "dur_err_mean": float(np.mean(errs)),
+        "pct_within_tol": 100.0 * float(np.mean(errs <= tol)),
+        "ratio_mean": float(ratios[np.array(valid, bool)].mean()) if any(valid) else 0.0,
+        "pct_valid": 100.0 * float(np.mean(valid)),
         "rounds_mean": float(np.mean([r.rounds for r in results])),
     }
     if fids:

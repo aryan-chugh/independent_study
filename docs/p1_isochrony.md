@@ -22,9 +22,9 @@ Pause positions inside each dubbed line come from `meta.pauses`, from TTS word t
 | Path | Module | Mechanism |
 |---|---|---|
 | Baseline | `timing.uniform_stretch_report` | Force-fit by audio stretch only; reports required factor and % of segments above the 1.15× comfort cap. |
-| A — micro-holds | `path_a_microhold.py` | Motion energy = mean abs luminance difference of 160-px grey thumbnails (~1 ms/frame), smoothed. Candidates: every frame of the segment; frames near a dubbed pause cost `motion`, others `3 × motion`. Greedy fill, cheapest first, ≤300 ms per hold, ≥400 ms apart. Without the spacing rule this is an exact fractional knapsack, so the result is optimal. Renders by repeating frames, and the frame map is kept for evaluation. |
-| B — slow motion | `path_b_interpolate.py` | Segment slowed by `(dur + residual)/dur`; frames synthesised at fractional source times. Backends: `linear` (cross-fade), `dis` (OpenCV DIS flow, bidirectional backward warp with the Super SloMo flow approximation, forward-backward-consistency occlusion weights; flow computed once per pair, downscaled to 640 px), `rife` (`rife-ncnn-vulkan` binary, optional), `ffmpeg-mci` (`minterpolate`, per slowed span). |
-| C — constrained MT | `path_c_constrained_mt.py` | Duration = syllables / per-language rate (or a real-TTS `duration_fn`). `prompt`: syllable budget in the prompt. `nbest-rerank`: short/normal/long verbosity prompts plus T=0.8 samples, ranked by `abs(dur/target − 1) + λ(1 − chrF/100)` against the unconstrained translation. `iterative`: measure, then ask for an X % shorter/longer rewrite, up to k rounds, keep the best. |
+| A — micro-holds | `path_a_microhold.py` | Motion energy = mean abs luminance difference of 160-px grey thumbnails (~1 ms/frame), smoothed. Candidates: every frame of the segment; frames near a dubbed pause cost `motion`, others `3 × motion`. Greedy fill, cheapest first, ≤300 ms per hold, ≥400 ms apart. Without the spacing rule this is an exact fractional knapsack, so the result is optimal. Renders by repeating frames, and the frame map is kept for evaluation. Rounding is carried across segments (frame-exact total); holds on a shared boundary frame add up; `max_motion` (absolute, grey levels) refuses busy frames and reports the time as unabsorbed. |
+| B — slow motion | `path_b_interpolate.py` | Segment slowed by `(dur + residual)/dur`; frames synthesised at fractional source times. Backends: `linear` (cross-fade), `dis` (OpenCV DIS flow, bidirectional backward warp with the Super SloMo flow approximation, forward-backward-consistency occlusion weights; flow computed once per pair, downscaled to 640 px), `rife-torch` (RIFE v4.26 in PyTorch, CUDA or CPU, `rife_torch.py`), `rife` (`rife-ncnn-vulkan` binary, optional), `ffmpeg-mci` (`minterpolate`, per slowed span, trimmed/padded to the planned length). A hard-cut guard (`is_hard_cut`) repeats the nearer frame instead of blending across a scene cut. Output is frame-exact and accepts odd frame sizes. |
+| C — constrained MT | `path_c_constrained_mt.py` | Duration = syllables / per-language rate (or a real-TTS `duration_fn`). `prompt`: syllable budget in the prompt. `nbest-rerank`: short/normal/long verbosity prompts plus T=0.8 samples, ranked by `abs(dur/target − 1) + λ(1 − chrF/100)` against the unconstrained translation. `iterative`: measure, then ask for an X % shorter/longer rewrite, up to k rounds, keep the best. Replies are cleaned (preambles, labels, notes) and validated (`candidate_problem`: empty, untranslated, prompt echo, runaway); unusable ones never win, and a result with none usable is `valid=False` and charged as a total miss by `duration_fit`. |
 
 ## Metrics
 
@@ -73,8 +73,10 @@ disruption, because the holds landed in the clip's static spans). **B** leave-on
 
 * The motion cost does not see *what* moves. A hold during handwriting is worse than one during a pointer
   move. Next: weight the cost by a writing or hand detector, or by optical-flow magnitude in a board ROI.
-* `ffmpeg-mci` splices can be off by ±1 frame per span, so check A/V alignment after muxing.
-* RIFE runs through one process per frame. Batch it per segment (`-i dir -o dir`) for real use. The `rife`
-  backend is untested here (no Vulkan binary was available).
+* `rife` (ncnn) runs one process per frame and needs Vulkan; use `rife-torch` on CUDA clusters.
+* The duration estimator (`isdub.core.text.count_syllables`) over-counts digits (2 per digit: "2024" → 8
+  vs 5 spoken), spells every all-caps token ("CUDA" → 4 vs 2) and under-counts notation like "O(n log n)".
+  Normalise numbers/acronyms to their spoken form before estimating, or pass a real-TTS `duration_fn`.
+* Stress results and what breaks each path: [`stress_p1.md`](stress_p1.md).
 * C fidelity uses chrF against the unconstrained output. Next: COMET-Kiwi or back-translation for a
   reference-free score, plus real TTS durations.

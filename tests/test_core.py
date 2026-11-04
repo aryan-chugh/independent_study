@@ -120,3 +120,20 @@ def test_hf_local_llm_tiny_model(tmp_path):
         llm.HFLocalLLM.unload_all()
     used = llm.USAGE.snapshot() - before
     assert len(out) == 2 and used.calls == 1 and 0 < used.output_tokens <= 16
+
+
+@pytest.mark.parametrize("s,expected", [("2024", 5), ("3.14", 4), ("CUDA", 2), ("GPU", 3), ("FFT", 3),
+                                        ("NPTEL", 5), ("O(n log n)", 5), ("7", 1), ("1,00,000", 2)])
+def test_numbers_acronyms_and_bigo(s, expected):
+    assert text.count_syllables(s, "hi") == expected
+
+
+def test_ffmpeg_writer_pads_odd_sizes(tmp_path):
+    from isdub.core.video import FFmpegWriter, probe
+
+    out = str(tmp_path / "odd.mp4")
+    with FFmpegWriter(out, 25, 101, 75) as w:
+        for _ in range(5):
+            w.write(np.full((75, 101, 3), 128, np.uint8))
+    info = probe(out)
+    assert (info.width, info.height) == (102, 76) and info.n_frames == 5

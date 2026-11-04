@@ -92,7 +92,10 @@ class EasyOCRDetector:
     name = "easyocr"
     recognises = True
 
-    def __init__(self, langs: tuple[str, ...] = ("en",), gpu: bool | None = None, min_conf: float = 0.3):
+    # "hi" is loaded alongside "en" so Hindi already on a slide is read as
+    # Devanagari and left alone; an English-only reader turns it into Latin
+    # gibberish that Paths A/B would then "translate" and paint over.
+    def __init__(self, langs: tuple[str, ...] = ("en", "hi"), gpu: bool | None = None, min_conf: float = 0.3):
         try:
             import easyocr
         except ImportError as e:
