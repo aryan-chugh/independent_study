@@ -75,11 +75,20 @@ while IFS='|' read -r NAME SOURCE MINUTES <&3; do
 
   # P1_BACKENDS / P1_NO_MT let a rerun redo only the interpolators (Path C costs hours of LLM time).
   P1_MT=(--llm "$LLM_SPEC"); [ "${P1_NO_MT:-0}" = 1 ] && P1_MT=()
+  P1_BE=${P1_BACKENDS:-dis,linear,rife-torch,ffmpeg-mci$RIFE}; [ "$P1_BE" = none ] && P1_BE=""
   [ $HAVE_DUB = 1 ] && step p1 "$NAME-p1" python experiments/p1_isochrony.py --video "$L/video.mp4" \
-      --segments "$L/segments.json" "${P1_MT[@]}" --backends "${P1_BACKENDS:-dis,linear,rife-torch,ffmpeg-mci$RIFE}" \
+      --segments "$L/segments.json" "${P1_MT[@]}" --backends "$P1_BE" \
       --out "$R/p1" --log "$R/p1.jsonl"
-  step p2 "$NAME-p2" python experiments/p2_codemix.py --sentences "$L/sentences.txt" --translator "$LLM_SPEC" \
-      --llm "$LLM_SPEC" --student-llm "$STUDENT_SPEC" --out "$R/p2" --log "$R/p2.jsonl"
+  if [ -z "${P2_TRANSLATORS:-}" ]; then
+    step p2 "$NAME-p2" python experiments/p2_codemix.py --sentences "$L/sentences.txt" --translator "$LLM_SPEC" \
+        --llm "$LLM_SPEC" --student-llm "$STUDENT_SPEC" --out "$R/p2" --log "$R/p2.jsonl"
+  else  # compare several MT backends on the same sentences; tier-2 extraction and the debate use $LLM_SPEC
+    for TR in $P2_TRANSLATORS; do
+      TN=${TR//[:\/@]/_}
+      step p2 "$NAME-p2-$TN" python experiments/p2_codemix.py --sentences "$L/sentences.txt" --translator "$TR" \
+          --llm "$LLM_SPEC" --student-llm "$STUDENT_SPEC" --out "$R/p2-$TN" --log "$R/p2-$TN.jsonl"
+    done
+  fi
   DUBS=(); DUB_WORDS=()
   for V in flat expressive; do
     [ -f "$L/dub_$V.wav" ] && { DUBS+=("$L/dub_$V.wav"); DUB_WORDS+=("$L/dub_${V}_words.json"); }
@@ -101,24 +110,34 @@ done 3< "$LECTURES"
 # The bundled P2 gold set (gold keep-terms + reference Hinglish) scores the same models once per job.
 mkdir -p "$OUT/gold"
 OUT_SAVE=$OUT; OUT=$OUT/gold
-step p2 "p2-gold" python experiments/p2_codemix.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
-    --student-llm "$STUDENT_SPEC" --out "$OUT/p2" --log "$OUT/p2.jsonl"
+if [ -z "${P2_TRANSLATORS:-}" ]; then
+  step p2 "p2-gold" python experiments/p2_codemix.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
+      --student-llm "$STUDENT_SPEC" --out "$OUT/p2" --log "$OUT/p2.jsonl"
+else
+  for TR in $P2_TRANSLATORS; do
+    TN=${TR//[:\/@]/_}
+    step p2 "p2-gold-$TN" python experiments/p2_codemix.py --translator "$TR" --llm "$LLM_SPEC" \
+        --student-llm "$STUDENT_SPEC" --out "$OUT/p2-$TN" --log "$OUT/p2-$TN.jsonl"
+  done
+fi
 OUT=$OUT_SAVE
 
 # ---- Stress ("make and break") suites with the real models; each keeps going if another fails.
 if [[ " $ONLY " == *" stress "* || "$ONLY" == "p1 p2 p3 p4 p5 p6" ]]; then
   S=$OUT/stress; mkdir -p "$S"
   OUT_SAVE=$OUT; OUT=$S
-  step stress "stress-p1" python experiments/stress_p1.py --out "$S/p1" --log "$S/stress_p1.jsonl"
-  step stress "stress-p2" python experiments/stress_p2.py --translator "$LLM_SPEC" --llm "$LLM_SPEC" \
+  # STRESS_ONLY="p2 p3" runs just those suites (default: all six)
+  sstep() { local k=$1; shift; [[ " ${STRESS_ONLY:-p1 p2 p3 p4 p5 p6} " == *" $k "* ]] && step stress "$@"; }
+  sstep p1 "stress-p1" python experiments/stress_p1.py --out "$S/p1" --log "$S/stress_p1.jsonl"
+  sstep p2 "stress-p2" python experiments/stress_p2.py --translator "${STRESS_TRANSLATOR:-$LLM_SPEC}" --llm "$LLM_SPEC" \
       --out "$S/p2" --log "$S/stress_p2.jsonl"
-  step stress "stress-p3" python experiments/stress_p3.py --llm "$LLM_SPEC" --out "$S/p3"
+  sstep p3 "stress-p3" python experiments/stress_p3.py --llm "$LLM_SPEC" --out "$S/p3"
   for LM in distilgpt2 HuggingFaceTB/SmolLM2-360M Qwen/Qwen2.5-0.5B; do
-    step stress "stress-p4-${LM//\//_}" python experiments/stress_p4.py --lm "$LM" --out "$S/p4-${LM//\//_}" \
+    sstep p4 "stress-p4-${LM//\//_}" python experiments/stress_p4.py --lm "$LM" --out "$S/p4-${LM//\//_}" \
         --log "$S/stress_p4_${LM//\//_}.jsonl"
   done
-  step stress "stress-p5" python experiments/stress_p5.py --out "$S/p5" --log "$S/stress_p5.jsonl"
-  step stress "stress-p6" python experiments/stress_p6.py --demucs --out "$S/p6"
+  sstep p5 "stress-p5" python experiments/stress_p5.py --out "$S/p5" --log "$S/stress_p5.jsonl"
+  sstep p6 "stress-p6" python experiments/stress_p6.py --demucs --out "$S/p6"
   OUT=$OUT_SAVE
   for f in "$S"/p*/summary.md "$S"/*/summary.md; do [ -f "$f" ] && cp "$f" "$S/$(basename "$(dirname "$f")")-summary.md"; done
 fi

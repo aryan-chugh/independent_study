@@ -29,6 +29,7 @@ import json
 import os
 import re
 import threading
+import time
 from dataclasses import dataclass
 from typing import Any, Callable, Protocol
 
@@ -78,6 +79,28 @@ def approx_tokens(text: str) -> int:
     latin = sum(1 for c in text if ord(c) < 0x0900)
     indic = len(text) - latin
     return max(1, round(latin / 4 + indic / 1.3))
+
+
+_TRANSIENT = ("429", "500", "502", "503", "504", "resource_exhausted", "unavailable", "rate limit", "too many requests",
+              "timed out", "timeout", "connection reset", "connection aborted")
+
+
+def with_retries(fn: Callable[[], Any], attempts: int = 6, base_s: float = 2.0, sleep: Callable[[float], None] = time.sleep):
+    """Call ``fn``; on rate-limit / server / network errors wait 2, 4, 8... s (max 60) and try again.
+
+    Anything else (bad key, malformed request) is raised immediately: retrying cannot fix it and would
+    only burn quota. A final failure re-raises the last error so the benchmark logs it as a result.
+    """
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001 - provider SDKs raise many unrelated types
+            msg = f"{type(e).__name__} {e}".lower()
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            transient = (status in (429, 500, 502, 503, 504)) if status is not None else any(t in msg for t in _TRANSIENT)
+            if not transient or i == attempts - 1:
+                raise
+            sleep(min(60.0, base_s * 2**i))
 
 
 # --------------------------------------------------------------------------- cache
@@ -162,7 +185,7 @@ class _CachedLLM:
             if hit is not None:
                 _record(0, 0, cached=True)
                 return hit
-        outs, tin, tout = self._call(prompt, system, temperature, max_tokens, json_mode, n)
+        outs, tin, tout = with_retries(lambda: self._call(prompt, system, temperature, max_tokens, json_mode, n))
         _record(tin, tout, cached=False)
         if self.use_cache:
             self.cache.put(key, outs)
@@ -392,9 +415,12 @@ class SarvamTranslator:
             "model": self.model,
             "mode": mode,
         }
-        r = requests.post(self.URL, json=body, headers={"api-subscription-key": self.api_key}, timeout=120)
-        r.raise_for_status()
-        out = r.json()["translated_text"]
+        def call():
+            r = requests.post(self.URL, json=body, headers={"api-subscription-key": self.api_key}, timeout=120)
+            r.raise_for_status()
+            return r.json()["translated_text"]
+
+        out = with_retries(call)
         _record(approx_tokens(text), approx_tokens(out), cached=False)
         self.cache.put(key, out)
         return out

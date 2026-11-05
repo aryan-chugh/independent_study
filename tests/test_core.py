@@ -137,3 +137,30 @@ def test_ffmpeg_writer_pads_odd_sizes(tmp_path):
             w.write(np.full((75, 101, 3), 128, np.uint8))
     info = probe(out)
     assert (info.width, info.height) == (102, 76) and info.n_frames == 5
+
+
+def test_with_retries_backs_off_on_rate_limits_only():
+    sleeps, calls = [], []
+
+    def flaky():
+        calls.append(1)
+        if len(calls) < 3:
+            raise RuntimeError("429 RESOURCE_EXHAUSTED: quota")
+        return "ok"
+
+    assert llm.with_retries(flaky, sleep=sleeps.append) == "ok"
+    assert sleeps == [2.0, 4.0] and len(calls) == 3
+
+    def bad_key():
+        raise ValueError("API key not valid")
+
+    with pytest.raises(ValueError):
+        llm.with_retries(bad_key, sleep=sleeps.append)
+    assert sleeps == [2.0, 4.0]  # a permanent error is not retried
+
+    def always_down():
+        raise RuntimeError("503 Service Unavailable")
+
+    with pytest.raises(RuntimeError):
+        llm.with_retries(always_down, attempts=3, sleep=sleeps.append)
+    assert len(sleeps) == 4
