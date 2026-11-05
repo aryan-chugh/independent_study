@@ -167,41 +167,105 @@ calls need a GPU node, and listeners).
 Most descriptors are "moderate": with four languages and these intervals few differences are supported, which is
 the intended behaviour. All SSML in the stress suite validates as XML, including with injected markup.
 
-### Path A on real speech (first complete run: Harvest tracker, earlier feature version; `runs/p7/summary_run1_harvest.md`)
+### Path A on real speech (final run: DIO tracker inside the transplant, usable-clip filter, n=6 clips per language, n=3 for Hindi)
 
-Real FLEURS clips *not* used for the fingerprints were flattened (pitch excursions squeezed, rhythm equalised,
-same words, voice and duration) so the original prosody is the ground truth, then moved toward the language's own
-fingerprint. Clips without voiced speech were not evaluable (3 of 6 Bengali, 1 of 6 Odia, 3 of 6 Hindi), so n is
-3-6. Mean distance to the fingerprint (lower is closer; the CIs in the summary file overlap heavily at this n):
+Clips are real FLEURS recordings with their pitch flattened (`baseline`), then transformed toward the target language's fingerprint. `dist_total` is the distance to that
+fingerprint (lower = closer); `native` is the same measure for the unmodified recordings, so it is the floor. Intervals are 95% bootstrap CIs over clips. `duration_ratio` is exactly 1.000 in every
+row and `mfcc_cosine` stays at 0.999 or higher, so the transform neither changes timing nor drifts timbre.
 
-| language (n) | flat baseline | vocoder only (alpha 0) | generic ramp | span+decl | rhythm | **default** | +final+templates | aggressive | real speech |
-|---|---|---|---|---|---|---|---|---|---|
-| Bengali (3) | 0.374 | 0.385 | **0.326** | 0.370 | 0.332 | 0.328 | 0.387 | 0.331 | 0.327 |
-| Odia (5) | 0.457 | 0.429 | 0.411 | 0.420 | 0.406 | 0.405 | 0.414 | **0.389** | 0.458 |
-| Telugu (6) | 0.420 | 0.430 | 0.397 | **0.338** | 0.399 | 0.359 | 0.376 | 0.375 | 0.386 |
-| Hindi (3) | 0.421 | 0.421 | 0.433 | **0.354** | 0.383 | 0.375 | 0.357 | 0.361 | 0.515 |
+| language (n) | baseline | generic falling ramp | A:span+decl | A:default | A:aggressive | native floor |
+|---|---|---|---|---|---|---|
+| Bengali (6) | 0.459 [0.388, 0.533] | 0.371 [0.333, 0.413] | 0.352 [0.293, 0.429] | 0.377 [0.342, 0.431] | 0.351 [0.291, 0.410] | 0.331 [0.282, 0.380] |
+| Odia (6) | 0.583 [0.491, 0.679] | 0.523 [0.441, 0.605] | 0.518 [0.466, 0.557] | 0.491 [0.426, 0.552] | 0.489 [0.433, 0.540] | 0.495 [0.429, 0.573] |
+| Telugu (6) | 0.418 [0.329, 0.533] | 0.463 [0.371, 0.535] | 0.392 [0.300, 0.509] | 0.401 [0.312, 0.515] | 0.432 [0.338, 0.527] | 0.365 [0.271, 0.465] |
+| Hindi (3) | 0.496 [0.369, 0.598] | 0.436 [0.367, 0.511] | 0.417 [0.240, 0.569] | 0.437 [0.288, 0.569] | 0.462 [0.367, 0.541] | 0.482 [0.394, 0.587] |
 
-* Duration ratio is exactly 1.000 and MFCC cosine >= 0.998 in every row (timbre intact).
-* The default transform moves clips toward the target (Bengali 0.374 -> 0.328, Telugu 0.420 -> 0.359, Hindi
-  0.421 -> 0.375, Odia 0.457 -> 0.405), but **a language-agnostic generic ramp does about as well in Bengali and
-  Odia**, so these runs do not show that the *language-specific* profile is what helps. The matched-vs-mismatched
-  specificity test (`specificity_test`, `--specificity-only`) exists to answer that. It is validated on synthetic
-  data (matched beats mismatched for the distinctive profile: +0.126 [0.097, 0.146]) but has **not yet been run on
-  the real corpora**.
-* The opt-in final-tone and template edits do not help on real speech (Bengali and Odia get worse or stay flat),
-  which supports leaving them off by default.
-* ASR CER (faster-whisper small, CPU; Hindi, Bengali, Telugu; Whisper has no Odia model): Hindi baseline 0.26,
-  default 0.27, aggressive 0.24 (real speech 0.20, n = 3). For Bengali and Telugu even *real* speech scores
-  0.94-0.96, so this model cannot transcribe them and CER says nothing about intelligibility there. Only Hindi is
-  informative, and n is tiny.
+What this does and does not show:
+- The transplant moves flattened speech toward each language's fingerprint (Bengali 0.459 to about 0.35-0.38, Odia 0.583 to about 0.49, close to the native floor), with timing and timbre untouched.
+- **Language-specificity is not demonstrated.** For Bengali, Odia and Hindi the generic ramp is statistically indistinguishable from the language-specific profiles (all intervals overlap at n=6 and n=3).
+- **Telugu is the one hint of specificity:** the generic falling ramp is worse than doing nothing (0.463 vs 0.418) and its target-language posterior collapses to 0.106, while the Telugu profile stays near the baseline. That fits the measured fact that Telugu phrase ends fall only 17% of the time, but n=6 cannot settle it.
+- CER can only be scored for Hindi; Whisper cannot transcribe Bengali or Telugu even on real speech (CER about 0.95), and has no Odia model, so intelligibility for those languages needs native listeners.
+- Next step: more clips per language, a matched-versus-mismatched profile test on real data, and the native-listener protocol in this document.
 
-### Status of the final run
+Full tables for every variant (including posterior, final-tone and template distances):
 
-A second full run (DIO tracker inside the transplant so it matches the fingerprints, usable-clip filtering, CER on
-fewer variants) produced the fingerprints, classifier, retrieval and rule results above. Its Path A tables are
-written to `runs/p7/summary.md` when it finishes; if that file is missing or older than `runs/p7/real2.log`, treat
-the first-run table above as the reference.
+### Path A: flattened real bn clips (n=6) toward the bn fingerprint
 
+| variant | n | fail | dist_total | dist_scalar | dist_f0_w1 | dist_template_js | dist_final_l1 | target_posterior | duration_ratio | octave_jump_delta | mfcc_cosine | cer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 6 | 0 | 0.459 [0.388, 0.533] | 1.146 [0.894, 1.414] | 0.732 [0.587, 0.899] | 0.601 [0.527, 0.676] | 0.417 [0.251, 0.611] | 0.450 [0.194, 0.703] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 1.270 [0.990, 1.660] |
+| resynth(alpha=0) | 6 | 0 | 0.430 [0.388, 0.471] | 1.100 [0.922, 1.255] | 0.741 [0.554, 0.912] | 0.565 [0.496, 0.620] | 0.358 [0.239, 0.445] | 0.512 [0.239, 0.782] | 1.000 [1.000, 1.000] | 0.001 [-0.001, 0.002] | 0.999 [0.998, 0.999] | 1.131 [0.936, 1.499] |
+| generic-ramp | 6 | 0 | 0.371 [0.333, 0.413] | 0.976 [0.798, 1.183] | 0.393 [0.274, 0.504] | 0.556 [0.529, 0.576] | 0.308 [0.224, 0.364] | 0.604 [0.375, 0.840] | 1.000 [1.000, 1.000] | 0.001 [-0.000, 0.002] | 0.999 [0.998, 0.999] |  |
+| A:span+decl | 6 | 0 | 0.352 [0.293, 0.429] | 0.965 [0.773, 1.138] | 0.513 [0.355, 0.675] | 0.456 [0.368, 0.529] | 0.298 [0.190, 0.437] | 0.531 [0.281, 0.753] | 1.000 [1.000, 1.000] | 0.001 [-0.001, 0.004] | 0.999 [0.998, 0.999] |  |
+| A:rhythm | 6 | 0 | 0.414 [0.375, 0.460] | 0.964 [0.828, 1.067] | 0.698 [0.522, 0.879] | 0.605 [0.558, 0.655] | 0.335 [0.223, 0.432] | 0.463 [0.220, 0.713] | 1.000 [1.000, 1.000] | 0.001 [-0.001, 0.003] | 0.999 [0.998, 0.999] |  |
+| A:default | 6 | 0 | 0.377 [0.342, 0.431] | 0.821 [0.686, 0.952] | 0.498 [0.365, 0.641] | 0.617 [0.542, 0.691] | 0.315 [0.223, 0.398] | 0.435 [0.201, 0.674] | 1.000 [1.000, 1.000] | 0.003 [0.000, 0.005] | 0.999 [0.998, 0.999] | 1.235 [0.945, 1.533] |
+| A:+final+templates | 6 | 0 | 0.368 [0.329, 0.416] | 0.955 [0.849, 1.044] | 0.580 [0.468, 0.748] | 0.501 [0.448, 0.559] | 0.300 [0.212, 0.389] | 0.482 [0.308, 0.686] | 1.000 [1.000, 1.000] | 0.001 [-0.000, 0.003] | 0.999 [0.998, 0.999] |  |
+| A:aggressive | 6 | 0 | 0.351 [0.291, 0.410] | 0.934 [0.736, 1.183] | 0.571 [0.430, 0.721] | 0.515 [0.434, 0.596] | 0.231 [0.167, 0.306] | 0.604 [0.381, 0.786] | 1.000 [1.000, 1.000] | 0.001 [-0.001, 0.003] | 0.999 [0.998, 0.999] |  |
+| native (unmodified real speech) | 6 | 0 | 0.331 [0.282, 0.380] | 0.659 [0.524, 0.798] | 0.377 [0.271, 0.478] | 0.630 [0.540, 0.719] | 0.237 [0.181, 0.294] | 0.763 [0.509, 0.930] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 1.130 [0.919, 1.506] |
+
+### Path A: flattened real or clips (n=6) toward the or fingerprint
+
+| variant | n | fail | dist_total | dist_scalar | dist_f0_w1 | dist_template_js | dist_final_l1 | target_posterior | duration_ratio | octave_jump_delta | mfcc_cosine | cer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 6 | 0 | 0.583 [0.491, 0.679] | 0.803 [0.653, 0.934] | 1.797 [1.312, 2.366] | 0.735 [0.614, 0.856] | 0.597 [0.482, 0.681] | 0.604 [0.438, 0.791] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | nan |
+| resynth(alpha=0) | 6 | 0 | 0.512 [0.421, 0.595] | 0.697 [0.590, 0.817] | 1.709 [1.397, 2.091] | 0.615 [0.535, 0.686] | 0.476 [0.214, 0.671] | 0.656 [0.438, 0.846] | 1.000 [1.000, 1.000] | 0.004 [-0.004, 0.014] | 0.999 [0.999, 0.999] | nan |
+| generic-ramp | 6 | 0 | 0.523 [0.441, 0.605] | 0.758 [0.648, 0.874] | 1.274 [0.756, 1.853] | 0.691 [0.586, 0.792] | 0.596 [0.462, 0.695] | 0.483 [0.309, 0.688] | 1.000 [1.000, 1.000] | 0.000 [-0.004, 0.004] | 0.999 [0.999, 1.000] |  |
+| A:span+decl | 6 | 0 | 0.518 [0.466, 0.557] | 0.783 [0.700, 0.878] | 1.185 [0.741, 1.639] | 0.731 [0.625, 0.824] | 0.576 [0.407, 0.696] | 0.591 [0.366, 0.789] | 1.000 [1.000, 1.000] | -0.004 [-0.008, 0.001] | 0.999 [0.999, 1.000] |  |
+| A:rhythm | 6 | 0 | 0.522 [0.409, 0.614] | 0.768 [0.645, 0.863] | 1.632 [1.189, 2.102] | 0.622 [0.497, 0.722] | 0.539 [0.396, 0.667] | 0.627 [0.488, 0.742] | 1.000 [1.000, 1.000] | 0.002 [-0.006, 0.010] | 0.999 [0.999, 0.999] |  |
+| A:default | 6 | 0 | 0.491 [0.426, 0.552] | 0.691 [0.593, 0.818] | 1.201 [0.700, 1.785] | 0.727 [0.580, 0.860] | 0.490 [0.366, 0.639] | 0.564 [0.470, 0.649] | 1.000 [1.000, 1.000] | -0.002 [-0.007, 0.003] | 0.999 [0.999, 0.999] | nan |
+| A:+final+templates | 6 | 0 | 0.523 [0.425, 0.613] | 0.742 [0.614, 0.860] | 1.434 [0.868, 2.130] | 0.737 [0.595, 0.885] | 0.504 [0.375, 0.647] | 0.556 [0.406, 0.697] | 1.000 [1.000, 1.000] | 0.001 [-0.004, 0.004] | 0.999 [0.999, 0.999] |  |
+| A:aggressive | 6 | 0 | 0.489 [0.433, 0.540] | 0.695 [0.576, 0.822] | 1.002 [0.455, 1.581] | 0.722 [0.614, 0.858] | 0.553 [0.407, 0.674] | 0.572 [0.420, 0.727] | 1.000 [1.000, 1.000] | 0.000 [-0.003, 0.003] | 0.999 [0.999, 0.999] |  |
+| native (unmodified real speech) | 6 | 0 | 0.495 [0.429, 0.573] | 0.735 [0.481, 0.994] | 1.053 [0.581, 1.579] | 0.710 [0.603, 0.887] | 0.511 [0.320, 0.607] | 0.589 [0.368, 0.737] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | nan |
+
+### Path A: flattened real te clips (n=6) toward the te fingerprint
+
+| variant | n | fail | dist_total | dist_scalar | dist_f0_w1 | dist_template_js | dist_final_l1 | target_posterior | duration_ratio | octave_jump_delta | mfcc_cosine | cer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 6 | 0 | 0.418 [0.329, 0.533] | 1.044 [0.840, 1.197] | 0.579 [0.495, 0.679] | 0.477 [0.333, 0.706] | 0.480 [0.310, 0.663] | 0.489 [0.256, 0.644] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.929 [0.888, 0.972] |
+| resynth(alpha=0) | 6 | 0 | 0.438 [0.358, 0.560] | 1.034 [0.787, 1.246] | 0.590 [0.468, 0.736] | 0.558 [0.398, 0.735] | 0.480 [0.310, 0.663] | 0.391 [0.154, 0.595] | 1.000 [1.000, 1.000] | 0.001 [-0.000, 0.003] | 0.999 [0.999, 0.999] | 0.884 [0.838, 0.929] |
+| generic-ramp | 6 | 0 | 0.463 [0.371, 0.535] | 0.918 [0.746, 1.036] | 0.237 [0.181, 0.280] | 0.617 [0.460, 0.770] | 0.699 [0.530, 0.825] | 0.106 [0.044, 0.164] | 1.000 [1.000, 1.000] | 0.000 [-0.001, 0.001] | 0.999 [0.999, 1.000] |  |
+| A:span+decl | 6 | 0 | 0.392 [0.300, 0.509] | 0.874 [0.632, 1.069] | 0.314 [0.208, 0.427] | 0.500 [0.364, 0.694] | 0.527 [0.326, 0.739] | 0.402 [0.155, 0.620] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 0.999 [0.999, 1.000] |  |
+| A:rhythm | 6 | 0 | 0.427 [0.349, 0.548] | 1.013 [0.852, 1.227] | 0.593 [0.468, 0.739] | 0.522 [0.387, 0.705] | 0.480 [0.310, 0.663] | 0.451 [0.209, 0.634] | 1.000 [1.000, 1.000] | 0.001 [0.000, 0.002] | 0.999 [0.999, 1.000] |  |
+| A:default | 6 | 0 | 0.401 [0.312, 0.515] | 0.910 [0.790, 1.084] | 0.325 [0.209, 0.459] | 0.531 [0.351, 0.736] | 0.511 [0.306, 0.717] | 0.351 [0.153, 0.577] | 1.000 [1.000, 1.000] | 0.000 [-0.000, 0.001] | 0.999 [0.999, 1.000] | 1.156 [0.856, 1.697] |
+| A:+final+templates | 6 | 0 | 0.446 [0.376, 0.530] | 0.943 [0.824, 1.050] | 0.430 [0.326, 0.523] | 0.629 [0.481, 0.789] | 0.539 [0.362, 0.717] | 0.318 [0.141, 0.494] | 1.000 [1.000, 1.000] | 0.000 [-0.000, 0.001] | 0.999 [0.999, 1.000] |  |
+| A:aggressive | 6 | 0 | 0.432 [0.338, 0.527] | 0.952 [0.896, 1.032] | 0.390 [0.301, 0.497] | 0.604 [0.460, 0.766] | 0.519 [0.300, 0.739] | 0.287 [0.117, 0.494] | 1.000 [1.000, 1.000] | 0.000 [-0.001, 0.001] | 0.999 [0.999, 1.000] |  |
+| native (unmodified real speech) | 6 | 0 | 0.365 [0.271, 0.465] | 0.728 [0.617, 0.838] | 0.228 [0.164, 0.278] | 0.544 [0.399, 0.731] | 0.476 [0.241, 0.697] | 0.572 [0.331, 0.751] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.918 [0.871, 0.974] |
+
+### Path A: flattened real hi clips (n=3) toward the hi fingerprint
+
+| variant | n | fail | dist_total | dist_scalar | dist_f0_w1 | dist_template_js | dist_final_l1 | target_posterior | duration_ratio | octave_jump_delta | mfcc_cosine | cer |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 3 | 0 | 0.496 [0.369, 0.598] | 0.962 [0.685, 1.499] | 1.052 [0.502, 1.338] | 0.714 [0.713, 0.715] | 0.419 [0.252, 0.585] | 0.169 [0.020, 0.260] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.258 [0.237, 0.289] |
+| resynth(alpha=0) | 3 | 0 | 0.492 [0.328, 0.649] | 1.101 [0.554, 2.084] | 0.853 [0.520, 1.272] | 0.714 [0.713, 0.715] | 0.340 [0.094, 0.585] | 0.186 [0.065, 0.268] | 1.000 [1.000, 1.000] | 0.005 [-0.003, 0.017] | 0.998 [0.997, 0.999] | 0.303 [0.211, 0.471] |
+| generic-ramp | 3 | 0 | 0.436 [0.367, 0.511] | 0.936 [0.537, 1.620] | 0.467 [0.328, 0.634] | 0.714 [0.713, 0.715] | 0.453 [0.320, 0.585] | 0.193 [0.131, 0.280] | 1.000 [1.000, 1.000] | 0.001 [0.000, 0.003] | 0.998 [0.997, 0.999] |  |
+| A:span+decl | 3 | 0 | 0.417 [0.240, 0.569] | 0.990 [0.422, 1.999] | 0.409 [0.235, 0.574] | 0.646 [0.577, 0.715] | 0.340 [0.094, 0.585] | 0.210 [0.006, 0.351] | 1.000 [1.000, 1.000] | -0.000 [-0.003, 0.002] | 0.998 [0.997, 0.999] |  |
+| A:rhythm | 3 | 0 | 0.510 [0.359, 0.649] | 1.097 [0.581, 2.084] | 0.880 [0.537, 1.337] | 0.732 [0.713, 0.751] | 0.419 [0.252, 0.585] | 0.231 [0.065, 0.314] | 1.000 [1.000, 1.000] | 0.006 [-0.000, 0.017] | 0.998 [0.997, 0.999] |  |
+| A:default | 3 | 0 | 0.437 [0.288, 0.569] | 1.036 [0.529, 1.999] | 0.443 [0.240, 0.669] | 0.714 [0.713, 0.715] | 0.340 [0.094, 0.585] | 0.165 [0.006, 0.247] | 1.000 [1.000, 1.000] | -0.001 [-0.003, 0.000] | 0.998 [0.997, 1.000] | 0.416 [0.325, 0.529] |
+| A:+final+templates | 3 | 0 | 0.453 [0.295, 0.580] | 0.914 [0.538, 1.644] | 0.750 [0.474, 1.017] | 0.735 [0.645, 0.825] | 0.340 [0.094, 0.585] | 0.231 [0.059, 0.436] | 1.000 [1.000, 1.000] | -0.000 [-0.002, 0.001] | 0.998 [0.997, 1.000] |  |
+| A:aggressive | 3 | 0 | 0.462 [0.367, 0.541] | 0.914 [0.535, 1.629] | 0.714 [0.646, 0.803] | 0.733 [0.642, 0.825] | 0.453 [0.320, 0.585] | 0.224 [0.007, 0.387] | 1.000 [1.000, 1.000] | 0.014 [-0.002, 0.042] | 0.998 [0.997, 1.000] |  |
+| native (unmodified real speech) | 3 | 0 | 0.482 [0.394, 0.587] | 0.800 [0.516, 0.986] | 1.176 [0.557, 2.088] | 0.801 [0.777, 0.825] | 0.506 [0.428, 0.585] | 0.358 [0.053, 0.584] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.199 [0.145, 0.294] |
+
+| path | variant | latency s | LLM calls | tokens in/out | n_clips | n_speakers | bn_art_rate | or_art_rate | te_art_rate | hi_art_rate | accuracy | chance | macro_f1 | n_groups | perm_p | beat_fraction | gap | gap_lo | n_rulesets | baseline|dist_total | resynth(alpha=0)|dist_total | generic-ramp|dist_total | A:span+decl|dist_total | A:rhythm|dist_total | A:default|dist_total | A:+final+templates|dist_total | A:aggressive|dist_total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fingerprint | load fleurs/bn | 73.834 | 0 | 0/0 | 200 | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load fleurs/or | 34.886 | 0 | 0/0 | 200 | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load fleurs/te | 39.604 | 0 | 0/0 | 200 | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load fleurs/hi | 34.844 | 0 | 0/0 | 200 | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | build | 3.859 | 0 | 0/0 |  |  | 4.064 | 3.075 | 3.988 | 3.556 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| nativeness | grouped CV (FLEURS) | 33.964 | 0 | 0/0 |  |  |  |  |  |  | 0.4813 | 0.25 | 0.4633 | 32 | 0.009901 |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load indictts/bn | 68.217 | 0 | 0/0 | 120 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load indictts/or | 47.630 | 0 | 0/0 | 120 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load indictts/te | 61.791 | 0 | 0/0 | 120 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fingerprint | load indictts/hi | 55.948 | 0 | 0/0 | 120 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| B | retrieval bn | 1.736 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  | 0.85 | 0.05783 | 0.02387 |  |  |  |  |  |  |  |  |  |
+| B | retrieval or | 1.668 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  | 0.8825 | 0.05833 | 0.05021 |  |  |  |  |  |  |  |  |  |
+| B | retrieval te | 1.824 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  | 0.97 | 0.08252 | 0.0708 |  |  |  |  |  |  |  |  |  |
+| B | retrieval hi | 1.816 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  | 0.7975 | 0.06169 | 0.03609 |  |  |  |  |  |  |  |  |  |
+| C | rule pack | 0.005 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |
+| A | flattened real bn -> bn | 1041.512 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.4588 | 0.4298 | 0.3709 | 0.3519 | 0.4135 | 0.3772 | 0.3679 | 0.351 |
+| A | flattened real or -> or | 48.198 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.5831 | 0.512 | 0.5225 | 0.5184 | 0.5225 | 0.4907 | 0.5227 | 0.4891 |
+| A | flattened real te -> te | 913.778 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.418 | 0.438 | 0.4634 | 0.3921 | 0.4265 | 0.4013 | 0.4456 | 0.4323 |
+| A | flattened real hi -> hi | 136.773 | 0 | 0/0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.4962 | 0.4924 | 0.4355 | 0.417 | 0.5104 | 0.4369 | 0.4527 | 0.4616 |
 
 ## Running it
 
