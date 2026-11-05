@@ -34,6 +34,8 @@ export OLLAMA_MODELS=$SCR/models/ollama OLLAMA_HOST=127.0.0.1:11434 OLLAMA_KEEP_
 export OPENAI_BASE_URL=http://127.0.0.1:11434/v1 ISDUB_CACHE=$SCR/cache/llm
 export PATH=$HOME/.local/bin:$SCR/bin:$SCR/ollama/bin:\$PATH
 $TOKEN_LINE
+# API keys saved with `python gateway.py secret sarvam|gemini` (exports SARVAM_API_KEY etc.)
+[ -f $HOME/.isdub_keys ] && source $HOME/.isdub_keys
 [ -x $SCR/venv-tts/bin/python ] && export ISDUB_TTS_PY=$SCR/venv-tts/bin/python
 source $SCR/venv/bin/activate
 EOF
