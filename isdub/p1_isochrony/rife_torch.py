@@ -72,15 +72,19 @@ def _build():
     grids: dict = {}
 
     def warp(img, flow):
-        key = (str(flow.device), tuple(flow.shape))
+        key = (str(flow.device), tuple(flow.shape))  # grids are float32 regardless of the net dtype
         if key not in grids:
             n, _, h, w = flow.shape
             gx = torch.linspace(-1.0, 1.0, w, device=flow.device).view(1, 1, 1, w).expand(n, -1, h, -1)
             gy = torch.linspace(-1.0, 1.0, h, device=flow.device).view(1, 1, h, 1).expand(n, -1, -1, w)
             grids[key] = torch.cat([gx, gy], 1)
+        # Sample in float32 even when the network runs in half precision: fp16 spacing near 1.0
+        # (~0.001) is coarser than one pixel of a 1280-wide frame in normalised coordinates.
+        flow = flow.float()
         flow = torch.cat([flow[:, 0:1] / ((img.shape[3] - 1.0) / 2.0), flow[:, 1:2] / ((img.shape[2] - 1.0) / 2.0)], 1)
         g = (grids[key] + flow).permute(0, 2, 3, 1)
-        return F.grid_sample(img, g, mode="bilinear", padding_mode="border", align_corners=True)
+        out = F.grid_sample(img.float(), g, mode="bilinear", padding_mode="border", align_corners=True)
+        return out.to(img.dtype)
 
     class IFNet(nn.Module):
         def __init__(self):

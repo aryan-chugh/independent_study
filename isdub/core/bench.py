@@ -121,6 +121,8 @@ def load_results(log_path: str) -> list[TrialResult]:
         for line in f:
             if line.strip():
                 row = json.loads(line)
+                if not {"problem", "path", "latency_s"} <= row.keys():
+                    continue  # per-item outputs share the directory with trial logs
                 # Other writers (stress suites, older runs) may add fields; keep what we know.
                 out.append(TrialResult(**{k: v for k, v in row.items() if k in TrialResult.__dataclass_fields__}))
     return out

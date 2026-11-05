@@ -44,9 +44,15 @@ if rife-ncnn-vulkan -h >/dev/null 2>&1 && vulkaninfo --summary >/dev/null 2>&1; 
 echo "[job] LLM=$LLM_SPEC student=$STUDENT_SPEC rife=${RIFE:-no}"
 
 mkdir -p "$OUT" "$RESULTS"
+# Lecture data is node-local; ~/isdub_data/lectures.tgz (small files only) lets any node reuse a
+# lecture that was prepared earlier instead of re-downloading, re-transcribing and re-translating it.
+if [ -f "$HOME/isdub_data/lectures.tgz" ] && [ ! -d "$SCR/data" ]; then
+  mkdir -p "$SCR/data" && tar -xzf "$HOME/isdub_data/lectures.tgz" -C "$SCR/data" && echo "[job] restored lectures from ~/isdub_data"
+fi
 step() {  # step <problem> <name> <cmd...>: run, keep going on failure, log timing
   local pid=$1 name=$2; shift 2
-  [[ " $ONLY " == *" $pid "* ]] || return 0
+  if [[ $pid == stress ]]; then [[ " $ONLY " == *" stress "* || -n "${STRESS:-}" || "$ONLY" == "p1 p2 p3 p4 p5 p6" ]] || return 0
+  else [[ " $ONLY " == *" $pid "* ]] || return 0; fi
   echo "[job] >>> $name"; local t0=$SECONDS
   "$@" < /dev/null > "$OUT/$name.log" 2>&1; local rc=$?
   echo "[job] <<< $name rc=$rc $((SECONDS - t0))s"; tail -n 25 "$OUT/$name.log"
@@ -67,8 +73,10 @@ while IFS='|' read -r NAME SOURCE MINUTES <&3; do
   HAVE_DUB=0; [ -f "$L/segments.json" ] && [ -f "$L/dub_flat.wav" ] && HAVE_DUB=1
   echo "[job] dub available: $HAVE_DUB"
 
+  # P1_BACKENDS / P1_NO_MT let a rerun redo only the interpolators (Path C costs hours of LLM time).
+  P1_MT=(--llm "$LLM_SPEC"); [ "${P1_NO_MT:-0}" = 1 ] && P1_MT=()
   [ $HAVE_DUB = 1 ] && step p1 "$NAME-p1" python experiments/p1_isochrony.py --video "$L/video.mp4" \
-      --segments "$L/segments.json" --llm "$LLM_SPEC" --backends "dis,linear,rife-torch,ffmpeg-mci$RIFE" \
+      --segments "$L/segments.json" "${P1_MT[@]}" --backends "${P1_BACKENDS:-dis,linear,rife-torch,ffmpeg-mci$RIFE}" \
       --out "$R/p1" --log "$R/p1.jsonl"
   step p2 "$NAME-p2" python experiments/p2_codemix.py --sentences "$L/sentences.txt" --translator "$LLM_SPEC" \
       --llm "$LLM_SPEC" --student-llm "$STUDENT_SPEC" --out "$R/p2" --log "$R/p2.jsonl"
