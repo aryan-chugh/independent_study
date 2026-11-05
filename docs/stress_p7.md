@@ -3,7 +3,7 @@
 `python experiments/stress_p7.py [--quick] [--f0 harvest|dio]` runs 123 trials over adversarial
 inputs with known ground truth and writes `runs/stress_p7/summary.md`. A **FAIL** means a guarantee
 the code makes was broken; **WEAK** means the code behaves as designed on an input beyond what the
-method can do. The final full-size run (Harvest F0 inside the transplant): **0 FAIL, 4 WEAK**.
+method can do. The last full-size run (Harvest F0 inside the transplant) gave **0 FAIL, 4 WEAK**; after the final analysis changes (rows 10-12) the `--quick` suite gives **0 FAIL, 7 WEAK** (the extra WEAK rows are 0 dB noise, now attempted and reported honestly instead of being skipped silently).
 
 | path | cases | ok | WEAK | FAIL | what is exercised |
 |---|---|---|---|---|---|
@@ -38,6 +38,9 @@ out-of-range protected spans.
 | 7 | Declination estimates were confounded by the boundary tone | The slope fit included the phrase-final ramp | The last 300 ms are excluded from the declination fit |
 | 8 | A malformed fingerprint JSON raised a bare `TypeError` | `Fingerprint(**d)` | A clear `ValueError("fingerprint JSON is malformed ...")` |
 | 9 | The IndicTTS sample came from one speaker | Shards are ordered by speaker and the loader stopped inside the first; the `gender` column is also unreliable (Bengali says "male" everywhere) | Equal draw per shard; speaker taken from the utterance id (`...bengalifemale_...`) or the 0/1 code |
+| 10 | Every saved fingerprint set was refused on load ("built with template library X, got Y") | The library id was hashed at 3 decimals but the JSON stores 4 | Centroids are rounded to the stored precision at construction; regression test added |
+| 11 | A 70 Hz voice read as unvoiced after a downward tilt | The transform pushed F0 below the 60 Hz tracker floor | Transformed F0 stays inside 66-400 Hz unless the frame was already outside |
+| 12 | Compressed speech with no pauses was classed as non-speech; noise could count as speech | `floor + 10 dB` exceeded every frame when there was no silence; no periodicity check | The speech threshold is capped 12 dB below the loud-speech level; a clip is usable only with >= 30 voiced frames and median F0-lag autocorrelation >= 0.4 (noise scores about 0, speech 0.7-0.98) |
 
 Two further items were test-side, not library bugs: the synthetic generator's F0 ground truth was the
 *starting* pitch rather than the median (it made a 1 s clip look 2.7 st off), and the voiced-share metric

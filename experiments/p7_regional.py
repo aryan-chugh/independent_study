@@ -44,7 +44,7 @@ def trial(args, path, fn, ev=None, variant="default", params=None):
 
 
 RESULTS: list = []
-CER_VARIANTS = {"baseline", "resynth(alpha=0)", "A:default", "A:aggressive"}  # ASR is slow on CPU; check the key ones
+CER_VARIANTS = {"baseline", "resynth(alpha=0)", "A:default"}  # ASR is slow on CPU; check the key ones
 
 
 def synthetic_records(n_clips: int, n_speakers: int, seed: int = 3):
@@ -193,8 +193,8 @@ def run_real(args):
     for l in langs:
         clips = []
         for rc in iter_fleurs(l, "validation", n_max=400, seed=1):
-            if rc.clip_id in used or not (3.0 <= len(rc.y) / rc.sr <= 10.0):
-                continue
+            if rc.clip_id in used or not (3.0 <= len(rc.y) / rc.sr <= 10.0) or not analyse_clip(rc.y, rc.sr).quality["usable"]:
+                continue   # some FLEURS recordings contain no voiced speech at all; they cannot be evaluated
             clips.append({"y": flatten_prosody(rc.y, rc.sr, args.f0), "orig": rc.y, "sr": rc.sr, "text": rc.text, "language": l})
             if len(clips) >= args.n_eval:
                 break
@@ -222,7 +222,7 @@ def run_specificity(args):
         used = {r.clip_id for r in load_records(l, "fleurs", n_clips=args.n_clips)[0]}
         clips = []
         for rc in iter_fleurs(l, "validation", n_max=400, seed=1):
-            if rc.clip_id in used or not (3.0 <= len(rc.y) / rc.sr <= 10.0):
+            if rc.clip_id in used or not (3.0 <= len(rc.y) / rc.sr <= 10.0) or not analyse_clip(rc.y, rc.sr).quality["usable"]:
                 continue
             clips.append({"y": flatten_prosody(rc.y, rc.sr, args.f0), "sr": rc.sr})
             if len(clips) >= args.n_eval:
@@ -250,7 +250,7 @@ def main(argv=None):
     ap.add_argument("--cer", action="store_true", help="measure ASR CER with faster-whisper (CPU)")
     ap.add_argument("--specificity-only", action="store_true", help="only the matched/mismatched/generic test, from the saved fingerprint set")
     ap.add_argument("--tts-audio", nargs="*", default=[], help="wav files of real TTS output to transplant")
-    ap.add_argument("--f0", default="harvest", choices=["harvest", "dio"])
+    ap.add_argument("--f0", default="dio", choices=["harvest", "dio"], help="F0 tracker inside the transplant (dio matches the fingerprints)")
     ap.add_argument("--out", default="runs/p7")
     ap.add_argument("--log", default="runs/p7.jsonl")
     args = ap.parse_args(argv)

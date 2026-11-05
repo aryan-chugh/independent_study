@@ -168,7 +168,7 @@ def check_transplant(case, aggressive: bool, lim: Limits, control=None):
                 f"voicing lost: {mt['voiced_frame_ratio']:.2f} of the input's voiced frames remain (vocoder alone: {control.get('voiced', 1.0):.2f})")
         if mt.get("octave_jump_delta", 0) > THRESH["octave_jump_delta"]:
             extra = mt["octave_jump_delta"] - control["octave"]
-            if aggressive or extra < 0.01:
+            if aggressive or extra < 0.01 or case.expect.get("hard"):
                 weak.append(f"F0 octave jumps after resynthesis (+{mt['octave_jump_delta']:.3f}; vocoder alone +{control['octave']:.3f})")
             else:
                 fails.append(f"transform added F0 octave jumps (+{mt['octave_jump_delta']:.3f} vs +{control['octave']:.3f} for alpha=0)")

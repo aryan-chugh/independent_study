@@ -361,3 +361,27 @@ def test_specificity_test_pairs_clips_and_reports_gains(world):
     assert e["gain_vs_mismatched"]["mean"] > 0                    # and more than a different language's profile does
     assert len(res["rows"]) == 4 and all(set(r["mismatched"]) == ({"synB", "synD"} - {r["lang"]}) for r in res["rows"])
     assert "gain vs mismatched" in format_specificity(res)
+
+
+def test_speech_without_pauses_is_usable_but_noise_is_not():
+    """Regression: with no silence the 10th-percentile level is speech, and 'floor + 10 dB' used to exceed every frame."""
+    from scipy.ndimage import uniform_filter1d
+
+    clip = synth_clip(SYNTH_LANGS["synA"], base_f0=130, seed=31)
+    y = clip.y.astype(np.float64)
+    agc = y / (uniform_filter1d(np.abs(y), 800) + 1e-3)             # automatic gain control: ~constant level, no pauses
+    agc = (agc / np.abs(agc).max() * 0.9).astype(np.float32)
+    cp = analyse_clip(agc, clip.sr)
+    assert cp.quality["usable"] and cp.phrases and np.isfinite(cp.features()["f0_std_st"])
+    noise = np.random.default_rng(0).normal(0, 0.1, 4 * 16000).astype(np.float32)
+    assert not analyse_clip(noise, 16000).quality["usable"]          # speech-like level, but nothing voiced
+
+
+def test_low_voice_stays_trackable_after_pitch_tilt():
+    """Regression: a 70 Hz voice tilted down by the transform used to fall under the 60 Hz tracker floor."""
+    clip = synth_clip(SYNTH_LANGS["synA"], base_f0=70.0, seed=4)
+    prof = Profile("steep", phrase_span_st=6.0, declination_st_s=-6.0)
+    res = transplant(clip.y, clip.sr, prof, 1.0, f0_method="dio", rhythm=False)
+    before = np.isfinite(analyse_clip(clip.y, clip.sr).f0_hz).sum()
+    after = np.isfinite(analyse_clip(res.y, clip.sr).f0_hz).sum()
+    assert after >= 0.85 * before

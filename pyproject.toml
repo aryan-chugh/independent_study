@@ -29,8 +29,10 @@ inpaint = ["simple-lama-inpainting>=0.1.2"]
 pdf = ["fpdf2>=2.7", "uharfbuzz>=0.39"]
 separation = ["demucs>=4.0"]
 tts = ["coqui-tts>=0.24"]
+# P7 regional prosody: WORLD/Praat signal processing, parquet corpora, CER scoring, Whisper check
+regional = ["pyworld>=0.3.4", "praat-parselmouth>=0.4.3", "pyarrow>=15", "jiwer>=3.0", "faster-whisper>=1.0", "scikit-learn>=1.3"]
 dev = ["pytest>=7.4"]
-all = ["isdub[llm,nlp,audio,lm,pdf,dev]"]
+all = ["isdub[llm,nlp,audio,lm,pdf,regional,dev]"]
 
 [project.scripts]
 isdub-report = "isdub.core.report:main"

@@ -197,6 +197,10 @@ def _modify_pitch(f0: np.ndarray, phrases, profile: Profile, alpha: float, lim: 
     # the range would otherwise be dragged back by more than the per-frame limit)
     delta = np.clip(np.where(voiced, clipped - np.nan_to_num(st), 0.0), -lim.max_pitch_shift_st, lim.max_pitch_shift_st)
     out = np.where(voiced, med * 2 ** ((np.nan_to_num(st) + delta) / 12), 0.0)
+    # Keep the result where F0 trackers (ours included) can still follow it: a frame may not be moved
+    # below 66 Hz or above 400 Hz unless it already was outside that band (a 70 Hz voice tilted down a
+    # couple of semitones would otherwise fall under the 60 Hz floor and read as unvoiced).
+    out = np.where(voiced, np.clip(out, np.minimum(f0, 66.0), np.maximum(f0, 400.0)), 0.0)
     info.update({"pitch_phrases_modified": n_mod, "pitch_mean_abs_shift_st": float(np.mean(np.abs(delta[voiced]))),
                  "pitch_max_abs_shift_st": float(np.max(np.abs(delta[voiced]))), "final_classes": classes_used,
                  "range_factors": [round(x, 3) for x in range_factors]})

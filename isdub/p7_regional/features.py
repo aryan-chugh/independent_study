@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-FEATURE_VERSION = 2   # bump when feature definitions change (invalidates cached corpus records)
+FEATURE_VERSION = 4   # bump when feature definitions change (invalidates cached corpus records)
 HOP_S = 0.005          # WORLD frame period
 N_CONTOUR = 20         # points per phrase contour
 FINAL_RISE_ST = 1.0    # boundary-tone thresholds (semitones)
@@ -267,6 +267,9 @@ def analyse_clip(y: np.ndarray, sr: int, *, f0_method: str = "dio", analysis_sr:
     ref = np.percentile(e, 98)
     floor = np.percentile(e, 10)
     thr = max(floor + 10.0, ref - 35.0)
+    # A clip with no pauses (AGC'd / normalised) has floor ~ ref; floor + 10 dB would then lie above every
+    # frame and the whole clip would be classed as non-speech, so never demand more than 12 dB below the peak.
+    thr = min(thr, ref - 12.0)
     speech = _drop_short(_close_gaps(e > thr, int(0.05 / HOP_S)), int(0.08 / HOP_S))
     voiced = np.isfinite(f0) & speech
     f0 = np.where(voiced, f0, np.nan)
@@ -310,10 +313,30 @@ def analyse_clip(y: np.ndarray, sr: int, *, f0_method: str = "dio", analysis_sr:
         steps.append(np.abs(np.diff(seg))[ok])
     steps = np.concatenate(steps) if steps else np.array([])
     cp.dynamism = float(np.mean(steps)) if len(steps) > 20 else float("nan")
-    cp.quality = {"usable": bool(phrases), "voiced_fraction": float(voiced.sum() / max(speech.sum(), 1)),
+    # Voiced speech is periodic at its F0; the "pitch" DIO reports on noise is not. Normalised
+    # autocorrelation at the F0 lag, median over voiced frames: ~0.8+ for speech, ~0.2 for noise.
+    periodicity = _periodicity(y, sr, f0)
+    cp.quality = {"usable": bool(phrases) and int(voiced.sum()) >= 30 and not (np.isfinite(periodicity) and periodicity < 0.4),
+                  "periodicity": periodicity, "voiced_fraction": float(voiced.sum() / max(speech.sum(), 1)),
                   "snr_db": float(np.percentile(e[speech], 75) - np.percentile(e[~speech], 50)) if (~speech).sum() > 10 and speech.any() else float("nan"),
                   "peak": peak, "n_phrases": len(phrases), "n_nuclei": int(len(nuclei))}
     return cp
+
+
+def _periodicity(y: np.ndarray, sr: int, f0: np.ndarray, win_s: float = 0.03) -> float:
+    """Median normalised autocorrelation of ``y`` at the F0 lag over voiced frames (NaN if none)."""
+    vals = []
+    half = int(win_s * sr / 2)
+    for j in np.where(np.isfinite(f0) & (f0 > 0))[0][::2]:
+        c = int(j * HOP_S * sr)
+        lag = int(round(sr / f0[j]))
+        a, b = c - half, c + half
+        if a < 0 or b + lag > len(y):
+            continue
+        u, v = y[a:b], y[a + lag:b + lag]
+        den = np.sqrt(np.dot(u, u) * np.dot(v, v)) + 1e-12
+        vals.append(float(np.dot(u, v) / den))
+    return float(np.median(vals)) if len(vals) >= 10 else float("nan")
 
 
 def phrase_contour(st: np.ndarray, a: int, b: int, n_points: int = N_CONTOUR) -> tuple[np.ndarray | None, float]:

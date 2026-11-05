@@ -106,7 +106,102 @@ English terms are wrapped in `<lang xml:lang="en-IN">` outside the prosody wrapp
    MFCC cosine (timbre drift), clipping, and **ASR character error rate** with faster-whisper (Hindi, Bengali,
    Telugu; Whisper has no Odia model, so Odia has no CER).
 
-<!--RESULTS-->
+## Results (measured 2026-11-05; read the caveats under each table)
+
+### Corpora that worked
+
+| Corpus | Access | Used for | Notes |
+|---|---|---|---|
+| `google/fleurs` validation (CC-BY-4.0) | `refs/convert/parquet`, ~130-330 MB per language into the Hugging Face cache | Fingerprints, classifier, retrieval, Path A clips | 200 usable clips per language (hi, bn, te, or). **No speaker ids**: 7-9 proxy speakers per language from clustering. Some recordings contain no voiced speech (rejected as unusable) |
+| `SPRINGLab/IndicTTS_*` (IITM studio read speech) | 100-row row groups over HTTP range requests | Cross-corpus check | 120 clips per language, 2 speakers each (1 for Odia in this sample). Its `gender` column is unreliable, so speakers come from the utterance id |
+| Not usable | | | Common Voice is no longer on the Hub; `openslr/openslr` is script-based; IndicVoices(-R), Kathbath, Shrutilipi, Vaani are gated (auto-approved with a Hugging Face login) and would add district labels and extempore speech: the natural next corpus |
+
+### Fingerprints (FLEURS, mean [95% bootstrap CI over proxy speakers]; `isdub/p7_regional/data/fingerprints/fleurs_bn-or-te-hi.json`)
+
+| Feature | Bengali | Odia | Telugu | Hindi |
+|---|---|---|---|---|
+| clips / proxy speakers | 200 / 8 | 200 / 8 | 200 / 9 | 200 / 7 (CI over clips) |
+| articulation rate, nuclei/s (proxy, reads low) | 4.06 [3.71, 4.30] | 3.07 [1.45, 4.47] | 3.99 [3.80, 4.17] | 3.56 [3.37, 3.72] |
+| nPVI of sonorant-voiced intervals (proxy) | 71.8 [68.9, 74.3] | 65.1 [57.4, 73.1] | 82.1 [77.5, 86.9] | 75.1 [72.4, 78.0] |
+| phrase pitch span p95-p5, st | 7.08 [6.51, 7.65] | 7.39 [4.71, 10.74] | 5.58 [5.11, 6.24] | 7.61 [7.12, 8.18] |
+| pitch dynamism, st/frame | 0.30 [0.29, 0.31] | 0.48 [0.36, 0.67] | 0.34 [0.31, 0.39] | 0.40 [0.38, 0.43] |
+| declination, st/s | -0.36 [-0.48, -0.13] | -1.67 [-2.18, -1.39] | -0.68 [-0.83, -0.55] | -1.05 [-1.41, -0.69] |
+| phrase-final movement, st | -2.49 [-2.86, -1.97] | -0.83 [-1.15, -0.08] | +0.19 [-0.25, +0.61] | -0.49 [-0.78, -0.15] |
+| phrase ends rise / fall / level | 0.11 / 0.69 / 0.19 | 0.26 / 0.39 / 0.35 | 0.26 / 0.17 / 0.57 | 0.24 / 0.35 / 0.41 |
+
+How to read this. Differences whose intervals do not overlap are measured differences *in this corpus*:
+Telugu has the narrowest pitch span and the highest rhythm-proxy value; Bengali phrases end falling far more
+often than Telugu ones; Odia declines fastest. Intervals for Odia are wide (few FLEURS Odia speakers, one
+recording condition dominating). The articulation rate reads 30% or more below the 5-6 syllables/s usually
+quoted, so it is a within-extractor comparison only. These are **properties of FLEURS read speech under this
+extractor**, not claims about how a community speaks.
+
+### Does prosody alone identify the language here? (grouped cross-validation, whole proxy speakers held out)
+
+Accuracy **0.48** against 0.25 chance (macro-F1 0.46, 32 speaker groups, permutation p = 0.01): there is signal,
+but it is modest and uneven. Recall: Bengali 0.71, Telugu 0.73, Hindi 0.27, Odia 0.23. Pairwise AUC: bn-te 0.95,
+or-te 0.83, bn-hi 0.79, bn-or 0.78, hi-te 0.72, **hi-or 0.40 (below chance)**. The suite's `separability()`
+therefore reports that **prosody alone does not separate Hindi from Odia** in this data, so a "nativeness"
+posterior between those two means nothing.
+Train on FLEURS and test on IndicTTS: accuracy **0.31** (480 clips; Bengali 0.58, Hindi 0.53, Odia 0.14, Telugu
+0.02), barely above chance and mostly Bengali/Hindi. The FLEURS result is partly corpus and speaker-group
+structure, so treat it as an upper bound.
+
+### Path B retrieval (no TTS involved)
+
+Choosing the 5 reference clips closest to the fingerprint and judging them against held-out speakers' fingerprint
+beats random picks of the same size in 85% (Bengali), 88% (Odia), 97% (Telugu) and 80% (Hindi) of draws; the
+paired distance gap is positive with a CI excluding 0 for all four (Telugu: +0.083 [0.071, 0.095]). This shows
+that retrieval selects *typical* clips. It does not show that a TTS fed those clips sounds more native (the model
+calls need a GPU node, and listeners).
+
+### Path C rule pack (derived from the fingerprints, relative to these four languages)
+
+| | SSML rate vs the median language | mean pause | pitch drift over 3 s | Parler descriptors (only where CIs support them) |
+|---|---|---|---|---|
+| Bengali | +3.0% | 465 ms | -1.1 st | moderate pace, slightly monotone |
+| Odia | -0.9% | 600 ms (clamped) | -3.0 st (clamped) | moderate pace, moderately expressive |
+| Telugu | +0.9% | 420 ms | -2.0 st | moderate pace, slightly monotone |
+| Hindi | -7.8% | 561 ms | -3.0 st (clamped) | slightly slow, moderately expressive |
+
+Most descriptors are "moderate": with four languages and these intervals few differences are supported, which is
+the intended behaviour. All SSML in the stress suite validates as XML, including with injected markup.
+
+### Path A on real speech (first complete run: Harvest tracker, earlier feature version; `runs/p7/summary_run1_harvest.md`)
+
+Real FLEURS clips *not* used for the fingerprints were flattened (pitch excursions squeezed, rhythm equalised,
+same words, voice and duration) so the original prosody is the ground truth, then moved toward the language's own
+fingerprint. Clips without voiced speech were not evaluable (3 of 6 Bengali, 1 of 6 Odia, 3 of 6 Hindi), so n is
+3-6. Mean distance to the fingerprint (lower is closer; the CIs in the summary file overlap heavily at this n):
+
+| language (n) | flat baseline | vocoder only (alpha 0) | generic ramp | span+decl | rhythm | **default** | +final+templates | aggressive | real speech |
+|---|---|---|---|---|---|---|---|---|---|
+| Bengali (3) | 0.374 | 0.385 | **0.326** | 0.370 | 0.332 | 0.328 | 0.387 | 0.331 | 0.327 |
+| Odia (5) | 0.457 | 0.429 | 0.411 | 0.420 | 0.406 | 0.405 | 0.414 | **0.389** | 0.458 |
+| Telugu (6) | 0.420 | 0.430 | 0.397 | **0.338** | 0.399 | 0.359 | 0.376 | 0.375 | 0.386 |
+| Hindi (3) | 0.421 | 0.421 | 0.433 | **0.354** | 0.383 | 0.375 | 0.357 | 0.361 | 0.515 |
+
+* Duration ratio is exactly 1.000 and MFCC cosine >= 0.998 in every row (timbre intact).
+* The default transform moves clips toward the target (Bengali 0.374 -> 0.328, Telugu 0.420 -> 0.359, Hindi
+  0.421 -> 0.375, Odia 0.457 -> 0.405), but **a language-agnostic generic ramp does about as well in Bengali and
+  Odia**, so these runs do not show that the *language-specific* profile is what helps. The matched-vs-mismatched
+  specificity test (`specificity_test`, `--specificity-only`) exists to answer that. It is validated on synthetic
+  data (matched beats mismatched for the distinctive profile: +0.126 [0.097, 0.146]) but has **not yet been run on
+  the real corpora**.
+* The opt-in final-tone and template edits do not help on real speech (Bengali and Odia get worse or stay flat),
+  which supports leaving them off by default.
+* ASR CER (faster-whisper small, CPU; Hindi, Bengali, Telugu; Whisper has no Odia model): Hindi baseline 0.26,
+  default 0.27, aggressive 0.24 (real speech 0.20, n = 3). For Bengali and Telugu even *real* speech scores
+  0.94-0.96, so this model cannot transcribe them and CER says nothing about intelligibility there. Only Hindi is
+  informative, and n is tiny.
+
+### Status of the final run
+
+A second full run (DIO tracker inside the transplant so it matches the fingerprints, usable-clip filtering, CER on
+fewer variants) produced the fingerprints, classifier, retrieval and rule results above. Its Path A tables are
+written to `runs/p7/summary.md` when it finishes; if that file is missing or older than `runs/p7/real2.log`, treat
+the first-run table above as the reference.
+
 
 ## Running it
 
