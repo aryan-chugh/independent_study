@@ -1,0 +1,70 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.85]
+\newfontfamily\deva{Nirmala UI}[Script=Devanagari]
+\newfontfamily\beng{Nirmala UI}[Script=Bengali]
+\newfontfamily\guru{Nirmala UI}[Script=Gurmukhi]
+\newfontfamily\gujr{Nirmala UI}[Script=Gujarati]
+\newfontfamily\orya{Nirmala UI}[Script=Oriya]
+\newfontfamily\taml{Nirmala UI}[Script=Tamil]
+\newfontfamily\telu{Nirmala UI}[Script=Telugu]
+\newfontfamily\knda{Nirmala UI}[Script=Kannada]
+\newfontfamily\mlym{Nirmala UI}[Script=Malayalam]
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable,adjustbox}
+\makeatletter\providecommand\insert@pcolumn{\insert@column}\makeatother
+\usepackage[table]{xcolor}
+\definecolor{hl}{HTML}{E6EFFB}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\graphicspath{{./}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\newcommand{\repo}{\url{https://github.com/aryan-chugh/independent_study}}
+
+\begin{document}
+
+\title{Dubbing NPTEL Lectures into Indian Languages:\\ Seven Studies on What a Lecture Dub Needs}
+
+\author{Aryan~R~Chugh and Aditya~Gaur%
+\thanks{Independent study report, International Institute of Information Technology, Hyderabad, December 2026. Advisor: Prof. Vasudeva Varma.}%
+\thanks{Code, study scripts and result files: \repo. Every number in this report is quoted from a result file of a run on the ADA cluster, and the job that produced it is named next to it, so it can be found under \texttt{results/<job>} in the repository.}}
+
+\markboth{Independent Study Report, IIIT Hyderabad, December 2026}{Chugh and Gaur: Dubbing NPTEL Lectures into Indian Languages}
+
+\maketitle
+
+\begin{abstract}
+NPTEL publishes thousands of hours of engineering lectures, almost all of them in English. We built the standard automatic dubbing chain (speech recognition, translation, a synthetic voice, and fitting the voice to the video), ran it on real NPTEL lectures in Hindi, and found that it failed in seven distinct ways. We turned each failure into a research question and studied it in eight Indian languages from two families, with hypotheses written down before each run, evaluation data kept apart from the data used to build each method, and controls that should fail if our explanation was wrong. The studies are presented in order of importance. Across 382,135 occurrences of 600 terms in human translations of 111 courses, whether a term stays in English depends mostly on the term itself (49\% of the variation) and very little on the language (1\%) or the translation team (4\%); kept terms are written in the local script, and the usual placeholder method damages Dravidian translations. Letting each line run while its slide is on screen reduced frozen video in all eight lectures tested, from 10.95\% to 6.98\% of the runtime on one lecture. A sentence-cutting model trained only on Hindi reduces the loss from translating in pieces by 40\% on lecture text and by half on general text in six unseen languages. The teacher's stressed word can be carried into the synthetic voice in all eight languages without lowering predicted quality. Native teachers share a measurable teaching register, but moving a synthetic voice toward it worked convincingly in only two of six confirmatory languages. The lecture room can be estimated from the lecture audio alone, closing 72\% of the gap to the true room, and slide text can be erased and redrawn in Indian scripts. All judges in this work are automatic, and listening tests are the main piece of work left.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automatic dubbing, speech-to-speech translation, Indian languages, educational video, code-mixing, prosody transfer, isochrony, room acoustics.
+\end{IEEEkeywords}
+
+\input{body/01_intro.tex}
+\input{body/02_methods.tex}
+\input{body/03_p2.tex}
+\input{body/04_p1.tex}
+\input{body/05_p4.tex}
+\input{body/06_p3.tex}
+\input{body/07_p7.tex}
+\input{body/08_p6.tex}
+\input{body/09_p5.tex}
+\input{body/10_end.tex}
+
+\section*{Code availability}
+All code, study scripts, result summaries and research notes are public at \repo.
+
+\input{body/refs.tex}
+
+\onecolumn
+\appendices
+\input{body/11_app.tex}
+
+\end{document}

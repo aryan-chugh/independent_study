@@ -1,0 +1,71 @@
+@page {
+  size: A4;
+  margin: 22mm 20mm 22mm 20mm;
+  @bottom-center { content: counter(page); font-family: "Segoe UI", sans-serif; font-size: 8.5pt; color: #666; }
+  @top-right { content: "Dubbing NPTEL lectures into Indian languages"; font-family: "Segoe UI", sans-serif; font-size: 7.5pt; color: #999; }
+}
+@page :first { @bottom-center { content: none; } @top-right { content: none; } }
+
+html { font-family: "Cambria", "Georgia", "Nirmala UI", serif; font-size: 10.6pt; line-height: 1.5; color: #1d1d1d; }
+body { margin: 0; }
+p { margin: 0 0 0.62em 0; text-align: justify; hyphens: auto; }
+.indic, td.indic { font-family: "Nirmala UI", sans-serif; }
+
+h1, h2, h3, h4 { font-family: "Segoe UI", sans-serif; color: #10233d; line-height: 1.25; }
+h1 { font-size: 19pt; margin: 0 0 0.35em 0; font-weight: 600; break-before: page; }
+h1 .num { color: #257de0; margin-right: 0.35em; }
+h2 { font-size: 13pt; margin: 1.25em 0 0.4em 0; font-weight: 600; break-after: avoid; }
+h3 { font-size: 11pt; margin: 1em 0 0.3em 0; font-weight: 600; break-after: avoid; }
+h4 { font-size: 10.2pt; margin: 0.8em 0 0.25em 0; font-weight: 600; font-style: italic; break-after: avoid; }
+.lede { font-size: 11.2pt; color: #333; border-left: 3px solid #257de0; padding: 0.1em 0 0.1em 0.9em; margin: 0.2em 0 1.1em 0; }
+
+ul, ol { margin: 0.2em 0 0.7em 1.3em; padding: 0; }
+li { margin-bottom: 0.25em; text-align: left; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.5em 0 0.4em 0; font-family: "Segoe UI", "Nirmala UI", sans-serif; font-size: 8.4pt; break-inside: avoid; }
+th { text-align: left; font-weight: 600; color: #10233d; border-bottom: 1.4px solid #10233d; padding: 3px 5px; vertical-align: bottom; }
+td { border-bottom: 0.6px solid #ddd; padding: 3px 5px; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sep td { border-top: 1.2px solid #999; }
+tr.hl td { background: #eef5fd; }
+.tcap { font-family: "Segoe UI", sans-serif; font-size: 8.3pt; color: #555; margin: 0 0 1.1em 0; text-align: left; }
+.tcap b, .fcap b { color: #10233d; }
+
+figure { margin: 0.8em 0 1.1em 0; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figure.narrow img { width: 72%; margin: 0 auto; }
+figcaption, .fcap { font-family: "Segoe UI", sans-serif; font-size: 8.3pt; color: #555; margin-top: 0.35em; }
+
+code, .code { font-family: "Consolas", monospace; font-size: 8.8pt; color: #333; }
+.eq { font-family: "Cambria Math", "Cambria", serif; text-align: center; margin: 0.5em 0 0.8em 0; font-size: 10.6pt; }
+.box { border: 1px solid #cfdcec; background: #f6f9fd; padding: 0.6em 0.9em; margin: 0.8em 0 1em 0; break-inside: avoid; }
+.box p:last-child { margin-bottom: 0; }
+.small { font-size: 9pt; }
+.muted { color: #666; }
+.pagebreak { break-before: page; }
+
+/* cover */
+.cover { height: 245mm; display: flex; flex-direction: column; }
+.cover .inst { font-family: "Segoe UI", sans-serif; color: #666; font-size: 10pt; letter-spacing: 0.02em; }
+.cover .title { font-family: "Segoe UI", sans-serif; font-size: 30pt; font-weight: 600; color: #10233d; line-height: 1.12; margin: 34mm 0 6mm 0; }
+.cover .sub { font-family: "Segoe UI", sans-serif; font-size: 13pt; color: #257de0; margin-bottom: 18mm; }
+.cover .authors { font-size: 12pt; margin-bottom: 1.5mm; }
+.cover .adv { color: #555; }
+.cover .foot { margin-top: auto; font-family: "Segoe UI", sans-serif; font-size: 9pt; color: #666; border-top: 1px solid #ddd; padding-top: 3mm; }
+
+/* contents */
+.toc { list-style: none; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; font-size: 10pt; }
+.toc li { margin: 0.18em 0; display: flex; }
+.toc li .t { flex: 1; }
+.toc li.ch { margin-top: 0.55em; font-weight: 600; color: #10233d; }
+.toc li.sub { padding-left: 1.6em; color: #444; font-size: 9.3pt; }
+
+.rank { display: grid; grid-template-columns: 1.6em 7.5em 1fr; gap: 0.2em 0.6em; font-size: 9.6pt; margin: 0.6em 0 1em 0; }
+.rank .r { font-family: "Segoe UI", sans-serif; font-weight: 600; color: #257de0; }
+.rank .s { font-family: "Segoe UI", sans-serif; font-weight: 600; color: #10233d; }
+
+.refs p { text-align: left; padding-left: 1.6em; text-indent: -1.6em; font-size: 9.2pt; margin-bottom: 0.35em; }
+.toc li .pg { font-variant-numeric: tabular-nums; color: #555; min-width: 2em; text-align: right; }
+
+table.long { break-inside: auto; }
+table.long tr { break-inside: avoid; }

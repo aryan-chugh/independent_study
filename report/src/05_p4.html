@@ -1,0 +1,200 @@
+<h1 id="ch8"><span class="num">8</span>Study 3 (P4). Where to cut a sentence</h1>
+
+<p class="lede">To keep the voice in step with the video, long sentences have to be translated and spoken in pieces. Indian
+languages often order words differently from English, so a piece cut in the wrong place cannot be translated on its own. We asked
+where an English sentence can be cut so that each piece still translates well, and whether the answer differs between language
+families.</p>
+
+<h2>8.1 Motivation</h2>
+
+<p>Lecturers speak in long sentences. In our lectures a single sentence often runs for 15 to 25 seconds and spans a slide change or a
+pointing gesture. Chapter 7 needs anchors inside such sentences, and a live dub (Chapter 13) cannot wait for the sentence to end before
+it starts translating. Both need the sentence cut into pieces that are translated separately and then spoken one after the other.</p>
+
+<p>Where the cut falls matters. Take "the load that acts on the beam is transferred to the supports". Hindi says roughly "beam on acting
+load supports to transferred is", and Tamil puts the whole relative clause before "load". Cutting after "load" leaves a first piece whose
+translation must be followed by a second piece that, in the target language, belongs partly before and partly after it. The
+translation of the pieces joined together is then worse than the translation of the whole sentence, and the dub says things in an
+unnatural order. We call the loss of quality from translating in pieces the chunking cost, and the aim is to cut where it is smallest.</p>
+
+<h2>8.2 Related work</h2>
+
+<p>Simultaneous translation decides incrementally when it has enough input to translate. Zhang et al. (2020, 2022) learn "meaning
+units", the shortest prefixes that can be translated without waiting, using the agreement between translations of a prefix and of the
+full sentence. Wait-k policies simply lag k words behind. Sentence segmentation of unpunctuated ASR output is handled by models such as
+Segment-any-Text (Frohmann et al., 2024). Our setting differs from simultaneous translation in two ways: dubbing is offline, so the whole
+sentence is available, and the pieces must also be synchronisation units for the video. We also work in eight languages of two families
+and use in-domain data, which lets us test a typological prediction.</p>
+
+<h2>8.3 Research question and hypotheses</h2>
+
+<p>We define a cut between two English words as safe, or monotone, if no word-alignment link crosses it: every word of the translation
+that aligns to the left part comes before every word that aligns to the right part. The two parts can then be translated separately and
+joined without reordering.</p>
+<ul>
+  <li>H4a (typology): Dravidian languages put relative clauses before the noun, while Indo-Aryan languages also allow a relative clause
+  after the noun (Hindi <span class="indic">जो</span> clauses). So the gap before an English relative pronoun (which, that, who) is safe
+  less often for Dravidian targets.</li>
+  <li>H4b: at the same number of cuts, cuts predicted to be safe lose much less translation quality than evenly spaced or random cuts.</li>
+  <li>Zero-shot (added later, declared before the run): the cut model trained on Hindi still beats even and random cuts in languages never
+  used anywhere in the project, on general-domain text.</li>
+</ul>
+
+<h2>8.4 Data</h2>
+
+<p>We used 3,000 Shiksha sentence pairs per language for the alignment study, and 300 held-out pairs per language for the translation
+study. For the zero-shot study we used the FLORES-200 devtest set (300 sentences per language), which is general-domain text from
+Wikipedia-like sources, in six new languages: Odia, Assamese, Punjabi, Urdu, Nepali and Maithili. We also ran Hindi on FLORES, so that
+the effect of a new kind of text could be separated from the effect of a new language.</p>
+
+<h2>8.5 Method</h2>
+
+<p>The code is in <span class="code">isdub/p4_chunking/alignment.py</span>, with the studies in
+<span class="code">experiments/align_studies.py</span> and <span class="code">experiments/p4_chunk_mt.py</span>.</p>
+
+<h3>8.5.1 Finding the safe gaps</h3>
+
+<p>Each sentence pair is aligned with SimAlign (mBERT layer 8, IterMax). For every gap between English words we check whether any
+alignment link crosses it, that is, whether some English word on the left aligns to a target position after some English word on the
+right. Gaps with no crossing link are safe. From these we compute, per language, the share of safe gaps, the length of the smallest
+units between safe gaps, the share of sentences that are safe everywhere, and the safe rate at two kinds of positions: before a relative
+pronoun and after a comma.</p>
+
+<h3>8.5.2 Predicting safe gaps from English alone</h3>
+
+<p>At dubbing time we only have the English, so the cut model must predict safe gaps from English features. We trained a logistic
+regression on Hindi pairs only, with these features for each gap: the words on either side and their parts of speech, whether there is
+punctuation, the relative position in the sentence, the distance to the nearest punctuation, and whether the next word is a coordinating
+conjunction, a preposition, a relative pronoun or a subordinator. Cross-validation was grouped by sentence. The same Hindi model was then
+applied unchanged to the other seven languages, and compared with a model trained in each language.</p>
+
+<h3>8.5.3 Testing cuts inside real translation</h3>
+
+<p>The real test is translation quality. For each held-out sentence, every method makes the same number of cuts, about one per eight
+words, so the comparison is fair:</p>
+<ul>
+  <li>predicted: the gaps with the highest predicted probability of being safe, under the Hindi model;</li>
+  <li>even: cuts at evenly spaced positions;</li>
+  <li>random: cuts at random positions;</li>
+  <li>oracle: cuts at the true safe gaps from the alignment of this sentence pair, which uses information a real system would not have.</li>
+</ul>
+<p>Each piece is translated by NLLB-600M, the translations are joined, and chrF++ against the human reference is compared with translating
+the whole sentence at once. The chunking cost is whole-sentence chrF++ minus pieces chrF++. Differences between methods are tested per
+language with a one-sided Wilcoxon test over sentences, Holm-corrected across languages.</p>
+
+<h2>8.6 Results</h2>
+
+<h3>8.6.1 How finely can each language be cut?</h3>
+
+<table>
+<tr><th>Language</th><th>Family</th><th class="n">Anchor recall</th><th class="n">Safe gaps</th><th class="n">Mean unit (words)</th><th class="n">Longest unit</th><th class="n">Safe before relative pronoun</th><th class="n">Safe after comma</th><th class="n">AUC in-language</th><th class="n">AUC from Hindi</th></tr>
+<tr><td>Hindi</td><td>Indo-Aryan</td><td class="n">0.72</td><td class="n">0.436</td><td class="n">2.15</td><td class="n">8.3</td><td class="n">0.675</td><td class="n">0.767</td><td class="n">0.742</td><td class="n">&ndash;</td></tr>
+<tr><td>Bengali</td><td>Indo-Aryan</td><td class="n">0.64</td><td class="n">0.462</td><td class="n">2.04</td><td class="n">8.5</td><td class="n">0.569</td><td class="n">0.715</td><td class="n">0.676</td><td class="n">0.668</td></tr>
+<tr><td>Marathi</td><td>Indo-Aryan</td><td class="n">0.63</td><td class="n">0.452</td><td class="n">2.09</td><td class="n">9.1</td><td class="n">0.574</td><td class="n">0.701</td><td class="n">0.665</td><td class="n">0.661</td></tr>
+<tr><td>Gujarati</td><td>Indo-Aryan</td><td class="n">0.62</td><td class="n">0.469</td><td class="n">2.02</td><td class="n">8.4</td><td class="n">0.651</td><td class="n">0.743</td><td class="n">0.691</td><td class="n">0.690</td></tr>
+<tr class="sep"><td>Tamil</td><td>Dravidian</td><td class="n">0.53</td><td class="n">0.396</td><td class="n">2.35</td><td class="n">10.0</td><td class="n">0.400</td><td class="n">0.654</td><td class="n">0.652</td><td class="n">0.638</td></tr>
+<tr><td>Telugu</td><td>Dravidian</td><td class="n">0.63</td><td class="n">0.418</td><td class="n">2.23</td><td class="n">9.0</td><td class="n">0.433</td><td class="n">0.672</td><td class="n">0.676</td><td class="n">0.656</td></tr>
+<tr><td>Kannada</td><td>Dravidian</td><td class="n">0.55</td><td class="n">0.419</td><td class="n">2.23</td><td class="n">9.3</td><td class="n">0.391</td><td class="n">0.712</td><td class="n">0.679</td><td class="n">0.654</td></tr>
+<tr><td>Malayalam</td><td>Dravidian</td><td class="n">0.57</td><td class="n">0.418</td><td class="n">2.23</td><td class="n">9.6</td><td class="n">0.391</td><td class="n">0.647</td><td class="n">0.647</td><td class="n">0.627</td></tr>
+</table>
+<p class="tcap"><b>Table 8.1.</b> Word-order structure of English-to-target translation in 3,000 Shiksha pairs per language (job 77000).
+Anchor recall is the share of transliterated terms the aligner links correctly. Units are the stretches between safe gaps.</p>
+
+<p>Between 40% and 47% of the gaps between English words are safe. The Indo-Aryan languages allow slightly more safe gaps (0.44 to 0.47)
+than the Dravidian ones (0.40 to 0.42), and their safe units are a little shorter. The typological prediction H4a held clearly: the gap
+before an English relative pronoun is safe in 62% of cases for the Indo-Aryan languages and in only 40% for the Dravidian languages. This
+is the relative clause moving in front of the noun in Tamil, Telugu, Kannada and Malayalam. After a comma the difference is small (0.70
+to 0.77 against 0.65 to 0.71), as expected, since a comma usually separates clauses that both families keep in order.</p>
+
+<p>The classifier trained on Hindi transfers well. Its AUC in the other seven languages is 0.63 to 0.69, against 0.65 to 0.69 for
+classifiers trained in each language, a loss of at most 0.025. These AUCs are modest, because predicting word order from the English side
+alone is hard, but as the next section shows they are enough to choose much better cuts than chance.</p>
+
+<h3>8.6.2 Does it matter for translation?</h3>
+
+<table>
+<tr><th>Language</th><th class="n">Whole sentence</th><th class="n">Predicted</th><th class="n">Even</th><th class="n">Random</th><th class="n">Oracle</th><th class="n">Predicted &minus; even [95% CI]</th><th class="n">Holm p</th><th class="n">Predicted &minus; random (Holm p)</th></tr>
+<tr><td>Hindi</td><td class="n">54.8</td><td class="n">52.3</td><td class="n">50.3</td><td class="n">50.6</td><td class="n">52.7</td><td class="n">+2.26 [+1.35, +3.23]</td><td class="n">2e-5</td><td class="n">+1.81 (0.006)</td></tr>
+<tr><td>Bengali</td><td class="n">45.9</td><td class="n">43.2</td><td class="n">42.2</td><td class="n">42.6</td><td class="n">42.8</td><td class="n">+0.75 [&minus;0.21, +1.66]</td><td class="n">0.086</td><td class="n">+0.53 (0.016)</td></tr>
+<tr><td>Marathi</td><td class="n">42.3</td><td class="n">40.0</td><td class="n">38.4</td><td class="n">38.2</td><td class="n">40.1</td><td class="n">+1.75 [+0.79, +2.70]</td><td class="n">2e-5</td><td class="n">+1.86 (0.001)</td></tr>
+<tr><td>Gujarati</td><td class="n">54.5</td><td class="n">52.1</td><td class="n">49.0</td><td class="n">49.3</td><td class="n">51.2</td><td class="n">+2.94 [+2.05, +3.82]</td><td class="n">2e-9</td><td class="n">+2.82 (7e-8)</td></tr>
+<tr class="sep"><td>Tamil</td><td class="n">49.0</td><td class="n">46.7</td><td class="n">45.2</td><td class="n">45.0</td><td class="n">46.8</td><td class="n">+1.44 [+0.59, +2.26]</td><td class="n">0.019</td><td class="n">+1.59 (0.004)</td></tr>
+<tr><td>Telugu</td><td class="n">51.5</td><td class="n">48.2</td><td class="n">46.1</td><td class="n">46.7</td><td class="n">48.2</td><td class="n">+2.06 [+1.06, +2.98]</td><td class="n">8e-5</td><td class="n">+1.57 (0.006)</td></tr>
+<tr><td>Kannada</td><td class="n">56.4</td><td class="n">52.9</td><td class="n">49.9</td><td class="n">50.0</td><td class="n">51.8</td><td class="n">+2.98 [+2.10, +3.95]</td><td class="n">1e-7</td><td class="n">+2.94 (2e-8)</td></tr>
+<tr><td>Malayalam</td><td class="n">46.7</td><td class="n">43.9</td><td class="n">43.2</td><td class="n">42.8</td><td class="n">44.4</td><td class="n">+0.76 [&minus;0.12, +1.69]</td><td class="n">0.093</td><td class="n">+1.20 (0.006)</td></tr>
+</table>
+<p class="tcap"><b>Table 8.2.</b> chrF++ of NLLB-600M translations against the human reference, 300 held-out NPTEL sentences per language, about
+one cut per eight words (job 77610). Differences are means of per-sentence differences, which is why they do not equal the difference of
+the corpus scores exactly.</p>
+
+<figure><img src="../figs/p4_cost.png">
+<figcaption><b>Figure 8.1.</b> Chunking cost, the chrF++ lost by translating in pieces, pooled over languages (jobs 77610 and 88512). Our cuts
+lose about half as much as even or random cuts and match the oracle that knows the true safe gaps.</figcaption></figure>
+
+<p>Pooled over the eight languages, our predicted cuts cost 2.74 chrF++ points, against 4.61 for even cuts and 4.49 for random cuts. The
+predicted cuts lose 40% less, and they match the oracle (2.89), which uses the true alignment of each sentence. That a model which never
+sees the translation can match an oracle that does may seem surprising, but the oracle only knows which gaps are safe in the reference
+translation, while NLLB produces its own translation, which may order words differently. Predicted cuts beat random cuts in all eight
+languages and even cuts in six of eight. Bengali and Malayalam missed significance against even cuts (Holm p of 0.086 and 0.093) though
+both beat random cuts. On the four Dravidian languages, where the model had to transfer across families, the cost was 2.98 against an oracle
+of 3.09, so H4b held there too.</p>
+
+<h3>8.6.3 Languages the model never saw (job 88512)</h3>
+
+<table>
+<tr><th>Language (script)</th><th class="n">Whole sentence</th><th class="n">Predicted</th><th class="n">Even</th><th class="n">Random</th><th class="n">Oracle</th><th class="n">Predicted &minus; even [95% CI]</th><th class="n">Holm p</th></tr>
+<tr class="hl"><td>Hindi on FLORES (check)</td><td class="n">53.6</td><td class="n">51.3</td><td class="n">49.0</td><td class="n">49.2</td><td class="n">51.5</td><td class="n">+2.45 [+1.68, +3.25]</td><td class="n">7e-9</td></tr>
+<tr><td>Punjabi (Gurmukhi)</td><td class="n">45.6</td><td class="n">43.6</td><td class="n">41.1</td><td class="n">41.4</td><td class="n">43.4</td><td class="n">+2.50 [+1.52, +3.45]</td><td class="n">1e-6</td></tr>
+<tr><td>Nepali (Devanagari)</td><td class="n">49.0</td><td class="n">46.8</td><td class="n">45.0</td><td class="n">44.6</td><td class="n">47.5</td><td class="n">+2.20 [+1.25, +3.12]</td><td class="n">4e-5</td></tr>
+<tr><td>Urdu (Arabic script)</td><td class="n">46.4</td><td class="n">44.3</td><td class="n">42.4</td><td class="n">42.4</td><td class="n">44.7</td><td class="n">+2.13 [+1.30, +2.99]</td><td class="n">2e-7</td></tr>
+<tr><td>Maithili (Devanagari)</td><td class="n">42.1</td><td class="n">41.5</td><td class="n">39.7</td><td class="n">39.4</td><td class="n">40.9</td><td class="n">+1.71 [+1.05, +2.40]</td><td class="n">6e-6</td></tr>
+<tr><td>Odia (Odia)</td><td class="n">43.4</td><td class="n">40.8</td><td class="n">39.4</td><td class="n">39.3</td><td class="n">39.5</td><td class="n">+1.41 [+0.60, +2.20]</td><td class="n">0.0006</td></tr>
+<tr><td>Assamese (Bengali-Assamese)</td><td class="n">34.2</td><td class="n">34.1</td><td class="n">33.3</td><td class="n">33.4</td><td class="n">33.6</td><td class="n">+0.80 [+0.12, +1.51]</td><td class="n">0.005</td></tr>
+</table>
+<p class="tcap"><b>Table 8.3.</b> The Hindi-trained cut model, unchanged, on FLORES-200 general-domain text in six languages never used in
+this project (job 88512). Holm correction over seven tests including the Hindi check.</p>
+
+<figure><img src="../figs/p4_perlang.png">
+<figcaption><b>Figure 8.2.</b> chrF++ gained by our cuts over evenly spaced cuts in each language, with 95% intervals (jobs 77610 and 88512).</figcaption></figure>
+
+<p>The hypothesis held in all six new languages: our cuts did better than evenly spaced and random cuts in every one of them, after
+correction. Averaged over the six, cutting cost 1.60 chrF++ points with our model, against 3.31 for even and 3.36 for random cuts. This is
+a reduction of 52%, larger than the 40% on NPTEL lectures, on general text and in languages the model had never seen. Hindi on FLORES behaves like Hindi
+on NPTEL (+2.45 against +2.26), so the change of domain did not hurt. The model also worked for Urdu, written right to left in Arabic script;
+this is expected, since the model looks only at the English side. Assamese gained least, and NLLB's Assamese is weak in general (whole-sentence
+chrF++ of only 34.2, so there is little left to lose). As we had noted in advance, the oracle was unreliable where mBERT alignment is weak,
+and in Odia it scored below our model (39.5 against 40.8).</p>
+
+<h2>8.7 Discussion</h2>
+
+<p>The main finding is that where an English sentence can be cut is largely predictable from the English, and that the pattern learned from
+Hindi carries over to every Indian language we tried, across two families, three script types and a change of domain. Word-order differences
+between the families are real and appear exactly where typology predicts, at relative clauses, but they are not large enough to make the
+Hindi model fail on Dravidian languages. In practice, a dubbing system for a new Indian language can use this cut model before any aligned
+data for that language exists.</p>
+
+<p>The size of the effect is moderate. A saving of about 2 chrF++ points per sentence is roughly the difference between two translation
+systems of adjacent quality, and it applies to every cut sentence in a lecture. Whether listeners notice it in a dub is untested.</p>
+
+<h2>8.8 Problems along the way</h2>
+
+<h4>A measure that could not tell methods apart</h4>
+<p>Our first measure for P4 was sentence segmentation of the ASR output with Segment-any-Text, against a pause-based segmenter, a parser
+with dynamic programming and a language-model segmenter (job 75157). SaT was almost perfect: without punctuation it produced only clean
+cuts, no cuts inside a clause and a boundary F1 of 0.91 on Structural Analysis (0.87 on Deep Learning), matching the punctuated baseline.
+A measure on which the simplest good method is already near the ceiling cannot separate good methods from bad ones. Sentence boundaries
+were not the hard part. Cuts inside sentences were, and that is how we arrived at defining cuts by word order.</p>
+
+<h4>Checking an aligner without a gold standard</h4>
+<p>We had no hand-aligned data, and the whole study depends on alignment quality. We used the transliterated terms from P2 as anchors whose
+correct alignment we know, which gave the recall figures in Table 8.1. They show the aligner is weaker for Tamil (0.53) than for Hindi (0.72),
+which is consistent with Tamil's slightly smaller gains.</p>
+
+<h2>8.9 Limitations</h2>
+<ul>
+  <li>One translation model (NLLB-600M) and one automatic metric (chrF++). A larger model or an LLM might be more or less sensitive to cuts.</li>
+  <li>We measured translation quality only, not whether the cuts sound natural when spoken or help timing in a real dub.</li>
+  <li>The cut rate (one per eight words) is fixed. A real system would cut only where timing needs it, which favours our method further,
+  since it can choose among more candidate gaps.</li>
+  <li>The classifier's AUC is modest (0.63 to 0.74). A model with richer English features, or a small language model, could do better.</li>
+</ul>

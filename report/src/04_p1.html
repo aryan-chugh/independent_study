@@ -1,0 +1,211 @@
+<h1 id="ch7"><span class="num">7</span>Study 2 (P1). Where the video should wait</h1>
+
+<p class="lede">Hindi takes longer to say than English. Film dubbing fits each translated line into the time slot of the original
+line, because the actors' lips are visible. A lecture mostly shows slides, not lips. We asked whether a lecture dub needs
+line-by-line timing at all, or whether it is enough for each line to be heard while its slide is on screen.</p>
+
+<h2>7.1 Motivation</h2>
+
+<p>In the baseline dub the median Hindi line was about 30% longer than its English line, and 78% of lines overran their slot
+(Chapter 3). There are three ways to make room for a longer line. The voice can speed up, but beyond 10 to 15% faster it starts
+to sound rushed, and synthetic voices degrade earlier than human ones. The translation can be shortened, which costs meaning. Or
+the video can wait: a frame is held until the voice catches up. Holding is invisible when the lecturer is standing still in front
+of a static slide and very visible when they are writing or pointing.</p>
+
+<p>All three options assume that each Hindi line must finish when its English line finishes. That assumption, isochrony, comes from
+film, where a voice that does not match the lips is immediately noticed. In a lecture the viewer mostly looks at the slide. What the
+viewer needs is that the voice talks about what is on the screen: when the lecturer says "this term here" while pointing, the dub
+should say it at the same moment, and the explanation of slide 4 should not still be running when slide 5 appears. Between such
+moments the timing could be looser. If so, the extra length could be absorbed in places where waiting is cheap, and much of the
+frozen video could be avoided.</p>
+
+<h2>7.2 Related work</h2>
+
+<p>Federico et al. (2020) formalised isochrony for automatic dubbing, and most later work keeps it as a constraint and asks how to
+meet it, for example with length-controlled translation or prosodic alignment. Brannon et al. (2023) showed that professional human
+dubbers break strict isochrony more than systems do, in favour of natural speech. Lip-sync detectability thresholds (ITU-R BT.1359,
+roughly 45 ms of audio lead and 125 ms of lag) are the usual reference, but they apply to visible lips. Slide-transition detection is
+a studied task (SliTraNet, arXiv 2202.03540), and subtitle timing has used video cuts (Matoušek and Vít, 2012). The lecture dubbing
+pipeline of Prakash et al. (2022) aligns line by line. We found no work that times a dub to the visual structure of a lecture.</p>
+
+<h2>7.3 Research question and hypotheses</h2>
+
+<p>Question: without visible lips, does a lecture dub need line-level isochrony, or only synchronisation at referential anchors,
+such as slide changes and pointing words? We call the second option referential synchrony.</p>
+<ul>
+  <li>H1a: at equal anchor error, referential synchrony needs far less video change than isochrony. We predicted under 2% of the
+  runtime against the 6.8 to 7.7% we had seen with isochrony on the real dubs.</li>
+  <li>H1b (perception, not yet run): drift between anchors goes unnoticed up to some tolerance, to be measured with viewers at three
+  drift levels and two anchor types.</li>
+</ul>
+
+<h2>7.4 Data</h2>
+
+<p>We used two lectures with real Hindi dub durations (Structural Analysis and Deep Learning, from the Parler dubs of job 75009,
+with the broken lines removed) and six NPTEL lectures in other styles: data structures, probability, mechanics, an ML introduction,
+chemistry and economics. For the six we had no Hindi dub, so we drew dub durations 30 times from the real dub-to-English length
+ratios, binned by line length, and report the mean over the 30 draws. The lectures differ in visual style, which we measured from the
+video (Table 7.1). Structural Analysis changes its picture constantly as the lecturer writes on the slides (278 visual states, median
+0.4 s), while the data structures lecture holds each slide for a long time (25 states, median 20 s).</p>
+
+<h2>7.5 Method</h2>
+
+<p>The code is in <span class="code">isdub/p1_isochrony/anchors.py</span> and the study script is
+<span class="code">experiments/p1_anchors.py</span>.</p>
+
+<h3>7.5.1 Measuring the lecture</h3>
+
+<p>We need four things from each lecture. Sentence start and end times come from the ASR. The length of each dubbed line comes from
+the TTS (or from the sampled ratios). Visual states come from slide detection: we compare consecutive frames of a small greyscale copy
+of the video, and a new state begins when the picture changes beyond a threshold and stays changed. A visual state is one slide or one
+stable stretch of writing. Finally, motion energy is the average absolute change in brightness between consecutive frames of a
+160-pixel greyscale copy. It tells us how noticeable a freeze would be at each moment: holding a frame while the lecturer writes is
+obvious, holding it on a static slide is almost invisible.</p>
+
+<h3>7.5.2 The linear program</h3>
+
+<p>One linear program covers the whole lecture. Its unknowns are:</p>
+<ul>
+  <li>o<sub>i</sub>, the output start time of dubbed line i;</li>
+  <li>l<sub>i</sub>, its spoken length, which may be shortened by speeding up, between d<sub>i</sub>/1.10 and d<sub>i</sub>, where
+  d<sub>i</sub> is its natural length (so at most 10% faster);</li>
+  <li>h<sub>j</sub> &ge; 0, the hold inserted at grid point j, on a 0.5-second grid over the source video.</li>
+</ul>
+<p>A moment t of the source video appears in the output at W(t) = t + &sum;<sub>j: t<sub>j</sub> &le; t</sub> h<sub>j</sub>, its original
+time plus all the holds before it. Lines must not overlap: o<sub>i</sub> + l<sub>i</sub> &le; o<sub>i+1</sub>. The objective is</p>
+<p class="eq">minimise &nbsp; &sum;<sub>j</sub> (1 + &lambda;&middot;m<sub>j</sub>) h<sub>j</sub> &nbsp;+&nbsp; &mu; &sum;<sub>i</sub> (d<sub>i</sub> &minus; l<sub>i</sub>) &nbsp;+&nbsp; &epsilon; &sum;<sub>i</sub> |o<sub>i</sub> &minus; W(s<sub>i</sub>)|</p>
+<p>The first term charges every held second, plus more where the motion energy m<sub>j</sub> is high. The second charges speeding up.
+The third, with a very small weight &epsilon;, chooses among equally good plans the one that keeps each line closest to where its
+English line was (s<sub>i</sub> is the English start), and is written in linear form with auxiliary variables as usual. Everything is
+linear, so HiGHS returns the exact optimum in well under a second for a whole lecture.</p>
+
+<h3>7.5.3 The conditions differ only in their windows</h3>
+
+<p>The two timing rules are expressed as windows, constraints on where each line may be in the output, and nothing else changes.</p>
+<ul>
+  <li>Isochrony: each line must lie inside its own slot, W(s<sub>i</sub>) &le; o<sub>i</sub> and o<sub>i</sub> + l<sub>i</sub> &le;
+  W(e<sub>i</sub>) plus the silence before the next English line.</li>
+  <li>Referential (state): each line must lie inside the visual state or states that its English line overlaps, give or take
+  &tau; = 0.5 s. A line about slide 4 may move freely while slide 4 is on screen but may not spill into slide 5.</li>
+  <li>State plus pointing words: in addition, words such as "this", "here" and "these" spoken while something moves on screen must
+  stay within &tau; of that moment in the output.</li>
+  <li>Drift caps: optionally, no line may start more than 3 s or 1.5 s from its English position.</li>
+  <li>Speed-first: the same windows, with the cost of speeding up lowered (&mu; = 0.05), so the planner uses up to 10% speed-up
+  before holding the video.</li>
+</ul>
+<p>We compare the held share of the lecture between conditions and report drift, how far lines move from their English positions. We
+also check each plan against the other condition's windows, which shows that isochrony plans respect slides and that referential
+plans leave line slots, as expected.</p>
+
+<h2>7.6 Results</h2>
+
+<figure><img src="../figs/p1_holds.png">
+<figcaption><b>Figure 7.1.</b> Share of the lecture during which the video is frozen under line-by-line timing and under referential
+timing, with no speed-up (job 77608). * Real Hindi dub lengths; the other six lectures use 30 draws of sampled lengths.</figcaption></figure>
+
+<table>
+<tr><th>Lecture</th><th class="n">Visual states</th><th class="n">Median state (s)</th><th class="n">Isochrony</th><th class="n">Referential</th><th class="n">Mean drift (s)</th><th class="n">Max drift (s)</th><th class="n">Isochrony, speed-first</th><th class="n">Referential + pointing, speed-first</th></tr>
+<tr><td>Structural Analysis*</td><td class="n">278</td><td class="n">0.4</td><td class="n">10.95%</td><td class="n">6.98%</td><td class="n">0.68</td><td class="n">4.4</td><td class="n">6.64%</td><td class="n">2.63%</td></tr>
+<tr><td>Deep Learning*</td><td class="n">120</td><td class="n">2.0</td><td class="n">16.06%</td><td class="n">13.20%</td><td class="n">1.22</td><td class="n">8.3</td><td class="n">10.64%</td><td class="n">7.17%</td></tr>
+<tr><td>Data structures</td><td class="n">25</td><td class="n">20.4</td><td class="n">13.7%</td><td class="n">7.5%</td><td class="n">0.95</td><td class="n">5.0</td><td class="n">8.2%</td><td class="n">3.8% (22/30)</td></tr>
+<tr><td>Probability</td><td class="n">434</td><td class="n">1.0</td><td class="n">9.8%</td><td class="n">8.3%</td><td class="n">0.53</td><td class="n">5.0</td><td class="n">7.0%</td><td class="n">5.4% (14/30)</td></tr>
+<tr><td>Mechanics</td><td class="n">700</td><td class="n">0.4</td><td class="n">15.4%</td><td class="n">13.6%</td><td class="n">0.42</td><td class="n">3.0</td><td class="n">9.7%</td><td class="n">7.7% (20/30)</td></tr>
+<tr><td>ML introduction</td><td class="n">42</td><td class="n">10.4</td><td class="n">11.6%</td><td class="n">8.8%</td><td class="n">1.96</td><td class="n">13.5</td><td class="n">8.9%</td><td class="n">(1/30 feasible)</td></tr>
+<tr><td>Chemistry</td><td class="n">147</td><td class="n">2.2</td><td class="n">9.8%</td><td class="n">8.4%</td><td class="n">1.22</td><td class="n">10.4</td><td class="n">7.8%</td><td class="n">(0/30 feasible)</td></tr>
+<tr><td>Economics</td><td class="n"></td><td class="n"></td><td class="n">11.8%</td><td class="n">9.7%</td><td class="n">0.63</td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
+</table>
+<p class="tcap"><b>Table 7.1.</b> Frozen share of the runtime under each condition (job 77608). For the six sampled lectures the values are means
+over 30 draws of dub lengths, and the drift columns refer to the referential condition. In the last column the number of draws in
+which the pointing-word windows could be met is given in brackets; in the others all 30 were feasible.</p>
+
+<p>Referential timing needed less frozen video than isochrony in all eight lectures. The gain was largest where slides stay up for a
+long time: in the data structures lecture the frozen share fell from 13.7% to 7.5%, nearly halving, because a line can borrow time from
+anywhere on its slide. On Structural Analysis it fell from 10.95% to 6.98% (33.6 s of holds instead of 52.7 s in an 8-minute lecture).
+It was smallest in the mechanics lecture (15.4% to 13.6%), whose picture changes every 0.4 s, so each "slide" is short and gives the
+line little room. The size of the gain follows the visual style of the lecture, as the idea predicts.</p>
+
+<p>The price is drift. Under referential timing lines start on average 0.4 to 2.0 s away from their English position, and the largest
+drift reaches 4.4 s on Structural Analysis and more on the lectures with long, sparse slides. Capping drift costs frozen video: on
+Structural Analysis, with pointing words included, limiting drift to 3 s raised the frozen share from 7.46% to 7.76%, and to 1.5 s,
+8.54%. On Deep Learning a 3-second cap made the problem infeasible, meaning that no plan can satisfy both the slide windows and the
+cap. Pointing-word anchors cost little where they can be met (6.98% to 7.46% on Structural Analysis).</p>
+
+<figure><img src="../figs/p1_speedfirst.png">
+<figcaption><b>Figure 7.2.</b> Frozen share when the planner may speed speech up by up to 10% before holding the video (job 77608).
+For the three sampled lectures the referential value is the mean over the draws in which the pointing-word windows were feasible.</figcaption></figure>
+
+<p>Allowing a small speed-up first helps both rules, and the difference remains. With speed-first, line-by-line timing on Structural
+Analysis drops to 6.64% and referential timing with pointing words to 2.63%, using 23.8 s of speed-up spread over the lecture and
+never more than 10% on any line. On Deep Learning the corresponding numbers are 10.64% and 7.17%.</p>
+
+<p>On H1a: the direction held in all eight lectures, but the predicted size did not. Without speed-up, referential timing did not get
+below 2%; the lowest was 6.98% on the real lectures. With speed-first it reached 2.63% on Structural Analysis, close to the prediction,
+but stayed above 5% on the faster-changing lectures. We had over-estimated how much freedom slide windows give in lectures whose picture
+changes every second.</p>
+
+<h3>7.6.1 The demonstration window</h3>
+
+<p>The demonstration dub uses the same planner. On its 40-second window of Structural Analysis (three slides, with MMS-TTS line lengths
+and measured motion), referential timing holds the video for 0.99 s in two short places, against 3.12 s for line-by-line timing with
+the same planner and the same costs (job 87271).</p>
+
+<h2>7.7 Follow-ups</h2>
+
+<p>The perception study H1b has not been run. We prepared it as part of the listening kits: the same clip at three drift levels and
+with two kinds of anchors (slide change and pointing word), to find how much drift viewers notice. Until then the drift tolerance
+&tau; = 0.5 s at state boundaries is our choice and not a measured threshold.</p>
+
+<h2>7.8 Problems along the way</h2>
+
+<h4>Overruns that were partly bugs</h4>
+<p>In our first real dubs 78% of lines overflowed. Part of this came from two runaway translations and three empty ASR lines (Chapter 3).
+We fixed those first, so that the timing study measured Hindi and not bugs.</p>
+
+<h4>First attempts to make the overrun disappear</h4>
+<p>We first tried to absorb the extra length elsewhere. Slow motion with RIFE frame interpolation produced smooth video (44.2 dB against
+39.9 dB for blending neighbouring frames), but it still changes the video, and slowed writing looks strange. Length-constrained
+translation, where the translator is asked repeatedly for a shorter version, brought the duration error down to 16% but chrF fell to 58.
+We also built an "elasticity ladder" that spends silence first, then a small lead, then speed-up, then video (on Structural Analysis it
+covered 39% of the overrun with existing gaps, 21% with speed-up and 35% with video). Each of these traded one cost for another, which
+made us question the line-by-line rule itself.</p>
+
+<h4>A planner that never used speed-up</h4>
+<p>In the first run of the planner (job 76999) no plan ever sped speech up: the speed-up removed was 0 s and the maximum speed was 1.0 in
+every solution. With the default costs, holding a still slide was always cheaper than speeding up. We added the speed-first condition with
+a lowered speed cost and reported both.</p>
+
+<h4>The wrong lectures</h4>
+<p>The six style lectures in the first run had been found by a YouTube search that took the first result. Two of the videos had no speech
+at all and one was a 58-second promotional clip in Hinglish. We pinned every lecture by its video ID, added a check that rejects a lecture
+with too few words per minute, and ran the study again (job 77608). Only the rerun is reported.</p>
+
+<h4>A demonstration that used a different rule</h4>
+<p>While preparing the presentation we checked whether the demonstration dub actually used the study's method. It did not: it had its
+own greedy per-line rule and held the video for 4.5 s in the 40-second window. The study's best condition is now one shared function
+(<span class="code">plan_referential</span>) used by both the study and the demonstration, with the same speed limit (1.10) everywhere,
+and the demonstration's holds fell to 0.99 s.</p>
+
+<h2>7.9 Discussion</h2>
+
+<p>The result supports the starting idea: a lecture dub is constrained by what is on screen, and dropping the
+line-slot constraint saves frozen video in every lecture we tried. It also tells us when the saving is large. In lectures with long,
+stable slides the voice can move freely and the dub barely needs to touch the video. In lectures where the lecturer writes continuously,
+each visual state is short and referential timing approaches isochrony. A system could measure this from the video before choosing how
+to time the dub.</p>
+
+<p>Drift is the open question. A mean drift under one second within a slide is very likely acceptable, since the viewer is reading the
+slide, but the maximum drift of several seconds on some lines may not be, and the 1.5-second cap costs about 1.5 percentage points of
+frozen video on Structural Analysis. The perception study will tell us where to set the cap.</p>
+
+<p>The formulation is also useful beyond this comparison. Because the planner is exact, any new constraint (a pointing gesture, a
+formula appearing, a cut in the video) can be added as a window and its cost measured directly.</p>
+
+<h2>7.10 Limitations</h2>
+<ul>
+  <li>Six of the eight lectures use sampled rather than real dub lengths. The real-dub lectures show the same direction.</li>
+  <li>We have not tested with viewers how much drift they notice or how much a held frame bothers them.</li>
+  <li>The pointing-word anchors use a word list and motion energy, not a real gesture detector, and they make the problem infeasible
+  on lectures with few visual states.</li>
+  <li>The cost of a held frame (one unit plus motion) is our choice. Different weights change the absolute numbers, though not the
+  comparison, since both conditions use the same weights.</li>
+</ul>

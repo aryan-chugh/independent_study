@@ -1,0 +1,253 @@
+<h1 id="ch1"><span class="num">1</span>Introduction</h1>
+
+<p class="lede">A lecture is not a film. Most of what automatic dubbing research assumes comes from film and television, and
+several of those assumptions turn out to be wrong, or at least unnecessary, for a recorded engineering lecture. This project
+started from that observation.</p>
+
+<h2>1.1 Why dub NPTEL lectures</h2>
+
+<p>The National Programme on Technology Enhanced Learning (NPTEL) is run by the IITs and IISc and hosts several thousand courses
+of recorded lectures, mostly in engineering and science. They are free, they are taught by strong teachers, and they are almost
+entirely in English. A large share of the students who would benefit from them studied in Hindi, Tamil, Bengali or another
+Indian language until class 12, and many of them follow spoken technical English slowly. Subtitles help, but a student reading
+subtitles cannot also look at the derivation on the board. NPTEL has itself commissioned human translations of transcripts
+into Indian languages, which is evidence of the demand, but human dubbing of thousands of hours of video is not affordable.</p>
+
+<p>An automatic dub is a plausible answer. Each of its parts (speech recognition, machine translation, speech synthesis) has
+become good enough for Indian languages in the last few years. What we did not know, and what this project is about, is what
+goes wrong when the parts are put together for lectures, and what a lecture dub actually needs in order to be useful.</p>
+
+<h2>1.2 What we did</h2>
+
+<p>We began by building the straightforward pipeline and running it on two real NPTEL lectures (Chapter 3). It failed in seven
+distinct ways, and each failure became a study. For each study we asked a research question that could be answered with
+measurements, wrote down a hypothesis and a pass criterion before running anything, and tested it in eight Indian languages
+where the question allowed. We kept a running record of every job, every result and every mistake in our research notes, and
+this report is assembled from that record.</p>
+
+<p>The seven problems were labelled P1 to P7 in the order we first noticed them, and those labels are used in the code, in
+our notes and in the presentation. This report keeps the labels but presents the studies in a different order, from the one we
+consider most important to the least, as explained in Section 1.4.</p>
+
+<h2>1.3 Contributions</h2>
+
+<p>The main contributions, in the order of the chapters that present them, are these.</p>
+<ol>
+  <li>A large-scale measurement of which English technical terms Indian translators keep, using a cross-script transliteration
+  miner over human translations of NPTEL in eight languages. We show that keeping is mostly a property of the term and is
+  shared across languages, that kept terms are written in the local script, and that this is necessary for synthetic voices
+  to pronounce them at all. We also show that the usual way of protecting terms in translation (placeholder tokens) damages
+  Dravidian translations, and we give a per-language rule that avoids this (Chapter 6).</li>
+  <li>A formulation of lecture dubbing timing as a linear program over the whole lecture, and a comparison showing that
+  synchronising each line to its slide (we call this referential synchrony) needs less frozen video than line-by-line
+  isochrony in every lecture we tested (Chapter 7).</li>
+  <li>A word-order-aware sentence cutter trained on Hindi alignments that reduces the translation cost of chunking by 40% in eight
+  languages and by half in six languages it never saw. No retraining was needed for those six, which include Urdu and Odia (Chapter 8).</li>
+  <li>An emphasis transfer method that detects the lecturer's stressed word, follows it through translation by word alignment
+  and edits only that word in the synthetic voice, confirmed in eight languages on held-out material (Chapter 9).</li>
+  <li>A measurement of the teaching register of native teachers in nine Indian languages, discourse markers mined from native
+  lectures, and a fitted prosody edit toward that register, with a diagnosis of why the edit worked in some languages and not
+  others (Chapter 10).</li>
+  <li>A room-matching method that estimates the lecture room from the lecture audio alone, judged by a same-room classifier
+  trained on measured rooms (Chapter 11).</li>
+  <li>A ground-truth benchmark for erasing English text from real slide frames, a texture-gated inpainter, and a measurement of
+  how much correct text shaping matters for Indian scripts on slides (Chapter 12).</li>
+</ol>
+
+<p>Alongside these, the evaluation method is itself part of the contribution. Every judge we used was trained or validated
+separately from the method it judged, every method had a negative control, and results were corrected for testing several
+languages at once. Twice this discipline caught an error in our own earlier results, and we withdrew them (Sections 6.8 and 10.6).</p>
+
+<h2 id="ranking">1.4 How the studies are ordered</h2>
+
+<p>We ranked the studies by three things together. The first is impact on the learner: how often the problem occurs in a
+lecture and how directly it affects whether a student understands the content. The second is the strength of the evidence:
+the amount of data, the number of languages, whether the result was confirmed on held-out material, and how close the measure
+is to what a learner experiences. The third is novelty: whether the finding tells us something that was not known and that
+changes how a dub should be built. The resulting order is as follows.</p>
+
+<div class="rank">
+  <div class="r">1</div><div class="s">P2 Terms</div><div>Technical terms occur in nearly every sentence of an engineering lecture, and a wrongly translated term
+  makes the dub harder to follow than the English. The evidence is the largest in the project (382,000 occurrences, 111 courses,
+  8 languages), it held on a stricter technical-only re-analysis declared in advance, and the follow-ups showed that the same
+  finding decides how translation and synthesis must be done.</div>
+  <div class="r">2</div><div class="s">P1 Timing</div><div>Timing affects every minute of every dub, because frozen or rushed video is visible throughout. The
+  result questions a basic assumption of dubbing and holds in all eight lectures. It ranks below P2 because six of the eight
+  lectures used sampled rather than real dub lengths, and because we have not yet measured how much drift viewers notice.</div>
+  <div class="r">3</div><div class="s">P4 Chunking</div><div>Cutting long sentences is needed both for timing and for any live use. The result generalises
+  further than any other (14 languages, including six never seen), but the effect, about 2 chrF++ points, is moderate and is
+  measured with one translation model and one automatic metric.</div>
+  <div class="r">4</div><div class="s">P3 Emphasis</div><div>The stressed word often carries the point of a sentence. The method works in all eight languages
+  on held-out material, but both the edit and the judge are acoustic, and nobody has yet checked that listeners hear the
+  emphasis or that the source detector agrees with people.</div>
+  <div class="r">5</div><div class="s">P7 Native teacher</div><div>This is the most ambitious question, and the register measurement across nine languages is solid.
+  The voice edit, however, worked convincingly in only two of six confirmatory languages, and its effect on learning is less
+  direct than that of the first four.</div>
+  <div class="r">6</div><div class="s">P6 Room</div><div>A dub that sounds pasted on is unpleasant but rarely stops a student from understanding. The method
+  is clearly better than controls on measured rooms, but on real lectures the gain is smaller and part of the remaining gap
+  is unexplained.</div>
+  <div class="r">7</div><div class="s">P5 Slides</div><div>Redrawing slides matters for attention, and the measurements are clean, but the work is closer to
+  engineering than to a research question: the components exist, and our contribution is the benchmark, the gate and the
+  measurement of shaping. Deciding which slide lines to translate, which is the research question, is only partly answered.</div>
+</div>
+
+<p>This order is a judgement and others might weigh the criteria differently. P3 and P7 in particular could swap places if the
+listening tests show that the register edit is heard and the emphasis edit is not.</p>
+
+<h2>1.5 How to read this report</h2>
+
+<p>Chapters 2 to 5 are shared background: related work, the baseline pipeline and its failures, the models and data, and the
+evaluation method, which is described once and used by every study. Chapters 6 to 12 are the seven studies. Each follows the
+same structure: motivation, related work specific to the question, hypotheses, data and method, results, follow-up studies,
+the problems we ran into and how we fixed them, discussion and limitations. Chapter 13 measures whether the pipeline could run
+live, and Chapters 14 to 16 discuss what the studies show together. Appendix A lists every declared hypothesis with its outcome,
+Appendix B lists the cluster jobs and Appendix C is a glossary of terms and measures.</p>
+
+
+<h1 id="ch2"><span class="num">2</span>Background and related work</h1>
+
+<p class="lede">This chapter covers the work our studies build on. Each study chapter adds a short section on the work closest to
+its own question.</p>
+
+<h2>2.1 Automatic dubbing</h2>
+
+<p>Automatic dubbing chains speech recognition (ASR), machine translation (MT) and text-to-speech (TTS), and then aligns the new
+speech with the video. Most of the research on the last step comes from film and television. Federico et al. (2020) describe
+the standard constraint, isochrony: each translated line should start and end with the original line so that it matches the
+visible mouth movements and the cuts in the video. Later work relaxes this. Brannon et al. (2023) analysed professional human
+dubs and found that human dubbers often break strict timing in favour of natural speech, and that viewers tolerate this.
+Length-controlled translation, which asks the MT system for a translation of a target length, and speech-rate control in the
+TTS are the two common ways of meeting the constraint.</p>
+
+<p>Lecture dubbing has received much less attention. A pipeline for cross-lingual dubbing of lecture videos into Indian
+languages was described by Prakash et al. (arXiv 2211.01338). It uses the same ASR, MT and TTS chain with line-level alignment
+and does not use slides or other visual structure for timing. We found no work that times a lecture dub to slide changes or to
+what is on screen, which is the idea behind our P1 study.</p>
+
+<h2>2.2 Translation for Indian languages</h2>
+
+<p>The large multilingual translation models now cover all the major Indian languages. NLLB-200 (NLLB Team, 2022) translates
+between 200 languages, and IndicTrans2 is specialised for the 22 scheduled Indian languages. Both are encoder-decoder
+transformers trained on very large parallel corpora. Large language models translate as well and can be given instructions,
+which plain translation models cannot. For our domain the most important resource is Shiksha (Joglekar and Umesh, 2024), a
+corpus of NPTEL lecture transcripts translated by humans into eight Indian languages, with a course label for every sentence.
+Almost all our text-side studies use it, because it shows how professional translators actually handled NPTEL material.</p>
+
+<p>Technical terminology is a known difficulty. India's Commission for Scientific and Technical Terminology (CSTT) maintains
+official glossaries of native technical terms and recommends that internationally used terms be transliterated, but
+translators and teachers often depart from the glossaries. Work on word borrowing in code-mixed social media (Patro et al.,
+2017) ranked how likely an English word is to be borrowed into Hindi. We are not aware of work that measures keep-or-translate
+decisions for technical terms across many Indian languages and separates the term, the language and the translator.</p>
+
+<h2>2.3 Speech synthesis for Indian languages</h2>
+
+<p>Two families of open TTS models cover our languages. Meta's MMS-TTS (Pratap et al., 2024) provides a small VITS model for each
+of more than a thousand languages, trained mostly on read Bible recordings, with one voice per language. AI4Bharat's Indic
+Parler-TTS is a larger model that is conditioned on a text description of the voice ("a female speaker with a clear voice,
+speaking at a moderate pace") and covers 21 Indian languages with several named speakers each. Code-mixed input is a known weak
+point: Latin-script spans inside Indian-language text are often dropped or mispronounced, and the usual fix is to transliterate
+them into the native script before synthesis. Chapter 6 measures how severe this is for the voices we used.</p>
+
+<h2>2.4 Prosody, emphasis and register</h2>
+
+<p>Prosody is the melody and rhythm of speech: pitch, loudness, duration and pauses. Emphasis on a word is realised mainly by a
+pitch movement on its stressed syllable, extra loudness and lengthening. Transferring emphasis in speech-to-speech translation
+has been studied for English to Japanese (Do et al., 2015), using a model that maps word-level emphasis through translation, and
+more recently with LLMs that mark emphasis in the translated text (StressTransfer, 2025). Indian languages also mark focus with
+words and word order, for example Hindi <span class="indic">ही</span> ("only, exactly") and Tamil -&#275;, which complicates the
+picture. Chapter 9 uses the prosodic route and Section 9.7 looks at the lexical one.</p>
+
+<p>Register is the way of speaking typical of a situation. Lecture speech differs from read speech in rate, pausing and pitch
+movement, as shown for Mandarin lectures by Tseng and colleagues. Prosodic language identification, which tries to tell
+languages apart from pitch and rhythm alone, has a long history (for example Rouas et al., 2005; Mary and Yegnanarayana, 2008),
+and Indian languages within one family are known to be hard to separate this way. Chapter 10 builds on both lines.</p>
+
+<h2>2.5 Sentence segmentation and incremental translation</h2>
+
+<p>Simultaneous translation systems must decide when to start translating before the sentence is finished. Zhang et al. (2020)
+learn "meaning units", the shortest prefixes that can be translated without waiting for more input. Sentence segmentation of
+ASR output, which usually has no punctuation, is handled well by models such as Segment-any-Text (Frohmann et al., 2024). Word
+alignment without training data is possible with SimAlign (Jalili Sabet et al., 2020), which links words whose multilingual
+BERT vectors are most similar. Chapter 8 combines the last two ideas for offline dubbing.</p>
+
+<h2>2.6 Room acoustics</h2>
+
+<p>The acoustics of a room are captured by its impulse response. Reverberation time can be estimated blindly from speech
+(Gamper, 2018 and others), and learned models can match the acoustics of a target room from audio or images (Chen et al., 2022
+on visual acoustic matching). Measured impulse responses of many real rooms are available, most usefully the MIT survey of 271
+everyday places (Traer and McDermott, 2016) and the OpenSLR room responses. Chapter 11 uses these for both the method and the
+judge.</p>
+
+<h2>2.7 Text on slides</h2>
+
+<p>Mayer's principles of multimedia learning (Mayer, 2009) are the standard reference for how text on screen interacts with
+narration. The signalling principle says that learners benefit when the material being talked about is highlighted. The
+redundancy principle says that printed text that repeats the narration word for word can hurt. Both bear on whether a dubbed
+lecture should translate its slides and which lines. On the technical side, scene-text translation combines text detection
+(CRAFT, Baek et al., 2019), image inpainting (Telea, 2004; Bertalmio et al., 2001; LaMa, Suvorov et al., 2022) and text rendering,
+which for Indian scripts needs a shaping engine such as HarfBuzz.</p>
+
+<h2>2.8 The languages</h2>
+
+<p>We worked with eight languages from the two largest families in India. The Indo-Aryan languages are Hindi, Bengali,
+Marathi and Gujarati. The Dravidian languages are Tamil, Telugu, Kannada and Malayalam. All are written in Brahmi-derived scripts
+that encode the same sound structure, which Chapter 6 uses. The families differ in ways that matter for dubbing. Both put the
+verb at the end, but Dravidian languages are more agglutinative (case and other suffixes attach to the word, so "in the
+matrix" becomes one word) and put relative clauses before the noun ("the [that we computed] matrix"), while Hindi and its
+relatives can also use a relative clause after the noun, as English does. Several of our results differ between the families
+exactly where this predicts. Chapter 8 also uses six further languages: Odia, Assamese, Punjabi, Urdu, Nepali and Maithili.</p>
+
+
+<h1 id="ch3"><span class="num">3</span>The baseline dub and where it fails</h1>
+
+<p class="lede">Before asking research questions we built the obvious pipeline and looked at what came out. Each of the seven
+studies starts from a failure seen here.</p>
+
+<h2>3.1 The pipeline</h2>
+
+<p>The baseline chains six stages. Whisper large-v3 transcribes the English audio with word timestamps. The transcript is cut
+into lines at sentence boundaries. Each line is translated into Hindi, first by Qwen3-8B (a large language model run on the GPU)
+and later by NLLB-200. The Hindi lines are synthesised by a TTS voice, first Indic Parler-TTS and later MMS-TTS. Each Hindi line
+is placed at the start time of its English line, and where it is longer than the English, the video is held (a frame is repeated)
+until the voice catches up. Finally the new voice is mixed with whatever background the original had.</p>
+
+<p>We ran this on two lectures of about eight minutes each: lecture 1 of Structural Analysis I and lecture 1 of Deep Learning
+(IIT Madras). They differ in style. The first is a slide lecture with a lot of text, the second mixes slides and handwriting.
+The runs were jobs 58335 (MMS voice) and 75009 (Parler voice).</p>
+
+<h2>3.2 What went wrong</h2>
+
+<table>
+<tr><th style="width:15%">Stage</th><th>What we saw</th><th style="width:16%">Study</th></tr>
+<tr><td>Fit to video</td><td>Hindi took longer to say than the English. The median Hindi line was 1.29 to 1.32 times as long as its English line, and
+78 to 79% of lines overran their time slot. Holding the video to make room froze it for 11 to 16% of the lecture.</td><td>P1 Timing (Ch. 7)</td></tr>
+<tr><td>Translation</td><td>Words that students know in English, such as matrix and algorithm, were translated into formal Hindi that
+few students use. Asking the LLM to keep terms helped only partly and needed a hand-made glossary.</td><td>P2 Terms (Ch. 6)</td></tr>
+<tr><td>Voice</td><td>The synthetic voice gave every word the same weight. When the lecturer said "the <em>gross</em> load, not the net one",
+the dub did not stress gross. Asking Parler for an "expressive" voice made the dub follow the lecturer's pitch less, not more.</td><td>P3 Emphasis (Ch. 9)</td></tr>
+<tr><td>Cutting</td><td>Long sentences had to be split for timing, and pieces cut in the wrong place translated badly, because Hindi
+orders words differently.</td><td>P4 Chunking (Ch. 8)</td></tr>
+<tr><td>Video</td><td>The slides stayed in English while the voice spoke Hindi.</td><td>P5 Slides (Ch. 12)</td></tr>
+<tr><td>Mix</td><td>The studio-clean synthetic voice sounded pasted onto the classroom recording, which has hum and echo.</td><td>P6 Room (Ch. 11)</td></tr>
+<tr><td>Voice</td><td>The result sounded like a machine reading aloud and not like a teacher explaining.</td><td>P7 Native teacher (Ch. 10)</td></tr>
+</table>
+<p class="tcap"><b>Table 3.1.</b> Failures of the baseline pipeline on two real NPTEL lectures (jobs 58335 and 75009).</p>
+
+<p>Some of the overrun turned out to be caused by bugs rather than by Hindi. Two lines had been translated into runaway output
+(one line of Structural Analysis came back as 1,149 characters, 52 seconds of speech, and one Deep Learning line as 1,064
+characters), and Whisper had produced three lines of zero length. Without these, the frozen share fell to 5.7 to 9.9% of the
+lecture, depending on the lecture and the voice (Table 3.2). That is still too much, and it is the starting point of Chapter 7.</p>
+
+<table>
+<tr><th>Job</th><th>Lecture</th><th class="n">Dub/source ratio, all lines</th><th class="n">Frozen share, all lines</th><th class="n">Ratio, without broken lines</th><th class="n">Frozen share, without broken lines</th></tr>
+<tr><td>58335 (MMS)</td><td>Structural Analysis</td><td class="n">1.236</td><td class="n">16.4%</td><td class="n">1.096</td><td class="n">5.7%</td></tr>
+<tr><td>58335 (MMS)</td><td>Deep Learning</td><td class="n">1.248</td><td class="n">16.5%</td><td class="n">1.160</td><td class="n">9.9%</td></tr>
+<tr><td>75009 (Parler)</td><td>Structural Analysis</td><td class="n">1.201</td><td class="n">11.2%</td><td class="n">1.143</td><td class="n">6.8%</td></tr>
+<tr><td>75009 (Parler)</td><td>Deep Learning</td><td class="n">1.167</td><td class="n">10.9%</td><td class="n">1.124</td><td class="n">7.7%</td></tr>
+</table>
+<p class="tcap"><b>Table 3.2.</b> Length of the Hindi dub relative to the English, and the share of the lecture during which the video
+had to be held, before and after removing the runaway translations and empty ASR lines.</p>
+
+<p>We fixed the bugs first: a repair guard now asks the translator again when an output is far longer than its input (job 75900
+reduced the 1,149-character line to 29 characters), and empty ASR lines are dropped. The remaining failures are not bugs. They
+come from assumptions built into the pipeline, and the rest of this report examines them.</p>

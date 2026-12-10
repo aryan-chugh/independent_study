@@ -90,3 +90,7 @@ failure is also a result.
 Results from the latest synthetic run are in
 [`docs/RESULTS_synthetic.md`](docs/RESULTS_synthetic.md). They check the
 plumbing and each path's relative behaviour; they are not real-lecture results.
+
+## Final report
+
+The final report is in [`report/`](report/): [IEEE version (PDF)](report/Dubbing_NPTEL_Final_Report_IEEE.pdf), [full version (PDF)](report/Dubbing_NPTEL_Final_Report_full.pdf), and the HTML and LaTeX sources that build them.

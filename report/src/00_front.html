@@ -1,0 +1,73 @@
+<section class="cover">
+  <div class="inst">Independent Study &middot; IIIT Hyderabad &middot; Final report, December 2026</div>
+  <div class="title">Dubbing NPTEL Lectures into Indian Languages</div>
+  <div class="sub">Seven studies on what a lecture dub needs, in eight languages</div>
+  <div class="authors">Aryan R Chugh and Aditya Gaur</div>
+  <div class="adv">Advisor: Prof. Vasudeva Varma</div>
+  <div class="foot">
+    Code: the <span class="code">isdub</span> repository. Every number in this report is quoted from a result file of a run on the
+    ADA cluster, and the job that produced it is named next to it. Appendix B lists the jobs.
+  </div>
+</section>
+
+<h1 id="abstract" style="break-before: page;">Abstract</h1>
+
+<p>NPTEL publishes thousands of hours of engineering lectures, almost all of them in English. Many of the students who could use
+them learn more easily in their own language. A dub, in which the lecturer's English voice is replaced by a voice in the
+learner's language over the original video, is the most direct way to reach them. We built the obvious automatic dubbing
+chain (speech recognition, translation, a synthetic voice, and fitting the voice to the video) and ran it on real NPTEL
+lectures in Hindi. Speech recognition worked. Everything after it produced a dub that a student would find hard to use: the
+Hindi overran the video, technical words that students know in English were translated into formal Hindi, the teacher's stress
+on key words disappeared, sentences cut in the wrong place translated badly, the voice sounded like an audiobook in a studio,
+and the slides stayed in English.</p>
+
+<p>We turned each of these failures into a research question and studied all seven in eight Indian languages from two
+language families (Hindi, Bengali, Marathi and Gujarati; Tamil, Telugu, Kannada and Malayalam). Hypotheses were written down
+before each run, the data used to build a method was kept apart from the data used to judge it, and every method was compared
+against controls that should fail if our explanation was right. This report presents the seven studies in order of how much
+we think each one matters for a learner, and how strong and general its evidence is.</p>
+
+<p>The most important finding is about technical terms. Across 382,000 occurrences of 600 terms in human translations of 111
+NPTEL courses, whether a term stays in English depends mostly on the term itself (49% of the variation), very little on the
+language (1%) and only a little on the translation team (4%), and translators of different languages agree on it
+(Spearman's &rho; of 0.70 on average). Kept terms are written in the local script, and we show that this matters for the voice
+as well as for the text: the synthetic voices we used say nothing at all for an English word written in Latin letters in
+7 of 8 languages. Second, a lecture dub does not need film-style line-by-line timing: letting each translated line play while
+its slide is on screen reduced frozen video in all eight lectures we tested, from 10.95% to 6.98% of the runtime on Structural
+Analysis and to 2.63% when a small speed-up is allowed. Third, a sentence-cutting model trained only on Hindi reduces the
+translation loss caused by cutting by 40% on NPTEL text in eight languages, and by half on general text in six languages it never saw.
+Fourth, the teacher's stressed word can be found, followed into the translation and stressed again by the synthetic voice
+without lowering predicted quality, in all eight languages. Fifth, native teachers in nine languages share a measurable
+teaching register (wider pitch range, more phrase-to-phrase pitch movement, more pauses), but moving a synthetic voice toward
+it worked convincingly in only two of six confirmatory languages, and we explain why it failed in the others. Sixth, the
+lecture room can be estimated from the lecture audio alone and the dry voice placed in it, which closes 72% of the gap to the
+true room on measured rooms. Seventh, English slide text can be erased and redrawn in Indian scripts, with a texture-gated
+inpainter that beats every single method and text shaping that cuts read-back errors by up to twelve times.</p>
+
+<p>We also report what did not work, including two results we withdrew after finding errors in our own analysis. All the
+judges in this work are automatic. The listening kits needed to check them against people are ready, and running them is the
+main piece of work left.</p>
+
+<h1 id="contents">Contents</h1>
+<ul class="toc">
+  <li class="ch"><span class="t">1&nbsp;&nbsp;Introduction</span></li>
+  <li class="ch"><span class="t">2&nbsp;&nbsp;Background and related work</span></li>
+  <li class="ch"><span class="t">3&nbsp;&nbsp;The baseline dub and where it fails</span></li>
+  <li class="ch"><span class="t">4&nbsp;&nbsp;Models, data and tools</span></li>
+  <li class="ch"><span class="t">5&nbsp;&nbsp;How we evaluated</span></li>
+  <li class="ch"><span class="t">6&nbsp;&nbsp;Study 1 (P2). Which English terms to keep</span></li>
+  <li class="ch"><span class="t">7&nbsp;&nbsp;Study 2 (P1). Where the video should wait</span></li>
+  <li class="ch"><span class="t">8&nbsp;&nbsp;Study 3 (P4). Where to cut a sentence</span></li>
+  <li class="ch"><span class="t">9&nbsp;&nbsp;Study 4 (P3). Carrying the stressed word</span></li>
+  <li class="ch"><span class="t">10&nbsp;&nbsp;Study 5 (P7). Sounding like a native teacher</span></li>
+  <li class="ch"><span class="t">11&nbsp;&nbsp;Study 6 (P6). Placing the voice in the lecture room</span></li>
+  <li class="ch"><span class="t">12&nbsp;&nbsp;Study 7 (P5). Rewriting the slides</span></li>
+  <li class="ch"><span class="t">13&nbsp;&nbsp;Can the pipeline dub a lecture live?</span></li>
+  <li class="ch"><span class="t">14&nbsp;&nbsp;Discussion</span></li>
+  <li class="ch"><span class="t">15&nbsp;&nbsp;Limitations and future work</span></li>
+  <li class="ch"><span class="t">16&nbsp;&nbsp;Conclusion</span></li>
+  <li class="ch"><span class="t">References</span></li>
+  <li class="ch"><span class="t">Appendix A&nbsp;&nbsp;Declared hypotheses and outcomes</span></li>
+  <li class="ch"><span class="t">Appendix B&nbsp;&nbsp;Cluster jobs</span></li>
+  <li class="ch"><span class="t">Appendix C&nbsp;&nbsp;Glossary</span></li>
+</ul>

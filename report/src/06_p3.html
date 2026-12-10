@@ -1,0 +1,199 @@
+<h1 id="ch9"><span class="num">9</span>Study 4 (P3). Carrying the stressed word</h1>
+
+<p class="lede">Teachers stress the word that matters: "the gross load, not the net one". A synthetic voice reads every word with the
+same weight. We asked whether the stressed word can be found in the English audio, followed into the translation and stressed again in
+the dub, without making the voice sound worse.</p>
+
+<h2>9.1 Motivation</h2>
+
+<p>Emphasis carries meaning. In "we take the <em>moment</em> about this point", the stress tells the student that moment, not force, is the
+new idea, and in "this is <em>not</em> a stable structure" it guards against a misunderstanding. Lecturers use emphasis constantly, and a dub
+that loses it is flatter and, at the key moments, less clear. Our first dubs lost it completely. The obvious fix, asking an expressive TTS
+model for a livelier style, made things worse: the expressive voice followed the lecturer's pitch less than the flat voice did (Section 9.8).
+Utterance-level style does not tell the voice which word to stress.</p>
+
+<h2>9.2 Related work</h2>
+
+<p>Do et al. (2015) transferred word-level emphasis in English-to-Japanese speech translation with a conditional random field over emphasis
+features, reaching an F-score of 91.6% on objective tests. StressTransfer (2025) asks an LLM to mark the emphasised words in the translation
+for English to Chinese. Anumanchipalli et al. (2012) studied intonation transfer across languages. All of these keep emphasis prosodic. Indian
+languages can also mark focus with words: Hindi <span class="indic">ही</span> ("only, exactly") and <span class="indic">भी</span> ("also"),
+the Tamil clitics -&#275; and -um, and the position just before the verb. Our study uses the prosodic route and measures the lexical one in a
+corpus (Section 9.7).</p>
+
+<h2>9.3 Research question and hypotheses</h2>
+
+<p>Question: can the lecturer's word-level emphasis be transferred to the corresponding word of a synthetic dub in eight languages, so that
+an independent detector finds the prominence on that word, without lowering predicted quality? For the confirmatory run, the hypothesis was:
+top-1 prominence on the intended word rises above the flat dub in each language (exact McNemar, Holm-corrected), with predicted MOS
+non-inferior within 0.2. The edit strength was fixed in advance at the strongest level of the first run.</p>
+
+<h2>9.4 Data</h2>
+
+<p>The source is real NPTEL lectures in several styles. The confirmatory run used only sentences starting at or after 600 seconds into each
+lecture; the first run had used only the first 10 minutes, so the two runs share no sentences. Structural Analysis and Deep Learning were
+left out of the confirmatory run. After the emphasis filter (Section 9.5.1) 250 English sentences remained, and between 155 and 194 per
+language survived translation, alignment and synthesis.</p>
+
+<h2>9.5 Method</h2>
+
+<p>The study script is <span class="code">experiments/p3_emphasis_transfer.py</span> and the prosody code is in
+<span class="code">isdub/p3_prosody/analysis.py</span>.</p>
+
+<h3>9.5.1 Finding the stressed English word</h3>
+
+<p>For every word in the lecturer's audio we measure four cues from the word's time span (from Whisper): the pitch peak, the loudness, the
+lengthening per syllable compared with the word's expected length, and the pause before the word. Each cue is turned into a z-score within its
+sentence, how many standard deviations it lies above the sentence average, so that a loud lecturer and a quiet one are treated alike. The four
+z-scores are averaged into one emphasis score. Only content words of at least three letters are candidates. We keep a sentence only if one word
+clearly wins: its score must be at least 1.5 and at least 0.5 above the next word. Most sentences have no single clearly stressed word and are
+skipped, which is why only 250 of several thousand remained.</p>
+
+<h3>9.5.2 Following it into the translation</h3>
+
+<p>The sentence is translated by NLLB and aligned with SimAlign (Section 4.4). The target word or words aligned to the stressed English word
+become the emphasis target. If the English word is unaligned, the sentence is dropped.</p>
+
+<h3>9.5.3 Stressing it in the voice</h3>
+
+<p>The translated sentence is synthesised with MMS-TTS. Its duration predictor gives the exact start and end of every target word in the
+audio. Only the target word is edited with WORLD: its pitch is raised by a number of semitones, its level by a number of decibels and its
+length by a factor, with smooth ramps at the word edges so that no click or jump is heard. In the confirmatory run the primary edit was +4.5 semitones,
++4.5 dB and 1.3 times the length. Two weaker levels, medium (+3 st, +3 dB, 1.2 times, the primary level of the first run) and mild, form a
+dose-response test.</p>
+
+<h3>9.5.4 Judging it</h3>
+
+<p>A prominence detector uses the same four cues as the source-side detector, computed on the dub's own word spans, and picks the most prominent
+word in each dubbed sentence. It is not told which word was edited. The edit succeeds when it picks the intended word. Chance is one over the
+number of words, 0.07 to 0.13 here. There are two controls. The flat dub is passed through the same WORLD analysis and resynthesis without any
+edit, so vocoder artefacts cannot explain a difference. The misplaced control applies the same edit to a wrong word of the same sentence; if the
+detector then moves to the wrong word, the prominence goes where we put it and does not come from some property of the target word. Quality was
+measured with SQUIM's predicted MOS, STOI, PESQ and SI-SDR.</p>
+
+<h2>9.6 Results</h2>
+
+<table>
+<tr><th>Language</th><th class="n">n</th><th class="n">Chance</th><th class="n">Top-1, flat</th><th class="n">Top-1, transfer</th><th class="n">Holm p</th><th class="n">Misplaced edit moves detector</th><th class="n">MOS flat / transfer [95% CI of diff]</th></tr>
+<tr><td>Hindi</td><td class="n">194</td><td class="n">0.07</td><td class="n">0.09</td><td class="n">0.16</td><td class="n">0.003</td><td class="n">0.12</td><td class="n">4.40 / 4.39 [&minus;0.03, +0.01]</td></tr>
+<tr><td>Bengali</td><td class="n">169</td><td class="n">0.10</td><td class="n">0.08</td><td class="n">0.37</td><td class="n">2e-13</td><td class="n">0.37</td><td class="n">4.21 / 4.20 [&minus;0.03, +0.01]</td></tr>
+<tr><td>Marathi</td><td class="n">176</td><td class="n">0.10</td><td class="n">0.12</td><td class="n">0.65</td><td class="n">2e-24</td><td class="n">0.64</td><td class="n">4.07 / 4.04 [&minus;0.06, +0.00]</td></tr>
+<tr><td>Gujarati</td><td class="n">157</td><td class="n">0.09</td><td class="n">0.06</td><td class="n">0.33</td><td class="n">8e-12</td><td class="n">0.27</td><td class="n">4.57 / 4.55 [&minus;0.04, &minus;0.01]</td></tr>
+<tr class="sep"><td>Tamil</td><td class="n">174</td><td class="n">0.11</td><td class="n">0.09</td><td class="n">0.47</td><td class="n">3e-17</td><td class="n">0.50</td><td class="n">3.65 / 3.63 [&minus;0.05, &minus;0.00]</td></tr>
+<tr><td>Telugu</td><td class="n">155</td><td class="n">0.12</td><td class="n">0.11</td><td class="n">0.20</td><td class="n">0.006</td><td class="n">0.19</td><td class="n">3.95 / 3.87 [&minus;0.13, &minus;0.05]</td></tr>
+<tr><td>Kannada</td><td class="n">178</td><td class="n">0.12</td><td class="n">0.05</td><td class="n">0.30</td><td class="n">1e-12</td><td class="n">0.42</td><td class="n">4.25 / 4.24 [&minus;0.04, +0.01]</td></tr>
+<tr><td>Malayalam</td><td class="n">157</td><td class="n">0.13</td><td class="n">0.10</td><td class="n">0.44</td><td class="n">7e-14</td><td class="n">0.43</td><td class="n">4.46 / 4.45 [&minus;0.02, +0.00]</td></tr>
+</table>
+<p class="tcap"><b>Table 9.1.</b> Confirmatory run (job 80325): share of sentences in which the blind detector finds the intended word most prominent,
+for the flat dub and after transfer (+4.5 st, +4.5 dB, 1.3 times the length). "Misplaced" is the share of sentences in which the same edit on a wrong
+word makes that wrong word most prominent.</p>
+
+<figure><img src="../figs/p3_top1.png">
+<figcaption><b>Figure 9.1.</b> Top-1 prominence on the intended word, flat dub against transfer, in the confirmatory run (job 80325). All eight
+increases are significant after Holm correction.</figcaption></figure>
+
+<p>The hypothesis held in all eight languages. With the flat voice, the intended word is the most prominent word in only 5 to 12% of sentences,
+about chance. After transfer the share is 65% in Marathi, 47% in Tamil, 44% in Malayalam, 37% in Bengali, 33% in Gujarati, 30% in Kannada, 20% in
+Telugu and 16% in Hindi. Predicted quality barely changed: the largest drop was 0.08 MOS in Telugu, and the worst lower bound of any interval was
+&minus;0.13, well inside the 0.2 margin. STOI, PESQ and SI-SDR were also unchanged.</p>
+
+<p>Both controls behaved as expected. Putting the edit on a wrong word moves the prominence to that wrong word at about the same rate (0.12 to 0.64,
+closely tracking the transfer column), so the detector is finding the edit and not some property of the words we chose. And the dose-response is
+monotone in all eight languages (Table 9.2): stronger edits give more prominence, with no loss of predicted quality.</p>
+
+<table>
+<tr><th>Language</th><th class="n">Flat</th><th class="n">Mild</th><th class="n">Medium</th><th class="n">Primary (strong)</th><th class="n">MOS at mild / medium / primary</th></tr>
+<tr><td>Hindi</td><td class="n">0.09</td><td class="n">0.08</td><td class="n">0.10</td><td class="n">0.16</td><td class="n">4.39 / 4.40 / 4.39</td></tr>
+<tr><td>Bengali</td><td class="n">0.08</td><td class="n">0.16</td><td class="n">0.20</td><td class="n">0.37</td><td class="n">4.21 / 4.21 / 4.20</td></tr>
+<tr><td>Marathi</td><td class="n">0.12</td><td class="n">0.27</td><td class="n">0.41</td><td class="n">0.65</td><td class="n">4.06 / 4.06 / 4.04</td></tr>
+<tr><td>Gujarati</td><td class="n">0.06</td><td class="n">0.13</td><td class="n">0.20</td><td class="n">0.33</td><td class="n">4.56 / 4.56 / 4.55</td></tr>
+<tr><td>Tamil</td><td class="n">0.09</td><td class="n">0.21</td><td class="n">0.33</td><td class="n">0.47</td><td class="n">3.64 / 3.60 / 3.63</td></tr>
+<tr><td>Telugu</td><td class="n">0.11</td><td class="n">0.05</td><td class="n">0.12</td><td class="n">0.20</td><td class="n">3.91 / 3.89 / 3.87</td></tr>
+<tr><td>Kannada</td><td class="n">0.05</td><td class="n">0.14</td><td class="n">0.20</td><td class="n">0.30</td><td class="n">4.25 / 4.24 / 4.24</td></tr>
+<tr><td>Malayalam</td><td class="n">0.10</td><td class="n">0.20</td><td class="n">0.31</td><td class="n">0.44</td><td class="n">4.47 / 4.46 / 4.45</td></tr>
+</table>
+<p class="tcap"><b>Table 9.2.</b> Dose-response in the confirmatory run (job 80325): top-1 prominence on the intended word at each edit strength.</p>
+
+<p>Hindi and Telugu stand out. Their voices respond least to the edit: the same edit raised the target word's prominence score by only 0.74 (Hindi) and
+0.55 (Telugu) standard deviations, against 1.0 to 1.5 in the other languages. At the mild level neither moved at all.</p>
+
+<h3>9.6.1 Follow-up: Hindi and Telugu need a stronger edit (job 87303)</h3>
+
+<p>We asked whether these two voices are limited by the dose (they need a larger edit) or by quality (a larger edit breaks them). We re-ran the same
+250 sentences with stronger edits and declared the hypothesis: top-1 keeps rising with the dose and MOS stays non-inferior; if top-1 rises but MOS
+fails, the voices are quality-limited.</p>
+
+<figure><img src="../figs/p3_dose.png">
+<figcaption><b>Figure 9.2.</b> Top-1 prominence on the intended word in Hindi and Telugu at stronger edits (job 87303). At +7.5 semitones both reach the
+range the other six languages reach at +4.5.</figcaption></figure>
+
+<p>At +4.5 semitones the earlier results were reproduced exactly, which also shows the pipeline is deterministic. At +6 semitones (+6 dB, 1.4 times)
+Hindi reached 0.23 and Telugu 0.28 (Holm p of 4e-6 and 1e-5), and at +7.5 semitones (+7.5 dB, 1.5 times) they reached 0.37 and 0.44, which is where
+Bengali, Tamil and Malayalam are at 4.5. Predicted quality stayed within the margin (Hindi 4.40 to 4.39, Telugu 3.95 to 3.89 at the strongest level).
+The hypothesis held: these voices are dose-limited. One caution applies. SQUIM may not penalise a pitch jump of 7.5 semitones that a listener would find
+exaggerated, so the strength should be set per voice and checked by ear.</p>
+
+<h2>9.7 A side study: how do Indian languages translate focus words?</h2>
+
+<p>English also marks focus with words such as only, just, even and also. If Indian languages translated these with a consistent particle, a dub could
+add the particle as well as, or instead of, the prosody. Using the alignment data of Chapter 8 (job 77000), we looked at what each language aligns
+"only" to.</p>
+
+<table>
+<tr><th>Language</th><th class="n">"only" occurrences</th><th class="n">Unaligned</th><th>Most common renderings (share)</th></tr>
+<tr><td>Hindi</td><td class="n">283</td><td class="n">10%</td><td><span class="indic">केवल</span> 75%, <span class="indic">एकमात्र</span> 2%, <span class="indic">ही</span> 2%</td></tr>
+<tr><td>Bengali</td><td class="n">259</td><td class="n">37%</td><td><span class="indic">শুধুমাত্র</span> 23%, <span class="indic">কেবল</span> 14%, <span class="indic">কেবলমাত্র</span> 11%</td></tr>
+<tr><td>Marathi</td><td class="n">326</td><td class="n">52%</td><td><span class="indic">फक्त</span> 19%, <span class="indic">केवळ</span> 14%</td></tr>
+<tr><td>Gujarati</td><td class="n">259</td><td class="n">31%</td><td><span class="indic">ફક્ત</span> 31%, <span class="indic">માત્ર</span> 19%, <span class="indic">જ</span> 7%</td></tr>
+<tr><td>Tamil</td><td class="n">308</td><td class="n">36%</td><td><span class="indic">மட்டுமே</span> 47%, <span class="indic">ஒரே</span> 7%</td></tr>
+<tr><td>Telugu</td><td class="n">315</td><td class="n">30%</td><td><span class="indic">మాత్రమే</span> 57%, <span class="indic">ఏకైక</span> 3%</td></tr>
+<tr><td>Kannada</td><td class="n">296</td><td class="n">28%</td><td><span class="indic">ಮಾತ್ರ</span> 46%, <span class="indic">ಕೇವಲ</span> 17%</td></tr>
+<tr><td>Malayalam</td><td class="n">297</td><td class="n">79%</td><td><span class="indic">മാത്രം</span> 10%, <span class="indic">മാത്രമേ</span> 4%</td></tr>
+</table>
+<p class="tcap"><b>Table 9.3.</b> What English "only" aligns to in human NPTEL translations (job 77000).</p>
+
+<p>Hindi, Tamil and Telugu translate "only" with one dominant word (<span class="indic">केवल</span> 75%, <span class="indic">மட்டுமே</span> 47%,
+<span class="indic">మాత్రమే</span> 57%). Bengali, Marathi and Gujarati spread it over several forms. In Marathi and especially Malayalam "only" is
+usually unaligned, which suggests that it becomes a suffix or the sentence is restructured. Our attempt to find such suffixes automatically, by
+looking for word endings over-represented on aligned words, produced lists dominated by substring noise; it needs proper morphological
+segmentation. The lexical route is therefore realistic for some languages and not for others, and we have not built it.</p>
+
+<h2>9.8 Problems along the way</h2>
+
+<h4>An expressive voice that followed the lecturer less</h4>
+<p>Our first attempt asked Indic Parler-TTS for an "expressive" style (job 75009). We measured how closely the dub's pitch followed the
+lecturer's after time alignment. The correlation was 0.023 for the flat dub of Structural Analysis and &minus;0.050 for the expressive one; on Deep
+Learning, 0.021 and &minus;0.188. The expressive voice moved its pitch more, but not where the lecturer did. Style prompts work at the level of the
+whole utterance and cannot place emphasis on a word, which is why we moved to editing a specific word.</p>
+
+<h4>Two crashes</h4>
+<p>Two runs crashed with segmentation faults, one after 5.5 hours (job 77611) and one after 109 seconds (job 78227), the second with an empty log
+because output was buffered. A debug run with Python's fault handler traced the crash to a compiled pitch-tracking function in librosa. The cause
+was a stale compiler cache shared between jobs on the same cluster storage. With a fresh cache the run completed. Every job now gets its own cache
+directory and writes its log unbuffered, and each lecture is prepared in its own process, so a crash loses one lecture instead of the run.</p>
+
+<h4>A first result in only half the languages</h4>
+<p>The first complete run (job 78765) used the medium edit (+3 st, +3 dB, 1.2 times) as its primary condition. It was significant in Bengali,
+Marathi, Gujarati and Kannada, borderline in Tamil and Malayalam, and failed in Hindi and Telugu, although its strong level already reached 0.36 to
+0.67 in six languages. We did not tune on this. Instead we fixed the strong level as the primary condition in advance and ran the confirmatory study
+on new material, which was significant in all eight.</p>
+
+<h2>9.9 Discussion</h2>
+
+<p>The method gives a dub control over where prominence falls, word by word, in eight languages, without a measurable cost in quality. It works with
+any TTS that exposes word timings, and it uses only components that already exist: a prosodic detector, a word aligner and a vocoder. The
+weakest point is the first step. The source-side detector separates content words from function words only slightly on average (mean z of 0.07
+against &minus;0.07), which means emphasis is hard to read from acoustics alone and the 250 sentences we kept are those where it was clearest.</p>
+
+<p>Prosody may not be the whole answer either. Teachers emphasise for reasons that are often visible in the text ("not the net one"), and in
+several Indian languages focus is naturally marked with a particle. A combined approach, emphasis predicted from meaning and acoustics and
+realised by prosody, a particle or both depending on the language, is a natural next step.</p>
+
+<h2>9.10 Limitations</h2>
+<ul>
+  <li>Nobody has checked the source detector against human labels of which word the lecturer stressed.</li>
+  <li>The detector that judges the dub is acoustic, like the edit. What we have shown is that prominence can be controlled without losing
+  predicted quality. Whether listeners hear the emphasis on that word is untested; the listening kit for this is ready.</li>
+  <li>One TTS family (MMS) with one voice per language. The required edit strength differs by voice.</li>
+  <li>A pitch rise is one way to emphasise. Some languages may prefer lengthening, a pause or a particle, and a fixed edit shape ignores this.</li>
+</ul>

@@ -1,0 +1,213 @@
+
+\section{Study 5 (P7). Sounding like a native teacher}\label{ch:10}
+
+Even with the right words, the right timing and the right emphasis, our dub sounded like a machine reading aloud. We wanted to know what makes a lecture sound as if a native teacher is teaching, whether those cues are shared across Indian languages or specific to each, and whether a synthetic voice can be moved toward them.
+
+
+\subsection{Motivation}\label{s:10.1}
+
+The TTS voices available for Indian languages were trained mostly on read speech, and they sound like it: even rhythm, sentence-final falls, few pauses in the middle of a thought. A teacher explaining a derivation sounds different. They slow down on the new idea, pause before the key step, raise their pitch to mark a contrast, and use small words like ``so'', ``okay'' and ``right'' in their own language to hold the listener. A student hears this difference immediately, and it is part of why a dub is tiring to listen to.
+
+The question started as ``regional tonality'': should a Bengali dub have Bengali intonation and a Tamil dub Tamil intonation, rather than one prosody for all languages? Our first attempt on that question failed and taught us something (Section~\ref{s:10.6}), and the question became more specific: does a Bengali dub sound like a Bengali \emph{teacher}?
+
+
+\subsection{Related work}\label{s:10.2}
+
+Lecture and read speech differ in rate, pausing and pitch, as shown for Mandarin lecture corpora by Tseng and colleagues~\cite{tseng}, and timing and rate are often the best predictors of speaking style. Prosodic language identification identifies a language from pitch and rhythm alone. Rouas et al.~\cite{rouas2005} reached 67\% on seven European languages with rhythm features, and work on Indian languages \cite{mary2008,reddy2013} found that languages within one family are hard to separate this way. Functional data analysis of pitch contours \cite{gubian2015} describes whole intonation shapes. Discourse markers in Indian languages, such as Tamil {\taml வந்து} and Hindi {\deva तो}, have been described by linguists, but classroom speech has hardly been studied. On the synthesis side, Indic Parler-TTS reports a ``native speaker score'' per language, and ``Rethinking MUSHRA''~\cite{rethinking2025} discusses how to run listening tests for Indian languages, separating pronunciation from prosody. Our discourse-marker statistics follow Monroe et al.~\cite{monroe2008}.
+
+
+\subsection{The native lecture data}\label{s:10.3}
+
+No corpus of lectures taught in Indian languages was available to us, so we collected one from public YouTube videos. The collection script (\path{experiments/p7_native_register.py}) ran six searches per language through yt-dlp, with the language name filled in: ``\{language\} medium lecture class physics'', ``\{language\} lecture mathematics class'', ``\{language\} language lecture engineering'', ``\{language\} medium chemistry class lecture'', ``NPTEL \{language\} lecture'' and ``\{language\} lecture biology class teacher''. It looked at the top eight results of each search and kept only videos between 6 minutes and 2 hours long.
+
+From each video it took a 6-minute excerpt starting 20\% of the way in, and at least one minute after the start, to skip introductions and titles. Whisper's language identification then had to confirm the language with a probability of at least 0.5, or the video was rejected. Whisper does not support Odia, so the Odia lectures are marked unverified. The script kept six lectures per language in nine languages (the eight main ones and Odia), 54 in all (job 77359), of which 53 were used in the analysis (job 78738), cut into 8-second windows. For the voice study the lectures of each language were split into separate DEV and TEST sets.
+
+For discourse markers we used a second, larger collection: the YouTube caption tracks of native-language lectures (the original-language automatic captions), up to 40 lectures per language (job 77611). We found 40 for Hindi, Bengali and Kannada, 36 for Telugu, 34 for Gujarati, 28 for Malayalam, 26 for Tamil and 24 for Marathi. Read speech came from FLEURS~\cite{conneau2023} in the same languages.
+
+This data has clear weaknesses. The searches guarantee the language but not that each video is a real classroom lecture. The caption lectures were mostly school or exam-level teaching, not university courses, and the audio set is probably similar. YouTube audio was recorded differently from FLEURS, so we used features that are fairly robust to the recording channel (pitch in semitones relative to the speaker, pause statistics) and no spectral features. Six lectures per language is small, which turns out to matter in Section~\ref{s:10.7}. We used the videos for measurement only and did not redistribute any audio.
+
+
+\subsection{Part 1: the teaching register}\label{s:10.4}
+
+
+\subsubsection{Method}\label{s:10.4.1}
+
+For every 8-second window of teacher speech and every read-speech clip we measured prosodic features: pitch range and standard deviation in semitones, the movement of pitch level from phrase to phrase, the pitch span within a phrase, sentence-final pitch movement, declination (the gradual fall of pitch over a phrase), articulation rate, speech rate, pause rate and mean pause length, and rhythm measures. For each feature and language we computed Cohen's d between teachers and read speech, with a bootstrap over lectures for the interval. A feature whose shift has the same sign in every language is a candidate for a shared teaching register; one whose shift varies is language-specific. We also trained three prosody-only language identifiers (prosodic-token n-grams, functional PCA of contours and a small convolutional network on pitch, voicing and energy tracks) and tested them across registers.
+
+
+\subsubsection{Results}\label{s:10.4.2}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figs/p7_register.png}
+\caption{The six features on which native teachers differ from read speech in the same direction in every language (job 78738; 53 lectures in 9 languages). For the first four the 95\% interval excludes zero in all nine languages.}\label{f:10.1}
+\end{figure}
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Teaching register against read speech (Cohen's d, teacher minus read), job 78738.}\label{t:10.1}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{89pt}rr>{\raggedright\arraybackslash}p{89pt}@{}}
+\toprule
+\textbf{Feature} & \multicolumn{1}{r}{\textbf{Mean d}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Same}\\\textbf{sign}\end{tabular}} & \textbf{Languages with interval excluding 0} \\
+\midrule
+Pitch range (semitones) & +0.75 & 9/9 & all nine \\
+Phrase-to-phrase pitch movement & +0.74 & 9/9 & all nine \\
+Pause rate & +0.70 & 9/9 & all nine \\
+Pitch standard deviation & +0.64 & 9/9 & all nine \\
+Mean pause length & +0.59 & 9/9 & 7 (not Telugu, Malayalam) \\
+Pitch span within a phrase & +0.54 & 9/9 & 8 (not Marathi) \\
+Articulation rate & +0.30 & 6/9 & Telugu, Hindi \\
+Speech rate & −0.26 & 7/9 & Bengali, Telugu, Gujarati, Odia \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+Native teachers in all nine languages speak with a wider pitch range, more movement of pitch level from one phrase to the next, and more pauses than read speech, with medium effect sizes (d of 0.64 to 0.75) and intervals that exclude zero everywhere. Their pauses are also longer in seven languages. Overall speech rate is slightly lower for teachers, mainly because of the pauses.
+
+Prosody alone cannot tell the languages apart. All three language identifiers stayed near chance (chance is 0.11 for nine languages): 0.12 to 0.14 when trained on read speech and tested on lectures, 0.12 to 0.20 when trained and tested on lectures from different speakers, and 0.12 to 0.14 from lectures to read speech. The network's errors stayed within the language family 59\% of the time, against 44\% for random errors, so it hears a little of the family and very little of the language. The teaching shift is shared across languages, so it behaves like a register and tells us little about regional accent. This changed what we tried to do with the voice.
+
+
+\subsection{Part 2: moving the voice toward teachers}\label{s:10.5}
+
+The study script is \path{experiments/p7_register_fit.py}. This is the third version of the design; Section~\ref{s:10.6} explains why the first two were replaced.
+
+
+\subsubsection{The edit}\label{s:10.5.1}
+
+The edit has seven settings, all applied to MMS-TTS speech with WORLD: the pitch range (a factor k on the pitch movements around the speaker's median), phrase-level pitch offsets, declination, the sentence-final pitch movement, tempo, final lengthening and a change in pause length. Each setting is fitted per language on the DEV lectures by coordinate search, minimising the distance between the feature medians of edited TTS and those of the DEV teachers. No judge is involved in the fitting. Time-stretching interpolates between vocoder frames, which recovered about a quarter of the quality loss we measured with the earlier frame-repeating warp (MOS loss 0.19 against 0.26 for the combined edit in a local test).
+
+
+\subsubsection{The judges}\label{s:10.5.2}
+
+The primary judge is a teacher-versus-TTS detector per language: a classifier trained on windows from the TEST lectures (teachers the fitting never saw) against windows of plain TTS from a third set of passages (DET), which were never edited or tested. It is cross-validated with folds grouped by lecture, and it scores the TEST passages under each condition with P(teacher). A detector must reach a cross-validated AUC of 0.6, or it is marked invalid. Three detector types were built: summary features (primary), functional PCA of contours, and prosodic tokens. As a second check that uses no classifier, we measured kNN typicality, the mean distance from each window to its 10 nearest real teacher windows.
+
+
+\subsubsection{Conditions and hypotheses}\label{s:10.5.3}
+
+The conditions are the flat voice; the teacher edit; the same edit at half strength; a random edit of the same size in a random direction; the same procedure fitted toward read speech (``readfit''); and the pitch-only and timing-only parts of the teacher edit. A teacher-specific result must beat both the random edit and readfit. Six languages whose results we had never seen (Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam) were confirmatory; Hindi and Bengali, used during development, were exploratory, and Holm correction was applied within each set. The declared hypotheses were: P1, teacher beats flat on the summary detector (primary); P2, teacher beats the random edit; P3, teacher beats readfit, and readfit is nearer read speech on kNN; P4, predicted MOS non-inferior within 0.2; P5, teacher windows are nearer real teachers than flat ones on kNN; and P6, added before the full run, the half-strength edit beats flat with MOS non-inferior.
+
+
+\subsubsection{Results}\label{s:10.5.4}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figs/p7_pteacher.png}
+\caption{P(teacher) from the summary-feature detector for the flat voice, the teacher edit and the read-fitted control (job 82603). In Telugu and Malayalam the control scores higher than the teacher edit.}\label{f:10.2}
+\end{figure}
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{The voice edit in the third version (job 82603), primary summary-feature detector. Highlighted: positive and teacher-specific in confirmatory languages with quality kept.}\label{t:10.2}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Language} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Detector}\\\textbf{AUC}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{P(teacher): flat}\\\textbf{/ half / teacher}\end{tabular}} & \multicolumn{1}{r}{\textbf{Readfit}} & \multicolumn{1}{r}{\textbf{Random}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Teacher >}\\\textbf{flat (Holm p)}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Teacher}\\\textbf{> readfit}\end{tabular}} & \multicolumn{1}{r}{\textbf{MOS change [95\% CI]}} & \textbf{Reading} \\
+\midrule
+\rowcolor{hl} Marathi & 0.92 & 0.12 / 0.27 / 0.55 & 0.19 & 0.29 & 2e-12 & 2e-12 & −0.00 [−0.01, +0.00] & teacher-specific \\
+\rowcolor{hl} Gujarati & 0.82 & 0.19 / 0.40 / 0.70 & 0.41 & 0.64 & 3e-12 & 6e-12 & −0.00 [−0.01, +0.01] & teacher-specific \\
+Tamil & 0.91 & 0.13 / 0.13 / 0.15 & 0.19 & 0.22 & 1 & 1 & +0.01 & no effect \\
+Telugu & 0.96 & 0.13 / 0.40 / 0.72 & 0.89 & 0.25 & 2e-12 & 1 & −0.21 [−0.27, −0.15] & not specific; quality fails \\
+Kannada & 0.64 & 0.24 / 0.19 / 0.21 & 0.09 & 0.31 & 1 & 5e-11 & −0.06 & no effect \\
+Malayalam & 0.64 & 0.18 / 0.33 / 0.49 & 0.82 & 0.26 & 4e-12 & 1 & −0.04 [−0.09, +0.01] & not specific \\
+\midrule
+Hindi (expl.) & 0.69 & 0.22 / 0.36 / 0.59 & 0.51 & 0.44 & 6e-13 & 2e-4 & +0.08 [+0.06, +0.11] & teacher-specific \\
+Bengali (expl.) & 0.86 & 0.20 / 0.29 / 0.45 & 0.29 & 0.38 & 2e-9 & 4e-10 & −0.32 [−0.38, −0.25] & specific; quality fails \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table*}
+Marathi and Gujarati are clear positives. The edit raised P(teacher) from 0.12 to 0.55 and from 0.19 to 0.70, beat both the random edit and the read-fitted control, and left predicted quality unchanged. In Telugu and Malayalam P(teacher) rose too, but the read-fitted control rose even more, so the edit makes the voice less like plain TTS without making it specifically like a teacher; Telugu also lost 0.21 MOS, failing the quality margin. Tamil and Kannada showed no effect. Among the exploratory languages, Hindi was positive and teacher-specific with a small quality gain, and Bengali was teacher-specific but lost 0.32 MOS. Counting only the six confirmatory languages, two were positive and teacher-specific with quality kept, two moved away from TTS without teacher specificity, and two did not move.
+
+The pitch-only and timing-only parts show where the effect comes from, and it differs by language. In Marathi and Gujarati most of the gain comes from pitch (logit change +2.00 and +3.43 for pitch alone, against +0.52 and +0.87 for timing alone). In Telugu, Malayalam, Hindi and Bengali timing contributes as much or more.
+
+The classifier-free check did not support the edit except in Telugu, where edited windows were nearer real teachers than flat ones. One fixed edit per language moves the median of a passage toward the teachers, which the detectors pick up, but it does not make individual windows typical of a teacher. The token detectors were invalid in seven of eight languages and the Tamil contour detector was invalid; none of them was used for any claim, as declared.
+
+
+\subsection{How we got there: earlier versions and a withdrawn result}\label{s:10.6}
+
+
+\paragraph{A circular first result (withdrawn)}
+
+Our first approach built a pitch and rhythm ``fingerprint'' for each language from FLEURS and transplanted it onto the TTS voice. Scored by the distance to the target fingerprint, the transplant looked good: pooled over languages it beat the baseline (+0.081, p = 8e-8), a generic pitch ramp and a mismatched language's profile (job 75192). But the score measured the very features the transplant edited, so the result was circular. We built three independent language judges that never see the fingerprint (job 76997). They found no gain from the transplant (pooled changes of +0.002, −0.003 and −0.011), and they were themselves barely above chance at identifying the language from prosody (0.14 to 0.29 against 0.11). We withdrew the fingerprint result. It was the reason for the independent-judge rule in Section~\ref{s:5.4}, and its negative finding, that prosody does not identify the language, led us to the register question.
+
+
+\paragraph{Version 1: an edit that could not beat a random one}
+
+The first teacher edit (job 79547) changed pitch range, phrase offsets and pauses toward the teacher medians. The fitted edits were almost zero, and the teacher edit never beat randomly placed pauses. We found two causes. A tokenisation bug wrote the Hindi full stop as a separate token, which MMS drops, so the text and the synthesised words no longer matched and phrase breaks fell every seven words; the ``teacher'' pauses landed on random words. And there was a framing confound: teacher clips were 8-second windows cut out of running speech, while TTS and read clips were whole sentences, and boundary features such as final pitch and pause rate separate the two framings whatever the prosody.
+
+
+\paragraph{Version 2: the wrong judge}
+
+Version 2 (job 80516) fixed both problems, cut every clip as an 8-second window, and fitted seven settings on DEV lectures. It ran out of memory after two languages, and its result in those two was negative: a lecture-versus-read judge scored the teacher edit lower than the flat voice in Hindi (0.93 to 0.51) and Bengali (0.62 to 0.43). Checking the medians showed why. Plain MMS-TTS is not read-like at all; it lies beyond the teachers on the lecture-versus-read axis. Its Hindi pitch range is 13.1 semitones against 10.1 for teachers and 6.5 for read speech. Moving the voice toward the teachers also moves it toward read speech, and a judge that only knows ``more lecture-like or more read-like'' rewards the TTS's overshoot. The judge was asking the wrong question. A small pilot had suggested the opposite (flat 0.17, teacher 0.54) because its two-lecture judge drew a different boundary, and it did not replicate.
+
+
+\paragraph{Version 3}
+
+We changed the primary judge to teacher-versus-TTS detectors, added the classifier-free kNN check, interpolated frames when stretching time, ran one process per language to avoid the memory problem, and made the six languages we had never analysed confirmatory. The minimum detector AUC of 0.6 was fixed after submission and before any full result was seen, and we report it as such.
+
+
+\subsection{Why it failed where it failed}\label{s:10.7}
+
+After the full run we analysed its results language by language, without a new run, so this section explains rather than proves.
+
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Diagnosis from job 82603. Fit gain is how much closer the edit brings the TTS medians to the DEV teachers (used for fitting) and to the TEST teachers (held out). Headroom is the distance of flat TTS from the teachers. A tempo factor of 1.25 means 25\% slower.}\label{t:10.3}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Language} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Fit gain}\\\textbf{on DEV}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Fit gain}\\\textbf{on TEST}\end{tabular}} & \multicolumn{1}{r}{\textbf{Headroom}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Detector}\\\textbf{AUC}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Tempo}\\\textbf{factor}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{MOS: full /}\\\textbf{half / random}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Half >}\\\textbf{flat (p)}\end{tabular}} \\
+\midrule
+Marathi & +0.33 & +0.29 & 0.47 & 0.92 & 1.07 & −0.00 / −0.00 / −0.00 & 7e-10 \\
+Gujarati & +0.31 & +0.04 & 0.44 & 0.82 & 1.15 & −0.00 / +0.01 / −0.00 & 6e-9 \\
+\rowcolor{hl} Tamil & +0.19 & −0.28 & 0.37 & 0.91 & 1.15 & +0.01 / +0.03 / −0.01 & 1 \\
+\rowcolor{hl} Telugu & +0.34 & +0.67 & 0.89 & 0.96 & 1.25 & −0.21 / −0.11 / −0.15 & 2e-12 \\
+\rowcolor{hl} Kannada & +0.11 & −0.14 & 0.25 & 0.64 & 0.94 & −0.06 / −0.08 / −0.04 & 1 \\
+Malayalam & +0.25 & −0.01 & 0.28 & 0.64 & 1.15 & −0.04 / +0.02 / +0.01 & 6e-11 \\
+Hindi & +0.43 & +0.23 & 0.39 & 0.69 & 0.94 & +0.08 / +0.05 / +0.02 & 9e-9 \\
+\rowcolor{hl} Bengali & +0.57 & +0.14 & 0.42 & 0.86 & 1.25 & −0.32 / −0.14 / −0.12 & 9e-6 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table*}
+Three explanations account for the failures.
+
+\begin{itemize}
+\item Overfitting in Tamil and Kannada. These are the only languages whose fitted edit moved toward the six DEV lectures but away from the held-out TEST teachers (−0.28 and −0.14). With six lectures per language, the fit learned the habits of those particular teachers. Kannada also starts closest to the teachers (headroom 0.25), so there was little to gain, and it has the weakest valid detector (AUC 0.64).
+\item Tempo in Telugu and Bengali. The two languages that failed on quality are exactly the two whose fitted edit slows speech by 25\%. Even a random edit of the same size costs these two voices quality (−0.15 and −0.12), so their MMS voices are fragile under WORLD resynthesis when stretched.
+\item Distance in Telugu. Telugu TTS starts farthest from the teachers (headroom 0.89), so any edit that moves it away from plain TTS looks less like TTS to the detector, which is why the read-fitted control also scores high.
+\end{itemize}
+The half-strength edit, which we had declared before the run, is the practical result of this analysis. It passes the quality test in all eight languages and still raises P(teacher) significantly in six of eight (all except Tamil and Kannada), including Telugu (0.13 to 0.40) and Bengali.
+
+
+\subsection{Part 3: the words teachers use}\label{s:10.8}
+
+Teachers also sound like teachers because of what they say. From the caption collection we mined discourse markers, words that native teachers use much more than translators do, with the log-odds ratio with an informative Dirichlet prior \cite{monroe2008}, which handles rare words better than raw frequency ratios. A marker had to appear in at least 30\% of lectures and stay in the top list under bootstrap resampling of lectures.
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Discourse markers that native teachers use far more than NPTEL translators (jobs 77611 and 78366).}\label{t:10.4}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{88pt}@{}}
+\toprule
+\textbf{Language} & \begin{tabular}[b]{@{}l@{}}\textbf{Top native markers}\\\textbf{(bootstrap stability ≥ 0.88)}\end{tabular} & \textbf{Markers enriched at the start or end of an utterance} \\
+\midrule
+Hindi & {\deva ठीक}, {\deva क्या}, {\deva ना}, {\deva ये}, {\deva वो} & {\deva ठीक}, {\deva ऐसे} (start); {\deva देखो}, {\deva लो} (end) \\
+Bengali & {\beng মানে}, {\beng তো}, {\beng তাহলে}, {\beng ঠিক}, {\beng কিন্তু} & {\beng তাহলে}, {\beng এবার}, {\beng আর} (start) \\
+Marathi & {\deva बघा}, {\deva काय}, {\deva पण} &  \\
+Gujarati & {\gujr તો}, {\gujr એટલે}, {\gujr બરાબર} &  \\
+Tamil & {\taml சரி}, {\taml மாதிரி}, {\taml வந்து} & {\taml சோ}, {\taml சரி}, {\taml சரியா} \\
+Telugu & {\telu అంటే}, {\telu ఓకే} & {\telu ఓకే} \\
+Kannada & {\knda ಅಂದ್ರೆ}, {\knda ಅಂತ} & {\knda ಓಕೆ}, {\knda ಸೋ}, {\knda ರೈಟ್} \\
+Malayalam & {\mlym പറഞ്ഞാൽ}, {\mlym ഓക്കേ}, {\mlym ഇങ്ങനെ} & {\mlym ഓക്കേ}, {\mlym ഇനി} \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+One pattern stood out: native teachers in at least six languages mix English function and discourse words into their speech in the native script, such as ``so'', ``okay'', ``of'', ``and'' and ``to'' ({\knda ಸೋ}, {\taml சோ}, {\telu ఓకే}, {\mlym ഓക്കേ}, {\knda ಆಫ್}, {\taml அண்ட்}, {\deva टू}). Translators never do this.
+
+We then tested whether inserting the markers makes translated text more like native teaching (job 78366). Captions were split by lecture into a mining half and a judging half, and Shiksha by course into separate parts for mining, judging and rewriting. Markers were inserted at the start or end of a sentence at the rate native teachers use them there, which changed 7 to 20\% of sentences. The judge was a classifier of native captions against translations using only the 300 most frequent words, so that it responds to register and not to topic (cross-validated AUC 0.96 to 0.99). On the sentences that changed, markers closed 8\% (Hindi, Bengali) to 35\% (Tamil) of the judge's gap between translated and native text (Marathi 9\%, Telugu 12\%, Gujarati 16\%, Kannada 20\%, Malayalam 21\%). They beat random insertion of neutral words at the same positions in all eight languages (Holm p below 1e-4), while the random control moved the judge by about zero. Meaning, checked by back-translation chrF++ against the English, moved by at most 0.4 points, non-inferior in all eight. Replacing translators' coinages with the English loan that teachers use closed 4 to 15\% of the gap but cost up to 2.6 chrF, failing the meaning margin in Gujarati and Tamil. At the level of whole lectures both edits together closed only 2 to 8\% of the gap: a light rewrite is safe and moves in the right direction, but most of the difference between translated and spoken teaching remains.
+
+The first version of this rewrite (job 77751) inserted nothing, because no marker passed our rule that 30\% of its uses must be at an utterance edge, and its judge (AUC 0.99) mostly detected topic and ASR errors. Version 2 used edge enrichment instead (at least twice the base rate, at least 20 uses), fixed before seeing any output, and added the topic-free judge.
+
+
+\subsection{Discussion}\label{s:10.9}
+
+The clearest result of this study concerns what the voice should aim for. Native teachers in nine Indian languages share a measurable teaching register, and that register does not identify the language. This means that the problem we started with, a voice that does not sound native, is mostly not about regional intonation. It is about teaching style, and teaching style looks similar across languages.
+
+Moving a read-speech voice toward that register with a global prosody edit works in some languages and not in others, and we can say why. Too few lectures make the fit overfit, large tempo changes break fragile voices, and a detector that only knows teachers and plain TTS rewards any move away from TTS. All three point to the same next step: a voice trained on teaching speech, or an edit that is conditioned on the sentence (where the new idea is, where the pause belongs), instead of one fixed transformation per language. The discourse markers suggest a second lever that works on text and is safe, but it moves the judges only a little.
+
+
+\subsection{Limitations}\label{s:10.10}
+
+\begin{itemize}
+\item The teacher data comes from YouTube searches, mostly school-level teaching, with six audio lectures per language.
+\item The register comparison is between YouTube recordings and FLEURS studio recordings. We used channel-robust features, but some of the difference may still be channel.
+\item All judges are automatic. P(teacher) says the prosody is harder to tell from a teacher's by one kind of classifier, not that listeners hear a teacher. The listening kit for this study (8 languages, 4 conditions, shuffled with a hidden key) is ready.
+\item Whisper drops many fillers when transcribing, so marker counts from ASR undercount them; the caption-based counts have the same problem to a smaller degree.
+\end{itemize}

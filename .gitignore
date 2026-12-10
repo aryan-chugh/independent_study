@@ -15,3 +15,9 @@ data/raw/
 
 # blind listening-test answer keys stay private
 results/listening_pack_key/
+
+# LaTeX build files
+report/ieee/*.aux
+report/ieee/*.log
+report/ieee/*.out
+report/ieee/main.pdf

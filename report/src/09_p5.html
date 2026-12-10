@@ -1,0 +1,132 @@
+<h1 id="ch12"><span class="num">12</span>Study 7 (P5). Rewriting the slides</h1>
+
+<p class="lede">Hearing Hindi while reading English splits the student's attention. We asked which slide lines a dub should translate, and
+whether English text on a slide can be erased cleanly and replaced with correctly drawn Indian text.</p>
+
+<h2>12.1 Motivation</h2>
+
+<p>An NPTEL slide is part of the lecture. The lecturer reads from it, points at it and builds on it. In a Hindi dub with English slides, the
+student hears <span class="indic">भार</span> or <span class="indic">लोड</span> and sees "LOADS", and has to translate between the two. Redrawing
+every slide in the target language solves that but raises two problems. Technically, the English must be erased without leaving a smudge on a
+textured or photographic background, and the Indian text must be drawn with its conjuncts and vowel signs correct. Pedagogically, a slide full
+of translated text that repeats the narration word for word may not help, according to the redundancy principle.</p>
+
+<h2>12.2 Related work</h2>
+
+<p>Mayer's multimedia principles (Mayer, 2009) state that highlighting what is being talked about helps (signalling), and that printed text
+repeating the narration can hurt (redundancy). Scene-text translation systems combine text detection (CRAFT, Baek et al., 2019), inpainting
+(Telea, 2004; Navier-Stokes, Bertalmio et al., 2001; LaMa, Suvorov et al., 2022) and re-rendering. For Indian scripts the rendering step needs a
+shaping engine, which is well known among font engineers but rarely measured in translation papers.</p>
+
+<h2>12.3 Research questions and hypotheses</h2>
+<ul>
+  <li>Grounding: how much of a slide does the lecturer actually talk about, and when? This decides which lines to translate and when to show
+  them.</li>
+  <li>Erasing: can English text be removed from real slides with an error close to the true background, and does a gate that chooses the
+  inpainter by background texture beat every single method?</li>
+  <li>Drawing: how much does shaping matter for the legibility of Indian text on slides, measured by OCR read-back?</li>
+</ul>
+
+<h2>12.4 Grounding: what the lecturer talks about</h2>
+
+<p>For each visual state (Chapter 7) we read the slide with EasyOCR and match each slide line with the words spoken while that slide is on
+screen, by overlap of content words at three thresholds (0.34, 0.5 and 0.75). The code is in <span class="code">isdub/p5_onscreen/grounding.py</span>.
+On Structural Analysis, 32% of slide lines are spoken about while they are visible, with a median delay of 5.4 seconds after the slide appears,
+and 36% of the lecturer's words are on the slide. Two other lectures, Deep Learning and probability, gave 0%, because their slides were
+handwritten on a tablet and OCR could not read them. On the lecture where it works, the result says that two thirds of the text on a slide is
+never spoken about, which supports translating the lines the lecturer refers to rather than everything. We have not yet tested the three
+translation policies (full replacement, overlay of referenced lines, overlay with a gloss) with learners.</p>
+
+<h2>12.5 Erasing: method</h2>
+
+<p>The study script is <span class="code">experiments/p5_localise_bench.py</span>. To measure erasing we need the true background under the
+text, which a real slide never gives us. So we built a test with a known answer. We took 153 real keyframes from the lectures, found text-free
+regions, and pasted synthetic English lines onto them. The untouched region is the ground truth. Each method
+erases the pasted line and we compute PSNR inside the box against the original pixels, plus SSIM, whether OCR still finds any text, and time
+per box.</p>
+
+<p>The methods are Telea, Navier-Stokes, LaMa, flat fill with the median colour around the box, and our texture gate. The gate measures how
+much texture there is in a ring of pixels around each box and uses flat fill below a threshold and LaMa
+above it. The threshold, 1.8, was chosen on a calibration half of the boxes; all results are on the other 144 boxes. Boxes are also split into
+thirds by background texture: plain, mid and textured.</p>
+
+<h2>12.6 Erasing: results</h2>
+
+<figure><img src="../figs/p5_psnr.png">
+<figcaption><b>Figure 12.1.</b> PSNR inside the erased box against the true background, on 144 held-out boxes (job 79495).</figcaption></figure>
+
+<table>
+<tr><th>Method</th><th class="n">PSNR, all (dB)</th><th class="n">SSIM</th><th class="n">Plain</th><th class="n">Mid</th><th class="n">Textured</th><th class="n">Seconds per box</th></tr>
+<tr><td>Flat fill</td><td class="n">27.75</td><td class="n">0.956</td><td class="n">52.71</td><td class="n">20.36</td><td class="n">10.17</td><td class="n">0.002</td></tr>
+<tr><td>Telea</td><td class="n">29.90</td><td class="n">0.970</td><td class="n">47.76</td><td class="n">24.09</td><td class="n">17.85</td><td class="n">0.032</td></tr>
+<tr><td>Navier-Stokes</td><td class="n">31.55</td><td class="n">0.971</td><td class="n">52.65</td><td class="n">24.08</td><td class="n">17.92</td><td class="n">0.026</td></tr>
+<tr><td>LaMa</td><td class="n">32.49</td><td class="n">0.982</td><td class="n">45.23</td><td class="n">27.49</td><td class="n">24.75</td><td class="n">2.236</td></tr>
+<tr class="hl"><td>Texture gate (ours)</td><td class="n">35.26</td><td class="n">0.982</td><td class="n">53.54</td><td class="n">27.49</td><td class="n">24.75</td><td class="n">1.691</td></tr>
+</table>
+<p class="tcap"><b>Table 12.1.</b> Erasing English text from real slide frames (job 79495; 48 boxes per texture third). No method left any text
+that OCR could read.</p>
+
+<p>The gate scored 35.3 dB, against 29.9 for Telea (+5.4 dB, interval 4.4 to 6.4, p = 1e-19), 32.5 for LaMa (+2.8 dB, p = 5e-8), 31.6 for
+Navier-Stokes and 27.8 for flat fill. The texture split explains why. On plain backgrounds flat fill is nearly perfect (52.7 dB) and LaMa is
+worse (45.2 dB), because it adds texture to flat colour. On textured backgrounds LaMa is far better than anything else (24.8 against 17.9 dB for
+Telea), and the example images show it rebuilding part of a face that Telea and Navier-Stokes smear. The gate takes the best of both. It used
+LaMa on 72% of boxes, which also saves 25% of LaMa's time; LaMa needs about 2.2 seconds per box on a CPU.</p>
+
+<h2>12.7 Drawing: does shaping matter?</h2>
+
+<p>We rendered 150 real phrases per script from Shiksha with HarfBuzz shaping and with Pillow's basic layout, which draws code points one after
+another, and let EasyOCR read them back.</p>
+
+<table>
+<tr><th>Script</th><th class="n">Phrases changed by shaping</th><th class="n">CER, shaped</th><th class="n">CER, basic</th><th class="n">Exact read, shaped / basic</th><th class="n">Holm p</th></tr>
+<tr><td>Hindi</td><td class="n">99%</td><td class="n">0.005</td><td class="n">0.082</td><td class="n">97% / 49%</td><td class="n">8e-12</td></tr>
+<tr><td>Marathi</td><td class="n">98%</td><td class="n">0.005</td><td class="n">0.070</td><td class="n">96% / 55%</td><td class="n">8e-12</td></tr>
+<tr><td>Bengali</td><td class="n">100%</td><td class="n">0.023</td><td class="n">0.274</td><td class="n">81% / 3%</td><td class="n">3e-24</td></tr>
+<tr><td>Telugu</td><td class="n">100%</td><td class="n">0.007</td><td class="n">0.082</td><td class="n">93% / 27%</td><td class="n">2e-17</td></tr>
+<tr><td>Kannada</td><td class="n">100%</td><td class="n">0.005</td><td class="n">0.136</td><td class="n">95% / 12%</td><td class="n">1e-22</td></tr>
+<tr><td>Gujarati, Tamil, Malayalam</td><td class="n">99&ndash;100%</td><td colspan="4" class="muted">no usable OCR model</td></tr>
+</table>
+<p class="tcap"><b>Table 12.2.</b> Legibility of rendered text, measured by OCR read-back of 150 phrases per script (job 78228).</p>
+
+<figure><img src="../figs/p5_cer.png">
+<figcaption><b>Figure 12.2.</b> Character error rate of OCR read-back with and without shaping (job 78228).</figcaption></figure>
+
+<p>Shaping changes the pixels of 98 to 100% of phrases, so almost no real phrase is drawn correctly without it. It reduced the read-back error in
+Bengali from 0.274 to 0.023, about twelve times lower, in Kannada from 0.136 to 0.005, and in Hindi from 0.082 to 0.005. Without shaping, OCR read
+only 3% of Bengali phrases and 12% of Kannada phrases exactly. OCR is a stand-in for a reader, but a reader would find unshaped text at least as
+hard to read: vowel signs in the wrong place and broken conjuncts are exactly what makes it look wrong.</p>
+
+<h2>12.8 Problems along the way</h2>
+
+<h4>The wrong videos, again</h4>
+<p>The first grounding run used the same wrongly searched style lectures as P1, and we cancelled it (job 77001) and reran it with pinned videos.</p>
+
+<h4>A crash on Tamil</h4>
+<p>The first legibility run crashed when EasyOCR's Tamil model failed to load. We added a fallback reader per language and report Tamil, Gujarati
+and Malayalam as not measured.</p>
+
+<h4>A broken model that looked like a result</h4>
+<p>In the first erasing comparison (job 78228) "LaMa" took 0.001 seconds per box and left 96% of the text behind, with a PSNR of 12.9 dB. The
+downloaded model file was truncated, the loader failed quietly, and the code scored the untouched image 293 times. We discarded the LaMa and gate
+columns of that run, added a probe that stops the benchmark when an inpainter returns its input unchanged, made the job verify that the model file
+is a complete archive, and ran it again with a verified file (job 79495). The classical methods' numbers were identical in both runs, which is a
+useful check.</p>
+
+<h4>Fonts missing on the cluster</h4>
+<p>The compute nodes had fonts for Latin and Devanagari only, with no coverage for Bengali, Gujarati, Telugu, Kannada or Malayalam. We installed Noto
+Sans for all eight scripts.</p>
+
+<h2>12.9 Discussion</h2>
+
+<p>The technical half of the slide problem is in good shape. A simple gate between flat fill and LaMa beats every single method on real slides,
+and correct shaping is not optional for Indian scripts. The research half is less settled. Grounding works where slides are typed, shows that most
+slide text is not spoken about, and gives a delay that could time a translated overlay. Whether learners do better with translated slides, translated
+referenced lines only, or English slides with a gloss is a learning question that needs learners.</p>
+
+<h2>12.10 Limitations</h2>
+<ul>
+  <li>Erasing was measured on synthetic English lines pasted onto real frames, not on the real slide text, whose background we cannot know.</li>
+  <li>OCR read-back is a proxy for human legibility, and three scripts have no usable OCR model in our setup.</li>
+  <li>Handwritten and tablet slides are not handled at all.</li>
+  <li>Layout is not addressed: translated text is often longer than the English and must be resized or reflowed.</li>
+</ul>

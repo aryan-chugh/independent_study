@@ -1,0 +1,329 @@
+<h1 id="ch13"><span class="num">13</span>Can the pipeline dub a lecture live?</h1>
+
+<p class="lede">An offline dub can take as long as it needs. A dub of a live lecture, or one produced on demand while the student watches, must
+process each second of lecture in less than a second. We measured how far the pipeline is from that.</p>
+
+<h2>13.1 Method</h2>
+
+<p>We timed every stage of the demonstration pipeline on the same 39.4-second window of Structural Analysis, with all models already loaded,
+on one CPU node with 9 threads (job 88513, <span class="code">experiments/rt_profile.py</span>). The measure is the real-time factor (RTF), seconds
+of processing per second of lecture; below 1 is faster than real time. The hypothesis was that with the small or medium speech recogniser, running
+the stages one after another would stay below an RTF of 1, and that large-v3 might not.</p>
+
+<h2>13.2 Results</h2>
+
+<table>
+<tr><th>Stage</th><th class="n">RTF</th><th>Note</th></tr>
+<tr><td>Speech recognition: small / medium / large-v3</td><td class="n">0.14 / 0.35 / 0.65</td><td>faster-whisper, 8-bit</td></tr>
+<tr><td>Translation (NLLB-600M)</td><td class="n">0.37</td><td>one sentence at a time</td></tr>
+<tr><td>Voice (MMS-TTS Hindi)</td><td class="n">0.33</td><td>44 s of speech produced</td></tr>
+<tr><td>Timing plan (P1)</td><td class="n">0.17</td><td>almost all slide detection; the linear program takes 0.44 s for a whole 8-minute lecture</td></tr>
+<tr><td>Slide rewrite (P5)</td><td class="n">0.13</td><td>3 slide changes in the window</td></tr>
+<tr><td>Room match (P6)</td><td class="n">0.02</td><td></td></tr>
+<tr class="hl"><td>Total, one stage after another</td><td class="n">1.15 / 1.37 / 1.67</td><td>with small / medium / large-v3 recognition</td></tr>
+</table>
+<p class="tcap"><b>Table 13.1.</b> Real-time factor of each stage on one CPU node (job 88513).</p>
+
+<p>The hypothesis was rejected. Run one after another on one node, the pipeline is about 15% too slow for live dubbing even with the small
+recogniser, and 67% too slow with large-v3. The time is spread over translation, the voice and recognition rather than concentrated in one stage,
+so there is no single bottleneck to fix. The timing planner, which we had expected to be expensive because it solves an optimisation over the
+whole lecture, takes almost no time; its cost is the slide detection that feeds it. Translating sentences in batches, running the stages in
+parallel on separate cores (recognition of the next sentence while the current one is synthesised), or a second node would very likely close the
+gap, but we have not measured this. A GPU would change the picture completely; we did not use one, because our GPU share was needed elsewhere.</p>
+
+
+<h1 id="ch14"><span class="num">14</span>Discussion</h1>
+
+<p class="lede">This chapter looks across the seven studies: what they say together about lecture dubbing, what we learned about method, and how
+the findings depend on language.</p>
+
+<h2>14.1 A lecture dub is its own problem</h2>
+
+<p>Several results point the same way. Line-by-line timing, the central constraint of film dubbing, is not needed for lectures, and dropping it
+saves frozen video (Chapter 7). Fidelity to the source is not the right goal for terminology: professional translators of NPTEL keep English terms
+because students know them, and do so consistently across languages (Chapter 6). The voice should sound like a teacher, which asks for more than natural speech,
+and the teaching register is shared across languages (Chapter 10). What a lecture dub needs is defined by the learner and by what is on the screen. We think this is the most general lesson of the project, and it suggests that other assumptions borrowed from
+film dubbing deserve the same scrutiny.</p>
+
+<h2>14.2 The term decision runs through the whole pipeline</h2>
+
+<p>The P2 study began as a translation question and ended touching almost every stage. The keep list decides what the translator does; the
+language family decides how the keep list is enforced (placeholders break Dravidian translations, Chapter 6); the script of the kept term decides
+whether the voice says it at all (it does not, in Latin letters, in 7 of 8 languages); kept terms are anchors for checking the aligner (Chapter 8);
+and slide labels made only of kept terms need no translation (Chapter 12). A dubbing pipeline that treats terminology as a translation detail
+will fail in several places at once.</p>
+
+<h2>14.3 What depends on the language family</h2>
+
+<p>Testing in eight languages from two families showed where family matters. Word order matters for cutting: the gap before an English relative
+pronoun is safe 62% of the time in Indo-Aryan languages and 40% in Dravidian ones, exactly where typology predicts (Chapter 8). Morphology matters
+for enforcing terms: agglutinative Dravidian languages cannot inflect a placeholder token (Chapter 6). Elsewhere family mattered less than we
+expected. The Hindi cut model transfers to Dravidian languages with little loss; keep decisions agree across families; loanword pronunciation does
+not group by family; and the teaching register is shared by all nine languages. Several results vary by individual language, and most of that
+variation traces back to the TTS voice rather than to the language: Hindi and Telugu voices respond less to emphasis edits, Telugu and Bengali voices
+break under tempo changes (Chapters 9 and 10).</p>
+
+<h2>14.4 What the method taught us</h2>
+
+<p>Three habits did most of the work. Writing hypotheses before running made our failures visible as failures: four of our declared hypotheses
+were rejected (two in the P2 placeholder study, the recording-chain explanation in P6, and live feasibility) and one prediction was wrong in size
+(H1a in P1). Negative controls separated real effects from artefacts: the wrong-room control in P6 shows the gain is room-specific; the read-fitted
+control in P7 shows that two apparent successes were not teacher-specific. Independent judges caught a circular result we had believed for a while
+(Chapter 10).</p>
+
+<p>We also learned to check the measure before trusting the method. Segment-any-Text boundary F1 was too easy to separate methods (Chapter 8), LSD
+measured something listeners do not hear (Chapter 11), and a lecture-versus-read judge rewarded the wrong edit because plain TTS was beyond the
+teachers (Chapter 10). In each case the fix was to ask what the learner or listener would notice and build a measure of that.</p>
+
+<p>And we learned to audit our own pipeline. The two withdrawn results, the multiword term bug and the circular fingerprint score, were found by
+looking at examples rather than summary numbers. The demonstration dub was found to use a different timing rule from the study, and the
+broken LaMa model produced numbers that looked like a result. Each was found because something looked slightly wrong and we checked.</p>
+
+<h2>14.5 How the findings fit together in a dub</h2>
+
+<p>The studies were designed separately, but their results are now shared code used by the demonstration dub: the keep lexicon with validated native
+spellings and the per-language enforcement rule (P2), the referential planner (P1), the cut model (P4), the emphasis edit (P3), the room match (P6)
+and the slide rewrite (P5). The P7 edit is not in the default pipeline, because it is not yet reliable across languages; the half-strength edit is
+the candidate. The demonstration dub of Structural Analysis in Hindi shows them together, but it was not itself evaluated as a whole, and we make no
+claim about the combined dub beyond the individual studies.</p>
+
+
+<h1 id="ch15"><span class="num">15</span>Limitations and future work</h1>
+
+<h2>15.1 No human judgements yet</h2>
+
+<p>The most important limitation is that every judge in this work is automatic. We designed each one to be independent of the method it judges and
+validated it on held-out data, but none of them is a listener or a learner. For P3, P6 and P7 the studies produced listening kits: shuffled clips
+with hidden answer keys, a 39-file same-room A/B set, and an 8-language, 4-condition teacher-likeness set. A session with native listeners of each
+language would tell us, for each study, whether listeners agree with the automatic judge. That agreement is what turns our claims about measurable
+properties into claims about perception, and it is the first piece of future work.</p>
+
+<h2>15.2 Other limitations</h2>
+<ul>
+  <li>All voices are MMS-TTS, with one read-speech voice per language. Several results (emphasis strength, tempo fragility, Latin letters vanishing)
+  are properties of these voices and may change with better ones.</li>
+  <li>Some settings are partly synthetic: sampled dub lengths for six of the P1 lectures, measured rooms with studio speech in P6, and pasted English
+  lines in P5.</li>
+  <li>Several results rest on one translation model (NLLB-600M): the placeholder rule in P2 and the cutting cost in P4.</li>
+  <li>The P3 stressed-word detector and the P2 miner have no human-labelled gold standard beyond the 142-term Hindi set.</li>
+  <li>The native-teacher data is a small, searched YouTube sample.</li>
+</ul>
+
+<h2>15.3 Questions we would like to study next</h2>
+
+<p>The studies left several questions that we think are worth their own projects.</p>
+<ul>
+  <li>Maths read aloud. How do native teachers say "dy by dx" or "x squared" in each language, and can a dub do the same? Our duration estimates
+  over-counted digits and acronyms, and both MT and TTS handle symbols badly.</li>
+  <li>The teacher's own voice. Cross-lingual voice cloning keeps the lecturer's identity but also their English accent. We do not know whether students
+  prefer a familiar voice or a native-sounding one.</li>
+  <li>Handwriting. Two of our lectures used handwritten tablet slides that OCR could not read at all, and handwriting is common in NPTEL.</li>
+  <li>Adapting to the learner. Between 11 and 35% of technical terms are kept by some courses and translated by others. A keep list could perhaps
+  adapt to the audience, for example first-year diploma students against final-year engineering students.</li>
+  <li>Which word did the teacher mean to stress? The acoustic detector in P3 should be compared with a predictor based on meaning, against human
+  labels, and the lexical focus route (particles such as <span class="indic">ही</span>) tested where it is consistent.</li>
+  <li>Drift tolerance. How far may a dubbed line drift from its English position before viewers notice, with and without a slide change?</li>
+  <li>Learning outcomes. In the end the question is whether students learn more from a dub than from subtitles or the English original. That needs a
+  controlled study with a comprehension test, and it is the question all of this work serves.</li>
+</ul>
+
+
+<h1 id="ch16"><span class="num">16</span>Conclusion</h1>
+
+<p>We set out to dub NPTEL lectures into Indian languages and found that the obvious pipeline fails in seven ways. We studied each failure as a
+research question, in eight languages, with hypotheses declared in advance, data kept apart and controls that could have proved us wrong.</p>
+
+<p>In order of importance: technical terms should be kept or translated according to a consensus that human translators share across languages,
+and kept terms must be written in the local script for both the text and the voice to work. Lecture dubs should be timed to slides rather than to
+lines, which reduces frozen video in every lecture we tested. Sentences can be cut where their translation survives, with a model that transfers from
+Hindi to every Indian language we tried. The teacher's stress can be carried into the dub word by word. Native teachers share a teaching register
+across languages, which a synthetic voice can partly be moved toward. The lecture room can be estimated from the recording and the dub placed in it.
+And slides can be rewritten cleanly in Indian scripts, provided the text is shaped.</p>
+
+<p>Some of our results failed and two were withdrawn, and we have reported them with the same care as the successes, because they are part of what
+the project found. The main gap is human evaluation. The listening kits are ready, and running them is the next step.</p>
+
+
+<h1 id="refs">References</h1>
+<div class="refs">
+<p>Anumanchipalli, G. K., Oliveira, L. C. and Black, A. W. (2012). Intent transfer in speech-to-speech machine translation. IEEE Spoken Language
+Technology Workshop.</p>
+<p>Baek, Y., Lee, B., Han, D., Yun, S. and Lee, H. (2019). Character region awareness for text detection (CRAFT). CVPR.</p>
+<p>Bertalmio, M., Bertozzi, A. L. and Sapiro, G. (2001). Navier-Stokes, fluid dynamics, and image and video inpainting. CVPR.</p>
+<p>Brannon, W., Virkar, Y. and Thompson, B. (2023). Dubbing in practice: a large scale study of human localization with insights for automatic
+dubbing. Transactions of the ACL.</p>
+<p>Chen, C., Gao, R., Calamia, P. and Grauman, K. (2022). Visual acoustic matching. CVPR. arXiv 2202.06875.</p>
+<p>Commission for Scientific and Technical Terminology (CSTT). Principles for evolving terminology. Ministry of Education, Government of India.</p>
+<p>Conneau, A. et al. (2023). FLEURS: few-shot learning evaluation of universal representations of speech. IEEE SLT.</p>
+<p>Do, Q. T., Sakti, S. and Nakamura, S. (2015). Word-level emphasis translation in speech-to-speech translation. Interspeech 2015
+(ISCA Archive, do15_interspeech).</p>
+<p>Federico, M., Enyedi, R., Barra-Chicote, R., Giri, R., Isik, U., Krishnaswamy, A. and Sawaf, H. (2020). From speech-to-speech translation to
+automatic dubbing. IWSLT.</p>
+<p>Frohmann, M., Sterner, I., Vulić, I., Minixhofer, B. and Schedl, M. (2024). Segment any text: a universal approach for robust, efficient and
+adaptable sentence segmentation. EMNLP.</p>
+<p>Gamper, H. and Tashev, I. J. (2018). Blind reverberation time estimation using a convolutional neural network. IWAENC.</p>
+<p>Gries, S. Th. (2008). Dispersions and adjusted frequencies in corpora. International Journal of Corpus Linguistics 13(4).</p>
+<p>Gubian, M., Torreira, F. and Boves, L. (2015). Using functional data analysis for investigating multidimensional dynamic phonetic contrasts.
+Journal of Phonetics 49.</p>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6(2).</p>
+<p>Indic Parler-TTS (2024). AI4Bharat model card, huggingface.co/ai4bharat/indic-parler-tts.</p>
+<p>Huangfu, Q. and Hall, J. A. J. (2018). Parallelizing the dual revised simplex method. Mathematical Programming Computation 10.</p>
+<p>ITU-R BT.1359 (1998). Relative timing of sound and vision for broadcasting.</p>
+<p>Jalili Sabet, M., Dufter, P., Yvon, F. and Schütze, H. (2020). SimAlign: high quality word alignments without parallel training data using static
+and contextualized embeddings. Findings of EMNLP.</p>
+<p>Joglekar, A. and Umesh, S. (2024). Shiksha: a technical domain focused translation dataset and model for Indian languages. Dataset SPRINGLab/shiksha.</p>
+<p>Kumar, A., Tan, K., Ni, Z., Manocha, P., Zhang, X., Henderson, E. and Xu, B. (2023). TorchAudio-Squim: reference-less speech quality and
+intelligibility measures in TorchAudio. ICASSP.</p>
+<p>Lundeby, A., Vigran, T. E., Bietz, H. and Vorländer, M. (1995). Uncertainties of measurements in room acoustics. Acustica 81.</p>
+<p>Mary, L. and Yegnanarayana, B. (2008). Extraction and representation of prosodic features for language and speaker recognition. Speech
+Communication 50.</p>
+<p>Matoušek, J. and Vít, J. (2012). Improving automatic dubbing with subtitle timing optimisation using video cut detection. ICASSP.</p>
+<p>Mayer, R. E. (2009). Multimedia Learning, 2nd edition. Cambridge University Press.</p>
+<p>Monroe, B. L., Colaresi, M. P. and Quinn, K. M. (2008). Fightin' words: lexical feature selection and evaluation for identifying the content of
+political conflict. Political Analysis 16(4).</p>
+<p>Morise, M., Yokomori, F. and Ozawa, K. (2016). WORLD: a vocoder-based high-quality speech synthesis system for real-time applications. IEICE
+Transactions on Information and Systems E99-D(7).</p>
+<p>NLLB Team (2022). No language left behind: scaling human-centered machine translation. arXiv 2207.04672.</p>
+<p>Patro, J., Samanta, B., Singh, S., Basu, A., Mukherjee, P., Choudhury, M. and Mukherjee, A. (2017). All that is English may be Hindi: enhancing
+language identification through automatic ranking of the likeliness of word borrowing in social media. EMNLP.</p>
+<p>Popović, M. (2017). chrF++: words helping character n-grams. WMT.</p>
+<p>Prakash, A. et al. (2022). Technology pipeline for large scale cross-lingual dubbing of lecture videos into multiple Indian languages.
+arXiv 2211.01338.</p>
+<p>Pratap, V. et al. (2024). Scaling speech technology to 1,000+ languages. Journal of Machine Learning Research 25.</p>
+<p>Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C. and Sutskever, I. (2023). Robust speech recognition via large-scale weak
+supervision. ICML.</p>
+<p>Reddy, V. R., Maity, S. and Rao, K. S. (2013). Identification of Indian languages using multi-level spectral and prosodic features.
+International Journal of Speech Technology 16.</p>
+<p>Rouas, J.-L., Farinas, J., Pellegrino, F. and André-Obrecht, R. (2005). Rhythmic unit extraction and modelling for automatic language
+identification. Speech Communication 47.</p>
+<p>StressTransfer (2025). LLM-based emphasis transfer for speech translation. arXiv 2510.13194.</p>
+<p>Rethinking MUSHRA (2025). Addressing modern challenges in text-to-speech evaluation. TMLR. arXiv 2411.12719.</p>
+<p>Suvorov, R. et al. (2022). Resolution-robust large mask inpainting with Fourier convolutions (LaMa). WACV.</p>
+<p>Tseng, S.-C. et al. Comparison of lecture and read speech in Mandarin. Institute of Linguistics, Academia Sinica (working paper).</p>
+<p>Telea, A. (2004). An image inpainting technique based on the fast marching method. Journal of Graphics Tools 9(1).</p>
+<p>Traer, J. and McDermott, J. H. (2016). Statistics of natural reverberation enable perceptual separation of sound and space. PNAS 113(48).</p>
+<p>Zhang, R., Zhang, C., He, Z., Wu, H. and Wang, H. (2020). Learning adaptive segmentation policy for simultaneous translation. EMNLP.</p>
+</div>
+
+
+<h1 id="appA">Appendix A. Declared hypotheses and outcomes</h1>
+
+<table class="long">
+<tr><th style="width:9%">Study</th><th>Hypothesis (declared before the run)</th><th style="width:11%">Job</th><th style="width:24%">Outcome</th></tr>
+<tr><td>P2</td><td>The term component dominates course and translator; keep rates correlate across languages</td><td>82219</td><td>Held: term 0.49, translator 0.04, mean &rho; 0.70</td></tr>
+<tr><td>P2</td><td>In the technical third, the term is the largest share and mean &rho; &ge; 0.5</td><td>83866</td><td>Held: 0.41 and 0.58</td></tr>
+<tr><td>P2</td><td>Placeholders survive NLLB in fewer than 90% of sentences</td><td>87310</td><td>Rejected: 94&ndash;99%</td></tr>
+<tr><td>P2</td><td>Inline spelling survives in &ge; 95% and more than placeholders</td><td>87310</td><td>Rejected: 59&ndash;88%</td></tr>
+<tr><td>P2</td><td>Inline spelling is non-inferior to plain translation (margin 1 chrF)</td><td>87310</td><td>Held in 6/8; inconclusive in Tamil, Kannada</td></tr>
+<tr><td>P2</td><td>Latin-letter terms lose most of their speech (median ratio &lt; 0.5)</td><td>88513</td><td>Held in 7/8 (Malayalam 0.53)</td></tr>
+<tr><td>P2</td><td>Loanword: retroflex t/d near-universal; v written as bh only in Bengali; profiles separate by family</td><td>local</td><td>Held, held, not significant (p = 0.057)</td></tr>
+<tr><td>P1</td><td>H1a: referential synchrony needs far less held video, under 2% against 6.8&ndash;7.7%</td><td>77608</td><td>Direction held in 8/8; size not met without speed-up</td></tr>
+<tr><td>P1</td><td>H1b: drift between anchors goes unnoticed up to a tolerance</td><td>&ndash;</td><td>Not run (needs viewers)</td></tr>
+<tr><td>P4</td><td>H4a: gap before a relative pronoun is safe less often in Dravidian languages</td><td>77000</td><td>Held: 0.62 against 0.40</td></tr>
+<tr><td>P4</td><td>H4b: predicted cuts lose less than even and random cuts</td><td>77610</td><td>Held vs random 8/8, vs even 6/8</td></tr>
+<tr><td>P4</td><td>Zero-shot: same in six languages never seen</td><td>88512</td><td>Held 6/6</td></tr>
+<tr><td>P3</td><td>Top-1 rises above flat in each language, MOS non-inferior (0.2)</td><td>80325</td><td>Held 8/8</td></tr>
+<tr><td>P3</td><td>Hindi and Telugu: top-1 keeps rising with dose, MOS non-inferior</td><td>87303</td><td>Held (dose-limited)</td></tr>
+<tr><td>P7</td><td>Global F0 and rate transplant raises the target-language posterior (independent judges)</td><td>76997</td><td>Rejected; fingerprint result withdrawn</td></tr>
+<tr><td>P7</td><td>Teaching register differs from read speech consistently</td><td>78738</td><td>Held: 4 features in 9/9 languages</td></tr>
+<tr><td>P7</td><td>Prosody-only judges recognise the language of lecture speech above chance</td><td>78738</td><td>Rejected: 0.12&ndash;0.20 against 0.11</td></tr>
+<tr><td>P7</td><td>Markers move the register judge more than random insertion; meaning non-inferior</td><td>78366</td><td>Held 8/8</td></tr>
+<tr><td>P7</td><td>v2: teacher edit raises P(lecture) over flat</td><td>80516</td><td>Rejected (judge rewarded TTS overshoot)</td></tr>
+<tr><td>P7</td><td>v3: teacher &gt; flat, &gt; random, &gt; readfit; MOS non-inferior (confirmatory 6)</td><td>82603</td><td>Fully held in 2/6 (Marathi, Gujarati)</td></tr>
+<tr><td>P7</td><td>v3: half-strength edit &gt; flat with MOS non-inferior</td><td>82603</td><td>Held 6/8</td></tr>
+<tr><td>P6</td><td>Our estimate &gt; wrong room; matching &gt; estimate</td><td>79550</td><td>Held on measured rooms; real lectures direction held</td></tr>
+<tr><td>P6</td><td>The real-lecture gap is the recording chain</td><td>87302</td><td>Rejected</td></tr>
+<tr><td>P5</td><td>Texture gate beats every single inpainter</td><td>79495</td><td>Held: +5.4 dB over Telea, +2.8 over LaMa</td></tr>
+<tr><td>P5</td><td>Shaping reduces read-back error</td><td>78228</td><td>Held in all 5 measurable scripts</td></tr>
+<tr><td>Live</td><td>Sequential RTF below 1 with small or medium ASR</td><td>88513</td><td>Rejected: 1.15 and 1.37</td></tr>
+</table>
+
+
+<h1 id="appB">Appendix B. Cluster jobs</h1>
+
+<p>The jobs whose results appear in this report, in order. Results are kept in <span class="code">results/&lt;job&gt;</span>. Jobs that were
+cancelled because of infrastructure problems (stalled downloads, a blocked GPU queue) are not listed.</p>
+
+<table class="long">
+<tr><th style="width:10%">Job</th><th>What it ran</th><th style="width:24%">Used in</th></tr>
+<tr><td>58335</td><td>First real-lecture benchmark, MMS dubs</td><td>Ch. 3</td></tr>
+<tr><td>75009</td><td>Parler dubs; P1, P3, P6 measurements on real lectures; RIFE</td><td>Ch. 3, 7, 9, 11</td></tr>
+<tr><td>75157</td><td>P4 sentence segmentation (SaT); P2 lexicon with the mixed-language bug</td><td>Ch. 6, 8</td></tr>
+<tr><td>75192</td><td>P2 Hindi lexicon; P7 fingerprint specificity (withdrawn)</td><td>Ch. 6, 10</td></tr>
+<tr><td>75900</td><td>Translation repair guard</td><td>Ch. 3</td></tr>
+<tr><td>76997</td><td>P7 independent language judges, 9 languages</td><td>Ch. 10</td></tr>
+<tr><td>76999</td><td>P1 planner, first run (no speed-up used; wrong style lectures)</td><td>Ch. 7</td></tr>
+<tr><td>77000</td><td>P4 alignment study and P3 focus words, 8 languages</td><td>Ch. 8, 9</td></tr>
+<tr><td>77001</td><td>P5 grounding (cancelled; real-lecture results kept)</td><td>Ch. 12</td></tr>
+<tr><td>77002</td><td>P6 known-room benchmark</td><td>Ch. 11</td></tr>
+<tr><td>77359</td><td>P7 native lecture collection (timed out after collection)</td><td>Ch. 10</td></tr>
+<tr><td>77608</td><td>P1 planner rerun with pinned lectures and speed-first</td><td>Ch. 7</td></tr>
+<tr><td>77609</td><td>P6 rooms with spectral EQ, dereverberation and MIT rooms</td><td>Ch. 11</td></tr>
+<tr><td>77610</td><td>P4 chunk-wise translation, 8 languages</td><td>Ch. 8</td></tr>
+<tr><td>77611</td><td>P7 native captions and discourse markers; P3 (crashed)</td><td>Ch. 9, 10</td></tr>
+<tr><td>77751</td><td>P7 register rewrite, first version (cancelled)</td><td>Ch. 10</td></tr>
+<tr><td>78228</td><td>P5 shaping benchmark (LaMa column void)</td><td>Ch. 12</td></tr>
+<tr><td>78366</td><td>P7 register rewrite with discourse markers</td><td>Ch. 10</td></tr>
+<tr><td>78738</td><td>P7 teaching register against read speech, 9 languages</td><td>Ch. 10</td></tr>
+<tr><td>78765</td><td>P3 emphasis transfer, first full run</td><td>Ch. 9</td></tr>
+<tr><td>79495</td><td>P5 erasing benchmark with a verified LaMa model</td><td>Ch. 12</td></tr>
+<tr><td>79524</td><td>P2 variance model (ran 21 h, nothing saved)</td><td>Ch. 6</td></tr>
+<tr><td>79547</td><td>P7 teacher prosody, version 1</td><td>Ch. 10</td></tr>
+<tr><td>79550</td><td>P6 same-room judge and real lectures</td><td>Ch. 11</td></tr>
+<tr><td>80325</td><td>P3 confirmatory run</td><td>Ch. 9</td></tr>
+<tr><td>80516</td><td>P7 register fit, version 2 (out of memory after 2 languages)</td><td>Ch. 10</td></tr>
+<tr><td>82078</td><td>P2 propensity (multiword bug; withdrawn)</td><td>Ch. 6</td></tr>
+<tr><td>82219</td><td>P2 propensity with the multiword fix</td><td>Ch. 6</td></tr>
+<tr><td>82603</td><td>P7 register fit, version 3, full run</td><td>Ch. 10</td></tr>
+<tr><td>83866</td><td>P2 general against technical terms</td><td>Ch. 6</td></tr>
+<tr><td>87271</td><td>Demonstration dub with the shared P1 planner and P2 lexicon</td><td>Ch. 7</td></tr>
+<tr><td>87302</td><td>P6 recording-chain follow-up</td><td>Ch. 11</td></tr>
+<tr><td>87303</td><td>P3 dose follow-up for Hindi and Telugu</td><td>Ch. 9</td></tr>
+<tr><td>87310</td><td>P2 placeholder study</td><td>Ch. 6</td></tr>
+<tr><td>88512</td><td>P4 zero-shot on FLORES-200, six new languages</td><td>Ch. 8</td></tr>
+<tr><td>88513</td><td>P2 kept terms in the voice; real-time profile</td><td>Ch. 6, 13</td></tr>
+</table>
+
+
+<h1 id="appC">Appendix C. Glossary</h1>
+
+<table class="long">
+<tr><th style="width:22%">Term</th><th>Meaning</th></tr>
+<tr><td>ASR</td><td>Automatic speech recognition: turning speech into text.</td></tr>
+<tr><td>AUC</td><td>Area under the ROC curve: the probability that a classifier scores a random positive example above a random negative one; 0.5 is guessing.</td></tr>
+<tr><td>Bootstrap interval</td><td>An uncertainty range obtained by resampling the data many times. A cluster bootstrap resamples whole lectures, rooms or speakers.</td></tr>
+<tr><td>chrF++</td><td>A translation score based on character sequences (and word pairs) shared with a human reference, from 0 to 100.</td></tr>
+<tr><td>Chunking cost</td><td>The chrF++ lost by translating a sentence in pieces instead of whole.</td></tr>
+<tr><td>Cohen's d</td><td>The difference between two group means divided by their pooled standard deviation.</td></tr>
+<tr><td>Control (negative)</td><td>A variant of a method that should fail if our explanation of the effect is correct.</td></tr>
+<tr><td>Cross-validation (grouped)</td><td>Training and testing on different parts of the data, keeping each lecture, room or speaker on one side only.</td></tr>
+<tr><td>Discourse marker</td><td>A word that organises speech rather than carrying content, such as "so", "okay" or Hindi <span class="indic">ठीक</span>.</td></tr>
+<tr><td>Drift</td><td>How far a dubbed line starts from the position of its English line.</td></tr>
+<tr><td>Dub</td><td>The lecturer's voice replaced by a voice in the learner's language, over the original video.</td></tr>
+<tr><td>F0</td><td>Fundamental frequency, the pitch of the voice at each moment.</td></tr>
+<tr><td>Hold</td><td>A repeated video frame that lets a longer dub catch up.</td></tr>
+<tr><td>Holm correction</td><td>A correction of p-values when several tests (here, languages) are run at once.</td></tr>
+<tr><td>Impulse response</td><td>What a single click sounds like in a room, including all its echoes.</td></tr>
+<tr><td>Inpainting</td><td>Filling a removed part of an image so that it matches its surroundings.</td></tr>
+<tr><td>Isochrony</td><td>Fitting each dubbed line into the time slot of the original line.</td></tr>
+<tr><td>Keep rate</td><td>The share of a term's occurrences in which translators keep the English word, in Latin or local script.</td></tr>
+<tr><td>Linear program</td><td>An optimisation problem whose objective and constraints are linear; it can be solved exactly.</td></tr>
+<tr><td>MOS</td><td>Mean opinion score, a listener rating from 1 to 5; here predicted by SQUIM.</td></tr>
+<tr><td>Monotone (safe) cut</td><td>A cut between English words that no word-alignment link crosses, so both parts can be translated separately.</td></tr>
+<tr><td>MT</td><td>Machine translation.</td></tr>
+<tr><td>Non-inferiority</td><td>A test that a method is not worse than a baseline by more than a margin fixed in advance.</td></tr>
+<tr><td>OCR</td><td>Optical character recognition, reading text from an image.</td></tr>
+<tr><td>Placeholder</td><td>A token such as [T1] that replaces a term before translation and is swapped back afterwards.</td></tr>
+<tr><td>PSNR</td><td>Peak signal-to-noise ratio in dB; higher means closer to the reference image.</td></tr>
+<tr><td>Referential synchrony</td><td>Timing a dub so that each line is heard while what it refers to (its slide, a pointed-at item) is on screen.</td></tr>
+<tr><td>Register</td><td>A way of speaking typical of a situation, here teaching as opposed to reading aloud.</td></tr>
+<tr><td>RT60</td><td>The time it takes for sound in a room to fade by 60 dB.</td></tr>
+<tr><td>RTF</td><td>Real-time factor: seconds of processing per second of input.</td></tr>
+<tr><td>Shaping</td><td>Applying a script's rules for combining letters and vowel signs when text is drawn.</td></tr>
+<tr><td>Spearman's &rho;</td><td>Agreement between two rankings, from &minus;1 to 1.</td></tr>
+<tr><td>Transliteration</td><td>Writing a word in another script according to its sound (<span class="indic">इनपुट</span> for "input").</td></tr>
+<tr><td>TTS</td><td>Text-to-speech, a synthetic voice.</td></tr>
+<tr><td>Visual state</td><td>A stretch of video in which the picture stays the same: one slide or one stable stretch of writing.</td></tr>
+<tr><td>Wilcoxon signed-rank test</td><td>A test of whether paired differences are consistently positive, without assuming a normal distribution.</td></tr>
+<tr><td>WORLD</td><td>A vocoder that splits speech into pitch, spectral envelope and breathiness, so that one part can be edited and the speech rebuilt.</td></tr>
+</table>
