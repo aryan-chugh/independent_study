@@ -1,7 +1,7 @@
 # Final report
 
-- `Dubbing_NPTEL_Final_Report_IEEE.pdf`: the submitted report, IEEE two-column format.
-- `Dubbing_NPTEL_Final_Report_full.pdf`: an earlier, longer version (77 pages) with extra detail on each study.
+- `Dubbing_NPTEL_Lectures_into_Indian_Languages.pdf`: the submitted report, IEEE two-column format.
+- `Dubbing_NPTEL_Lectures_into_Indian_Languages_Extended_Version.pdf`: an earlier, longer version (77 pages) with extra detail on each study.
 
 Demonstration videos referenced in the report are in [`../demo`](../demo).
 
