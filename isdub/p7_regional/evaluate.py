@@ -165,6 +165,17 @@ def specificity_test(clips_by_lang: dict[str, list[dict]], fps: dict[str, Finger
         m, lo, hi = bootstrap_ci([np.array([v]) for v in vals if np.isfinite(v)], n_boot=n_boot, seed=seed)
         return {"mean": m, "ci95": [lo, hi], "n": int(np.isfinite(vals).sum())}
 
+    def gain(vals):
+        """Paired gain with a one-sided Wilcoxon signed-rank p-value (H1: gain > 0)."""
+        e = ci_of(vals)
+        v = np.asarray([x for x in vals if np.isfinite(x)], float)
+        e["p_wilcoxon"] = float("nan")
+        if v.size >= 6 and np.any(v != 0):
+            from scipy.stats import wilcoxon
+
+            e["p_wilcoxon"] = float(wilcoxon(v, alternative="greater", zero_method="wilcox").pvalue)
+        return e
+
     out = {"per_language": {}, "alpha": alpha}
     for scope in langs + ["ALL"]:
         sel = [r for r in rows if scope == "ALL" or r["lang"] == scope]
@@ -172,9 +183,9 @@ def specificity_test(clips_by_lang: dict[str, list[dict]], fps: dict[str, Finger
         entry = {
             "baseline": ci_of([r["baseline"] for r in sel]), "matched": ci_of([r["matched"] for r in sel]),
             "generic": ci_of([r["generic"] for r in sel]), "mismatched": ci_of(mm),
-            "gain_vs_baseline": ci_of([r["baseline"] - r["matched"] for r in sel]),
-            "gain_vs_generic": ci_of([r["generic"] - r["matched"] for r in sel]),
-            "gain_vs_mismatched": ci_of([m - r["matched"] for m, r in zip(mm, sel)]),
+            "gain_vs_baseline": gain([r["baseline"] - r["matched"] for r in sel]),
+            "gain_vs_generic": gain([r["generic"] - r["matched"] for r in sel]),
+            "gain_vs_mismatched": gain([m - r["matched"] for m, r in zip(mm, sel)]),
         }
         if scope == "ALL":
             out["overall"] = entry
@@ -187,7 +198,9 @@ def specificity_test(clips_by_lang: dict[str, list[dict]], fps: dict[str, Finger
 def format_specificity(res: dict) -> str:
     def cell(e):
         lo, hi = e["ci95"]
-        return f"{e['mean']:+.3f} [{lo:+.3f}, {hi:+.3f}]" if np.isfinite(lo) else f"{e['mean']:+.3f}"
+        s = f"{e['mean']:+.3f} [{lo:+.3f}, {hi:+.3f}]" if np.isfinite(lo) else f"{e['mean']:+.3f}"
+        p = e.get("p_wilcoxon", float("nan"))
+        return s + (f" p={p:.3g}" if np.isfinite(p) else "")
 
     head = ["scope", "n", "baseline", "matched", "generic ramp", "mismatched", "gain vs baseline", "gain vs generic", "gain vs mismatched"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]

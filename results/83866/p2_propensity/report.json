@@ -1,0 +1,3849 @@
+{
+ "languages": [
+  "hin",
+  "ben",
+  "mar",
+  "guj",
+  "tam",
+  "tel",
+  "kan",
+  "mal"
+ ],
+ "n_terms": 1929,
+ "coverage": {
+  "hin": {
+   "occurrences": 466541,
+   "decided_share": 0.9294938708495073,
+   "latin": 0.011956076743523078,
+   "translit": 0.3934380901142665,
+   "translated": 0.5240997039917178,
+   "undecided": 0.07050612915049267
+  },
+  "ben": {
+   "occurrences": 119802,
+   "decided_share": 0.8941503480743226,
+   "latin": 0.03016644129480309,
+   "translit": 0.3765546485033639,
+   "translated": 0.48742925827615563,
+   "undecided": 0.10584965192567737
+  },
+  "mar": {
+   "occurrences": 220403,
+   "decided_share": 0.8429558581326025,
+   "latin": 0.01004977246226231,
+   "translit": 0.38248571934138825,
+   "translated": 0.45042036632895194,
+   "undecided": 0.15704414186739746
+  },
+  "guj": {
+   "occurrences": 276758,
+   "decided_share": 0.897462765303984,
+   "latin": 0.005629466898879165,
+   "translit": 0.39447098186863616,
+   "translated": 0.4973623165364687,
+   "undecided": 0.10253723469601601
+  },
+  "tam": {
+   "occurrences": 436901,
+   "decided_share": 0.7424221963328077,
+   "latin": 0.007919414238008153,
+   "translit": 0.2668384828599614,
+   "translated": 0.4676642992348381,
+   "undecided": 0.25757780366719235
+  },
+  "tel": {
+   "occurrences": 210301,
+   "decided_share": 0.8711037988407093,
+   "latin": 0.00553967884127988,
+   "translit": 0.4483763748151459,
+   "translated": 0.4171877451842835,
+   "undecided": 0.12889620115929074
+  },
+  "kan": {
+   "occurrences": 196273,
+   "decided_share": 0.8296250630499356,
+   "latin": 0.0119170746867883,
+   "translit": 0.3386660416868342,
+   "translated": 0.4790419466763131,
+   "undecided": 0.17037493695006445
+  },
+  "mal": {
+   "occurrences": 246306,
+   "decided_share": 0.7657872727420363,
+   "latin": 0.012147491331920456,
+   "translit": 0.3827352967446997,
+   "translated": 0.3709044846654162,
+   "undecided": 0.23421272725796366
+  }
+ },
+ "script": {
+  "hin": {
+   "latin_share_of_kept": 0.029492473550358743
+  },
+  "ben": {
+   "latin_share_of_kept": 0.07416984771990313
+  },
+  "mar": {
+   "latin_share_of_kept": 0.025602200748994407
+  },
+  "guj": {
+   "latin_share_of_kept": 0.014070133928168263
+  },
+  "tam": {
+   "latin_share_of_kept": 0.028823245197514204
+  },
+  "tel": {
+   "latin_share_of_kept": 0.012204192375784368
+  },
+  "kan": {
+   "latin_share_of_kept": 0.03399215230344427
+  },
+  "mal": {
+   "latin_share_of_kept": 0.03076227097941642
+  }
+ },
+ "gold_hin_new": {
+  "gold_keep_terms": 78,
+  "gold_translate_terms": 64,
+  "covered_keep": 67,
+  "covered_translate": 62,
+  "keep_precision": 0.811,
+  "keep_recall": 0.642
+ },
+ "cross_language": {
+  "pairs": {
+   "ben-guj": {
+    "rho": 0.7456892712563502,
+    "n": 1271
+   },
+   "ben-hin": {
+    "rho": 0.7632931820695071,
+    "n": 1274
+   },
+   "ben-kan": {
+    "rho": 0.6841516429458946,
+    "n": 1228
+   },
+   "ben-mal": {
+    "rho": 0.6606146129134743,
+    "n": 1244
+   },
+   "ben-mar": {
+    "rho": 0.7546128873737086,
+    "n": 1220
+   },
+   "ben-tam": {
+    "rho": 0.6127549626186206,
+    "n": 1275
+   },
+   "ben-tel": {
+    "rho": 0.7207896600925441,
+    "n": 1189
+   },
+   "guj-hin": {
+    "rho": 0.8306329542080281,
+    "n": 1666
+   },
+   "guj-kan": {
+    "rho": 0.6867796211573266,
+    "n": 1514
+   },
+   "guj-mal": {
+    "rho": 0.6753608745283439,
+    "n": 1577
+   },
+   "guj-mar": {
+    "rho": 0.7884866655073971,
+    "n": 1544
+   },
+   "guj-tam": {
+    "rho": 0.6322481019573498,
+    "n": 1663
+   },
+   "guj-tel": {
+    "rho": 0.7331882587090058,
+    "n": 1514
+   },
+   "hin-kan": {
+    "rho": 0.699827304512921,
+    "n": 1554
+   },
+   "hin-mal": {
+    "rho": 0.6588103818248056,
+    "n": 1629
+   },
+   "hin-mar": {
+    "rho": 0.7971381596884268,
+    "n": 1562
+   },
+   "hin-tam": {
+    "rho": 0.6468009547527224,
+    "n": 1737
+   },
+   "hin-tel": {
+    "rho": 0.7535347061088195,
+    "n": 1559
+   },
+   "kan-mal": {
+    "rho": 0.6548220338787322,
+    "n": 1513
+   },
+   "kan-mar": {
+    "rho": 0.709054542256447,
+    "n": 1429
+   },
+   "kan-tam": {
+    "rho": 0.6568497573752462,
+    "n": 1548
+   },
+   "kan-tel": {
+    "rho": 0.729062008761956,
+    "n": 1440
+   },
+   "mal-mar": {
+    "rho": 0.6684766787218459,
+    "n": 1483
+   },
+   "mal-tam": {
+    "rho": 0.6268685470406798,
+    "n": 1627
+   },
+   "mal-tel": {
+    "rho": 0.6995384551834922,
+    "n": 1505
+   },
+   "mar-tam": {
+    "rho": 0.6665147044741738,
+    "n": 1557
+   },
+   "mar-tel": {
+    "rho": 0.745472371590069,
+    "n": 1439
+   },
+   "tam-tel": {
+    "rho": 0.6391375990751235,
+    "n": 1559
+   }
+  },
+  "mean_rho": 0.7014468178779648
+ },
+ "split_half": {
+  "hin": {
+   "rho_mean": 0.8772277993853074,
+   "rho_sd": 0.0047288858207540484,
+   "n_terms_mean": 1592.5
+  },
+  "ben": {
+   "rho_mean": 0.7795547248687015,
+   "rho_sd": 0.01817950623456323,
+   "n_terms_mean": 689.65
+  },
+  "mar": {
+   "rho_mean": 0.8259510720047301,
+   "rho_sd": 0.011464022721285019,
+   "n_terms_mean": 1130.45
+  },
+  "guj": {
+   "rho_mean": 0.858572300696028,
+   "rho_sd": 0.006477502003431955,
+   "n_terms_mean": 1343.5
+  },
+  "tam": {
+   "rho_mean": 0.7956760617550891,
+   "rho_sd": 0.01002118306169405,
+   "n_terms_mean": 1525.55
+  },
+  "tel": {
+   "rho_mean": 0.8457539159377573,
+   "rho_sd": 0.013472038507294845,
+   "n_terms_mean": 1099.95
+  },
+  "kan": {
+   "rho_mean": 0.8123986822601674,
+   "rho_sd": 0.009252864939788582,
+   "n_terms_mean": 1070.45
+  },
+  "mal": {
+   "rho_mean": 0.8884684583632614,
+   "rho_sd": 0.006529065385433418,
+   "n_terms_mean": 1213.9
+  }
+ },
+ "flips": {
+  "hin": {
+   "terms_tested": 1460,
+   "flip_share": 0.3527397260273973,
+   "examples": [
+    [
+     "data structure",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "cpu",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "derivative",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "variance",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "precision",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "image",
+     0.0,
+     1.0,
+     17
+    ],
+    [
+     "learning",
+     0.0,
+     1.0,
+     17
+    ],
+    [
+     "zero",
+     0.0,
+     1.0,
+     31
+    ],
+    [
+     "variables",
+     0.0,
+     1.0,
+     23
+    ],
+    [
+     "element",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "curve",
+     0.0,
+     1.0,
+     23
+    ],
+    [
+     "liquid",
+     0.0,
+     1.0,
+     13
+    ],
+    [
+     "root",
+     0.0,
+     1.0,
+     21
+    ],
+    [
+     "magnetic",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "ideal",
+     0.0,
+     1.0,
+     12
+    ]
+   ]
+  },
+  "ben": {
+   "terms_tested": 402,
+   "flip_share": 0.2960199004975124,
+   "examples": [
+    [
+     "eigenvalue",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "deflection",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "lecture",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "define",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "root",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "continuous",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "electrical",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "wire",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "horizontal",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "signals",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "pole",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "homogeneous",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "acceleration",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "eigenvalues",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "viscous",
+     0.0,
+     1.0,
+     3
+    ]
+   ]
+  },
+  "mar": {
+   "terms_tested": 801,
+   "flip_share": 0.2746566791510612,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "differentiation",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "combination",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "approximation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "calculate",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "angle",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "linear",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "functions",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "define",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "differential",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "calculated",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "transition",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "functional",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "expressions",
+     0.0,
+     1.0,
+     7
+    ]
+   ]
+  },
+  "guj": {
+   "terms_tested": 1073,
+   "flip_share": 0.2851817334575955,
+   "examples": [
+    [
+     "iteration",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "orthogonal",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "derivative",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "integral",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "polynomial",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "expectation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "resistor",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "feedback",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "parameter",
+     0.0,
+     1.0,
+     20
+    ],
+    [
+     "current",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "image",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "frequency",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "element",
+     0.0,
+     1.0,
+     26
+    ],
+    [
+     "curve",
+     0.0,
+     1.0,
+     15
+    ]
+   ]
+  },
+  "tam": {
+   "terms_tested": 1319,
+   "flip_share": 0.3775587566338135,
+   "examples": [
+    [
+     "array",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "bit",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "classifier",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "vector space",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "differentiation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "fourier transform",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "combination",
+     0.0,
+     1.0,
+     13
+    ],
+    [
+     "strain",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "deflection",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "stiffness",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "approximation",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "parameter",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "centre",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "linear",
+     0.0,
+     1.0,
+     18
+    ]
+   ]
+  },
+  "tel": {
+   "terms_tested": 747,
+   "flip_share": 0.2918340026773762,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     19
+    ],
+    [
+     "polynomial",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "student",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "equation",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "ratio",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "component",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "multiply",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "inverse",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "objective",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "horizontal",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "representation",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "displacement",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "radius",
+     0.0,
+     1.0,
+     6
+    ]
+   ]
+  },
+  "kan": {
+   "terms_tested": 667,
+   "flip_share": 0.2098950524737631,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     20
+    ],
+    [
+     "feedback",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "across",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "never",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "clock",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "concentration",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "substrate",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "controller",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "expressions",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "attributes",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "composition",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "damping",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "acceleration",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "excitation",
+     0.0,
+     1.0,
+     3
+    ]
+   ]
+  },
+  "mal": {
+   "terms_tested": 781,
+   "flip_share": 0.2023047375160051,
+   "examples": [
+    [
+     "transaction",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "current",
+     0.0,
+     1.0,
+     19
+    ],
+    [
+     "total",
+     0.0,
+     1.0,
+     21
+    ],
+    [
+     "velocity",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "objective",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "select",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "slope",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "distributed",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "construct",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "varying",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "inner",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "entries",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "angular",
+     0.0,
+     0.98,
+     3
+    ],
+    [
+     "outer",
+     0.0,
+     0.97,
+     4
+    ],
+    [
+     "fraction",
+     0.04,
+     1.0,
+     6
+    ]
+   ]
+  }
+ },
+ "variance": {
+  "n_obs": 382135,
+  "levels": {
+   "term": 600,
+   "language": 8,
+   "course": 111,
+   "term:language": 4799,
+   "course:language": 331
+  },
+  "sd": {
+   "term": 2.2796377133675465,
+   "language": 0.2971006220105636,
+   "course": 0.006182271528081495,
+   "term:language": 1.2600687027896194,
+   "course:language": 0.6328311138838026
+  },
+  "share": {
+   "term": 0.4919685398209373,
+   "language": 0.008356276221271441,
+   "course": 3.6182770404207046e-06,
+   "term:language": 0.15031215973876821,
+   "course:language": 0.037912403031137985
+  },
+  "intercept": -0.3704840308021664,
+  "residual_share": 0.31144700291084465
+ },
+ "dispersion": {
+  "dp": {
+   "algorithm": 0.6562,
+   "data structure": 0.7865,
+   "array": 0.727,
+   "linked list": 0.9204,
+   "doubly linked list": 0.952,
+   "stack": 0.7767,
+   "queue": 0.822,
+   "priority queue": 0.954,
+   "heap": 0.9,
+   "binary tree": 0.9269,
+   "binary search tree": 0.9517,
+   "trie": 0.4757,
+   "hash table": 0.9614,
+   "hash function": 0.9443,
+   "hashing": 0.9327,
+   "collision": 0.7529,
+   "chaining": 0.9494,
+   "graph": 0.5668,
+   "directed graph": 0.9598,
+   "spanning tree": 0.9266,
+   "minimum spanning tree": 0.969,
+   "pointer": 0.8246,
+   "recursion": 0.881,
+   "recursive function": 0.9616,
+   "base case": 0.9354,
+   "iteration": 0.6999,
+   "for loop": 0.7986,
+   "while loop": 0.8657,
+   "compiler": 0.8534,
+   "interpreter": 0.8875,
+   "operating system": 0.8329,
+   "kernel": 0.8819,
+   "process": 0.482,
+   "thread": 0.8491,
+   "multithreading": 0.9697,
+   "deadlock": 0.9292,
+   "semaphore": 0.942,
+   "mutex": 0.9566,
+   "scheduler": 0.9413,
+   "context switch": 0.9582,
+   "cache": 0.896,
+   "cache miss": 0.9685,
+   "virtual memory": 0.9274,
+   "paging": 0.909,
+   "page fault": 0.9582,
+   "address space": 0.8836,
+   "database": 0.7402,
+   "sql": 0.9116,
+   "query": 0.8014,
+   "transaction": 0.8122,
+   "normalization": 0.8674,
+   "api": 0.878,
+   "cpu": 0.8266,
+   "gpu": 0.9587,
+   "ram": 0.7669,
+   "register": 0.828,
+   "instruction set": 0.8717,
+   "assembly language": 0.8771,
+   "bit": 0.4936,
+   "byte": 0.8278,
+   "bandwidth": 0.8098,
+   "latency": 0.8351,
+   "throughput": 0.7339,
+   "protocol": 0.834,
+   "tcp": 0.937,
+   "udp": 0.946,
+   "ip address": 0.9211,
+   "router": 0.8944,
+   "packet": 0.8663,
+   "encryption": 0.9037,
+   "public key": 0.9789,
+   "machine learning": 0.8775,
+   "deep learning": 0.9436,
+   "neural network": 0.9128,
+   "convolutional neural network": 0.9622,
+   "recurrent neural network": 0.966,
+   "transformer": 0.8396,
+   "gradient descent": 0.9444,
+   "learning rate": 0.9403,
+   "loss function": 0.9677,
+   "cost function": 0.925,
+   "activation function": 0.9702,
+   "relu": 0.9866,
+   "sigmoid": 0.9506,
+   "softmax": 0.9702,
+   "overfitting": 0.9504,
+   "regularization": 0.959,
+   "dropout": 0.9548,
+   "batch normalization": 0.9866,
+   "epoch": 0.9475,
+   "batch size": 0.9935,
+   "training data": 0.912,
+   "training set": 0.9197,
+   "test set": 0.8784,
+   "validation set": 0.9761,
+   "classifier": 0.8753,
+   "logistic regression": 0.9447,
+   "linear regression": 0.9073,
+   "decision tree": 0.8704,
+   "random forest": 0.9299,
+   "support vector machine": 0.9157,
+   "k-means": 0.9164,
+   "clustering": 0.7965,
+   "embedding": 0.8819,
+   "tokenizer": 0.9794,
+   "dataset": 0.8344,
+   "feature vector": 0.9626,
+   "pagerank": 0.9794,
+   "bellman-ford": 0.9871,
+   "dynamic programming": 0.9306,
+   "greedy algorithm": 0.92,
+   "divide and conquer": 0.9538,
+   "binary search": 0.9043,
+   "linear search": 0.9785,
+   "time complexity": 0.9161,
+   "space complexity": 0.9526,
+   "turing machine": 0.9895,
+   "finite automaton": 0.9835,
+   "regular expression": 0.9472,
+   "software": 0.7006,
+   "hardware": 0.746,
+   "programming": 0.6463,
+   "object-oriented programming": 0.98,
+   "polymorphism": 0.9373,
+   "source code": 0.8423,
+   "debugging": 0.8534,
+   "shortest path": 0.8258,
+   "depth-first search": 0.9867,
+   "matrix": 0.5994,
+   "symmetric matrix": 0.9082,
+   "identity matrix": 0.9126,
+   "inverse matrix": 0.9079,
+   "determinant": 0.6985,
+   "eigenvalue": 0.8412,
+   "eigenvector": 0.8932,
+   "vector": 0.6894,
+   "scalar": 0.7753,
+   "vector space": 0.9252,
+   "linear transformation": 0.9085,
+   "rank": 0.7492,
+   "transpose": 0.8149,
+   "orthogonal": 0.7558,
+   "orthonormal basis": 0.9761,
+   "dot product": 0.8503,
+   "cross product": 0.8607,
+   "derivative": 0.713,
+   "partial derivative": 0.8275,
+   "integral": 0.7359,
+   "integration": 0.6228,
+   "differentiation": 0.692,
+   "differential equation": 0.8209,
+   "ordinary differential equation": 0.8931,
+   "partial differential equation": 0.9102,
+   "taylor series": 0.8297,
+   "fourier series": 0.9211,
+   "fourier transform": 0.8815,
+   "laplace transform": 0.9061,
+   "z-transform": 0.9953,
+   "polynomial": 0.822,
+   "logarithm": 0.8251,
+   "exponential": 0.6734,
+   "function": 0.5365,
+   "probability distribution": 0.876,
+   "random variable": 0.89,
+   "normal distribution": 0.871,
+   "gaussian": 0.8475,
+   "variance": 0.8594,
+   "standard deviation": 0.857,
+   "expectation": 0.7004,
+   "conditional probability": 0.936,
+   "hypothesis testing": 0.9722,
+   "theorem": 0.7715,
+   "lemma": 0.9321,
+   "corollary": 0.8551,
+   "set theory": 0.9394,
+   "subset": 0.6782,
+   "permutation": 0.8643,
+   "combination": 0.4506,
+   "binomial theorem": 0.9773,
+   "complex number": 0.7574,
+   "real number": 0.7718,
+   "prime number": 0.9619,
+   "modulo": 0.9013,
+   "divergence": 0.8431,
+   "curl": 0.9093,
+   "jacobian": 0.9177,
+   "hessian": 0.9478,
+   "lagrange multiplier": 0.9848,
+   "convex function": 0.956,
+   "linear programming": 0.9197,
+   "newton-raphson method": 0.939,
+   "interpolation": 0.8729,
+   "runge-kutta": 0.987,
+   "sine": 0.8019,
+   "cosine": 0.8035,
+   "cartesian coordinates": 0.9065,
+   "polar coordinates": 0.8861,
+   "parabola": 0.7744,
+   "hyperbola": 0.8774,
+   "ellipse": 0.8186,
+   "invertible": 0.8924,
+   "time domain": 0.8516,
+   "frequency domain": 0.8505,
+   "convolution": 0.8667,
+   "stochastic": 0.8582,
+   "markov chain": 0.9702,
+   "beam": 0.7812,
+   "cantilever beam": 0.9464,
+   "simply supported beam": 0.9921,
+   "truss": 0.9263,
+   "bending moment": 0.9602,
+   "shear force": 0.9293,
+   "shear stress": 0.9018,
+   "normal stress": 0.9653,
+   "strain": 0.8237,
+   "modulus of elasticity": 0.9152,
+   "moment of inertia": 0.8973,
+   "deflection": 0.8681,
+   "torsion": 0.8852,
+   "column": 0.5759,
+   "buckling": 0.9655,
+   "point load": 0.9601,
+   "uniformly distributed load": 0.9767,
+   "reaction force": 0.9767,
+   "free body diagram": 0.9387,
+   "stiffness": 0.9311,
+   "finite element method": 0.9753,
+   "degree of freedom": 0.8506,
+   "reinforced concrete": 0.9587,
+   "yield stress": 0.9608,
+   "factor of safety": 0.9159,
+   "voltage": 0.7467,
+   "resistor": 0.794,
+   "capacitor": 0.752,
+   "inductor": 0.842,
+   "transistor": 0.8245,
+   "diode": 0.9056,
+   "mosfet": 0.948,
+   "op-amp": 0.9288,
+   "operational amplifier": 0.8757,
+   "amplifier": 0.8746,
+   "circuit": 0.735,
+   "digital circuit": 0.9056,
+   "impedance": 0.8193,
+   "frequency response": 0.924,
+   "sampling": 0.7203,
+   "nyquist rate": 0.9865,
+   "low-pass filter": 0.9881,
+   "transfer function": 0.895,
+   "feedback": 0.6024,
+   "control system": 0.6988,
+   "pid controller": 0.913,
+   "microcontroller": 0.8988,
+   "semiconductor": 0.7433,
+   "thermodynamics": 0.8744,
+   "entropy": 0.8961,
+   "enthalpy": 0.9584,
+   "heat transfer": 0.9221,
+   "fluid mechanics": 0.9103,
+   "reynolds number": 0.9258,
+   "laminar": 0.915,
+   "turbulent": 0.9126,
+   "viscosity": 0.8595,
+   "turbine": 0.8809,
+   "compressor": 0.8561,
+   "torque": 0.8556,
+   "angular momentum": 0.9567,
+   "boundary layer": 0.9715,
+   "logic gate": 0.8959,
+   "flip-flop": 0.9325,
+   "multiplexer": 0.8864,
+   "clock signal": 0.9336,
+   "hypothesis": 0.7801,
+   "methodology": 0.5756,
+   "simulation": 0.6985,
+   "coefficient": 0.5964,
+   "approximation": 0.6291,
+   "framework": 0.633,
+   "benchmark": 0.7907,
+   "prototype": 0.7756,
+   "specification": 0.6236,
+   "flowchart": 0.8381,
+   "pseudocode": 0.9611,
+   "notation": 0.5646,
+   "formula": 0.5613,
+   "axis": 0.5032,
+   "unit vector": 0.8963,
+   "accuracy": 0.5973,
+   "precision": 0.7037,
+   "recall": 0.5194,
+   "case study": 0.7287,
+   "derivation": 0.5941,
+   "dimensional analysis": 0.9355,
+   "two dimensional": 0.8403,
+   "three dimensional": 0.8541,
+   "optimization": 0.6967,
+   "iteration count": 0.9638,
+   "parameter": 0.447,
+   "trade-off": 0.8585,
+   "bottleneck": 0.8206,
+   "across": 0.4328,
+   "acts": 0.3988,
+   "after": 0.2395,
+   "always": 0.2378,
+   "apply": 0.4464,
+   "assignment": 0.5449,
+   "becomes": 0.2815,
+   "before": 0.2407,
+   "blackboard": 0.8592,
+   "break": 0.4052,
+   "centre": 0.6102,
+   "concept": 0.346,
+   "consider": 0.3974,
+   "continue": 0.3004,
+   "controls": 0.5256,
+   "current": 0.652,
+   "depends": 0.2704,
+   "derive": 0.5023,
+   "describes": 0.5982,
+   "direction": 0.4621,
+   "entering": 0.6442,
+   "equal": 0.4344,
+   "every": 0.3541,
+   "example": 0.2348,
+   "explained": 0.4302,
+   "exponentially": 0.6672,
+   "finds": 0.5869,
+   "first in first out": 0.9112,
+   "flow": 0.5462,
+   "follows": 0.4494,
+   "friday": 0.9395,
+   "general": 0.3592,
+   "give": 0.2387,
+   "good": 0.3413,
+   "happens": 0.3505,
+   "image": 0.71,
+   "increases": 0.4025,
+   "instead": 0.2598,
+   "last in first out": 0.9117,
+   "learning": 0.664,
+   "leaving": 0.606,
+   "lecture": 0.4147,
+   "likely": 0.533,
+   "maximum": 0.3378,
+   "minutes": 0.4766,
+   "model": 0.498,
+   "move": 0.3163,
+   "must": 0.3969,
+   "never": 0.3215,
+   "node": 0.6613,
+   "other": 0.1562,
+   "otherwise": 0.2791,
+   "pattern": 0.5314,
+   "please": 0.5318,
+   "principle": 0.368,
+   "professor": 0.6872,
+   "remember": 0.4087,
+   "resolve": 0.5815,
+   "resolved": 0.6183,
+   "short": 0.4472,
+   "should": 0.2165,
+   "simple": 0.2607,
+   "source node": 0.9214,
+   "states": 0.4988,
+   "student": 0.594,
+   "study": 0.4485,
+   "submit": 0.7374,
+   "switch": 0.592,
+   "switched": 0.6152,
+   "take": 0.1681,
+   "tells": 0.416,
+   "terminate": 0.6991,
+   "today": 0.3617,
+   "total": 0.4588,
+   "train": 0.578,
+   "uses": 0.43,
+   "value": 0.3286,
+   "weight": 0.6071,
+   "whereas": 0.4713,
+   "whether": 0.2361,
+   "write": 0.3799,
+   "zero": 0.4979,
+   "equation": 0.6509,
+   "minus": 0.4438,
+   "output": 0.5157,
+   "similarly": 0.302,
+   "input": 0.5054,
+   "calculate": 0.5166,
+   "discussed": 0.4054,
+   "variable": 0.5354,
+   "frequency": 0.5938,
+   "equations": 0.6651,
+   "angle": 0.6053,
+   "solve": 0.5387,
+   "essentially": 0.6917,
+   "linear": 0.5094,
+   "variables": 0.6298,
+   "boundary": 0.6999,
+   "functions": 0.5755,
+   "parameters": 0.4676,
+   "ratio": 0.5817,
+   "component": 0.4168,
+   "corresponding": 0.4506,
+   "transform": 0.799,
+   "diagram": 0.5341,
+   "domain": 0.6055,
+   "priority": 0.7952,
+   "divided": 0.3907,
+   "instruction": 0.8261,
+   "element": 0.513,
+   "loop": 0.5771,
+   "equivalent": 0.5245,
+   "alpha": 0.7062,
+   "fourier": 0.864,
+   "components": 0.43,
+   "module": 0.5681,
+   "parallel": 0.5188,
+   "coil": 0.8211,
+   "processes": 0.6232,
+   "clock": 0.7928,
+   "define": 0.3732,
+   "velocity": 0.6791,
+   "curve": 0.5791,
+   "concrete": 0.9053,
+   "layer": 0.6747,
+   "compute": 0.6398,
+   "flux": 0.7582,
+   "liquid": 0.7878,
+   "delta": 0.5773,
+   "root": 0.5463,
+   "laplace": 0.8819,
+   "magnetic": 0.7433,
+   "connect": 0.5443,
+   "sequence": 0.6025,
+   "resource": 0.6895,
+   "hydrogen": 0.8681,
+   "molecule": 0.8412,
+   "probability": 0.7337,
+   "etcetera": 0.6364,
+   "estimate": 0.6505,
+   "solutions": 0.6388,
+   "experiment": 0.6907,
+   "ideal": 0.6651,
+   "continuous": 0.506,
+   "differential": 0.6753,
+   "configuration": 0.6264,
+   "shear": 0.9017,
+   "fluid": 0.8328,
+   "delay": 0.6885,
+   "generated": 0.4073,
+   "tasks": 0.7883,
+   "relation": 0.6174,
+   "oxygen": 0.8409,
+   "concentration": 0.7791,
+   "instructions": 0.8143,
+   "string": 0.7385,
+   "calculated": 0.5642,
+   "sensor": 0.833,
+   "volt": 0.7381,
+   "axial": 0.8523,
+   "density": 0.614,
+   "slide": 0.393,
+   "flowing": 0.6828,
+   "compare": 0.3335,
+   "processor": 0.7876,
+   "requirement": 0.5334,
+   "meter": 0.623,
+   "multiply": 0.4491,
+   "cloud": 0.8736,
+   "execution": 0.752,
+   "ampere": 0.8348,
+   "processing": 0.5844,
+   "discussing": 0.4366,
+   "dependent": 0.457,
+   "vertical": 0.6165,
+   "masonry": 0.9779,
+   "aspects": 0.5144,
+   "sheet": 0.7942,
+   "terminal": 0.7149,
+   "stored": 0.5853,
+   "inverse": 0.6779,
+   "mechanism": 0.5534,
+   "cement": 0.9346,
+   "partial": 0.671,
+   "quantity": 0.5301,
+   "technique": 0.477,
+   "divide": 0.3929,
+   "rupees": 0.8258,
+   "mole": 0.8827,
+   "substrate": 0.8479,
+   "convert": 0.3825,
+   "objective": 0.5273,
+   "substitute": 0.6277,
+   "aspect": 0.4875,
+   "segment": 0.5999,
+   "sensors": 0.8483,
+   "electron": 0.7847,
+   "transmission": 0.688,
+   "obtained": 0.4978,
+   "magnitude": 0.586,
+   "beta": 0.7528,
+   "formation": 0.7402,
+   "integrate": 0.6564,
+   "acid": 0.8292,
+   "electrical": 0.5925,
+   "wire": 0.6712,
+   "execute": 0.7465,
+   "interaction": 0.6656,
+   "calculation": 0.439,
+   "buffer": 0.7531,
+   "initially": 0.321,
+   "horizontal": 0.6709,
+   "inventory": 0.8431,
+   "bonds": 0.858,
+   "generate": 0.368,
+   "blocks": 0.6887,
+   "characteristics": 0.5065,
+   "server": 0.8,
+   "efficiency": 0.6116,
+   "multiplied": 0.4656,
+   "nodes": 0.6646,
+   "interrupt": 0.8744,
+   "bits": 0.7878,
+   "lectures": 0.4347,
+   "transition": 0.5928,
+   "interface": 0.6171,
+   "rotation": 0.6473,
+   "methyl": 0.9377,
+   "obtain": 0.6026,
+   "inputs": 0.5899,
+   "representation": 0.5242,
+   "radiation": 0.8192,
+   "operator": 0.6676,
+   "topic": 0.4832,
+   "accordingly": 0.4972,
+   "executed": 0.7212,
+   "employee": 0.8034,
+   "mesh": 0.8279,
+   "omega": 0.8054,
+   "gamma": 0.7874,
+   "gate": 0.7889,
+   "stable": 0.6056,
+   "theta": 0.7124,
+   "displacement": 0.7127,
+   "fraction": 0.6597,
+   "implies": 0.6756,
+   "squared": 0.8541,
+   "percentage": 0.5194,
+   "versus": 0.5159,
+   "compound": 0.7854,
+   "intermediate": 0.6457,
+   "molecules": 0.8135,
+   "select": 0.516,
+   "concepts": 0.4563,
+   "variation": 0.4582,
+   "circuits": 0.758,
+   "naturally": 0.6206,
+   "controller": 0.7398,
+   "finite": 0.6266,
+   "steady": 0.6865,
+   "radius": 0.6465,
+   "occur": 0.4805,
+   "assuming": 0.4364,
+   "computing": 0.6606,
+   "integer": 0.6768,
+   "hence": 0.566,
+   "particle": 0.8357,
+   "transformation": 0.6544,
+   "chart": 0.6859,
+   "networks": 0.6986,
+   "chip": 0.7873,
+   "compression": 0.8101,
+   "copper": 0.8077,
+   "measured": 0.5008,
+   "coefficients": 0.6937,
+   "routing": 0.9068,
+   "gradient": 0.7317,
+   "bytes": 0.8309,
+   "infinity": 0.6612,
+   "assumption": 0.4863,
+   "measurement": 0.58,
+   "duration": 0.6545,
+   "functional": 0.621,
+   "dynamic": 0.5016,
+   "characteristic": 0.4647,
+   "particles": 0.8475,
+   "proportional": 0.5262,
+   "mechanical": 0.5955,
+   "interval": 0.656,
+   "relative": 0.5064,
+   "attacker": 0.9303,
+   "conductor": 0.8294,
+   "equilibrium": 0.7607,
+   "accounting": 0.8671,
+   "derived": 0.441,
+   "conformation": 0.9404,
+   "vary": 0.3621,
+   "errors": 0.6158,
+   "static": 0.5851,
+   "constraint": 0.689,
+   "rotor": 0.9073,
+   "tension": 0.8039,
+   "structures": 0.6255,
+   "equatorial": 0.9477,
+   "vectors": 0.7538,
+   "embedded": 0.7292,
+   "chiral": 0.9623,
+   "architecture": 0.7169,
+   "matching": 0.5911,
+   "expressions": 0.6328,
+   "momentum": 0.8993,
+   "reactions": 0.8007,
+   "occurs": 0.4861,
+   "arbitrary": 0.5983,
+   "signals": 0.6392,
+   "mixture": 0.7712,
+   "machines": 0.6673,
+   "dimension": 0.499,
+   "registers": 0.8346,
+   "antenna": 0.9082,
+   "satisfied": 0.472,
+   "eigen": 0.8852,
+   "evaluate": 0.5279,
+   "converted": 0.4369,
+   "languages": 0.8196,
+   "valid": 0.4272,
+   "connecting": 0.591,
+   "celsius": 0.877,
+   "micro": 0.6547,
+   "repeat": 0.4145,
+   "dimensional": 0.6281,
+   "rotate": 0.6237,
+   "observe": 0.4496,
+   "specify": 0.5525,
+   "document": 0.7208,
+   "equals": 0.691,
+   "format": 0.5396,
+   "constraints": 0.6886,
+   "forth": 0.6559,
+   "specified": 0.4714,
+   "vapor": 0.9048,
+   "bound": 0.5705,
+   "summation": 0.6119,
+   "virtual": 0.7282,
+   "thickness": 0.7371,
+   "pins": 0.8806,
+   "generator": 0.7127,
+   "inversion": 0.8592,
+   "flip": 0.8423,
+   "scenario": 0.4955,
+   "stability": 0.7187,
+   "applying": 0.4801,
+   "logic": 0.6159,
+   "solving": 0.4891,
+   "pole": 0.7678,
+   "attributes": 0.7536,
+   "slope": 0.6691,
+   "electrons": 0.7529,
+   "represents": 0.5158,
+   "width": 0.6298,
+   "naught": 0.8121,
+   "compressive": 0.9422,
+   "pulse": 0.6874,
+   "inductance": 0.8353,
+   "situations": 0.5636,
+   "primarily": 0.6594,
+   "amplitude": 0.7879,
+   "sufficient": 0.3886,
+   "periodic": 0.6891,
+   "winding": 0.8867,
+   "modules": 0.6064,
+   "linearly": 0.7432,
+   "mirror": 0.7928,
+   "currents": 0.7571,
+   "separation": 0.6796,
+   "analyze": 0.4594,
+   "conversion": 0.565,
+   "approaches": 0.5555,
+   "fundamental": 0.4419,
+   "reverse": 0.4188,
+   "algorithms": 0.6717,
+   "diameter": 0.7139,
+   "nitrogen": 0.8469,
+   "composition": 0.6956,
+   "analog": 0.7977,
+   "sigma": 0.6784,
+   "projection": 0.7441,
+   "measuring": 0.6269,
+   "timer": 0.8747,
+   "receiver": 0.7451,
+   "consumption": 0.6725,
+   "dimensions": 0.5418,
+   "thermal": 0.7362,
+   "implementation": 0.6147,
+   "efficient": 0.4975,
+   "introduce": 0.4184,
+   "setup": 0.5764,
+   "exists": 0.5004,
+   "multiplication": 0.5868,
+   "depend": 0.2566,
+   "corresponds": 0.5617,
+   "expenses": 0.8818,
+   "reduction": 0.5022,
+   "tube": 0.7807,
+   "satisfy": 0.5048,
+   "filter": 0.7641,
+   "columns": 0.6487,
+   "extension": 0.556,
+   "computed": 0.6247,
+   "induced": 0.6945,
+   "contribution": 0.6261,
+   "criteria": 0.5128,
+   "benzene": 0.9245,
+   "volts": 0.7572,
+   "evaluation": 0.6417,
+   "capacitance": 0.7621,
+   "phases": 0.5959,
+   "cube": 0.6565,
+   "disk": 0.7626,
+   "convergence": 0.8035,
+   "lambda": 0.7272,
+   "loading": 0.6705,
+   "reflection": 0.7865,
+   "induction": 0.8068,
+   "decrease": 0.4264,
+   "executing": 0.7695,
+   "thevenin": 0.9102,
+   "kilo": 0.6264,
+   "distributed": 0.5096,
+   "lateral": 0.874,
+   "deadline": 0.8797,
+   "variances": 0.9027,
+   "studied": 0.4018,
+   "classification": 0.609,
+   "scheduling": 0.8278,
+   "deviation": 0.6834,
+   "monitoring": 0.7545,
+   "calculations": 0.5348,
+   "extent": 0.4615,
+   "designing": 0.5026,
+   "locations": 0.5758,
+   "layers": 0.6685,
+   "construct": 0.5437,
+   "roots": 0.769,
+   "infinite": 0.5099,
+   "rows": 0.7271,
+   "grid": 0.7288,
+   "observed": 0.4844,
+   "overhead": 0.7326,
+   "assumed": 0.3698,
+   "voltages": 0.7628,
+   "generating": 0.4842,
+   "rotating": 0.6521,
+   "symmetry": 0.762,
+   "technologies": 0.6964,
+   "bugs": 0.9101,
+   "armature": 0.9425,
+   "cyclohexane": 0.9405,
+   "conclude": 0.5467,
+   "varying": 0.4643,
+   "contain": 0.4728,
+   "solved": 0.4961,
+   "reflected": 0.6992,
+   "valve": 0.885,
+   "reactor": 0.8791,
+   "simplify": 0.6312,
+   "continuously": 0.4605,
+   "connections": 0.6178,
+   "slides": 0.4872,
+   "chemistry": 0.8534,
+   "geometry": 0.6882,
+   "desired": 0.571,
+   "assigned": 0.587,
+   "channels": 0.6849,
+   "stages": 0.5268,
+   "converter": 0.8946,
+   "hertz": 0.7622,
+   "disability": 0.9704,
+   "differentiate": 0.5544,
+   "mortar": 0.9596,
+   "refer": 0.434,
+   "experiments": 0.6522,
+   "experimental": 0.697,
+   "intensity": 0.6991,
+   "assign": 0.6366,
+   "phasor": 0.8636,
+   "estimation": 0.6835,
+   "correlation": 0.6848,
+   "ports": 0.7815,
+   "gravity": 0.7794,
+   "oriented": 0.5722,
+   "python": 0.8492,
+   "implement": 0.5222,
+   "integrated": 0.5482,
+   "layout": 0.7822,
+   "rectangular": 0.5989,
+   "minimize": 0.5667,
+   "codes": 0.6761,
+   "transactions": 0.8064,
+   "mutual": 0.6882,
+   "ratios": 0.7538,
+   "timing": 0.744,
+   "binary": 0.6332,
+   "atoms": 0.7964,
+   "computation": 0.603,
+   "enzyme": 0.9142,
+   "interactions": 0.7631,
+   "detect": 0.6039,
+   "calculating": 0.585,
+   "tensile": 0.9114,
+   "homogeneous": 0.8019,
+   "bounded": 0.7466,
+   "pointing": 0.6845,
+   "edges": 0.7225,
+   "samples": 0.7055,
+   "achieved": 0.4627,
+   "piecewise": 0.9237,
+   "challenges": 0.6189,
+   "quantum": 0.8443,
+   "indicates": 0.509,
+   "faults": 0.867,
+   "liabilities": 0.945,
+   "perpendicular": 0.6411,
+   "singular": 0.825,
+   "modulus": 0.8078,
+   "extend": 0.4042,
+   "modified": 0.4957,
+   "denominator": 0.5786,
+   "orientation": 0.5566,
+   "structural": 0.7238,
+   "procedure": 0.4275,
+   "symbol": 0.5474,
+   "uniform": 0.4783,
+   "implemented": 0.5607,
+   "complicated": 0.4536,
+   "reducing": 0.4703,
+   "nucleophile": 0.9542,
+   "integrating": 0.7186,
+   "attribute": 0.7468,
+   "asset": 0.8959,
+   "assumptions": 0.5441,
+   "provider": 0.8358,
+   "reinforcement": 0.8613,
+   "maintained": 0.4556,
+   "contents": 0.7273,
+   "outlet": 0.8789,
+   "loaded": 0.6608,
+   "default": 0.6466,
+   "wires": 0.729,
+   "mechanisms": 0.641,
+   "practical": 0.4353,
+   "optimum": 0.7334,
+   "separately": 0.3703,
+   "mineral": 0.9234,
+   "reactive": 0.7389,
+   "circular": 0.6124,
+   "complexity": 0.5908,
+   "evaluated": 0.5972,
+   "kinetic": 0.7195,
+   "reliability": 0.7089,
+   "lowest": 0.4711,
+   "moles": 0.9378,
+   "arrangement": 0.5393,
+   "shell": 0.7541,
+   "yield": 0.7507,
+   "laboratory": 0.7669,
+   "cylinder": 0.688,
+   "principles": 0.5705,
+   "compounds": 0.8582,
+   "files": 0.713,
+   "inner": 0.4815,
+   "sensing": 0.8116,
+   "infrastructure": 0.7722,
+   "terminals": 0.7931,
+   "null": 0.7563,
+   "molecular": 0.8472,
+   "behaviour": 0.6639,
+   "industries": 0.6891,
+   "balanced": 0.5792,
+   "streams": 0.8045,
+   "collect": 0.5029,
+   "serial": 0.7665,
+   "microwave": 0.8838,
+   "carefully": 0.4316,
+   "coordinate": 0.6295,
+   "proceed": 0.3978,
+   "tail": 0.8142,
+   "directions": 0.4944,
+   "inlet": 0.8989,
+   "losses": 0.707,
+   "damping": 0.8662,
+   "suitable": 0.4618,
+   "advantages": 0.5139,
+   "mathematical": 0.4951,
+   "operate": 0.4792,
+   "paths": 0.6955,
+   "flexible": 0.6142,
+   "symmetric": 0.7169,
+   "varies": 0.4771,
+   "modes": 0.606,
+   "frequencies": 0.6413,
+   "bracket": 0.5707,
+   "bending": 0.8795,
+   "delays": 0.7777,
+   "friction": 0.7436,
+   "bioreactor": 0.9786,
+   "feasible": 0.7162,
+   "binding": 0.8065,
+   "regression": 0.8736,
+   "pipe": 0.7344,
+   "watt": 0.7519,
+   "combine": 0.4577,
+   "butane": 0.9242,
+   "transferred": 0.4409,
+   "waves": 0.7192,
+   "consideration": 0.4799,
+   "dual": 0.7677,
+   "mixer": 0.8924,
+   "quantities": 0.6228,
+   "derivatives": 0.7402,
+   "constants": 0.5597,
+   "newton": 0.694,
+   "outputs": 0.5924,
+   "algebraic": 0.7813,
+   "calcium": 0.9217,
+   "ideals": 0.9777,
+   "coils": 0.8686,
+   "orbital": 0.9233,
+   "processors": 0.8034,
+   "rated": 0.8206,
+   "applicable": 0.4444,
+   "outer": 0.5502,
+   "flows": 0.5074,
+   "supplied": 0.6193,
+   "iiot": 0.9755,
+   "torsional": 0.8684,
+   "threshold": 0.6634,
+   "diffusion": 0.8419,
+   "monitor": 0.6255,
+   "proteins": 0.9298,
+   "lesser": 0.6206,
+   "satisfies": 0.6906,
+   "functionality": 0.6577,
+   "vernier": 0.9611,
+   "checking": 0.551,
+   "placement": 0.8224,
+   "segments": 0.6083,
+   "brick": 0.933,
+   "denoted": 0.6201,
+   "consumed": 0.6519,
+   "neutral": 0.6769,
+   "analytics": 0.8862,
+   "overflow": 0.8493,
+   "indicate": 0.4941,
+   "limits": 0.572,
+   "dependency": 0.7382,
+   "hydrogens": 0.951,
+   "separated": 0.4611,
+   "optical": 0.7973,
+   "conjugate": 0.7644,
+   "comma": 0.7502,
+   "analytic": 0.8383,
+   "summary": 0.6218,
+   "hierarchy": 0.7201,
+   "topics": 0.5589,
+   "containing": 0.5288,
+   "switching": 0.6715,
+   "gram": 0.8091,
+   "waveform": 0.7628,
+   "engineers": 0.6887,
+   "roughly": 0.5896,
+   "oscillation": 0.7788,
+   "transmitted": 0.689,
+   "dioxide": 0.8225,
+   "handling": 0.5011,
+   "matrices": 0.7228,
+   "categories": 0.5121,
+   "commonly": 0.4431,
+   "communicate": 0.6673,
+   "loops": 0.6793,
+   "spectrum": 0.735,
+   "decreasing": 0.4581,
+   "objectives": 0.6925,
+   "forming": 0.7079,
+   "printf": 0.9041,
+   "equality": 0.6909,
+   "entity": 0.6572,
+   "atom": 0.7951,
+   "verify": 0.534,
+   "arrive": 0.5814,
+   "non-linear": 0.6681,
+   "operators": 0.6835,
+   "payload": 0.9068,
+   "wavelength": 0.8375,
+   "rings": 0.8456,
+   "humidity": 0.8331,
+   "chunk": 0.777,
+   "polarity": 0.8121,
+   "coupled": 0.639,
+   "automation": 0.8337,
+   "arrow": 0.5314,
+   "converge": 0.7912,
+   "routine": 0.7415,
+   "branches": 0.6627,
+   "wherever": 0.3355,
+   "sizes": 0.6548,
+   "combinations": 0.5217,
+   "oscillator": 0.8363,
+   "inheritance": 0.9297,
+   "estimates": 0.7091,
+   "vibration": 0.7146,
+   "closing": 0.7077,
+   "modify": 0.4855,
+   "pump": 0.7584,
+   "reinforced": 0.9273,
+   "transmit": 0.7597,
+   "earthquake": 0.9464,
+   "stereo": 0.9353,
+   "cycles": 0.6184,
+   "resonance": 0.8125,
+   "representing": 0.4867,
+   "ordinary": 0.7082,
+   "clockwise": 0.7716,
+   "norm": 0.7,
+   "react": 0.7655,
+   "allocated": 0.7616,
+   "indirect": 0.6708,
+   "frames": 0.8284,
+   "patterns": 0.6554,
+   "nets": 0.9578,
+   "aggregate": 0.8434,
+   "completion": 0.7869,
+   "connectivity": 0.6954,
+   "instrument": 0.6304,
+   "consists": 0.41,
+   "detected": 0.6378,
+   "carbons": 0.9446,
+   "malloc": 0.9538,
+   "occurring": 0.5621,
+   "gates": 0.8831,
+   "demonstrate": 0.6247,
+   "sensitive": 0.4917,
+   "controlling": 0.5445,
+   "megawatt": 0.9217,
+   "sometime": 0.3682,
+   "logical": 0.5953,
+   "surfaces": 0.7298,
+   "formal": 0.5977,
+   "learnt": 0.4519,
+   "necessarily": 0.5081,
+   "cancel": 0.6451,
+   "tangent": 0.787,
+   "crack": 0.8968,
+   "ceiling": 0.8851,
+   "gases": 0.8141,
+   "saturation": 0.7322,
+   "phenomena": 0.5804,
+   "atomic": 0.7487,
+   "gauche": 0.9634,
+   "synchronous": 0.8022,
+   "skew": 0.9152,
+   "summarize": 0.4103,
+   "strategies": 0.6494,
+   "notion": 0.7025,
+   "shunt": 0.8683,
+   "belongs": 0.5593,
+   "irreducible": 0.973,
+   "utilization": 0.76,
+   "coding": 0.6875,
+   "acceleration": 0.6743,
+   "loads": 0.6984,
+   "adjust": 0.5117,
+   "allocation": 0.7821,
+   "numerical": 0.6432,
+   "overheads": 0.8623,
+   "spectral": 0.8538,
+   "relay": 0.8594,
+   "observation": 0.5413,
+   "cultures": 0.9047,
+   "detection": 0.6615,
+   "diagrams": 0.7158,
+   "diagonal": 0.7711,
+   "correctly": 0.4766,
+   "slack": 0.9027,
+   "harmonic": 0.8411,
+   "speaker": 0.8553,
+   "constructed": 0.5383,
+   "batch": 0.7659,
+   "predict": 0.5791,
+   "increment": 0.6918,
+   "capability": 0.5678,
+   "interrupts": 0.8971,
+   "cyclic": 0.7111,
+   "integers": 0.7777,
+   "molar": 0.8812,
+   "millimeter": 0.7912,
+   "corrosion": 0.9151,
+   "conduction": 0.8275,
+   "scope": 0.5203,
+   "enable": 0.6161,
+   "residues": 0.9163,
+   "sections": 0.5836,
+   "constructor": 0.9676,
+   "trans": 0.8187,
+   "numerator": 0.6105,
+   "slip": 0.8013,
+   "atmosphere": 0.7886,
+   "shifted": 0.5101,
+   "creates": 0.4839,
+   "arduino": 0.9418,
+   "centimeter": 0.7185,
+   "focal": 0.9452,
+   "absorbed": 0.7136,
+   "simpler": 0.4218,
+   "expense": 0.8751,
+   "subtract": 0.5112,
+   "costing": 0.8924,
+   "optimal": 0.6695,
+   "angular": 0.7313,
+   "electricity": 0.637,
+   "ligand": 0.9339,
+   "delayed": 0.6713,
+   "involves": 0.3884,
+   "synthesis": 0.7811,
+   "equity": 0.89,
+   "expand": 0.4203,
+   "substitution": 0.7242,
+   "executes": 0.8206,
+   "references": 0.6664,
+   "dimensionless": 0.8616,
+   "identical": 0.5914,
+   "junction": 0.6811,
+   "availability": 0.6168,
+   "meters": 0.6561,
+   "stator": 0.9223,
+   "nonzero": 0.8047,
+   "smooth": 0.6221,
+   "preparing": 0.7902,
+   "dividend": 0.9156,
+   "simplified": 0.5416,
+   "presentation": 0.6866,
+   "marked": 0.5897,
+   "interact": 0.5549,
+   "integrals": 0.8568,
+   "limiting": 0.6396,
+   "possibilities": 0.4426,
+   "variations": 0.5515,
+   "distillation": 0.9424,
+   "entries": 0.6836,
+   "fairly": 0.583,
+   "bolt": 0.9182,
+   "refers": 0.5746,
+   "temperatures": 0.7301,
+   "elastic": 0.8319,
+   "reaches": 0.4615,
+   "chloride": 0.8875,
+   "muscle": 0.9347,
+   "sequences": 0.7881,
+   "scan": 0.6713,
+   "header": 0.8369,
+   "demonstration": 0.7342,
+   "reduces": 0.4121,
+   "circuited": 0.8623,
+   "examine": 0.7699,
+   "regarded": 0.8051,
+   "gauge": 0.7955,
+   "conventional": 0.6047,
+   "maximal": 0.8888,
+   "validation": 0.7955,
+   "protocols": 0.8356,
+   "excess": 0.6411,
+   "nucleus": 0.8948,
+   "mixing": 0.7768,
+   "tissue": 0.9108,
+   "vapour": 0.938,
+   "invoke": 0.8016,
+   "thumb": 0.5609,
+   "onwards": 0.5704,
+   "domains": 0.6974,
+   "deformation": 0.8445,
+   "assessment": 0.6935,
+   "paste": 0.8859,
+   "producing": 0.5205,
+   "eigenvalues": 0.8512,
+   "stresses": 0.8947,
+   "isolation": 0.6709,
+   "backward": 0.5755,
+   "adjacent": 0.6711,
+   "delete": 0.6995,
+   "cluster": 0.7478,
+   "impulse": 0.8336,
+   "designer": 0.7155,
+   "margin": 0.7483,
+   "criterion": 0.7583,
+   "switches": 0.703,
+   "supplier": 0.8189,
+   "sodium": 0.8626,
+   "manganese": 0.9263,
+   "instances": 0.6019,
+   "polynomials": 0.8858,
+   "flop": 0.9384,
+   "depreciation": 0.9357,
+   "denote": 0.5401,
+   "poles": 0.8025,
+   "screw": 0.8723,
+   "methane": 0.8904,
+   "interpretation": 0.6392,
+   "briefly": 0.4759,
+   "capture": 0.5822,
+   "milliseconds": 0.7772,
+   "analogous": 0.6772,
+   "bulb": 0.8205,
+   "conductors": 0.8403,
+   "carbonyl": 0.9397,
+   "decreases": 0.493,
+   "imaginary": 0.6238,
+   "distinct": 0.499,
+   "alternate": 0.4462,
+   "coordinates": 0.6591,
+   "coupling": 0.6671,
+   "multiplying": 0.4642,
+   "gross": 0.8007,
+   "sinusoidal": 0.7916,
+   "passive": 0.665,
+   "tested": 0.6229,
+   "similarity": 0.7185,
+   "supports": 0.6258,
+   "destination": 0.7454,
+   "oxide": 0.7583,
+   "thin": 0.6045,
+   "weights": 0.7931,
+   "smallest": 0.5806,
+   "preferred": 0.5684,
+   "actuators": 0.8661,
+   "uavs": 0.9687,
+   "measurements": 0.6312,
+   "intersection": 0.7143,
+   "centigrade": 0.7712,
+   "catalyst": 0.8893,
+   "propagation": 0.7211,
+   "addresses": 0.7553,
+   "defining": 0.3989,
+   "subsequent": 0.5255,
+   "pairs": 0.6241,
+   "airplane": 0.9298,
+   "nowadays": 0.5535,
+   "rigid": 0.7533,
+   "contained": 0.6941,
+   "norton": 0.9071,
+   "manufacture": 0.6843,
+   "label": 0.633,
+   "exit": 0.6653,
+   "respectively": 0.5256,
+   "transistors": 0.8254,
+   "engineer": 0.6186,
+   "managers": 0.7742,
+   "managing": 0.7208,
+   "kirchhoff": 0.8788,
+   "emotions": 0.8669,
+   "eccentricity": 0.9606,
+   "centers": 0.7766,
+   "resistances": 0.7417,
+   "helpful": 0.5321,
+   "dividing": 0.4562,
+   "decomposition": 0.7917,
+   "bessel": 0.8849,
+   "galvanometer": 0.9745,
+   "mqtt": 0.9633,
+   "repeated": 0.4079,
+   "establish": 0.5712,
+   "magnet": 0.8056,
+   "float": 0.8225,
+   "utilize": 0.6012,
+   "transmitter": 0.7927,
+   "simultaneously": 0.4684,
+   "contribute": 0.4924,
+   "typology": 0.9534,
+   "volumetric": 0.8889,
+   "equivalence": 0.6689,
+   "noun": 0.9298,
+   "bearing": 0.7715,
+   "triangle": 0.5588,
+   "converting": 0.5093,
+   "span": 0.6385,
+   "mercury": 0.8553,
+   "silica": 0.9437,
+   "curves": 0.6796,
+   "organisation": 0.7976,
+   "invoked": 0.8357,
+   "isolated": 0.5538,
+   "budgeted": 0.9486,
+   "discrete": 0.6883,
+   "machinery": 0.8011,
+   "utility": 0.6572,
+   "responses": 0.6601,
+   "sessions": 0.7401,
+   "enclave": 0.983,
+   "prism": 0.9433,
+   "fiber": 0.8509,
+   "reactance": 0.8294,
+   "offset": 0.6924,
+   "lift": 0.778,
+   "combustion": 0.9075,
+   "crystal": 0.7492,
+   "overlap": 0.6868,
+   "absorption": 0.7891,
+   "extract": 0.5817,
+   "mapping": 0.667,
+   "modulation": 0.8036,
+   "enabled": 0.7359,
+   "approximate": 0.5281,
+   "computers": 0.586,
+   "tracking": 0.7737,
+   "partition": 0.7656,
+   "modeling": 0.6441,
+   "remote": 0.759,
+   "continuity": 0.7632,
+   "rating": 0.7032,
+   "convection": 0.9273,
+   "visible": 0.4657,
+   "classical": 0.6257,
+   "pixel": 0.9439,
+   "productivity": 0.7811,
+   "acceptable": 0.5391,
+   "hermitian": 0.945,
+   "diaphragm": 0.9444,
+   "relational": 0.8638,
+   "gene": 0.8887,
+   "bubble": 0.8327,
+   "conducting": 0.7273,
+   "sensitivity": 0.6962,
+   "risks": 0.816,
+   "mathematics": 0.6577,
+   "prof": 0.605,
+   "steric": 0.9195,
+   "dotted": 0.5581,
+   "algebra": 0.7595,
+   "ligands": 0.9401,
+   "usage": 0.6353,
+   "digit": 0.7042,
+   "keys": 0.8321,
+   "wireless": 0.8708,
+   "neurons": 0.9463,
+   "salary": 0.809,
+   "analogy": 0.6731,
+   "merge": 0.7396,
+   "monotonic": 0.9735,
+   "designs": 0.6094,
+   "planar": 0.753,
+   "divides": 0.8241,
+   "pipeline": 0.789,
+   "physically": 0.4724,
+   "transitions": 0.8045,
+   "leakage": 0.6855,
+   "courses": 0.5678,
+   "lakhs": 0.8398,
+   "precisely": 0.579,
+   "identifying": 0.5329,
+   "respective": 0.5013,
+   "cavity": 0.8647,
+   "inter": 0.5663,
+   "programmer": 0.8039,
+   "participants": 0.8184,
+   "reset": 0.7838,
+   "outcome": 0.6856,
+   "interference": 0.8065,
+   "lagging": 0.8222,
+   "dash": 0.58,
+   "resultant": 0.7271,
+   "involve": 0.3569,
+   "flexibility": 0.5323,
+   "lesson": 0.8459,
+   "thrust": 0.9052,
+   "dominant": 0.6356,
+   "classified": 0.5122,
+   "probe": 0.7264,
+   "drag": 0.8376,
+   "orbitals": 0.9398,
+   "addressing": 0.7096,
+   "bluetooth": 0.8943,
+   "verb": 0.9249,
+   "barrier": 0.7476,
+   "effectively": 0.4389,
+   "transient": 0.6903,
+   "bromine": 0.9479,
+   "viscous": 0.8441,
+   "relate": 0.4426,
+   "uncertainty": 0.7103,
+   "intangible": 0.8949,
+   "compile": 0.7918,
+   "propylene": 0.9628,
+   "tables": 0.5987,
+   "completes": 0.6692,
+   "iterative": 0.6465,
+   "purely": 0.5139,
+   "arguments": 0.7297,
+   "inductive": 0.7788,
+   "colors": 0.7412,
+   "container": 0.7368,
+   "printed": 0.7131,
+   "insert": 0.6646,
+   "inspection": 0.8131,
+   "unknowns": 0.7623,
+   "gadget": 0.89,
+   "studying": 0.5328,
+   "handled": 0.5307,
+   "simplest": 0.4757,
+   "liability": 0.9046,
+   "behave": 0.3772,
+   "asymmetric": 0.8579,
+   "cathode": 0.8567,
+   "tags": 0.8632,
+   "workplace": 0.8925,
+   "classify": 0.5633,
+   "passes": 0.4987,
+   "topology": 0.7898,
+   "residue": 0.8679,
+   "syntax": 0.7974,
+   "probabilities": 0.8667,
+   "nano": 0.833,
+   "cellular": 0.8112,
+   "motors": 0.8006,
+   "decimal": 0.7222,
+   "operational": 0.6874,
+   "zones": 0.77,
+   "executable": 0.8852,
+   "neuron": 0.94,
+   "membrane": 0.878,
+   "residual": 0.769,
+   "schedulers": 0.9534,
+   "consistent": 0.5256,
+   "canonical": 0.9107,
+   "microscope": 0.8776,
+   "flash": 0.7385,
+   "deposits": 0.8977,
+   "organic": 0.8302,
+   "initialize": 0.7645,
+   "significance": 0.6068,
+   "trainer": 0.9375,
+   "flexural": 0.9569,
+   "weld": 0.9606,
+   "conformer": 0.9481,
+   "plates": 0.656,
+   "alright": 0.6979,
+   "converges": 0.8634,
+   "trojan": 0.9648,
+   "disturbance": 0.7519,
+   "bias": 0.7197,
+   "proportion": 0.6451,
+   "writes": 0.7667,
+   "tends": 0.5405,
+   "nonlinear": 0.7993,
+   "earliest": 0.7981,
+   "libc": 0.9756,
+   "rewrite": 0.6922,
+   "arithmetic": 0.6838,
+   "interestingly": 0.6429,
+   "contrast": 0.6114,
+   "trainees": 0.9604,
+   "improving": 0.592,
+   "inertia": 0.8294,
+   "formulation": 0.6566,
+   "stem": 0.8798,
+   "utilized": 0.6268,
+   "composite": 0.7228,
+   "electromagnetic": 0.7076,
+   "moisture": 0.8149,
+   "planes": 0.6965,
+   "instantaneous": 0.7643,
+   "definitions": 0.4838,
+   "polar": 0.6014,
+   "produces": 0.465,
+   "token": 0.8672,
+   "improvement": 0.5362,
+   "migration": 0.8144,
+   "specimen": 0.8944,
+   "determining": 0.5302,
+   "hash": 0.786,
+   "homomorphism": 0.9831,
+   "disabled": 0.8227,
+   "boards": 0.8202,
+   "satisfying": 0.6331,
+   "equally": 0.3812,
+   "actuator": 0.8314,
+   "governing": 0.7728,
+   "arrays": 0.7663,
+   "deposit": 0.8435,
+   "joule": 0.7981,
+   "amino": 0.9038,
+   "epsilon": 0.7898,
+   "capacitors": 0.7982,
+   "bulk": 0.6317,
+   "reactivity": 0.9187,
+   "durability": 0.8892,
+   "convention": 0.5895,
+   "irrespective": 0.4503,
+   "reciprocal": 0.7899,
+   "arrival": 0.8,
+   "tertiary": 0.843,
+   "manual": 0.6274,
+   "milli": 0.7991,
+   "atmospheric": 0.8871,
+   "continuing": 0.5378,
+   "discussions": 0.5953,
+   "thermometer": 0.8749,
+   "stationary": 0.736,
+   "nodal": 0.8877,
+   "visualize": 0.5508,
+   "slight": 0.5083,
+   "discount": 0.8454,
+   "millisecond": 0.7278,
+   "capacitive": 0.7744,
+   "subjected": 0.7857,
+   "tangible": 0.831,
+   "pointers": 0.8486,
+   "visual": 0.6882,
+   "interfacing": 0.8401,
+   "shifting": 0.5592,
+   "repeating": 0.4637,
+   "stub": 0.9139,
+   "highlight": 0.6746,
+   "profits": 0.8396,
+   "arises": 0.6183,
+   "spaces": 0.6044,
+   "triangular": 0.6539,
+   "vulnerability": 0.8975,
+   "rectangle": 0.6953,
+   "inequality": 0.841,
+   "timestamp": 0.9197,
+   "unstable": 0.7406,
+   "entities": 0.6849,
+   "belong": 0.5182,
+   "excitation": 0.7789,
+   "minerals": 0.9126,
+   "flipping": 0.9315,
+   "cracking": 0.9305,
+   "activated": 0.7634,
+   "abstraction": 0.8368,
+   "substituting": 0.6423,
+   "sequential": 0.6995,
+   "mechanics": 0.7561,
+   "rocks": 0.9333,
+   "developer": 0.8054,
+   "conformations": 0.9486,
+   "allocate": 0.7888,
+   "cipher": 0.9782,
+   "theoretical": 0.5226,
+   "chips": 0.8039,
+   "observations": 0.678,
+   "computational": 0.6724,
+   "valves": 0.908,
+   "accessing": 0.7396,
+   "travelling": 0.7409,
+   "periods": 0.6676,
+   "estimating": 0.6799,
+   "illustrate": 0.7239,
+   "slot": 0.7091,
+   "signature": 0.7841,
+   "tendency": 0.6332,
+   "weighted": 0.6706,
+   "operand": 0.8498,
+   "reads": 0.7068,
+   "calibration": 0.7888,
+   "strings": 0.8023,
+   "alkyl": 0.9396,
+   "suppliers": 0.8223,
+   "exception": 0.5992,
+   "insulation": 0.813,
+   "analyse": 0.5522,
+   "displayed": 0.6774,
+   "gadgets": 0.8802,
+   "initialization": 0.7746,
+   "replacing": 0.4822,
+   "processed": 0.5893,
+   "permeability": 0.8072,
+   "rthevenin": 0.9772,
+   "eclipsed": 0.9623,
+   "abstract": 0.7008,
+   "wheel": 0.71,
+   "geometric": 0.6425,
+   "decay": 0.7898,
+   "satisfaction": 0.793,
+   "circles": 0.6383,
+   "pores": 0.9211,
+   "identification": 0.5516,
+   "hyper": 0.7288,
+   "convenient": 0.4714,
+   "suggests": 0.6227,
+   "interconnection": 0.8235,
+   "cooling": 0.7258,
+   "physics": 0.681,
+   "servers": 0.8039,
+   "persons": 0.6499,
+   "organizational": 0.8552,
+   "universal": 0.6963,
+   "assess": 0.684,
+   "interpret": 0.5503,
+   "motivation": 0.6272,
+   "swap": 0.7656,
+   "functionalities": 0.7914,
+   "eclipsing": 0.9666,
+   "package": 0.6671,
+   "dependencies": 0.8507,
+   "precedence": 0.8436,
+   "anode": 0.8599,
+   "sends": 0.717,
+   "databases": 0.8316,
+   "constructions": 0.905,
+   "scenarios": 0.6383,
+   "correspond": 0.5438,
+   "colour": 0.554,
+   "angles": 0.577,
+   "instant": 0.6305,
+   "pricing": 0.8557,
+   "versa": 0.431,
+   "proton": 0.8956,
+   "reactant": 0.876,
+   "simplification": 0.6429,
+   "resulting": 0.4807,
+   "fails": 0.5353,
+   "phrase": 0.8596,
+   "profitability": 0.8729,
+   "successfully": 0.6778,
+   "pointed": 0.6682,
+   "cyber": 0.9388,
+   "conductivity": 0.8146,
+   "welding": 0.9059,
+   "ammeter": 0.8844,
+   "toluene": 0.9432,
+   "interacting": 0.6489,
+   "resistive": 0.7373,
+   "phenomenon": 0.5984,
+   "uniformly": 0.6466,
+   "choosing": 0.4597,
+   "intervals": 0.6257,
+   "chirality": 0.9623,
+   "comparing": 0.4197,
+   "threads": 0.894,
+   "schematic": 0.6331,
+   "projected": 0.6864,
+   "ignore": 0.4227,
+   "mutation": 0.9463,
+   "waterfall": 0.9341,
+   "charging": 0.7587,
+   "researchers": 0.7122,
+   "marginal": 0.8388,
+   "aligned": 0.6498,
+   "synthetic": 0.8267,
+   "surrounding": 0.6103,
+   "likewise": 0.822,
+   "statistical": 0.6468,
+   "non-homogeneous": 0.9516,
+   "proved": 0.6772,
+   "slower": 0.5519,
+   "shorter": 0.516,
+   "hybrid": 0.6289,
+   "abcd": 0.8526,
+   "conceptual": 0.7192,
+   "compact": 0.6095,
+   "importantly": 0.6522,
+   "pendulum": 0.9501,
+   "install": 0.6635,
+   "perception": 0.7942,
+   "gesture": 0.9567,
+   "modification": 0.4979,
+   "transformed": 0.6591,
+   "preparation": 0.745,
+   "normalized": 0.7753,
+   "seismic": 0.9612,
+   "heating": 0.6651,
+   "elimination": 0.7937,
+   "radial": 0.7845,
+   "enters": 0.5551,
+   "sorted": 0.7111,
+   "adequate": 0.6266,
+   "vertically": 0.6682,
+   "pier": 0.9613,
+   "hydroxide": 0.8973,
+   "fractions": 0.8524,
+   "schema": 0.9638,
+   "clusters": 0.7706,
+   "defines": 0.5379,
+   "explicitly": 0.5557,
+   "concentrate": 0.5635,
+   "trigger": 0.7265,
+   "outcomes": 0.7512,
+   "bars": 0.7491,
+   "boundaries": 0.5642,
+   "privacy": 0.8534,
+   "storing": 0.6117,
+   "balances": 0.82,
+   "versions": 0.5643,
+   "overcome": 0.6232,
+   "conditional": 0.7763,
+   "selective": 0.7343,
+   "directory": 0.8334,
+   "heater": 0.7974,
+   "stakeholders": 0.8196,
+   "clay": 0.9112,
+   "sulphate": 0.9453,
+   "plotting": 0.6561,
+   "restricted": 0.5059,
+   "generalization": 0.846,
+   "stereogenic": 0.9768,
+   "gradually": 0.6334,
+   "undergo": 0.7361,
+   "nptel": 0.7374,
+   "touching": 0.6057,
+   "acids": 0.8721,
+   "pulses": 0.7651,
+   "plain": 0.6815,
+   "unix": 0.8741,
+   "introducing": 0.4422,
+   "auxiliary": 0.7447,
+   "independently": 0.455,
+   "replacement": 0.6524,
+   "sender": 0.878,
+   "confusion": 0.548,
+   "filament": 0.9136,
+   "strategic": 0.8298,
+   "firstly": 0.6689,
+   "mylib": 0.983,
+   "accessed": 0.7407,
+   "reject": 0.7167,
+   "sentences": 0.8897,
+   "incremental": 0.7915,
+   "determines": 0.5296,
+   "consequence": 0.6228,
+   "copied": 0.7834,
+   "antennas": 0.9006,
+   "correction": 0.5828,
+   "limitations": 0.5387,
+   "installed": 0.6311,
+   "internally": 0.6675,
+   "philosophy": 0.6505,
+   "budgets": 0.9009,
+   "providers": 0.8432,
+   "idle": 0.7289,
+   "emission": 0.8526,
+   "resistors": 0.794,
+   "carbon-carbon": 0.9557,
+   "conclusion": 0.546,
+   "bind": 0.8182,
+   "generic": 0.5484,
+   "dynamics": 0.7094,
+   "maintaining": 0.5427,
+   "coal": 0.8255,
+   "substituent": 0.9441,
+   "quadratic": 0.702,
+   "damped": 0.9103,
+   "broker": 0.9231,
+   "evaluating": 0.5524,
+   "arise": 0.5332,
+   "lora": 0.9533,
+   "mathematically": 0.5804,
+   "ideally": 0.4866,
+   "interfaces": 0.7069,
+   "differentiable": 0.9274,
+   "responsibilities": 0.8054,
+   "supposing": 0.8953,
+   "choices": 0.5269,
+   "forcing": 0.7347,
+   "unbounded": 0.891,
+   "crucial": 0.5921,
+   "squares": 0.7196,
+   "semantic": 0.8588,
+   "differ": 0.4481,
+   "rfid": 0.9196,
+   "investing": 0.838,
+   "magnetization": 0.9482,
+   "accelerometer": 0.9288,
+   "separator": 0.9028,
+   "cancelled": 0.6171,
+   "adhesion": 0.9672,
+   "alternatives": 0.7374,
+   "acknowledgement": 0.8867,
+   "filters": 0.8123,
+   "collagen": 0.9661,
+   "porosity": 0.9042,
+   "subsequently": 0.624,
+   "minimal": 0.5027,
+   "facial": 0.9248,
+   "grinding": 0.9307,
+   "sophisticated": 0.6367,
+   "linguistic": 0.917,
+   "cauchy": 0.9084,
+   "zinc": 0.88,
+   "adhesions": 0.9931,
+   "ordering": 0.7253,
+   "proposition": 0.8042,
+   "matched": 0.6824,
+   "dptr": 0.9784,
+   "upward": 0.6098,
+   "spatial": 0.8098,
+   "characterize": 0.6621,
+   "partially": 0.5239,
+   "lens": 0.8442,
+   "involving": 0.5684,
+   "vendor": 0.7681,
+   "analyzed": 0.576,
+   "flops": 0.9354,
+   "biology": 0.7802,
+   "overview": 0.5897,
+   "splitting": 0.6853,
+   "locks": 0.9046,
+   "disc": 0.7603,
+   "negligible": 0.5984,
+   "skill": 0.7647,
+   "vswr": 0.9681,
+   "solvent": 0.8716,
+   "distances": 0.6424,
+   "rational": 0.7435,
+   "extracellular": 0.9561,
+   "recycle": 0.942,
+   "symbols": 0.6186,
+   "voltmeter": 0.9036,
+   "lakh": 0.785,
+   "locked": 0.7141,
+   "difficulty": 0.5149,
+   "provision": 0.744,
+   "cracks": 0.9063,
+   "actin": 0.9764,
+   "roles": 0.673,
+   "clause": 0.784,
+   "drives": 0.7372,
+   "encounter": 0.5609,
+   "electronics": 0.7371,
+   "developers": 0.8032,
+   "substituted": 0.676,
+   "consume": 0.5587,
+   "temporary": 0.589,
+   "attach": 0.6272,
+   "superposition": 0.7509,
+   "hydration": 0.9419,
+   "buffers": 0.8205,
+   "definite": 0.698,
+   "referring": 0.5644,
+   "quantitative": 0.6504,
+   "metric": 0.6634,
+   "chlorine": 0.9159,
+   "shaft": 0.7909,
+   "maximize": 0.604,
+   "rays": 0.881,
+   "trace": 0.5955,
+   "valued": 0.6702,
+   "paradigm": 0.827,
+   "phones": 0.6489,
+   "suspension": 0.843,
+   "compensation": 0.7517,
+   "packets": 0.888,
+   "carrier": 0.7658,
+   "elevator": 0.8843,
+   "colon": 0.7987,
+   "specifications": 0.6244,
+   "laser": 0.809,
+   "textbook": 0.6845,
+   "adaptive": 0.8735,
+   "nomenclature": 0.7389,
+   "reaching": 0.4923,
+   "absence": 0.5365,
+   "plotted": 0.616,
+   "object-oriented": 0.976,
+   "vthevenin": 0.9772,
+   "appraisal": 0.9234,
+   "rearrange": 0.7338,
+   "shrinkage": 0.951,
+   "convex": 0.8956,
+   "propane": 0.9239,
+   "strengths": 0.8218,
+   "implementing": 0.5844,
+   "incremented": 0.8776,
+   "restriction": 0.4765,
+   "competitors": 0.8013,
+   "optimize": 0.5774,
+   "dissipation": 0.7984,
+   "analyzing": 0.548,
+   "liter": 0.9103,
+   "stiffness matrix": 0.997,
+   "cumene": 0.9778,
+   "ettringite": 0.9833,
+   "pert": 0.9704,
+   "sulfuric": 0.9621,
+   "max heap": 0.9917,
+   "avl tree": 0.9839,
+   "merge sort": 0.9661,
+   "quick sort": 0.9723,
+   "bubble sort": 0.9668,
+   "recognising": 0.9918,
+   "primary key": 0.9718,
+   "stochastic gradient descent": 0.9866,
+   "b-tree": 0.9839,
+   "foreign key": 0.9839,
+   "open addressing": 0.9916,
+   "adjacency matrix": 0.9937,
+   "min heap": 0.9978,
+   "adjacency list": 0.9978,
+   "big o notation": 0.9978
+  }
+ },
+ "by_dispersion": {
+  "general": {
+   "n_terms": 633,
+   "dp_range": [
+    0.15624347990625825,
+    0.6560195599908195
+   ],
+   "examples": [
+    "after",
+    "input",
+    "whether",
+    "write",
+    "process",
+    "output",
+    "model",
+    "simple",
+    "equal",
+    "always",
+    "happens",
+    "lecture",
+    "variable",
+    "discussed",
+    "must",
+    "similarly",
+    "every",
+    "total",
+    "maximum",
+    "current",
+    "element",
+    "flow",
+    "function",
+    "should",
+    "example"
+   ],
+   "mean_keep": 0.28260707362841303,
+   "cross_language": {
+    "pairs": {
+     "ben-guj": {
+      "rho": 0.7039270775661973,
+      "n": 563
+     },
+     "ben-hin": {
+      "rho": 0.7212408412558523,
+      "n": 564
+     },
+     "ben-kan": {
+      "rho": 0.6424558842522781,
+      "n": 558
+     },
+     "ben-mal": {
+      "rho": 0.6645543251028386,
+      "n": 555
+     },
+     "ben-mar": {
+      "rho": 0.7013045933288667,
+      "n": 560
+     },
+     "ben-tam": {
+      "rho": 0.6010506770610449,
+      "n": 563
+     },
+     "ben-tel": {
+      "rho": 0.7049147282263111,
+      "n": 563
+     },
+     "guj-hin": {
+      "rho": 0.8295350567136183,
+      "n": 631
+     },
+     "guj-kan": {
+      "rho": 0.6643177879327167,
+      "n": 620
+     },
+     "guj-mal": {
+      "rho": 0.6732664992788437,
+      "n": 622
+     },
+     "guj-mar": {
+      "rho": 0.7613840998491673,
+      "n": 626
+     },
+     "guj-tam": {
+      "rho": 0.6336966832757323,
+      "n": 631
+     },
+     "guj-tel": {
+      "rho": 0.7351269185070533,
+      "n": 626
+     },
+     "hin-kan": {
+      "rho": 0.6456726946104552,
+      "n": 620
+     },
+     "hin-mal": {
+      "rho": 0.6609434052971284,
+      "n": 622
+     },
+     "hin-mar": {
+      "rho": 0.7669326605022815,
+      "n": 628
+     },
+     "hin-tam": {
+      "rho": 0.622869167991966,
+      "n": 632
+     },
+     "hin-tel": {
+      "rho": 0.7640960748234111,
+      "n": 627
+     },
+     "kan-mal": {
+      "rho": 0.6814147188529844,
+      "n": 613
+     },
+     "kan-mar": {
+      "rho": 0.6837260006421009,
+      "n": 616
+     },
+     "kan-tam": {
+      "rho": 0.6833698824772183,
+      "n": 620
+     },
+     "kan-tel": {
+      "rho": 0.7025754450645174,
+      "n": 615
+     },
+     "mal-mar": {
+      "rho": 0.676032836231524,
+      "n": 617
+     },
+     "mal-tam": {
+      "rho": 0.7048560460078354,
+      "n": 622
+     },
+     "mal-tel": {
+      "rho": 0.7022975362707534,
+      "n": 618
+     },
+     "mar-tam": {
+      "rho": 0.6430296583257891,
+      "n": 627
+     },
+     "mar-tel": {
+      "rho": 0.7235870337212684,
+      "n": 623
+     },
+     "tam-tel": {
+      "rho": 0.6719505764257535,
+      "n": 626
+     }
+    },
+    "mean_rho": 0.6917903181998396
+   },
+   "flip_share": {
+    "hin": 0.33658536585365856,
+    "ben": 0.24313725490196078,
+    "mar": 0.2837209302325581,
+    "guj": 0.27115384615384613,
+    "tam": 0.3442622950819672,
+    "tel": 0.32057416267942584,
+    "kan": 0.2056338028169014,
+    "mal": 0.2416452442159383
+   },
+   "variance": {
+    "n_obs": 382756,
+    "levels": {
+     "term": 600,
+     "language": 8,
+     "course": 111,
+     "term:language": 4796,
+     "course:language": 331
+    },
+    "sd": {
+     "term": 2.128751319038775,
+     "language": 0.3151137564968688,
+     "course": 0.007017730216198049,
+     "term:language": 1.1565721641661333,
+     "course:language": 0.5992218740394262
+    },
+    "share": {
+     "term": 0.471179795927905,
+     "language": 0.010324559360942804,
+     "course": 5.120709474714129e-06,
+     "term:language": 0.13908563287098508,
+     "course:language": 0.03733465277452899
+    },
+    "intercept": -1.5696788179796413,
+    "residual_share": 0.34207023835616335
+   }
+  },
+  "middle": {
+   "n_terms": 632,
+   "dp_range": [
+    0.6560882228934124,
+    0.8254058460431836
+   ],
+   "examples": [
+    "voltage",
+    "circuit",
+    "algorithm",
+    "equations",
+    "vector",
+    "node",
+    "essentially",
+    "boundary",
+    "software",
+    "resource",
+    "integral",
+    "velocity",
+    "volt",
+    "processor",
+    "differential",
+    "nodes",
+    "layer",
+    "electron",
+    "interaction",
+    "theorem",
+    "stack",
+    "flowing",
+    "derivative",
+    "terminal",
+    "transmission"
+   ],
+   "mean_keep": 0.5125187417930646,
+   "cross_language": {
+    "pairs": {
+     "ben-guj": {
+      "rho": 0.6606084612628317,
+      "n": 446
+     },
+     "ben-hin": {
+      "rho": 0.6956683276406465,
+      "n": 446
+     },
+     "ben-kan": {
+      "rho": 0.6380193510565744,
+      "n": 434
+     },
+     "ben-mal": {
+      "rho": 0.5618793260516269,
+      "n": 439
+     },
+     "ben-mar": {
+      "rho": 0.7042943183766192,
+      "n": 430
+     },
+     "ben-tam": {
+      "rho": 0.5061484681643643,
+      "n": 446
+     },
+     "ben-tel": {
+      "rho": 0.6365349557461053,
+      "n": 421
+     },
+     "guj-hin": {
+      "rho": 0.77461908349475,
+      "n": 618
+     },
+     "guj-kan": {
+      "rho": 0.6370936607107185,
+      "n": 575
+     },
+     "guj-mal": {
+      "rho": 0.5472325459415766,
+      "n": 603
+     },
+     "guj-mar": {
+      "rho": 0.7576310081158499,
+      "n": 584
+     },
+     "guj-tam": {
+      "rho": 0.5575094683222488,
+      "n": 619
+     },
+     "guj-tel": {
+      "rho": 0.6403584718747369,
+      "n": 583
+     },
+     "hin-kan": {
+      "rho": 0.6797847858669785,
+      "n": 581
+     },
+     "hin-mal": {
+      "rho": 0.5684002311943093,
+      "n": 612
+     },
+     "hin-mar": {
+      "rho": 0.7443189665115344,
+      "n": 590
+     },
+     "hin-tam": {
+      "rho": 0.5833220490720121,
+      "n": 630
+     },
+     "hin-tel": {
+      "rho": 0.6853236484008264,
+      "n": 590
+     },
+     "kan-mal": {
+      "rho": 0.5927972958052743,
+      "n": 572
+     },
+     "kan-mar": {
+      "rho": 0.6911104027124032,
+      "n": 548
+     },
+     "kan-tam": {
+      "rho": 0.6022588253548499,
+      "n": 581
+     },
+     "kan-tel": {
+      "rho": 0.6874339442314147,
+      "n": 551
+     },
+     "mal-mar": {
+      "rho": 0.5730452113541752,
+      "n": 576
+     },
+     "mal-tam": {
+      "rho": 0.5116200893474068,
+      "n": 612
+     },
+     "mal-tel": {
+      "rho": 0.6363743393432318,
+      "n": 578
+     },
+     "mar-tam": {
+      "rho": 0.6227743460386338,
+      "n": 590
+     },
+     "mar-tel": {
+      "rho": 0.6833668111338306,
+      "n": 557
+     },
+     "tam-tel": {
+      "rho": 0.5501697910738387,
+      "n": 591
+     }
+    },
+    "mean_rho": 0.6332035065785488
+   },
+   "flip_share": {
+    "hin": 0.4199288256227758,
+    "ben": 0.39669421487603307,
+    "mar": 0.2783171521035599,
+    "guj": 0.33414634146341465,
+    "tam": 0.4472168905950096,
+    "tel": 0.2777777777777778,
+    "kan": 0.19123505976095617,
+    "mal": 0.17940199335548174
+   },
+   "variance": {
+    "n_obs": 200733,
+    "levels": {
+     "term": 600,
+     "language": 8,
+     "course": 111,
+     "term:language": 4800,
+     "course:language": 331
+    },
+    "sd": {
+     "term": 2.050113022848604,
+     "language": 0.3484432995176683,
+     "course": 0.008886183130404984,
+     "term:language": 1.2699853910361962,
+     "course:language": 0.7718045519946749
+    },
+    "share": {
+     "term": 0.4278753655711041,
+     "language": 0.012360211708840404,
+     "course": 8.038817933136928e-06,
+     "term:language": 0.1641946963157903,
+     "course:language": 0.060642395111714216
+    },
+    "intercept": 0.0375196542399136,
+    "residual_share": 0.3349192924746178
+   }
+  },
+  "technical": {
+   "n_terms": 632,
+   "dp_range": [
+    0.8255324901207157,
+    0.9978424962720152
+   ],
+   "examples": [
+    "instruction",
+    "molecule",
+    "sensor",
+    "register",
+    "hydrogen",
+    "protocol",
+    "oxygen",
+    "acid",
+    "operating system",
+    "fluid",
+    "axial",
+    "substrate",
+    "transformer",
+    "sensors",
+    "interrupt",
+    "particle",
+    "variance",
+    "nitrogen",
+    "laplace",
+    "cpu",
+    "fourier",
+    "bytes",
+    "byte",
+    "ampere",
+    "inductor"
+   ],
+   "mean_keep": 0.6409031290598483,
+   "cross_language": {
+    "pairs": {
+     "ben-guj": {
+      "rho": 0.6236151628561292,
+      "n": 262
+     },
+     "ben-hin": {
+      "rho": 0.6302174753436064,
+      "n": 264
+     },
+     "ben-kan": {
+      "rho": 0.5854140049459597,
+      "n": 236
+     },
+     "ben-mal": {
+      "rho": 0.48395023710459933,
+      "n": 250
+     },
+     "ben-mar": {
+      "rho": 0.5708472994104102,
+      "n": 230
+     },
+     "ben-tam": {
+      "rho": 0.5143705454597219,
+      "n": 266
+     },
+     "ben-tel": {
+      "rho": 0.5412869506934522,
+      "n": 205
+     },
+     "guj-hin": {
+      "rho": 0.6969593865205868,
+      "n": 417
+     },
+     "guj-kan": {
+      "rho": 0.6019273146531908,
+      "n": 319
+     },
+     "guj-mal": {
+      "rho": 0.6204169144356677,
+      "n": 352
+     },
+     "guj-mar": {
+      "rho": 0.621055976893564,
+      "n": 334
+     },
+     "guj-tam": {
+      "rho": 0.5439201823361629,
+      "n": 413
+     },
+     "guj-tel": {
+      "rho": 0.5972996832134218,
+      "n": 305
+     },
+     "hin-kan": {
+      "rho": 0.6236314341444489,
+      "n": 353
+     },
+     "hin-mal": {
+      "rho": 0.523325507465977,
+      "n": 395
+     },
+     "hin-mar": {
+      "rho": 0.6462860950200502,
+      "n": 344
+     },
+     "hin-tam": {
+      "rho": 0.5864236722528354,
+      "n": 475
+     },
+     "hin-tel": {
+      "rho": 0.594368004467701,
+      "n": 342
+     },
+     "kan-mal": {
+      "rho": 0.5308918438551288,
+      "n": 328
+     },
+     "kan-mar": {
+      "rho": 0.5930988633626469,
+      "n": 265
+     },
+     "kan-tam": {
+      "rho": 0.5926218406467936,
+      "n": 347
+     },
+     "kan-tel": {
+      "rho": 0.6369270562718751,
+      "n": 274
+     },
+     "mal-mar": {
+      "rho": 0.6152232852685992,
+      "n": 290
+     },
+     "mal-tam": {
+      "rho": 0.5191748109986183,
+      "n": 393
+     },
+     "mal-tel": {
+      "rho": 0.564412244273539,
+      "n": 309
+     },
+     "mar-tam": {
+      "rho": 0.5975008212158707,
+      "n": 340
+     },
+     "mar-tel": {
+      "rho": 0.5993787092865829,
+      "n": 259
+     },
+     "tam-tel": {
+      "rho": 0.49756550921181386,
+      "n": 342
+     }
+    },
+    "mean_rho": 0.5840039582717483
+   },
+   "flip_share": {
+    "hin": 0.254416961130742,
+    "ben": 0.34615384615384615,
+    "mar": 0.1935483870967742,
+    "guj": 0.1958041958041958,
+    "tam": 0.30522088353413657,
+    "tel": 0.15254237288135594,
+    "kan": 0.3114754098360656,
+    "mal": 0.10989010989010989
+   },
+   "variance": {
+    "n_obs": 74179,
+    "levels": {
+     "term": 600,
+     "language": 8,
+     "course": 111,
+     "term:language": 4492,
+     "course:language": 329
+    },
+    "sd": {
+     "term": 2.0012713139383864,
+     "language": 0.527883524190245,
+     "course": 0.012634210604821238,
+     "term:language": 1.258412442612046,
+     "course:language": 0.8171325895806393
+    },
+    "share": {
+     "term": 0.40763897822026124,
+     "language": 0.028362204141994366,
+     "course": 1.6246506471282448e-05,
+     "term:language": 0.16117948777609012,
+     "course:language": 0.06795928911004473
+    },
+    "intercept": 0.8983428933215913,
+    "residual_share": 0.3348437942451382
+   }
+  },
+  "criterion": {
+   "term_largest_in_technical": true,
+   "rho_technical_ge_0.5": true
+  }
+ },
+ "prediction": {
+  "ben": {
+   "spearman": 0.4965035992863702,
+   "n": 1287
+  },
+  "guj": {
+   "spearman": 0.520310217263085,
+   "n": 1689
+  },
+  "hin": {
+   "spearman": 0.5519750254342809,
+   "n": 1772
+  },
+  "kan": {
+   "spearman": 0.4740511435416418,
+   "n": 1572
+  },
+  "mal": {
+   "spearman": 0.4607802789382724,
+   "n": 1656
+  },
+  "mar": {
+   "spearman": 0.513455644699467,
+   "n": 1580
+  },
+  "tam": {
+   "spearman": 0.4196686194504149,
+   "n": 1768
+  },
+  "tel": {
+   "spearman": 0.5205557769614513,
+   "n": 1575
+  },
+  "pooled": {
+   "spearman": 0.5991960678758832,
+   "n": 1815
+  },
+  "transfer_from_hin": {
+   "tam": {
+    "spearman_unseen_terms": 0.39987901599486064,
+    "n": 31
+   }
+  }
+ },
+ "examples": {
+  "most_kept": [
+   [
+    "flops",
+    1.0
+   ],
+   [
+    "foreign key",
+    1.0
+   ],
+   [
+    "hessian",
+    1.0
+   ],
+   [
+    "flop",
+    1.0
+   ],
+   [
+    "cyber",
+    0.99
+   ],
+   [
+    "sodium",
+    0.99
+   ],
+   [
+    "python",
+    0.99
+   ],
+   [
+    "calcium",
+    0.99
+   ],
+   [
+    "neural network",
+    0.99
+   ],
+   [
+    "nano",
+    0.99
+   ],
+   [
+    "chloride",
+    0.99
+   ],
+   [
+    "model",
+    0.99
+   ],
+   [
+    "chiral",
+    0.99
+   ],
+   [
+    "mylib",
+    0.99
+   ],
+   [
+    "propane",
+    0.99
+   ],
+   [
+    "analog",
+    0.98
+   ],
+   [
+    "proton",
+    0.98
+   ],
+   [
+    "electron",
+    0.98
+   ],
+   [
+    "bluetooth",
+    0.98
+   ],
+   [
+    "milli",
+    0.98
+   ],
+   [
+    "cement",
+    0.98
+   ],
+   [
+    "scan",
+    0.98
+   ],
+   [
+    "cosine",
+    0.98
+   ],
+   [
+    "volt",
+    0.98
+   ],
+   [
+    "hydrogen",
+    0.98
+   ]
+  ],
+  "least_kept": [
+   [
+    "irrespective",
+    0.0
+   ],
+   [
+    "validation set",
+    0.0
+   ],
+   [
+    "newton-raphson method",
+    0.0
+   ],
+   [
+    "importantly",
+    0.0
+   ],
+   [
+    "convex function",
+    0.0
+   ],
+   [
+    "studied",
+    0.0
+   ],
+   [
+    "resolved",
+    0.0
+   ],
+   [
+    "completes",
+    0.0
+   ],
+   [
+    "advantages",
+    0.0
+   ],
+   [
+    "subsequent",
+    0.0
+   ],
+   [
+    "similarly",
+    0.0
+   ],
+   [
+    "represents",
+    0.0
+   ],
+   [
+    "simultaneously",
+    0.0
+   ],
+   [
+    "subsequently",
+    0.0
+   ],
+   [
+    "explained",
+    0.0
+   ],
+   [
+    "suggests",
+    0.0
+   ],
+   [
+    "give",
+    0.0
+   ],
+   [
+    "discussing",
+    0.0
+   ],
+   [
+    "technologies",
+    0.0
+   ],
+   [
+    "simplest",
+    0.0
+   ],
+   [
+    "improving",
+    0.0
+   ],
+   [
+    "strengths",
+    0.0
+   ],
+   [
+    "satisfying",
+    0.0
+   ],
+   [
+    "unknowns",
+    0.0
+   ],
+   [
+    "discussions",
+    0.0
+   ],
+   [
+    "interestingly",
+    0.0
+   ],
+   [
+    "supposing",
+    0.0
+   ],
+   [
+    "respectively",
+    0.0
+   ],
+   [
+    "successfully",
+    0.0
+   ],
+   [
+    "two dimensional",
+    0.01
+   ],
+   [
+    "likewise",
+    0.01
+   ],
+   [
+    "alternatives",
+    0.01
+   ],
+   [
+    "substituting",
+    0.01
+   ],
+   [
+    "analyzing",
+    0.01
+   ],
+   [
+    "representing",
+    0.01
+   ],
+   [
+    "carbon-carbon",
+    0.01
+   ],
+   [
+    "discussed",
+    0.01
+   ],
+   [
+    "comparing",
+    0.01
+   ],
+   [
+    "gene",
+    0.01
+   ],
+   [
+    "temperatures",
+    0.01
+   ]
+  ]
+ }
+}

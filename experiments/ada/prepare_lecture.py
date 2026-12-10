@@ -22,6 +22,8 @@ Steps (each is skipped when its output already exists, so a re-queued job resume
 from __future__ import annotations
 
 import argparse
+import contextlib
+import glob
 import json
 import os
 import subprocess
@@ -32,9 +34,11 @@ import numpy as np
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from isdub.core.audio import ffmpeg_bin, frame_rms, load_audio, save_audio  # noqa: E402
-from isdub.core.device import default_device  # noqa: E402
+from isdub.core.device import FRESH_ENV, cuda_context_open, default_device, restart_for_gpu_child  # noqa: E402
 from isdub.core.llm import HFLocalLLM, LLMTranslator, get_llm  # noqa: E402
 from isdub.core.types import Segment, Word, load_words_json  # noqa: E402
+from isdub.core.text import repetition_ratio  # noqa: E402
+from isdub.p1_isochrony.path_c_constrained_mt import candidate_problem  # noqa: E402
 from isdub.p1_isochrony.timing import pause_fractions_from_words  # noqa: E402
 from isdub.p3_prosody.analysis import group_sentences  # noqa: E402
 from isdub.p3_prosody.path_b_semantic import (  # noqa: E402
@@ -137,6 +141,43 @@ def mms_tts(items: list[tuple[str, str]], lang: str) -> None:
     del model
 
 
+def repair_translations(sents: list[Segment], trans: list[str], llm, tgt: str, tries: int = 3) -> list[int]:
+    """Re-translate lines whose translation is unusable; return the indices that changed.
+
+    Job 58335 had two decoding loops: "So, we deal with the" came back as 1 149 Hindi
+    characters (a 52 s dub), and a long sentence as 1 064 characters (47 s). Those two lines
+    made up most of the video residual P1 reported. Each bad line is retried at a higher
+    temperature with an explicit no-repetition instruction; the least repetitive usable
+    reply wins. A line that never comes back clean keeps its least repetitive version and is logged.
+    """
+    mt = LLMTranslator(llm)
+    changed = []
+    for k, (s, t) in enumerate(zip(sents, trans)):
+        prob = candidate_problem(t, s.text, tgt)
+        if not prob:
+            continue
+        best, best_r = t, (1, repetition_ratio(t), len(t))
+        for attempt in range(tries):
+            extra = ("Translate it exactly once. Never repeat a phrase. If the English sentence is cut off, "
+                     "translate only the words that are there.")
+            p = (f"Translate this lecture sentence into natural spoken code-mixed Hindi, keeping English technical "
+                 f"terms in Latin script. {extra} Return only the translation.\n\nText:\n{s.text}") if tgt == "hi" \
+                else None
+            out = (llm.complete(p, temperature=0.3 + 0.2 * attempt)[0].strip() if p
+                   else mt.translate(s.text, tgt=tgt, mode="code-mixed", extra=extra))
+            out = " ".join(out.split())
+            r = (int(bool(candidate_problem(out, s.text, tgt))), repetition_ratio(out), len(out))
+            if r < best_r:
+                best, best_r = out, r
+            if not r[0]:
+                break
+        log(f"line {k}: {prob} ({len(t)} chars) -> {'fixed' if not best_r[0] else 'STILL BAD'} ({len(best)} chars)")
+        if best != t:
+            trans[k] = best
+            changed.append(k)
+    return changed
+
+
 def free_gpu() -> None:
     """Drop cached LLM weights and return memory to CUDA before the next big model."""
     import gc
@@ -179,7 +220,8 @@ def main(argv: list[str] | None = None) -> None:
         save_audio(P("audio.wav"), y, sr)
 
     whisper = None
-    if not os.path.exists(P("words.json")):
+    asr_ran = not os.path.exists(P("words.json"))  # CTranslate2 holds its own CUDA context
+    if asr_ran:
         from faster_whisper import WhisperModel
 
         log(f"ASR with faster-whisper {args.whisper} on {default_device()}")
@@ -209,6 +251,27 @@ def main(argv: list[str] | None = None) -> None:
     with open(P("translations.txt"), encoding="utf-8") as f:
         trans = [ln.strip() for ln in f if ln.strip()]
     assert len(trans) == len(sents), "translation count mismatch; delete translations.txt and rerun"
+    # The fresh process (restart_for_gpu_child below) only synthesises: the first run already repaired
+    # what it could, and retrying a line that stayed bad would load the LLM onto the GPU again.
+    fixed = [] if os.environ.get(FRESH_ENV) else repair_translations(sents, trans, llm, args.tgt)
+    if fixed:
+        with open(P("translations.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join(trans) + "\n")
+        # The dubs of repaired lines are stale: drop those clips and everything assembled from them.
+        for d in glob.glob(P("dub_*")):
+            if os.path.isdir(d):
+                for k in fixed:
+                    with contextlib.suppress(FileNotFoundError):
+                        os.remove(os.path.join(d, f"{k:04d}.wav"))
+            else:
+                os.remove(d)
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(P("segments.json"))
+    # A line with no audio span is a Whisper artefact (a repeated sentence or a fragment cut at the
+    # end of the excerpt): the lecturer did not say it there, so it gets no dub.
+    silent = {k for k, s in enumerate(sents) if s.end - s.start < 0.05}
+    if silent:
+        log(f"{len(silent)} zero-length ASR lines get no dub: {sorted(silent)}")
 
     if not os.path.exists(P("styles.json")):
         styles = SemanticProsodyTagger(llm).classify([s.text for s in sents])
@@ -236,13 +299,26 @@ def main(argv: list[str] | None = None) -> None:
         variants = {"flat": None}
         tts_text = devanagari_script(trans, llm, P("tts_text.txt"))
     free_gpu()  # an 11 GB card cannot hold the LLM and a TTS model together
+    if backend == "parler":  # everything above is on disk now; Parler needs a process with no CUDA context
+        restart_for_gpu_child(used_gpu=asr_ran or cuda_context_open())
     log(f"TTS backend: {backend}")
 
     for name, descs in variants.items():
         clip_dir = P(f"dub_{name}")
         os.makedirs(clip_dir, exist_ok=True)
         paths = [os.path.join(clip_dir, f"{k:04d}.wav") for k in range(len(sents))]
+        # Clips of zero-length lines made by an earlier run are replaced by silence too.
+        for k in silent:
+            if os.path.exists(paths[k]) and load_audio(paths[k], sr=None)[0].size > 1600:
+                os.remove(paths[k])
         todo = [k for k, path in enumerate(paths) if not os.path.exists(path)]
+        if todo:  # anything assembled from the old clips (or restored from another node's cache) is stale
+            for stale in (f"dub_{name}.wav", f"dub_{name}_words.json", f"dub_{name}_clips.json", "segments.json"):
+                with contextlib.suppress(FileNotFoundError):
+                    os.remove(P(stale))
+        for k in [k for k in todo if k in silent]:
+            save_audio(paths[k], np.zeros(800, np.float32), 16000)  # 50 ms of silence
+        todo = [k for k in todo if k not in silent]
         if todo and backend == "parler":
             jobs = P(f"dub_{name}_jobs.json")
             write_json(jobs, [{"text": tts_text[k], "description": descs[k], "out": paths[k]} for k in todo])
@@ -289,8 +365,9 @@ def main(argv: list[str] | None = None) -> None:
     segments = []
     for s, tr, c in zip(sents, trans, clips):
         cw = [Word(**w) for w in c["words"]]
-        segments.append(Segment(s.start, s.end, s.text, tr, meta={
-            "dubbed_duration": round(c["duration"], 3),
+        segments.append(Segment(s.start, s.end, s.text, "" if len(segments) in silent else tr, meta={
+            "dubbed_duration": round(c["duration"], 3) if len(segments) not in silent else 0.0,
+            **({"no_dub": "zero-length ASR line"} if len(segments) in silent else {}),
             "pauses": pause_fractions_from_words(cw),
             "target_s": round(s.end - s.start, 3),
         }).to_dict())

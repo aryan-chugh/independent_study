@@ -153,3 +153,76 @@ def test_rife_torch_beats_linear_on_large_motion():
     f0, f1, f2 = frame(50), frame(75), frame(100)
     err = lambda a: float(np.mean(np.abs(a.astype(float) - f1.astype(float))))  # noqa: E731
     assert err(rife(f0, f2, 0.5)) < 0.5 * err(get_interpolator("linear")(f0, f2, 0.5))
+
+
+# ----------------------------------------------------------------------------- elasticity ladder / duration model
+
+
+def test_ladder_uses_free_layers_before_rate_and_video():
+    from isdub.p1_isochrony.ladder import run_ladder
+
+    # line 0: 2 s span, 1 s gap, dub 3.5 s with 0.6 s of compressible pause
+    # gap 1.0 -> lead 0 (first line has nothing before it... but lead is free at t=5) -> pauses -> rate
+    r = run_ladder([5.0, 8.0], [7.0, 10.0], [3.5, 1.5], [[0.75], []], max_lead=0.3, min_pause=0.15, max_rate=1.10)
+    a = r.lines[0].absorbed
+    assert a["gap"] == pytest.approx(1.0)
+    assert a["lead"] == pytest.approx(0.3)
+    assert a["pauses"] == pytest.approx(0.2)  # only 0.2 s still over after gap + lead
+    assert "rate" not in a and a["video"] == 0
+    assert r.lines[1].overflow == 0 and r.lines[1].absorbed["video"] == 0
+    s = r.summary()
+    assert s["video_s"] == 0 and s["gap_share"] == pytest.approx(1.0 / 1.5, abs=1e-3)
+
+
+def test_ladder_caps_rate_and_leaves_residual_for_video():
+    from isdub.p1_isochrony.ladder import run_ladder
+
+    r = run_ladder([0.0], [2.0], [4.0], total_s=2.0, max_lead=0.3, max_rate=1.10)  # no gap, no lead at t=0
+    ln = r.lines[0]
+    assert ln.speed == pytest.approx(1.10)
+    assert ln.absorbed["rate"] == pytest.approx(4.0 - 4.0 / 1.1, abs=1e-3)
+    assert ln.absorbed["video"] == pytest.approx(4.0 / 1.1 - 2.0, abs=1e-3)
+    assert r.summary()["pct_lines_need_video"] == 100.0
+
+
+def test_ladder_lead_needs_previous_dub_finished():
+    from isdub.p1_isochrony.ladder import run_ladder
+
+    # line 0 overflows into the gap and ends exactly at line 1's start, so line 1 gets no lead-in
+    r = run_ladder([0.0, 3.0], [2.0, 4.0], [3.0, 1.5], max_lead=0.3, max_rate=1.0, total_s=10)
+    assert r.lines[0].absorbed["gap"] == pytest.approx(1.0)
+    assert r.lines[1].absorbed.get("lead", 0.0) == 0.0
+    assert r.lines[1].absorbed["gap"] == pytest.approx(0.5)
+
+
+def test_voice_duration_model_beats_syllables_on_a_slow_voice():
+    from isdub.core.text import estimate_duration
+    from isdub.p1_isochrony.duration_model import VoiceDurationModel, features, loo_report
+
+    texts = ["यह beam का bending moment है", "अब हम shear force देखेंगे, और फिर deflection",
+             "इस equation को ध्यान से देखिए", "हमारे पास तीन supports हैं", "चलिए अगला example लेते हैं",
+             "यहाँ load uniformly distributed है, इसलिए moment parabolic होगा", "यह बहुत important result है",
+             "अब boundary conditions लगाते हैं"]
+    # A voice 40% slower than the generic rate, with 0.3 s per inner pause.
+    durs = [1.4 * estimate_duration(t, "hi", pause_per_comma=0.0) + 0.3 * features(t)[2] for t in texts]
+    m = VoiceDurationModel.fit(texts, durs)
+    assert all(abs(m(t) / d - 1) < 0.15 for t, d in zip(texts, durs))
+    rep = loo_report(texts, durs)
+    assert rep["loo_rel_err_fitted"] < rep["loo_rel_err_syllable"]
+
+
+def test_referential_plan_needs_no_hold_where_isochrony_does():
+    """P1's measured operating point, as the demo uses it: one slide, two lines, the first one too long for its slot.
+    Isochrony must freeze the video; referential sync lets the second line slide later on the same slide."""
+    import numpy as np
+
+    from isdub.p1_isochrony import anchors as A
+
+    starts, ends, dubs = [0.0, 2.2], [2.0, 4.0], [3.0, 1.5]
+    motion, fps = np.zeros(250), 25.0
+    iso, pi = A.plan_isochrony(starts, ends, dubs, motion, fps, 10.0)
+    ref, pr = A.plan_referential(starts, ends, dubs, [(0.0, 10.0)], motion, fps, 10.0)
+    assert iso.status == ref.status == "optimal"
+    assert iso.summary(pi)["video_hold_s"] > 0.1
+    assert ref.summary(pr)["video_hold_s"] < 0.01 and A.holds_of(ref, pr) == []
+    assert ref.summary(pr)["max_speed"] <= A.MAX_RATE + 1e-6

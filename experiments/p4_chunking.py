@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
     ap.add_argument("--gold-words", help="same words with corrected punctuation, for gold sentence ends")
     ap.add_argument("--audio", help="audio for VAD-confirmed pauses in Path A")
     ap.add_argument("--lm", default="distilgpt2", help="causal LM for Path B ('none' to skip)")
+    ap.add_argument("--sat", default="sat-3l-sm",
+                    help="Segment-any-Text model for Path C, e.g. sat-12l-sm ('none' to skip)")
     ap.add_argument("--theta", type=float, default=0.15, help="Path B threshold decoder")
     ap.add_argument("--target", type=float, default=30.0)
     ap.add_argument("--min-dur", type=float, default=8.0)
@@ -84,6 +86,16 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
             print(f"loaded {args.lm} in {time.perf_counter() - t0:.1f} s")
         except Exception as e:  # noqa: BLE001 - offline / missing deps: run the fallback only
             print(f"[p4] could not load {args.lm} ({type(e).__name__}: {e}); Path B runs with the heuristic only")
+    sat = None
+    if args.sat != "none":
+        try:
+            from isdub.p4_chunking import SaTBoundary
+
+            t0 = time.perf_counter()
+            sat = SaTBoundary(args.sat, device="cuda" if _cuda() else "cpu")
+            print(f"loaded {args.sat} in {time.perf_counter() - t0:.1f} s")
+        except Exception as e:  # noqa: BLE001
+            print(f"[p4] could not load SaT {args.sat} ({type(e).__name__}: {e}); Path C skipped")
     translator = None
     if args.llm:
         from isdub.core.llm import LLMTranslator, get_llm
@@ -164,9 +176,40 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
             run("B", f"{args.lm}xpause+dp", lambda: (lm_dp_chunk(words, fused(), **cfg_kw), {}),
                 {"lm": args.lm, "fusion": "logit + 3*pause"}, det=("fused", 0.5))
 
+        if sat is not None:
+            # Two inputs: the ASR's own punctuation, and the same words stripped (punctuation-free ASR).
+            for strip in (True, False):
+                tag = "nopunct" if strip else "punct"
+
+                def sat_probs(strip=strip, tag=tag):
+                    sat.strip_punct = strip
+                    p = sat.boundary_probs([w.text for w in words])
+                    info_store[f"sat-{tag}"] = p
+                    return p
+
+                run("C", f"{args.sat}-{tag}+dp", lambda f=sat_probs: (lm_dp_chunk(words, f(), **cfg_kw), {}),
+                    {"sat": args.sat, "input": tag}, det=(f"sat-{tag}", 0.5))
+
+                def sat_fused(f=sat_probs, tag=tag):
+                    p = fuse_with_pauses(f(), words)
+                    info_store[f"satx-{tag}"] = p
+                    return p
+
+                run("C", f"{args.sat}-{tag}xpause+dp", lambda f=sat_fused: (lm_dp_chunk(words, f(), **cfg_kw), {}),
+                    {"sat": args.sat, "input": tag, "fusion": "logit + 3*pause"}, det=(f"satx-{tag}", 0.5))
+
     print(bench.markdown_table(results, ["clean_cut_rate", "mid_clause_split_rate", "dur_mean", "dur_std",
                                          "pct_in_band", "det_f1", "downstream_chrf"]))
     return results
+
+
+def _cuda() -> bool:
+    try:
+        import torch
+
+        return torch.cuda.is_available()
+    except ImportError:
+        return False
 
 
 def downstream(words, gold_words, gold_ends, bounds, translator, cache: dict[int, str]) -> float:

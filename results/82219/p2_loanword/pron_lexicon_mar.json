@@ -1,0 +1,5657 @@
+{
+ "algorithm": {
+  "spelling": "अल्गोरिदम",
+  "share": 0.749,
+  "keep_rate": 0.978
+ },
+ "data structure": {
+  "spelling": "स्ट्रक्चर",
+  "share": 0.593,
+  "keep_rate": 0.615
+ },
+ "array": {
+  "spelling": "ॅरे",
+  "share": 0.347,
+  "keep_rate": 0.683
+ },
+ "linked list": {
+  "spelling": "लिस्ट",
+  "share": 0.407,
+  "keep_rate": 0.769
+ },
+ "doubly linked list": {
+  "spelling": "डबली",
+  "share": 0.286,
+  "keep_rate": 0.286
+ },
+ "stack": {
+  "spelling": "स्टॅक",
+  "share": 0.657,
+  "keep_rate": 0.991
+ },
+ "queue": {
+  "spelling": "क्यू",
+  "share": 0.678,
+  "keep_rate": 0.843
+ },
+ "priority queue": {
+  "spelling": "प्रायोरिटी",
+  "share": 0.818,
+  "keep_rate": 0.0
+ },
+ "heap": {
+  "spelling": "हिप",
+  "share": 0.42,
+  "keep_rate": 0.922
+ },
+ "binary tree": {
+  "spelling": "ट्री",
+  "share": 0.8,
+  "keep_rate": 0.8
+ },
+ "binary search tree": {
+  "spelling": "सर्च",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "trie": {
+  "spelling": "तेव्हा",
+  "share": 0.2,
+  "keep_rate": 0.302
+ },
+ "collision": {
+  "spelling": "कोलीजन",
+  "share": 0.368,
+  "keep_rate": 0.667
+ },
+ "graph": {
+  "spelling": "ग्राफ",
+  "share": 0.352,
+  "keep_rate": 0.569
+ },
+ "pointer": {
+  "spelling": "पॉईंटर",
+  "share": 0.516,
+  "keep_rate": 0.91
+ },
+ "recursion": {
+  "spelling": "रीकरशन",
+  "share": 0.355,
+  "keep_rate": 0.9
+ },
+ "recursive function": {
+  "spelling": "रिकर्सिव्ह",
+  "share": 0.667,
+  "keep_rate": 0.857
+ },
+ "base case": {
+  "spelling": "बेस",
+  "share": 0.914,
+  "keep_rate": 0.765
+ },
+ "iteration": {
+  "spelling": "इटरेशन",
+  "share": 0.281,
+  "keep_rate": 0.388
+ },
+ "for loop": {
+  "spelling": "लूप",
+  "share": 0.736,
+  "keep_rate": 0.816
+ },
+ "while loop": {
+  "spelling": "व्हाईल",
+  "share": 0.711,
+  "keep_rate": 0.625
+ },
+ "compiler": {
+  "spelling": "कंपाईलर",
+  "share": 0.369,
+  "keep_rate": 0.983
+ },
+ "interpreter": {
+  "spelling": "इंटरप्रिटर",
+  "share": 0.453,
+  "keep_rate": 0.9
+ },
+ "operating system": {
+  "spelling": "ऑपरेटिंग",
+  "share": 0.925,
+  "keep_rate": 0.979
+ },
+ "kernel": {
+  "spelling": "कर्नल",
+  "share": 0.742,
+  "keep_rate": 0.806
+ },
+ "process": {
+  "spelling": "प्रक्रिया",
+  "share": 0.429,
+  "keep_rate": 1.0
+ },
+ "thread": {
+  "spelling": "थ्रेड",
+  "share": 0.268,
+  "keep_rate": 0.836
+ },
+ "semaphore": {
+  "spelling": "सीमाफोर",
+  "share": 0.4,
+  "keep_rate": 1.0
+ },
+ "scheduler": {
+  "spelling": "शेड्युलर",
+  "share": 0.552,
+  "keep_rate": 0.696
+ },
+ "context switch": {
+  "spelling": "कॉन्टेक्स्ट",
+  "share": 0.8,
+  "keep_rate": 0.8
+ },
+ "cache": {
+  "spelling": "कॅशे",
+  "share": 0.806,
+  "keep_rate": 0.883
+ },
+ "cache miss": {
+  "spelling": "मिस",
+  "share": 0.917,
+  "keep_rate": 0.0
+ },
+ "virtual memory": {
+  "spelling": "व्हर्च्युअल",
+  "share": 0.6,
+  "keep_rate": 1.0
+ },
+ "address space": {
+  "spelling": "ॅड्रेस",
+  "share": 0.442,
+  "keep_rate": 0.762
+ },
+ "database": {
+  "spelling": "डेटाबेस",
+  "share": 0.5,
+  "keep_rate": 0.926
+ },
+ "query": {
+  "spelling": "क्वेरी",
+  "share": 0.2,
+  "keep_rate": 0.6
+ },
+ "api": {
+  "spelling": "एपीआय",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "ram": {
+  "spelling": "रॅम",
+  "share": 0.484,
+  "keep_rate": 0.866
+ },
+ "register": {
+  "spelling": "रजिस्टर",
+  "share": 0.5,
+  "keep_rate": 0.892
+ },
+ "instruction set": {
+  "spelling": "सेट",
+  "share": 0.774,
+  "keep_rate": 0.769
+ },
+ "assembly language": {
+  "spelling": "असेंबली",
+  "share": 0.609,
+  "keep_rate": 0.783
+ },
+ "bit": {
+  "spelling": "बिट",
+  "share": 0.145,
+  "keep_rate": 0.688
+ },
+ "byte": {
+  "spelling": "बाईट",
+  "share": 0.306,
+  "keep_rate": 0.914
+ },
+ "bandwidth": {
+  "spelling": "बँडविड्थ",
+  "share": 0.524,
+  "keep_rate": 0.952
+ },
+ "throughput": {
+  "spelling": "थ्रूपुट",
+  "share": 0.571,
+  "keep_rate": 1.0
+ },
+ "protocol": {
+  "spelling": "प्रोटोकॉल",
+  "share": 0.68,
+  "keep_rate": 0.898
+ },
+ "packet": {
+  "spelling": "पॅकेट",
+  "share": 0.607,
+  "keep_rate": 0.946
+ },
+ "encryption": {
+  "spelling": "एन्क्रिप्शन",
+  "share": 0.541,
+  "keep_rate": 0.933
+ },
+ "public key": {
+  "spelling": "पब्लिक",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "machine learning": {
+  "spelling": "लर्निंग",
+  "share": 0.673,
+  "keep_rate": 0.769
+ },
+ "neural network": {
+  "spelling": "न्यूरल",
+  "share": 0.5,
+  "keep_rate": 0.833
+ },
+ "transformer": {
+  "spelling": "ट्रान्सफॉर्मर",
+  "share": 0.593,
+  "keep_rate": 0.886
+ },
+ "gradient descent": {
+  "spelling": "डिसेंट",
+  "share": 0.6,
+  "keep_rate": 1.0
+ },
+ "epoch": {
+  "spelling": "इपॉक",
+  "share": 0.455,
+  "keep_rate": 0.6
+ },
+ "training data": {
+  "spelling": "ट्रैनिंग",
+  "share": 0.211,
+  "keep_rate": 0.474
+ },
+ "training set": {
+  "spelling": "ट्रैनिंग",
+  "share": 0.619,
+  "keep_rate": 0.571
+ },
+ "test set": {
+  "spelling": "टेस्ट",
+  "share": 0.444,
+  "keep_rate": 0.667
+ },
+ "validation set": {
+  "spelling": "व्हॅलिडेशेन",
+  "share": 0.684,
+  "keep_rate": 0.737
+ },
+ "classifier": {
+  "spelling": "क्लासिफायर",
+  "share": 0.127,
+  "keep_rate": 0.255
+ },
+ "logistic regression": {
+  "spelling": "लॉजिस्टिक",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "linear regression": {
+  "spelling": "लिनिअर",
+  "share": 0.811,
+  "keep_rate": 0.885
+ },
+ "decision tree": {
+  "spelling": "डिसिजन",
+  "share": 0.909,
+  "keep_rate": 0.818
+ },
+ "k-means": {
+  "spelling": "क्लस्टरिंग",
+  "share": 0.31,
+  "keep_rate": 0.429
+ },
+ "clustering": {
+  "spelling": "क्लस्टरिंग",
+  "share": 0.702,
+  "keep_rate": 0.723
+ },
+ "dataset": {
+  "spelling": "डेटासेट",
+  "share": 0.375,
+  "keep_rate": 1.0
+ },
+ "dynamic programming": {
+  "spelling": "डायनॅमिक",
+  "share": 0.867,
+  "keep_rate": 1.0
+ },
+ "binary search": {
+  "spelling": "बायनरी",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "software": {
+  "spelling": "सॉफ्टवेअर",
+  "share": 0.725,
+  "keep_rate": 0.988
+ },
+ "hardware": {
+  "spelling": "हार्डवेअर",
+  "share": 0.767,
+  "keep_rate": 0.952
+ },
+ "programming": {
+  "spelling": "प्रोग्रामिंग",
+  "share": 0.686,
+  "keep_rate": 1.0
+ },
+ "polymorphism": {
+  "spelling": "पॉलीमॉर्फिझम",
+  "share": 0.5,
+  "keep_rate": 1.0
+ },
+ "source code": {
+  "spelling": "कोड",
+  "share": 0.667,
+  "keep_rate": 0.444
+ },
+ "debugging": {
+  "spelling": "डीबगिंग",
+  "share": 0.471,
+  "keep_rate": 0.706
+ },
+ "matrix": {
+  "spelling": "मॅट्रिक्स",
+  "share": 0.694,
+  "keep_rate": 1.0
+ },
+ "symmetric matrix": {
+  "spelling": "मॅट्रिक्स",
+  "share": 0.688,
+  "keep_rate": 0.188
+ },
+ "identity matrix": {
+  "spelling": "मॅट्रिक्स",
+  "share": 0.636,
+  "keep_rate": 1.0
+ },
+ "determinant": {
+  "spelling": "डिटर्मिनन्ट",
+  "share": 0.4,
+  "keep_rate": 0.5
+ },
+ "vector": {
+  "spelling": "वेक्टर",
+  "share": 0.659,
+  "keep_rate": 0.98
+ },
+ "scalar": {
+  "spelling": "स्केलर",
+  "share": 0.717,
+  "keep_rate": 0.911
+ },
+ "rank": {
+  "spelling": "रँक",
+  "share": 0.812,
+  "keep_rate": 0.891
+ },
+ "transpose": {
+  "spelling": "ट्रान्सपोज",
+  "share": 0.36,
+  "keep_rate": 0.762
+ },
+ "orthogonal": {
+  "spelling": "ऑर्थोगोनल",
+  "share": 0.918,
+  "keep_rate": 1.0
+ },
+ "dot product": {
+  "spelling": "प्रॉडक्ट",
+  "share": 0.3,
+  "keep_rate": 0.4
+ },
+ "cross product": {
+  "spelling": "क्रॉस",
+  "share": 0.833,
+  "keep_rate": 0.667
+ },
+ "derivative": {
+  "spelling": "डेरिव्हेटिव्ह",
+  "share": 0.229,
+  "keep_rate": 0.677
+ },
+ "partial derivative": {
+  "spelling": "डेरीवेटीव्ह",
+  "share": 0.167,
+  "keep_rate": 0.25
+ },
+ "integral": {
+  "spelling": "इंटिग्रल",
+  "share": 0.3,
+  "keep_rate": 0.563
+ },
+ "integration": {
+  "spelling": "इंटिग्रेशन",
+  "share": 0.332,
+  "keep_rate": 0.795
+ },
+ "differentiation": {
+  "spelling": "डिफरंशिएशन",
+  "share": 0.103,
+  "keep_rate": 0.717
+ },
+ "differential equation": {
+  "spelling": "डिफरेंशियल",
+  "share": 0.176,
+  "keep_rate": 0.089
+ },
+ "ordinary differential equation": {
+  "spelling": "ऑर्डीनरी",
+  "share": 0.389,
+  "keep_rate": 0.0
+ },
+ "partial differential equation": {
+  "spelling": "डिफरेन्शिअल",
+  "share": 0.368,
+  "keep_rate": 0.053
+ },
+ "taylor series": {
+  "spelling": "टेलर",
+  "share": 0.875,
+  "keep_rate": 0.0
+ },
+ "fourier series": {
+  "spelling": "फूरियर",
+  "share": 0.5,
+  "keep_rate": 0.167
+ },
+ "fourier transform": {
+  "spelling": "फुरियर",
+  "share": 0.667,
+  "keep_rate": 1.0
+ },
+ "laplace transform": {
+  "spelling": "ट्रान्सफॉर्म",
+  "share": 0.614,
+  "keep_rate": 0.783
+ },
+ "polynomial": {
+  "spelling": "पोलीनॉमीयल",
+  "share": 0.206,
+  "keep_rate": 0.5
+ },
+ "logarithm": {
+  "spelling": "लॉगरिथम",
+  "share": 0.444,
+  "keep_rate": 1.0
+ },
+ "exponential": {
+  "spelling": "एक्सपोनेन्शियल",
+  "share": 0.259,
+  "keep_rate": 0.682
+ },
+ "function": {
+  "spelling": "फंक्शन",
+  "share": 0.499,
+  "keep_rate": 0.76
+ },
+ "random variable": {
+  "spelling": "व्हेरिएबल",
+  "share": 0.304,
+  "keep_rate": 0.267
+ },
+ "normal distribution": {
+  "spelling": "नार्मल",
+  "share": 0.162,
+  "keep_rate": 0.216
+ },
+ "gaussian": {
+  "spelling": "गौशियन",
+  "share": 0.294,
+  "keep_rate": 0.882
+ },
+ "standard deviation": {
+  "spelling": "डेव्हिएशन",
+  "share": 0.25,
+  "keep_rate": 0.277
+ },
+ "hypothesis testing": {
+  "spelling": "हायपोथेसिस",
+  "share": 0.13,
+  "keep_rate": 0.136
+ },
+ "theorem": {
+  "spelling": "प्रमेय",
+  "share": 0.379,
+  "keep_rate": 0.95
+ },
+ "subset": {
+  "spelling": "सबसेट",
+  "share": 0.667,
+  "keep_rate": 0.875
+ },
+ "permutation": {
+  "spelling": "परमुटेशन",
+  "share": 0.941,
+  "keep_rate": 1.0
+ },
+ "combination": {
+  "spelling": "कॉम्बिनेशन",
+  "share": 0.138,
+  "keep_rate": 0.438
+ },
+ "complex number": {
+  "spelling": "कॉम्प्लेक्स",
+  "share": 0.75,
+  "keep_rate": 0.35
+ },
+ "real number": {
+  "spelling": "रियल",
+  "share": 0.636,
+  "keep_rate": 0.895
+ },
+ "prime number": {
+  "spelling": "प्राइम",
+  "share": 0.833,
+  "keep_rate": 0.667
+ },
+ "modulo": {
+  "spelling": "मॉड्यूलो",
+  "share": 0.571,
+  "keep_rate": 1.0
+ },
+ "jacobian": {
+  "spelling": "जेकबियन",
+  "share": 0.889,
+  "keep_rate": 0.944
+ },
+ "hessian": {
+  "spelling": "हेसियन",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "interpolation": {
+  "spelling": "इंटरपोलेशन",
+  "share": 0.6,
+  "keep_rate": 0.6
+ },
+ "sine": {
+  "spelling": "साइन",
+  "share": 0.625,
+  "keep_rate": 0.933
+ },
+ "cosine": {
+  "spelling": "कोसाइन",
+  "share": 0.731,
+  "keep_rate": 1.0
+ },
+ "parabola": {
+  "spelling": "पॅराबोला",
+  "share": 0.684,
+  "keep_rate": 0.947
+ },
+ "time domain": {
+  "spelling": "डोमेन",
+  "share": 0.711,
+  "keep_rate": 0.974
+ },
+ "frequency domain": {
+  "spelling": "डोमेन",
+  "share": 0.6,
+  "keep_rate": 0.8
+ },
+ "convolution": {
+  "spelling": "कॉन्व्होल्यूशन",
+  "share": 0.933,
+  "keep_rate": 0.983
+ },
+ "stochastic": {
+  "spelling": "स्टोकेस्टिक",
+  "share": 0.375,
+  "keep_rate": 1.0
+ },
+ "beam": {
+  "spelling": "बीम",
+  "share": 0.744,
+  "keep_rate": 0.971
+ },
+ "truss": {
+  "spelling": "ट्रस",
+  "share": 0.5,
+  "keep_rate": 1.0
+ },
+ "bending moment": {
+  "spelling": "मोमेंट",
+  "share": 0.821,
+  "keep_rate": 0.821
+ },
+ "shear force": {
+  "spelling": "शिअर",
+  "share": 0.785,
+  "keep_rate": 0.692
+ },
+ "shear stress": {
+  "spelling": "स्ट्रेस",
+  "share": 0.708,
+  "keep_rate": 0.914
+ },
+ "normal stress": {
+  "spelling": "नॉर्मल",
+  "share": 0.867,
+  "keep_rate": 0.929
+ },
+ "strain": {
+  "spelling": "स्ट्रेन",
+  "share": 0.473,
+  "keep_rate": 0.608
+ },
+ "modulus of elasticity": {
+  "spelling": "मॉड्यूलस",
+  "share": 0.385,
+  "keep_rate": 0.367
+ },
+ "moment of inertia": {
+  "spelling": "इनर्शिया",
+  "share": 0.742,
+  "keep_rate": 0.965
+ },
+ "deflection": {
+  "spelling": "डिफ्लेक्शन",
+  "share": 0.405,
+  "keep_rate": 0.5
+ },
+ "torsion": {
+  "spelling": "टॉर्शन",
+  "share": 0.467,
+  "keep_rate": 0.767
+ },
+ "column": {
+  "spelling": "कॉलम",
+  "share": 0.41,
+  "keep_rate": 0.799
+ },
+ "buckling": {
+  "spelling": "बकलिंग",
+  "share": 0.333,
+  "keep_rate": 0.667
+ },
+ "stiffness": {
+  "spelling": "स्टिफनेस",
+  "share": 0.4,
+  "keep_rate": 0.939
+ },
+ "degree of freedom": {
+  "spelling": "डिग्री",
+  "share": 0.765,
+  "keep_rate": 0.588
+ },
+ "reinforced concrete": {
+  "spelling": "रीइन्फोर्स",
+  "share": 0.267,
+  "keep_rate": 0.368
+ },
+ "factor of safety": {
+  "spelling": "सेफ्टी",
+  "share": 0.6,
+  "keep_rate": 0.632
+ },
+ "voltage": {
+  "spelling": "व्होल्टेज",
+  "share": 0.636,
+  "keep_rate": 0.921
+ },
+ "resistor": {
+  "spelling": "रेझिस्टर",
+  "share": 0.15,
+  "keep_rate": 0.74
+ },
+ "capacitor": {
+  "spelling": "कॅपेसिटर",
+  "share": 0.397,
+  "keep_rate": 0.882
+ },
+ "inductor": {
+  "spelling": "इंडक्टर",
+  "share": 0.293,
+  "keep_rate": 0.786
+ },
+ "transistor": {
+  "spelling": "ट्रान्झिस्टर",
+  "share": 0.731,
+  "keep_rate": 1.0
+ },
+ "diode": {
+  "spelling": "डायोड",
+  "share": 0.9,
+  "keep_rate": 1.0
+ },
+ "mosfet": {
+  "spelling": "मॉसफेट",
+  "share": 0.333,
+  "keep_rate": 1.0
+ },
+ "amplifier": {
+  "spelling": "एम्पलीफायर",
+  "share": 0.356,
+  "keep_rate": 0.779
+ },
+ "circuit": {
+  "spelling": "सर्किट",
+  "share": 0.681,
+  "keep_rate": 0.971
+ },
+ "impedance": {
+  "spelling": "इम्पीडन्स",
+  "share": 0.162,
+  "keep_rate": 0.525
+ },
+ "frequency response": {
+  "spelling": "फ्रिक्वेन्सी",
+  "share": 0.294,
+  "keep_rate": 0.118
+ },
+ "sampling": {
+  "spelling": "सॅम्पलिंग",
+  "share": 0.368,
+  "keep_rate": 0.421
+ },
+ "transfer function": {
+  "spelling": "ट्रान्सफर",
+  "share": 0.845,
+  "keep_rate": 0.886
+ },
+ "control system": {
+  "spelling": "कंट्रोल",
+  "share": 0.583,
+  "keep_rate": 0.611
+ },
+ "pid controller": {
+  "spelling": "कंट्रोलर",
+  "share": 0.545,
+  "keep_rate": 0.091
+ },
+ "microcontroller": {
+  "spelling": "मायक्रोकंट्रोलर",
+  "share": 0.569,
+  "keep_rate": 0.854
+ },
+ "semiconductor": {
+  "spelling": "सेमीकंडक्टर",
+  "share": 0.778,
+  "keep_rate": 1.0
+ },
+ "thermodynamics": {
+  "spelling": "थर्मोडायनामिक्स",
+  "share": 0.316,
+  "keep_rate": 0.868
+ },
+ "entropy": {
+  "spelling": "एन्ट्रोपी",
+  "share": 0.262,
+  "keep_rate": 0.881
+ },
+ "enthalpy": {
+  "spelling": "एन्थॅल्पी",
+  "share": 0.433,
+  "keep_rate": 0.667
+ },
+ "heat transfer": {
+  "spelling": "ट्रान्सफर",
+  "share": 0.474,
+  "keep_rate": 0.616
+ },
+ "fluid mechanics": {
+  "spelling": "मेकॅनिक्स",
+  "share": 0.423,
+  "keep_rate": 0.654
+ },
+ "reynolds number": {
+  "spelling": "रेनॉल्ड्स",
+  "share": 0.857,
+  "keep_rate": 0.753
+ },
+ "laminar": {
+  "spelling": "लॅमिनेर",
+  "share": 0.463,
+  "keep_rate": 0.871
+ },
+ "turbulent": {
+  "spelling": "टूरबुलेंट",
+  "share": 0.613,
+  "keep_rate": 0.758
+ },
+ "viscosity": {
+  "spelling": "विस्कॉसिटी",
+  "share": 0.22,
+  "keep_rate": 0.895
+ },
+ "turbine": {
+  "spelling": "टर्बाइन",
+  "share": 0.242,
+  "keep_rate": 0.429
+ },
+ "compressor": {
+  "spelling": "कॉम्प्रेसर",
+  "share": 0.467,
+  "keep_rate": 0.9
+ },
+ "torque": {
+  "spelling": "टॉर्क",
+  "share": 0.68,
+  "keep_rate": 0.927
+ },
+ "angular momentum": {
+  "spelling": "अँग्युलर",
+  "share": 0.825,
+  "keep_rate": 0.965
+ },
+ "boundary layer": {
+  "spelling": "लेयर",
+  "share": 0.426,
+  "keep_rate": 0.508
+ },
+ "multiplexer": {
+  "spelling": "मल्टीप्लेक्सर",
+  "share": 0.205,
+  "keep_rate": 0.614
+ },
+ "hypothesis": {
+  "spelling": "हायपोथेसिस",
+  "share": 0.4,
+  "keep_rate": 0.647
+ },
+ "simulation": {
+  "spelling": "सिम्युलेशन",
+  "share": 0.333,
+  "keep_rate": 0.721
+ },
+ "framework": {
+  "spelling": "फ्रेमवर्क",
+  "share": 0.302,
+  "keep_rate": 0.462
+ },
+ "benchmark": {
+  "spelling": "बेंचमार्क",
+  "share": 0.375,
+  "keep_rate": 0.467
+ },
+ "prototype": {
+  "spelling": "प्रोटोटाइप",
+  "share": 0.522,
+  "keep_rate": 0.846
+ },
+ "specification": {
+  "spelling": "स्पेसिफिकेशन",
+  "share": 0.354,
+  "keep_rate": 0.558
+ },
+ "flowchart": {
+  "spelling": "फ्लोचार्ट",
+  "share": 0.694,
+  "keep_rate": 0.791
+ },
+ "notation": {
+  "spelling": "नोटेशन",
+  "share": 0.305,
+  "keep_rate": 0.908
+ },
+ "axis": {
+  "spelling": "अक्ष",
+  "share": 0.311,
+  "keep_rate": 0.824
+ },
+ "unit vector": {
+  "spelling": "वेक्टर",
+  "share": 0.833,
+  "keep_rate": 0.833
+ },
+ "accuracy": {
+  "spelling": "ॲक्युरॅसी",
+  "share": 0.126,
+  "keep_rate": 0.284
+ },
+ "precision": {
+  "spelling": "प्रिसिजन",
+  "share": 0.559,
+  "keep_rate": 0.929
+ },
+ "case study": {
+  "spelling": "केस",
+  "share": 0.421,
+  "keep_rate": 0.344
+ },
+ "derivation": {
+  "spelling": "डेरिवेशन",
+  "share": 0.108,
+  "keep_rate": 0.5
+ },
+ "two dimensional": {
+  "spelling": "डायमेंशनल",
+  "share": 0.265,
+  "keep_rate": 0.031
+ },
+ "three dimensional": {
+  "spelling": "टेन्शन",
+  "share": 0.4,
+  "keep_rate": 0.4
+ },
+ "optimization": {
+  "spelling": "ऑप्टिमायझेशन",
+  "share": 0.67,
+  "keep_rate": 0.99
+ },
+ "iteration count": {
+  "spelling": "इटरेशन",
+  "share": 0.6,
+  "keep_rate": 0.6
+ },
+ "parameter": {
+  "spelling": "पॅरामीटर्स",
+  "share": 0.329,
+  "keep_rate": 0.832
+ },
+ "trade-off": {
+  "spelling": "ट्रेड",
+  "share": 0.4,
+  "keep_rate": 0.4
+ },
+ "after": {
+  "spelling": "नंतर",
+  "share": 0.23,
+  "keep_rate": 0.872
+ },
+ "apply": {
+  "spelling": "अप्लाय",
+  "share": 0.115,
+  "keep_rate": 0.178
+ },
+ "assignment": {
+  "spelling": "असाइनमेंट",
+  "share": 0.44,
+  "keep_rate": 0.945
+ },
+ "break": {
+  "spelling": "ब्रेक",
+  "share": 0.441,
+  "keep_rate": 0.875
+ },
+ "centre": {
+  "spelling": "केंद्र",
+  "share": 0.304,
+  "keep_rate": 0.819
+ },
+ "current": {
+  "spelling": "करंट",
+  "share": 0.338,
+  "keep_rate": 0.63
+ },
+ "derive": {
+  "spelling": "प्राप्त",
+  "share": 0.113,
+  "keep_rate": 0.598
+ },
+ "every": {
+  "spelling": "वेळी",
+  "share": 0.11,
+  "keep_rate": 0.132
+ },
+ "exponentially": {
+  "spelling": "एक्सपोनेन्शियली",
+  "share": 0.378,
+  "keep_rate": 0.529
+ },
+ "first in first out": {
+  "spelling": "फर्स्ट",
+  "share": 0.4,
+  "keep_rate": 1.0
+ },
+ "flow": {
+  "spelling": "फ्लो",
+  "share": 0.341,
+  "keep_rate": 0.873
+ },
+ "good": {
+  "spelling": "खूप",
+  "share": 0.114,
+  "keep_rate": 0.166
+ },
+ "image": {
+  "spelling": "इमेज",
+  "share": 0.495,
+  "keep_rate": 0.643
+ },
+ "learning": {
+  "spelling": "लर्निंग",
+  "share": 0.149,
+  "keep_rate": 0.411
+ },
+ "lecture": {
+  "spelling": "लेक्चर",
+  "share": 0.119,
+  "keep_rate": 0.255
+ },
+ "minutes": {
+  "spelling": "मिनिटे",
+  "share": 0.218,
+  "keep_rate": 0.793
+ },
+ "model": {
+  "spelling": "मॉडेल",
+  "share": 0.617,
+  "keep_rate": 1.0
+ },
+ "node": {
+  "spelling": "नोड",
+  "share": 0.689,
+  "keep_rate": 0.948
+ },
+ "other": {
+  "spelling": "इतर",
+  "share": 0.436,
+  "keep_rate": 1.0
+ },
+ "pattern": {
+  "spelling": "पॅटर्न",
+  "share": 0.21,
+  "keep_rate": 0.669
+ },
+ "professor": {
+  "spelling": "प्रोफेसर",
+  "share": 0.256,
+  "keep_rate": 0.327
+ },
+ "short": {
+  "spelling": "शॉर्ट",
+  "share": 0.296,
+  "keep_rate": 0.805
+ },
+ "states": {
+  "spelling": "स्टेट्स",
+  "share": 0.147,
+  "keep_rate": 1.0
+ },
+ "submit": {
+  "spelling": "सबमिट",
+  "share": 0.444,
+  "keep_rate": 0.625
+ },
+ "switch": {
+  "spelling": "स्विच",
+  "share": 0.625,
+  "keep_rate": 0.803
+ },
+ "terminate": {
+  "spelling": "टर्मिनेट",
+  "share": 0.243,
+  "keep_rate": 0.314
+ },
+ "today": {
+  "spelling": "आहोत",
+  "share": 0.231,
+  "keep_rate": 0.278
+ },
+ "train": {
+  "spelling": "ट्रेन",
+  "share": 0.342,
+  "keep_rate": 0.603
+ },
+ "value": {
+  "spelling": "व्हॅल्यू",
+  "share": 0.191,
+  "keep_rate": 0.279
+ },
+ "zero": {
+  "spelling": "झिरो",
+  "share": 0.129,
+  "keep_rate": 0.176
+ },
+ "equation": {
+  "spelling": "इक्वेशन",
+  "share": 0.109,
+  "keep_rate": 0.228
+ },
+ "minus": {
+  "spelling": "मायनस",
+  "share": 0.11,
+  "keep_rate": 0.225
+ },
+ "output": {
+  "spelling": "आउटपुट",
+  "share": 0.684,
+  "keep_rate": 1.0
+ },
+ "input": {
+  "spelling": "इनपुट",
+  "share": 0.795,
+  "keep_rate": 1.0
+ },
+ "variable": {
+  "spelling": "व्हेरिएबल",
+  "share": 0.404,
+  "keep_rate": 0.876
+ },
+ "frequency": {
+  "spelling": "फ्रिक्वेन्सी",
+  "share": 0.377,
+  "keep_rate": 0.647
+ },
+ "angle": {
+  "spelling": "अँगल",
+  "share": 0.266,
+  "keep_rate": 0.566
+ },
+ "solve": {
+  "spelling": "सोडवू",
+  "share": 0.149,
+  "keep_rate": 0.475
+ },
+ "linear": {
+  "spelling": "लिनियर",
+  "share": 0.181,
+  "keep_rate": 0.533
+ },
+ "variables": {
+  "spelling": "व्हेरिएबल्स",
+  "share": 0.449,
+  "keep_rate": 1.0
+ },
+ "functions": {
+  "spelling": "फंक्शन्स",
+  "share": 0.313,
+  "keep_rate": 0.821
+ },
+ "parameters": {
+  "spelling": "पॅरामीटर्स",
+  "share": 0.476,
+  "keep_rate": 0.831
+ },
+ "ratio": {
+  "spelling": "रेशो",
+  "share": 0.162,
+  "keep_rate": 0.21
+ },
+ "transform": {
+  "spelling": "ट्रान्सफॉर्म",
+  "share": 0.448,
+  "keep_rate": 0.664
+ },
+ "diagram": {
+  "spelling": "डायग्राम",
+  "share": 0.158,
+  "keep_rate": 0.397
+ },
+ "domain": {
+  "spelling": "डोमेन",
+  "share": 0.523,
+  "keep_rate": 0.941
+ },
+ "priority": {
+  "spelling": "प्राधान्य",
+  "share": 0.485,
+  "keep_rate": 0.963
+ },
+ "instruction": {
+  "spelling": "इन्स्ट्रक्शन",
+  "share": 0.414,
+  "keep_rate": 0.675
+ },
+ "element": {
+  "spelling": "एलिमेंट",
+  "share": 0.126,
+  "keep_rate": 0.55
+ },
+ "loop": {
+  "spelling": "लूप",
+  "share": 0.634,
+  "keep_rate": 0.867
+ },
+ "alpha": {
+  "spelling": "अल्फा",
+  "share": 0.852,
+  "keep_rate": 1.0
+ },
+ "fourier": {
+  "spelling": "फूरियर",
+  "share": 0.25,
+  "keep_rate": 0.875
+ },
+ "module": {
+  "spelling": "मॉड्यूल",
+  "share": 0.373,
+  "keep_rate": 0.951
+ },
+ "parallel": {
+  "spelling": "पॅरलल",
+  "share": 0.121,
+  "keep_rate": 0.23
+ },
+ "coil": {
+  "spelling": "कॉइल",
+  "share": 0.42,
+  "keep_rate": 0.855
+ },
+ "processes": {
+  "spelling": "प्रक्रिया",
+  "share": 0.366,
+  "keep_rate": 0.877
+ },
+ "clock": {
+  "spelling": "क्लॉक",
+  "share": 0.56,
+  "keep_rate": 0.756
+ },
+ "define": {
+  "spelling": "डिफाइन",
+  "share": 0.129,
+  "keep_rate": 0.389
+ },
+ "velocity": {
+  "spelling": "व्हेलॉसिटी",
+  "share": 0.18,
+  "keep_rate": 0.371
+ },
+ "curve": {
+  "spelling": "कर्व",
+  "share": 0.191,
+  "keep_rate": 0.515
+ },
+ "concrete": {
+  "spelling": "काँक्रीट",
+  "share": 0.18,
+  "keep_rate": 0.645
+ },
+ "layer": {
+  "spelling": "लेयर",
+  "share": 0.234,
+  "keep_rate": 0.602
+ },
+ "compute": {
+  "spelling": "कॉम्प्युट",
+  "share": 0.101,
+  "keep_rate": 0.357
+ },
+ "flux": {
+  "spelling": "फ्लक्स",
+  "share": 0.536,
+  "keep_rate": 0.793
+ },
+ "liquid": {
+  "spelling": "लिक्विड",
+  "share": 0.243,
+  "keep_rate": 0.422
+ },
+ "delta": {
+  "spelling": "डेल्टा",
+  "share": 0.742,
+  "keep_rate": 0.969
+ },
+ "root": {
+  "spelling": "रूट",
+  "share": 0.27,
+  "keep_rate": 0.571
+ },
+ "laplace": {
+  "spelling": "लॅपलेस",
+  "share": 0.31,
+  "keep_rate": 0.943
+ },
+ "magnetic": {
+  "spelling": "मॅग्नेटिक",
+  "share": 0.284,
+  "keep_rate": 0.312
+ },
+ "connect": {
+  "spelling": "कनेक्ट",
+  "share": 0.362,
+  "keep_rate": 0.81
+ },
+ "sequence": {
+  "spelling": "सिक्वेन्स",
+  "share": 0.326,
+  "keep_rate": 0.621
+ },
+ "hydrogen": {
+  "spelling": "हायड्रोजन",
+  "share": 0.732,
+  "keep_rate": 0.946
+ },
+ "molecule": {
+  "spelling": "मॉलिक्युल्स",
+  "share": 0.132,
+  "keep_rate": 0.693
+ },
+ "estimate": {
+  "spelling": "एस्टिमेशन",
+  "share": 0.104,
+  "keep_rate": 0.258
+ },
+ "ideal": {
+  "spelling": "आयडियल",
+  "share": 0.204,
+  "keep_rate": 0.29
+ },
+ "differential": {
+  "spelling": "डिफरेन्शिअल",
+  "share": 0.148,
+  "keep_rate": 0.507
+ },
+ "configuration": {
+  "spelling": "कॉन्फिगरेशन",
+  "share": 0.526,
+  "keep_rate": 0.784
+ },
+ "shear": {
+  "spelling": "शिअर",
+  "share": 0.352,
+  "keep_rate": 0.93
+ },
+ "delay": {
+  "spelling": "डिले",
+  "share": 0.173,
+  "keep_rate": 0.287
+ },
+ "relation": {
+  "spelling": "रिलेशन",
+  "share": 0.133,
+  "keep_rate": 0.395
+ },
+ "oxygen": {
+  "spelling": "ऑक्सिजन",
+  "share": 0.618,
+  "keep_rate": 0.95
+ },
+ "concentration": {
+  "spelling": "कॉन्सन्ट्रेशन",
+  "share": 0.38,
+  "keep_rate": 0.637
+ },
+ "instructions": {
+  "spelling": "इन्स्ट्रक्शन",
+  "share": 0.416,
+  "keep_rate": 0.707
+ },
+ "string": {
+  "spelling": "स्ट्रिंग",
+  "share": 0.646,
+  "keep_rate": 1.0
+ },
+ "sensor": {
+  "spelling": "सेन्सर",
+  "share": 0.601,
+  "keep_rate": 1.0
+ },
+ "volt": {
+  "spelling": "व्होल्ट",
+  "share": 0.533,
+  "keep_rate": 0.978
+ },
+ "axial": {
+  "spelling": "अक्षीय",
+  "share": 0.48,
+  "keep_rate": 0.959
+ },
+ "density": {
+  "spelling": "डेन्सिटी",
+  "share": 0.337,
+  "keep_rate": 0.466
+ },
+ "slide": {
+  "spelling": "स्लाइडमध्ये",
+  "share": 0.263,
+  "keep_rate": 0.905
+ },
+ "processor": {
+  "spelling": "प्रोसेसर",
+  "share": 0.682,
+  "keep_rate": 0.986
+ },
+ "meter": {
+  "spelling": "मीटर",
+  "share": 0.763,
+  "keep_rate": 0.965
+ },
+ "cloud": {
+  "spelling": "क्लाऊड",
+  "share": 0.352,
+  "keep_rate": 0.776
+ },
+ "execution": {
+  "spelling": "एक्झिक्युशन",
+  "share": 0.367,
+  "keep_rate": 0.752
+ },
+ "ampere": {
+  "spelling": "एंपियर",
+  "share": 0.355,
+  "keep_rate": 0.912
+ },
+ "processing": {
+  "spelling": "प्रोसेसिंग",
+  "share": 0.366,
+  "keep_rate": 0.484
+ },
+ "dependent": {
+  "spelling": "डिपेंडंट",
+  "share": 0.234,
+  "keep_rate": 0.47
+ },
+ "vertical": {
+  "spelling": "वर्टीकल",
+  "share": 0.117,
+  "keep_rate": 0.344
+ },
+ "sheet": {
+  "spelling": "शीट",
+  "share": 0.329,
+  "keep_rate": 0.495
+ },
+ "terminal": {
+  "spelling": "टर्मिनल",
+  "share": 0.62,
+  "keep_rate": 0.901
+ },
+ "stored": {
+  "spelling": "स्टोअर",
+  "share": 0.22,
+  "keep_rate": 0.373
+ },
+ "inverse": {
+  "spelling": "इनव्हर्स",
+  "share": 0.248,
+  "keep_rate": 0.762
+ },
+ "cement": {
+  "spelling": "सिमेंट",
+  "share": 0.65,
+  "keep_rate": 0.95
+ },
+ "partial": {
+  "spelling": "पार्शिअल",
+  "share": 0.139,
+  "keep_rate": 0.318
+ },
+ "quantity": {
+  "spelling": "कॉन्टिटी",
+  "share": 0.159,
+  "keep_rate": 0.494
+ },
+ "rupees": {
+  "spelling": "रुपये",
+  "share": 0.7,
+  "keep_rate": 0.881
+ },
+ "mole": {
+  "spelling": "मोल",
+  "share": 0.655,
+  "keep_rate": 0.964
+ },
+ "substrate": {
+  "spelling": "सबस्ट्रेट",
+  "share": 0.367,
+  "keep_rate": 0.778
+ },
+ "objective": {
+  "spelling": "ऑब्जेक्टिव्ह",
+  "share": 0.12,
+  "keep_rate": 0.197
+ },
+ "segment": {
+  "spelling": "सेगमेंट",
+  "share": 0.314,
+  "keep_rate": 0.629
+ },
+ "sensors": {
+  "spelling": "सेन्सर",
+  "share": 0.656,
+  "keep_rate": 0.892
+ },
+ "electron": {
+  "spelling": "इलेक्ट्रॉन",
+  "share": 0.621,
+  "keep_rate": 0.921
+ },
+ "transmission": {
+  "spelling": "ट्रान्समिशन",
+  "share": 0.609,
+  "keep_rate": 0.837
+ },
+ "beta": {
+  "spelling": "बीटा",
+  "share": 0.736,
+  "keep_rate": 0.948
+ },
+ "integrate": {
+  "spelling": "इंटिग्रेट",
+  "share": 0.327,
+  "keep_rate": 0.655
+ },
+ "acid": {
+  "spelling": "ऍसिड",
+  "share": 0.241,
+  "keep_rate": 0.817
+ },
+ "electrical": {
+  "spelling": "इलेक्ट्रिकल",
+  "share": 0.385,
+  "keep_rate": 0.511
+ },
+ "wire": {
+  "spelling": "वायर",
+  "share": 0.532,
+  "keep_rate": 1.0
+ },
+ "execute": {
+  "spelling": "एक्झिक्युट",
+  "share": 0.345,
+  "keep_rate": 0.618
+ },
+ "calculation": {
+  "spelling": "कॅल्क्युलेशन",
+  "share": 0.174,
+  "keep_rate": 0.374
+ },
+ "buffer": {
+  "spelling": "बफर",
+  "share": 0.641,
+  "keep_rate": 0.773
+ },
+ "inventory": {
+  "spelling": "इन्व्हेंटरी",
+  "share": 0.298,
+  "keep_rate": 0.511
+ },
+ "bonds": {
+  "spelling": "बॉन्ड्स",
+  "share": 0.253,
+  "keep_rate": 0.936
+ },
+ "blocks": {
+  "spelling": "ब्लॉक्स",
+  "share": 0.343,
+  "keep_rate": 0.812
+ },
+ "server": {
+  "spelling": "सर्व्हर",
+  "share": 0.5,
+  "keep_rate": 0.951
+ },
+ "efficiency": {
+  "spelling": "इफिशन्सी",
+  "share": 0.118,
+  "keep_rate": 0.21
+ },
+ "nodes": {
+  "spelling": "नोड्स",
+  "share": 0.412,
+  "keep_rate": 0.882
+ },
+ "interrupt": {
+  "spelling": "इंटरप्ट",
+  "share": 0.733,
+  "keep_rate": 0.882
+ },
+ "bits": {
+  "spelling": "बिट्स",
+  "share": 0.476,
+  "keep_rate": 0.97
+ },
+ "transition": {
+  "spelling": "ट्रान्झिशन",
+  "share": 0.243,
+  "keep_rate": 0.364
+ },
+ "interface": {
+  "spelling": "इंटरफेस",
+  "share": 0.563,
+  "keep_rate": 0.959
+ },
+ "rotation": {
+  "spelling": "रोटेशन",
+  "share": 0.346,
+  "keep_rate": 0.858
+ },
+ "methyl": {
+  "spelling": "मिथाइल",
+  "share": 0.574,
+  "keep_rate": 0.967
+ },
+ "inputs": {
+  "spelling": "इनपुट",
+  "share": 0.584,
+  "keep_rate": 0.936
+ },
+ "representation": {
+  "spelling": "रिप्रेझेंटेशन",
+  "share": 0.194,
+  "keep_rate": 0.274
+ },
+ "radiation": {
+  "spelling": "रेडिएशन",
+  "share": 0.524,
+  "keep_rate": 0.75
+ },
+ "operator": {
+  "spelling": "ऑपरेटर",
+  "share": 0.67,
+  "keep_rate": 1.0
+ },
+ "executed": {
+  "spelling": "एक्झिक्युट",
+  "share": 0.41,
+  "keep_rate": 0.608
+ },
+ "mesh": {
+  "spelling": "मेष",
+  "share": 0.373,
+  "keep_rate": 0.937
+ },
+ "omega": {
+  "spelling": "ओमेगा",
+  "share": 0.713,
+  "keep_rate": 0.962
+ },
+ "gamma": {
+  "spelling": "गॅमा",
+  "share": 0.409,
+  "keep_rate": 0.703
+ },
+ "gate": {
+  "spelling": "गेट",
+  "share": 0.451,
+  "keep_rate": 0.632
+ },
+ "stable": {
+  "spelling": "स्टेबल",
+  "share": 0.176,
+  "keep_rate": 0.194
+ },
+ "theta": {
+  "spelling": "थिटा",
+  "share": 0.21,
+  "keep_rate": 0.932
+ },
+ "displacement": {
+  "spelling": "डिस्प्लेसमेंट",
+  "share": 0.173,
+  "keep_rate": 0.253
+ },
+ "fraction": {
+  "spelling": "फ्रकॅशन",
+  "share": 0.158,
+  "keep_rate": 0.289
+ },
+ "squared": {
+  "spelling": "स्क्वेअर",
+  "share": 0.454,
+  "keep_rate": 0.543
+ },
+ "versus": {
+  "spelling": "विरुद्ध",
+  "share": 0.489,
+  "keep_rate": 0.948
+ },
+ "compound": {
+  "spelling": "कंपाऊंड",
+  "share": 0.443,
+  "keep_rate": 0.884
+ },
+ "intermediate": {
+  "spelling": "इंटरमीडिएट",
+  "share": 0.13,
+  "keep_rate": 0.47
+ },
+ "molecules": {
+  "spelling": "मॉलिक्युल्स",
+  "share": 0.217,
+  "keep_rate": 0.664
+ },
+ "select": {
+  "spelling": "सिलेक्ट",
+  "share": 0.202,
+  "keep_rate": 0.552
+ },
+ "circuits": {
+  "spelling": "सर्किट्स",
+  "share": 0.359,
+  "keep_rate": 0.88
+ },
+ "controller": {
+  "spelling": "कंट्रोलर",
+  "share": 0.397,
+  "keep_rate": 0.689
+ },
+ "steady": {
+  "spelling": "स्थिर",
+  "share": 0.842,
+  "keep_rate": 0.977
+ },
+ "radius": {
+  "spelling": "रेडियस",
+  "share": 0.194,
+  "keep_rate": 0.407
+ },
+ "computing": {
+  "spelling": "कम्प्युटिंग",
+  "share": 0.162,
+  "keep_rate": 0.523
+ },
+ "integer": {
+  "spelling": "इन्टिजर",
+  "share": 0.141,
+  "keep_rate": 0.421
+ },
+ "hence": {
+  "spelling": "म्हणूनच",
+  "share": 0.492,
+  "keep_rate": 0.784
+ },
+ "transformation": {
+  "spelling": "ट्रान्सफॉर्मेशन",
+  "share": 0.32,
+  "keep_rate": 0.442
+ },
+ "chart": {
+  "spelling": "चार्ट",
+  "share": 0.63,
+  "keep_rate": 0.916
+ },
+ "networks": {
+  "spelling": "नेटवर्क",
+  "share": 0.578,
+  "keep_rate": 0.934
+ },
+ "chip": {
+  "spelling": "चिप",
+  "share": 0.452,
+  "keep_rate": 0.938
+ },
+ "compression": {
+  "spelling": "कॉम्प्रेशन",
+  "share": 0.561,
+  "keep_rate": 0.849
+ },
+ "copper": {
+  "spelling": "कॉपर",
+  "share": 0.378,
+  "keep_rate": 0.727
+ },
+ "measured": {
+  "spelling": "मेजर्ड",
+  "share": 0.11,
+  "keep_rate": 0.245
+ },
+ "routing": {
+  "spelling": "रावटिंग",
+  "share": 0.25,
+  "keep_rate": 0.5
+ },
+ "gradient": {
+  "spelling": "ग्रेडियंट",
+  "share": 0.583,
+  "keep_rate": 0.94
+ },
+ "bytes": {
+  "spelling": "बाईट",
+  "share": 0.236,
+  "keep_rate": 0.942
+ },
+ "infinity": {
+  "spelling": "इन्फिनिटी",
+  "share": 0.237,
+  "keep_rate": 0.42
+ },
+ "measurement": {
+  "spelling": "मेजरमेंट",
+  "share": 0.145,
+  "keep_rate": 0.55
+ },
+ "duration": {
+  "spelling": "ड्युरेशन",
+  "share": 0.116,
+  "keep_rate": 0.206
+ },
+ "functional": {
+  "spelling": "फंक्शनल",
+  "share": 0.348,
+  "keep_rate": 0.566
+ },
+ "dynamic": {
+  "spelling": "डायनॅमिक",
+  "share": 0.448,
+  "keep_rate": 1.0
+ },
+ "mechanical": {
+  "spelling": "मेकॅनिकल",
+  "share": 0.305,
+  "keep_rate": 0.355
+ },
+ "interval": {
+  "spelling": "इंटर्वल",
+  "share": 0.22,
+  "keep_rate": 0.556
+ },
+ "relative": {
+  "spelling": "रिलेटिव्ह",
+  "share": 0.106,
+  "keep_rate": 0.31
+ },
+ "attacker": {
+  "spelling": "हल्लेखोर",
+  "share": 0.433,
+  "keep_rate": 0.763
+ },
+ "conductor": {
+  "spelling": "कंडक्टर",
+  "share": 0.608,
+  "keep_rate": 0.879
+ },
+ "accounting": {
+  "spelling": "अकाउंटिंग",
+  "share": 0.42,
+  "keep_rate": 0.566
+ },
+ "derived": {
+  "spelling": "प्राप्त",
+  "share": 0.124,
+  "keep_rate": 0.825
+ },
+ "conformation": {
+  "spelling": "कन्फॉर्मेशन",
+  "share": 0.403,
+  "keep_rate": 0.849
+ },
+ "vary": {
+  "spelling": "भिन्न",
+  "share": 0.134,
+  "keep_rate": 0.18
+ },
+ "errors": {
+  "spelling": "एरर",
+  "share": 0.391,
+  "keep_rate": 0.572
+ },
+ "static": {
+  "spelling": "स्टॅटिक",
+  "share": 0.278,
+  "keep_rate": 1.0
+ },
+ "constraint": {
+  "spelling": "कन्स्ट्रेंट्स",
+  "share": 0.106,
+  "keep_rate": 0.589
+ },
+ "rotor": {
+  "spelling": "रोटर",
+  "share": 0.726,
+  "keep_rate": 1.0
+ },
+ "tension": {
+  "spelling": "टेन्शन",
+  "share": 0.34,
+  "keep_rate": 0.553
+ },
+ "structures": {
+  "spelling": "स्ट्रक्चर्स",
+  "share": 0.137,
+  "keep_rate": 0.293
+ },
+ "equatorial": {
+  "spelling": "इक्वेटोरियल",
+  "share": 0.917,
+  "keep_rate": 0.966
+ },
+ "vectors": {
+  "spelling": "वेक्टर",
+  "share": 0.646,
+  "keep_rate": 0.987
+ },
+ "embedded": {
+  "spelling": "एम्बेडेड",
+  "share": 0.612,
+  "keep_rate": 0.966
+ },
+ "chiral": {
+  "spelling": "कायरल",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "matching": {
+  "spelling": "मॅचिंग",
+  "share": 0.287,
+  "keep_rate": 0.613
+ },
+ "expressions": {
+  "spelling": "एक्स्प्रेशन",
+  "share": 0.213,
+  "keep_rate": 0.557
+ },
+ "momentum": {
+  "spelling": "मोमेंटम",
+  "share": 0.705,
+  "keep_rate": 0.838
+ },
+ "signals": {
+  "spelling": "सिग्नल",
+  "share": 0.496,
+  "keep_rate": 0.851
+ },
+ "machines": {
+  "spelling": "मशीन्स",
+  "share": 0.303,
+  "keep_rate": 0.597
+ },
+ "registers": {
+  "spelling": "रेजिस्टर्स",
+  "share": 0.13,
+  "keep_rate": 0.176
+ },
+ "antenna": {
+  "spelling": "अँटेना",
+  "share": 0.312,
+  "keep_rate": 0.938
+ },
+ "eigen": {
+  "spelling": "इगेन",
+  "share": 0.443,
+  "keep_rate": 0.859
+ },
+ "evaluate": {
+  "spelling": "इव्हॅल्युएशन",
+  "share": 0.112,
+  "keep_rate": 0.195
+ },
+ "languages": {
+  "spelling": "लँग्वेजेस",
+  "share": 0.153,
+  "keep_rate": 0.418
+ },
+ "valid": {
+  "spelling": "वैध",
+  "share": 0.665,
+  "keep_rate": 1.0
+ },
+ "celsius": {
+  "spelling": "सेल्सिअस",
+  "share": 0.724,
+  "keep_rate": 0.859
+ },
+ "micro": {
+  "spelling": "मायक्रो",
+  "share": 0.44,
+  "keep_rate": 0.56
+ },
+ "repeat": {
+  "spelling": "रिपीट",
+  "share": 0.143,
+  "keep_rate": 0.185
+ },
+ "dimensional": {
+  "spelling": "डायमेन्शनल",
+  "share": 0.151,
+  "keep_rate": 0.458
+ },
+ "rotate": {
+  "spelling": "रोटेट",
+  "share": 0.207,
+  "keep_rate": 0.559
+ },
+ "document": {
+  "spelling": "डॉक्युमेंट",
+  "share": 0.247,
+  "keep_rate": 0.627
+ },
+ "format": {
+  "spelling": "फॉरमॅट",
+  "share": 0.225,
+  "keep_rate": 0.529
+ },
+ "forth": {
+  "spelling": "पुढे",
+  "share": 0.523,
+  "keep_rate": 0.831
+ },
+ "vapor": {
+  "spelling": "वाफ",
+  "share": 0.2,
+  "keep_rate": 0.215
+ },
+ "bound": {
+  "spelling": "बद्ध",
+  "share": 0.157,
+  "keep_rate": 0.975
+ },
+ "summation": {
+  "spelling": "समेशन",
+  "share": 0.215,
+  "keep_rate": 0.283
+ },
+ "virtual": {
+  "spelling": "व्हर्च्युअल",
+  "share": 0.447,
+  "keep_rate": 0.647
+ },
+ "thickness": {
+  "spelling": "थिकनेस",
+  "share": 0.119,
+  "keep_rate": 0.222
+ },
+ "pins": {
+  "spelling": "पिन",
+  "share": 0.727,
+  "keep_rate": 0.878
+ },
+ "generator": {
+  "spelling": "जनरेटर",
+  "share": 0.52,
+  "keep_rate": 0.822
+ },
+ "inversion": {
+  "spelling": "इन्व्हर्जन",
+  "share": 0.321,
+  "keep_rate": 0.771
+ },
+ "flip": {
+  "spelling": "फ्लिप",
+  "share": 0.711,
+  "keep_rate": 0.938
+ },
+ "stability": {
+  "spelling": "स्टॅबिलिटी",
+  "share": 0.203,
+  "keep_rate": 0.608
+ },
+ "logic": {
+  "spelling": "लॉजिक",
+  "share": 0.488,
+  "keep_rate": 0.624
+ },
+ "pole": {
+  "spelling": "पोल",
+  "share": 0.527,
+  "keep_rate": 0.807
+ },
+ "attributes": {
+  "spelling": "ऍट्रिबुट्स",
+  "share": 0.116,
+  "keep_rate": 0.344
+ },
+ "slope": {
+  "spelling": "स्लोप",
+  "share": 0.682,
+  "keep_rate": 0.808
+ },
+ "electrons": {
+  "spelling": "इलेक्ट्रॉन",
+  "share": 0.639,
+  "keep_rate": 0.95
+ },
+ "width": {
+  "spelling": "विड्थ",
+  "share": 0.194,
+  "keep_rate": 0.329
+ },
+ "naught": {
+  "spelling": "नॉट",
+  "share": 0.157,
+  "keep_rate": 0.587
+ },
+ "compressive": {
+  "spelling": "कॉम्प्रेसिव्ह",
+  "share": 0.258,
+  "keep_rate": 0.614
+ },
+ "pulse": {
+  "spelling": "पल्स",
+  "share": 0.55,
+  "keep_rate": 0.875
+ },
+ "inductance": {
+  "spelling": "इंडक्टन्स",
+  "share": 0.232,
+  "keep_rate": 0.868
+ },
+ "amplitude": {
+  "spelling": "एम्पलीट्यूड",
+  "share": 0.242,
+  "keep_rate": 0.804
+ },
+ "periodic": {
+  "spelling": "पेरियॉडिक",
+  "share": 0.209,
+  "keep_rate": 0.627
+ },
+ "winding": {
+  "spelling": "वाइंडिंग",
+  "share": 0.227,
+  "keep_rate": 0.58
+ },
+ "modules": {
+  "spelling": "मॉड्यूल्स",
+  "share": 0.186,
+  "keep_rate": 0.857
+ },
+ "linearly": {
+  "spelling": "लिनिअरली",
+  "share": 0.34,
+  "keep_rate": 0.571
+ },
+ "mirror": {
+  "spelling": "मिरर",
+  "share": 0.65,
+  "keep_rate": 0.752
+ },
+ "currents": {
+  "spelling": "करंट",
+  "share": 0.541,
+  "keep_rate": 0.709
+ },
+ "separation": {
+  "spelling": "सेपरेशन",
+  "share": 0.133,
+  "keep_rate": 0.238
+ },
+ "reverse": {
+  "spelling": "रिव्हर्स",
+  "share": 0.105,
+  "keep_rate": 0.221
+ },
+ "algorithms": {
+  "spelling": "अल्गोरिदम",
+  "share": 0.764,
+  "keep_rate": 0.942
+ },
+ "diameter": {
+  "spelling": "डायमीटर",
+  "share": 0.225,
+  "keep_rate": 0.419
+ },
+ "nitrogen": {
+  "spelling": "नायट्रोजन",
+  "share": 0.655,
+  "keep_rate": 0.964
+ },
+ "composition": {
+  "spelling": "कंपोझिशन",
+  "share": 0.17,
+  "keep_rate": 0.252
+ },
+ "analog": {
+  "spelling": "ॅनालॉग",
+  "share": 0.397,
+  "keep_rate": 0.974
+ },
+ "sigma": {
+  "spelling": "सिग्मा",
+  "share": 0.772,
+  "keep_rate": 0.982
+ },
+ "projection": {
+  "spelling": "प्रोजेक्शन",
+  "share": 0.655,
+  "keep_rate": 0.986
+ },
+ "timer": {
+  "spelling": "टाइमर",
+  "share": 0.605,
+  "keep_rate": 0.973
+ },
+ "receiver": {
+  "spelling": "रिसीव्हर",
+  "share": 0.379,
+  "keep_rate": 0.741
+ },
+ "thermal": {
+  "spelling": "थर्मल",
+  "share": 0.531,
+  "keep_rate": 0.659
+ },
+ "implementation": {
+  "spelling": "इम्पलेमेंटेशन",
+  "share": 0.195,
+  "keep_rate": 0.459
+ },
+ "setup": {
+  "spelling": "सेटअप",
+  "share": 0.373,
+  "keep_rate": 0.971
+ },
+ "multiplication": {
+  "spelling": "मल्टिप्लिकेशन",
+  "share": 0.182,
+  "keep_rate": 0.204
+ },
+ "tube": {
+  "spelling": "ट्यूब",
+  "share": 0.339,
+  "keep_rate": 1.0
+ },
+ "filter": {
+  "spelling": "फिल्टर",
+  "share": 0.709,
+  "keep_rate": 0.92
+ },
+ "columns": {
+  "spelling": "कॉलम",
+  "share": 0.478,
+  "keep_rate": 0.665
+ },
+ "induced": {
+  "spelling": "इंड्यूज्ड",
+  "share": 0.352,
+  "keep_rate": 0.414
+ },
+ "benzene": {
+  "spelling": "बेंझिन",
+  "share": 0.651,
+  "keep_rate": 0.905
+ },
+ "volts": {
+  "spelling": "व्होल्ट",
+  "share": 0.586,
+  "keep_rate": 0.936
+ },
+ "evaluation": {
+  "spelling": "इव्हॅल्युएशन",
+  "share": 0.216,
+  "keep_rate": 0.415
+ },
+ "capacitance": {
+  "spelling": "कॅपेसिटन्स",
+  "share": 0.521,
+  "keep_rate": 0.906
+ },
+ "phases": {
+  "spelling": "फेज",
+  "share": 0.381,
+  "keep_rate": 0.622
+ },
+ "cube": {
+  "spelling": "क्यूब",
+  "share": 0.342,
+  "keep_rate": 0.931
+ },
+ "disk": {
+  "spelling": "डिस्क",
+  "share": 0.6,
+  "keep_rate": 0.938
+ },
+ "convergence": {
+  "spelling": "कन्वर्जन्स",
+  "share": 0.182,
+  "keep_rate": 0.19
+ },
+ "lambda": {
+  "spelling": "लॅम्बडा",
+  "share": 0.281,
+  "keep_rate": 0.848
+ },
+ "loading": {
+  "spelling": "लोडिंग",
+  "share": 0.275,
+  "keep_rate": 0.509
+ },
+ "reflection": {
+  "spelling": "रिफ्लेक्शन",
+  "share": 0.177,
+  "keep_rate": 0.259
+ },
+ "induction": {
+  "spelling": "इंडक्शन",
+  "share": 0.732,
+  "keep_rate": 0.885
+ },
+ "thevenin": {
+  "spelling": "थेवेनिन्स",
+  "share": 0.62,
+  "keep_rate": 0.93
+ },
+ "kilo": {
+  "spelling": "किलो",
+  "share": 0.813,
+  "keep_rate": 0.942
+ },
+ "lateral": {
+  "spelling": "लॅटरल",
+  "share": 0.232,
+  "keep_rate": 0.286
+ },
+ "deadline": {
+  "spelling": "डेडलाईन",
+  "share": 0.179,
+  "keep_rate": 0.478
+ },
+ "variances": {
+  "spelling": "व्हॅरियन्स",
+  "share": 0.133,
+  "keep_rate": 0.352
+ },
+ "scheduling": {
+  "spelling": "शेड्यूलिंग",
+  "share": 0.252,
+  "keep_rate": 0.583
+ },
+ "deviation": {
+  "spelling": "डेव्हिएशन",
+  "share": 0.107,
+  "keep_rate": 0.208
+ },
+ "locations": {
+  "spelling": "लोकेशन",
+  "share": 0.124,
+  "keep_rate": 0.328
+ },
+ "roots": {
+  "spelling": "रूट्स",
+  "share": 0.444,
+  "keep_rate": 0.667
+ },
+ "infinite": {
+  "spelling": "इन्फिनिटी",
+  "share": 0.135,
+  "keep_rate": 0.354
+ },
+ "grid": {
+  "spelling": "ग्रीड",
+  "share": 0.448,
+  "keep_rate": 0.86
+ },
+ "overhead": {
+  "spelling": "ओव्हरहेड",
+  "share": 0.663,
+  "keep_rate": 0.96
+ },
+ "voltages": {
+  "spelling": "व्होल्टेजेस",
+  "share": 0.265,
+  "keep_rate": 0.439
+ },
+ "symmetry": {
+  "spelling": "सममिती",
+  "share": 0.287,
+  "keep_rate": 0.929
+ },
+ "bugs": {
+  "spelling": "बग",
+  "share": 0.534,
+  "keep_rate": 0.909
+ },
+ "armature": {
+  "spelling": "आर्मेचर",
+  "share": 0.783,
+  "keep_rate": 0.85
+ },
+ "cyclohexane": {
+  "spelling": "सायक्लोहेक्सेन",
+  "share": 0.841,
+  "keep_rate": 0.952
+ },
+ "valve": {
+  "spelling": "वाल्व्ह",
+  "share": 0.135,
+  "keep_rate": 0.42
+ },
+ "reactor": {
+  "spelling": "रीऍक्टर",
+  "share": 0.162,
+  "keep_rate": 0.44
+ },
+ "connections": {
+  "spelling": "कनेक्शन",
+  "share": 0.458,
+  "keep_rate": 0.812
+ },
+ "slides": {
+  "spelling": "स्लाइड्स",
+  "share": 0.333,
+  "keep_rate": 0.925
+ },
+ "chemistry": {
+  "spelling": "केमिस्ट्री",
+  "share": 0.36,
+  "keep_rate": 0.571
+ },
+ "channels": {
+  "spelling": "चॅनेल",
+  "share": 0.446,
+  "keep_rate": 0.765
+ },
+ "converter": {
+  "spelling": "कन्व्हर्टर",
+  "share": 0.3,
+  "keep_rate": 0.868
+ },
+ "hertz": {
+  "spelling": "हर्ट्ज",
+  "share": 0.386,
+  "keep_rate": 0.907
+ },
+ "disability": {
+  "spelling": "डिसॅबिलिटी",
+  "share": 0.172,
+  "keep_rate": 0.479
+ },
+ "differentiate": {
+  "spelling": "डिफरंशिएट",
+  "share": 0.101,
+  "keep_rate": 0.312
+ },
+ "mortar": {
+  "spelling": "मोर्टार",
+  "share": 0.597,
+  "keep_rate": 0.885
+ },
+ "experimental": {
+  "spelling": "एक्सपेरिमेंटल",
+  "share": 0.16,
+  "keep_rate": 0.202
+ },
+ "intensity": {
+  "spelling": "इंटेन्सिटी",
+  "share": 0.194,
+  "keep_rate": 0.395
+ },
+ "assign": {
+  "spelling": "असाइन",
+  "share": 0.254,
+  "keep_rate": 0.505
+ },
+ "phasor": {
+  "spelling": "फेजर",
+  "share": 0.504,
+  "keep_rate": 0.947
+ },
+ "estimation": {
+  "spelling": "एस्टिमेशन",
+  "share": 0.387,
+  "keep_rate": 0.5
+ },
+ "correlation": {
+  "spelling": "कोरिलेशन",
+  "share": 0.299,
+  "keep_rate": 0.344
+ },
+ "ports": {
+  "spelling": "पोर्ट",
+  "share": 0.692,
+  "keep_rate": 0.931
+ },
+ "gravity": {
+  "spelling": "ग्रॅव्हिटी",
+  "share": 0.168,
+  "keep_rate": 0.314
+ },
+ "oriented": {
+  "spelling": "ओरिएंटेड",
+  "share": 0.447,
+  "keep_rate": 0.881
+ },
+ "python": {
+  "spelling": "पायथन",
+  "share": 0.507,
+  "keep_rate": 0.973
+ },
+ "implement": {
+  "spelling": "इम्प्लिमेंट",
+  "share": 0.154,
+  "keep_rate": 0.231
+ },
+ "integrated": {
+  "spelling": "इंटिग्रेटेड",
+  "share": 0.337,
+  "keep_rate": 0.585
+ },
+ "layout": {
+  "spelling": "लेआउट",
+  "share": 0.196,
+  "keep_rate": 0.432
+ },
+ "codes": {
+  "spelling": "कोड",
+  "share": 0.614,
+  "keep_rate": 0.961
+ },
+ "mutual": {
+  "spelling": "म्युच्युअल",
+  "share": 0.477,
+  "keep_rate": 0.79
+ },
+ "timing": {
+  "spelling": "टायमिंग",
+  "share": 0.145,
+  "keep_rate": 0.545
+ },
+ "binary": {
+  "spelling": "बायनरी",
+  "share": 0.867,
+  "keep_rate": 0.993
+ },
+ "atoms": {
+  "spelling": "ऍटम्स",
+  "share": 0.179,
+  "keep_rate": 0.383
+ },
+ "enzyme": {
+  "spelling": "एंजाइम्स",
+  "share": 0.167,
+  "keep_rate": 0.333
+ },
+ "tensile": {
+  "spelling": "टेनसाईल",
+  "share": 0.2,
+  "keep_rate": 0.606
+ },
+ "homogeneous": {
+  "spelling": "होमोजिनेऊस",
+  "share": 0.5,
+  "keep_rate": 0.895
+ },
+ "bounded": {
+  "spelling": "बाउंडेड",
+  "share": 0.167,
+  "keep_rate": 0.6
+ },
+ "samples": {
+  "spelling": "सॅम्पल्स",
+  "share": 0.143,
+  "keep_rate": 0.329
+ },
+ "challenges": {
+  "spelling": "चॅलेंजेस",
+  "share": 0.106,
+  "keep_rate": 0.2
+ },
+ "quantum": {
+  "spelling": "क्वांटम",
+  "share": 0.852,
+  "keep_rate": 0.973
+ },
+ "faults": {
+  "spelling": "फॉल्ट",
+  "share": 0.604,
+  "keep_rate": 0.854
+ },
+ "liabilities": {
+  "spelling": "लायबिलिटी",
+  "share": 0.145,
+  "keep_rate": 0.19
+ },
+ "modulus": {
+  "spelling": "मॉड्यूलस",
+  "share": 0.485,
+  "keep_rate": 0.852
+ },
+ "extend": {
+  "spelling": "एक्सटेंड",
+  "share": 0.107,
+  "keep_rate": 0.394
+ },
+ "denominator": {
+  "spelling": "डिनॉमिनेटर",
+  "share": 0.306,
+  "keep_rate": 0.583
+ },
+ "orientation": {
+  "spelling": "ओरिएंटेशन",
+  "share": 0.27,
+  "keep_rate": 0.515
+ },
+ "structural": {
+  "spelling": "स्ट्रक्चरल",
+  "share": 0.489,
+  "keep_rate": 0.681
+ },
+ "procedure": {
+  "spelling": "प्रोसिजर",
+  "share": 0.102,
+  "keep_rate": 0.244
+ },
+ "symbol": {
+  "spelling": "सिम्बॉल",
+  "share": 0.139,
+  "keep_rate": 0.464
+ },
+ "implemented": {
+  "spelling": "इम्प्लिमेंट",
+  "share": 0.1,
+  "keep_rate": 0.117
+ },
+ "complicated": {
+  "spelling": "कॉम्प्लिकेटेड",
+  "share": 0.148,
+  "keep_rate": 0.209
+ },
+ "nucleophile": {
+  "spelling": "न्यूक्लिओफाईल",
+  "share": 0.429,
+  "keep_rate": 0.857
+ },
+ "reinforcement": {
+  "spelling": "रिइन्फोर्समेंट",
+  "share": 0.28,
+  "keep_rate": 0.409
+ },
+ "contents": {
+  "spelling": "कंटेंट",
+  "share": 0.118,
+  "keep_rate": 0.418
+ },
+ "outlet": {
+  "spelling": "आउटलेट",
+  "share": 0.533,
+  "keep_rate": 0.897
+ },
+ "loaded": {
+  "spelling": "लोड",
+  "share": 0.75,
+  "keep_rate": 0.931
+ },
+ "default": {
+  "spelling": "डीफॉल्ट",
+  "share": 0.41,
+  "keep_rate": 0.957
+ },
+ "wires": {
+  "spelling": "वायर",
+  "share": 0.343,
+  "keep_rate": 0.683
+ },
+ "practical": {
+  "spelling": "प्रॅक्टिकल",
+  "share": 0.207,
+  "keep_rate": 0.276
+ },
+ "optimum": {
+  "spelling": "ऑप्टिमम",
+  "share": 0.365,
+  "keep_rate": 1.0
+ },
+ "reactive": {
+  "spelling": "रिएक्टिव",
+  "share": 0.1,
+  "keep_rate": 0.28
+ },
+ "circular": {
+  "spelling": "सर्क्युलर",
+  "share": 0.167,
+  "keep_rate": 0.237
+ },
+ "complexity": {
+  "spelling": "कॉम्प्लेक्सिटी",
+  "share": 0.439,
+  "keep_rate": 0.743
+ },
+ "kinetic": {
+  "spelling": "कायनेटिक",
+  "share": 0.394,
+  "keep_rate": 0.447
+ },
+ "reliability": {
+  "spelling": "रिलायबिलिटी",
+  "share": 0.102,
+  "keep_rate": 0.234
+ },
+ "moles": {
+  "spelling": "मोल",
+  "share": 0.479,
+  "keep_rate": 0.947
+ },
+ "arrangement": {
+  "spelling": "अरेंजमेंट",
+  "share": 0.102,
+  "keep_rate": 0.237
+ },
+ "shell": {
+  "spelling": "शेल",
+  "share": 0.761,
+  "keep_rate": 0.93
+ },
+ "yield": {
+  "spelling": "यिल्ड",
+  "share": 0.223,
+  "keep_rate": 0.346
+ },
+ "cylinder": {
+  "spelling": "सिलेंडर",
+  "share": 0.469,
+  "keep_rate": 0.983
+ },
+ "compounds": {
+  "spelling": "कंपाऊंड्स",
+  "share": 0.137,
+  "keep_rate": 0.311
+ },
+ "files": {
+  "spelling": "फाइल्स",
+  "share": 0.211,
+  "keep_rate": 0.966
+ },
+ "sensing": {
+  "spelling": "सेन्सिंग",
+  "share": 0.387,
+  "keep_rate": 0.558
+ },
+ "infrastructure": {
+  "spelling": "इन्फ्रास्ट्रक्चर",
+  "share": 0.132,
+  "keep_rate": 0.175
+ },
+ "terminals": {
+  "spelling": "टर्मिनल",
+  "share": 0.467,
+  "keep_rate": 0.757
+ },
+ "null": {
+  "spelling": "नल",
+  "share": 0.303,
+  "keep_rate": 0.752
+ },
+ "molecular": {
+  "spelling": "मोलेक्युलर",
+  "share": 0.153,
+  "keep_rate": 0.394
+ },
+ "balanced": {
+  "spelling": "बॅलेन्स",
+  "share": 0.18,
+  "keep_rate": 0.5
+ },
+ "serial": {
+  "spelling": "सिरीयल",
+  "share": 0.592,
+  "keep_rate": 0.969
+ },
+ "microwave": {
+  "spelling": "मायक्रोवेव्ह",
+  "share": 0.919,
+  "keep_rate": 1.0
+ },
+ "coordinate": {
+  "spelling": "कॉर्डीनेट",
+  "share": 0.231,
+  "keep_rate": 0.593
+ },
+ "tail": {
+  "spelling": "टेल",
+  "share": 0.167,
+  "keep_rate": 0.535
+ },
+ "inlet": {
+  "spelling": "इनलेट",
+  "share": 0.863,
+  "keep_rate": 0.986
+ },
+ "losses": {
+  "spelling": "लॉसेस",
+  "share": 0.295,
+  "keep_rate": 0.63
+ },
+ "damping": {
+  "spelling": "डम्पिंग",
+  "share": 0.333,
+  "keep_rate": 0.769
+ },
+ "operate": {
+  "spelling": "ऑपरेट",
+  "share": 0.277,
+  "keep_rate": 0.894
+ },
+ "paths": {
+  "spelling": "पाथ",
+  "share": 0.723,
+  "keep_rate": 0.766
+ },
+ "modes": {
+  "spelling": "मोड",
+  "share": 0.536,
+  "keep_rate": 0.85
+ },
+ "frequencies": {
+  "spelling": "फ्रिक्वेन्सी",
+  "share": 0.386,
+  "keep_rate": 0.761
+ },
+ "bracket": {
+  "spelling": "ब्रॅकेट",
+  "share": 0.209,
+  "keep_rate": 0.404
+ },
+ "bending": {
+  "spelling": "बेंडींग",
+  "share": 0.282,
+  "keep_rate": 0.703
+ },
+ "friction": {
+  "spelling": "फ्रिकशन",
+  "share": 0.177,
+  "keep_rate": 0.344
+ },
+ "bioreactor": {
+  "spelling": "बायोरिॲक्टर",
+  "share": 0.455,
+  "keep_rate": 0.818
+ },
+ "feasible": {
+  "spelling": "फिझीबल",
+  "share": 0.279,
+  "keep_rate": 0.576
+ },
+ "binding": {
+  "spelling": "बाइंडिंग",
+  "share": 0.324,
+  "keep_rate": 0.875
+ },
+ "regression": {
+  "spelling": "रीग्रेशन",
+  "share": 0.549,
+  "keep_rate": 0.901
+ },
+ "pipe": {
+  "spelling": "पाईप",
+  "share": 0.363,
+  "keep_rate": 0.869
+ },
+ "watt": {
+  "spelling": "वॅट",
+  "share": 0.476,
+  "keep_rate": 0.926
+ },
+ "butane": {
+  "spelling": "ब्यूटेन",
+  "share": 0.473,
+  "keep_rate": 0.989
+ },
+ "transferred": {
+  "spelling": "ट्रान्सफर",
+  "share": 0.145,
+  "keep_rate": 0.194
+ },
+ "waves": {
+  "spelling": "वेव्ह",
+  "share": 0.105,
+  "keep_rate": 0.173
+ },
+ "dual": {
+  "spelling": "ड्यूएल",
+  "share": 0.422,
+  "keep_rate": 1.0
+ },
+ "mixer": {
+  "spelling": "मिक्सर",
+  "share": 0.435,
+  "keep_rate": 0.877
+ },
+ "derivatives": {
+  "spelling": "डेरिव्हेटिव्ह्ज",
+  "share": 0.526,
+  "keep_rate": 0.789
+ },
+ "constants": {
+  "spelling": "कॉन्स्टन्ट",
+  "share": 0.15,
+  "keep_rate": 0.591
+ },
+ "newton": {
+  "spelling": "न्यूटन",
+  "share": 0.461,
+  "keep_rate": 0.514
+ },
+ "outputs": {
+  "spelling": "आउटपुट",
+  "share": 0.659,
+  "keep_rate": 0.87
+ },
+ "algebraic": {
+  "spelling": "अल्जेब्रिक",
+  "share": 0.14,
+  "keep_rate": 0.39
+ },
+ "calcium": {
+  "spelling": "कॅल्शियम",
+  "share": 0.92,
+  "keep_rate": 1.0
+ },
+ "coils": {
+  "spelling": "कॉइल",
+  "share": 0.516,
+  "keep_rate": 0.937
+ },
+ "orbital": {
+  "spelling": "ऑर्बिटल",
+  "share": 0.517,
+  "keep_rate": 0.917
+ },
+ "processors": {
+  "spelling": "प्रोसेसर",
+  "share": 0.587,
+  "keep_rate": 0.935
+ },
+ "rated": {
+  "spelling": "रेटेड",
+  "share": 0.523,
+  "keep_rate": 0.768
+ },
+ "outer": {
+  "spelling": "आतील",
+  "share": 0.193,
+  "keep_rate": 0.292
+ },
+ "iiot": {
+  "spelling": "आयआयओटी",
+  "share": 0.75,
+  "keep_rate": 0.875
+ },
+ "torsional": {
+  "spelling": "टॉर्शनल",
+  "share": 0.873,
+  "keep_rate": 0.992
+ },
+ "threshold": {
+  "spelling": "थ्रेशोल्ड",
+  "share": 0.426,
+  "keep_rate": 0.659
+ },
+ "diffusion": {
+  "spelling": "डिफ्फुजन",
+  "share": 0.703,
+  "keep_rate": 0.918
+ },
+ "monitor": {
+  "spelling": "मॉनिटर",
+  "share": 0.213,
+  "keep_rate": 0.62
+ },
+ "proteins": {
+  "spelling": "प्रोटिन्स",
+  "share": 0.333,
+  "keep_rate": 0.824
+ },
+ "satisfies": {
+  "spelling": "सॅटिसफाय",
+  "share": 0.125,
+  "keep_rate": 0.135
+ },
+ "functionality": {
+  "spelling": "फंक्शनालिटी",
+  "share": 0.112,
+  "keep_rate": 0.347
+ },
+ "vernier": {
+  "spelling": "वर्नियर",
+  "share": 0.871,
+  "keep_rate": 0.935
+ },
+ "placement": {
+  "spelling": "प्लेसमेंट",
+  "share": 0.133,
+  "keep_rate": 0.667
+ },
+ "segments": {
+  "spelling": "सेगमेंट",
+  "share": 0.183,
+  "keep_rate": 0.442
+ },
+ "neutral": {
+  "spelling": "न्यूट्रल",
+  "share": 0.588,
+  "keep_rate": 0.719
+ },
+ "analytics": {
+  "spelling": "अनालिटिक्स",
+  "share": 0.114,
+  "keep_rate": 0.231
+ },
+ "overflow": {
+  "spelling": "ओव्हरफ्लो",
+  "share": 0.7,
+  "keep_rate": 0.813
+ },
+ "limits": {
+  "spelling": "लिमिट",
+  "share": 0.111,
+  "keep_rate": 0.145
+ },
+ "dependency": {
+  "spelling": "डीपेंडन्सी",
+  "share": 0.141,
+  "keep_rate": 0.683
+ },
+ "hydrogens": {
+  "spelling": "हायड्रोजन्स",
+  "share": 0.533,
+  "keep_rate": 0.625
+ },
+ "optical": {
+  "spelling": "ऑप्टिकल",
+  "share": 0.968,
+  "keep_rate": 1.0
+ },
+ "conjugate": {
+  "spelling": "कॉन्जुगेट",
+  "share": 0.173,
+  "keep_rate": 0.571
+ },
+ "comma": {
+  "spelling": "कॉमा",
+  "share": 0.246,
+  "keep_rate": 0.406
+ },
+ "hierarchy": {
+  "spelling": "हिरारची",
+  "share": 0.22,
+  "keep_rate": 0.409
+ },
+ "switching": {
+  "spelling": "स्विचिंग",
+  "share": 0.448,
+  "keep_rate": 0.526
+ },
+ "gram": {
+  "spelling": "ग्रॅम",
+  "share": 0.654,
+  "keep_rate": 0.874
+ },
+ "waveform": {
+  "spelling": "वेव्हफॉर्म",
+  "share": 0.723,
+  "keep_rate": 0.964
+ },
+ "engineers": {
+  "spelling": "इंजीनियरस",
+  "share": 0.212,
+  "keep_rate": 0.5
+ },
+ "oscillation": {
+  "spelling": "ऑसिलेशन",
+  "share": 0.206,
+  "keep_rate": 0.548
+ },
+ "transmitted": {
+  "spelling": "ट्रान्समिट",
+  "share": 0.106,
+  "keep_rate": 0.309
+ },
+ "dioxide": {
+  "spelling": "ऑक्साईड",
+  "share": 0.444,
+  "keep_rate": 0.875
+ },
+ "matrices": {
+  "spelling": "मॅट्रिक्स",
+  "share": 0.437,
+  "keep_rate": 0.888
+ },
+ "loops": {
+  "spelling": "लूप",
+  "share": 0.595,
+  "keep_rate": 0.962
+ },
+ "spectrum": {
+  "spelling": "स्पेक्ट्रम",
+  "share": 0.551,
+  "keep_rate": 0.964
+ },
+ "printf": {
+  "spelling": "प्रिंटफ",
+  "share": 0.314,
+  "keep_rate": 0.978
+ },
+ "equality": {
+  "spelling": "ईक्वालिटी",
+  "share": 0.32,
+  "keep_rate": 0.716
+ },
+ "atom": {
+  "spelling": "ऍटम्स",
+  "share": 0.148,
+  "keep_rate": 0.297
+ },
+ "verify": {
+  "spelling": "व्हेरिफाय",
+  "share": 0.117,
+  "keep_rate": 0.273
+ },
+ "non-linear": {
+  "spelling": "लिनिअर",
+  "share": 0.211,
+  "keep_rate": 0.562
+ },
+ "operators": {
+  "spelling": "ऑपरेटर",
+  "share": 0.586,
+  "keep_rate": 0.889
+ },
+ "payload": {
+  "spelling": "पेलोड",
+  "share": 0.754,
+  "keep_rate": 0.928
+ },
+ "wavelength": {
+  "spelling": "वेव्हलेंग्थ",
+  "share": 0.189,
+  "keep_rate": 0.446
+ },
+ "rings": {
+  "spelling": "रिंग्ज",
+  "share": 0.367,
+  "keep_rate": 0.896
+ },
+ "polarity": {
+  "spelling": "पोल्यारिटी",
+  "share": 0.139,
+  "keep_rate": 0.691
+ },
+ "coupled": {
+  "spelling": "कपल्ड",
+  "share": 0.246,
+  "keep_rate": 0.394
+ },
+ "automation": {
+  "spelling": "ऑटोमेशन",
+  "share": 0.724,
+  "keep_rate": 0.927
+ },
+ "arrow": {
+  "spelling": "एरो",
+  "share": 0.123,
+  "keep_rate": 0.156
+ },
+ "converge": {
+  "spelling": "कन्वर्ज",
+  "share": 0.333,
+  "keep_rate": 0.556
+ },
+ "routine": {
+  "spelling": "रुटीन",
+  "share": 0.455,
+  "keep_rate": 0.772
+ },
+ "branches": {
+  "spelling": "ब्रांचेस",
+  "share": 0.255,
+  "keep_rate": 0.492
+ },
+ "sizes": {
+  "spelling": "साईज",
+  "share": 0.113,
+  "keep_rate": 0.208
+ },
+ "combinations": {
+  "spelling": "कॉम्बिनेशन्स",
+  "share": 0.323,
+  "keep_rate": 0.514
+ },
+ "oscillator": {
+  "spelling": "ऑसीलेटर",
+  "share": 0.409,
+  "keep_rate": 0.786
+ },
+ "inheritance": {
+  "spelling": "इनहेरिटेन्स",
+  "share": 0.538,
+  "keep_rate": 0.846
+ },
+ "vibration": {
+  "spelling": "व्हायब्रेशन",
+  "share": 0.352,
+  "keep_rate": 0.711
+ },
+ "closing": {
+  "spelling": "क्लोजिंग",
+  "share": 0.317,
+  "keep_rate": 0.369
+ },
+ "pump": {
+  "spelling": "पंप",
+  "share": 0.629,
+  "keep_rate": 0.742
+ },
+ "reinforced": {
+  "spelling": "रीइन्फोर्स",
+  "share": 0.109,
+  "keep_rate": 0.193
+ },
+ "transmit": {
+  "spelling": "ट्रान्समिट",
+  "share": 0.12,
+  "keep_rate": 0.25
+ },
+ "stereo": {
+  "spelling": "स्टीरिओ",
+  "share": 0.571,
+  "keep_rate": 1.0
+ },
+ "cycles": {
+  "spelling": "सायकल",
+  "share": 0.333,
+  "keep_rate": 0.742
+ },
+ "resonance": {
+  "spelling": "रेझोनन्स",
+  "share": 0.222,
+  "keep_rate": 0.32
+ },
+ "ordinary": {
+  "spelling": "ऑर्डीनरी",
+  "share": 0.208,
+  "keep_rate": 0.45
+ },
+ "clockwise": {
+  "spelling": "क्लॉकवाईज",
+  "share": 0.242,
+  "keep_rate": 0.262
+ },
+ "norm": {
+  "spelling": "प्रमाण",
+  "share": 0.145,
+  "keep_rate": 0.814
+ },
+ "react": {
+  "spelling": "रिऍक्ट",
+  "share": 0.261,
+  "keep_rate": 0.4
+ },
+ "allocated": {
+  "spelling": "मुक्त",
+  "share": 0.138,
+  "keep_rate": 0.356
+ },
+ "indirect": {
+  "spelling": "इनडायरेक्ट",
+  "share": 0.229,
+  "keep_rate": 0.451
+ },
+ "frames": {
+  "spelling": "फ्रेम",
+  "share": 0.608,
+  "keep_rate": 0.944
+ },
+ "aggregate": {
+  "spelling": "खरखरीत",
+  "share": 0.1,
+  "keep_rate": 0.556
+ },
+ "connectivity": {
+  "spelling": "कनेक्टिव्हिटी",
+  "share": 0.62,
+  "keep_rate": 0.928
+ },
+ "detected": {
+  "spelling": "टेस्टिंग",
+  "share": 0.227,
+  "keep_rate": 0.58
+ },
+ "carbons": {
+  "spelling": "कार्बन",
+  "share": 0.698,
+  "keep_rate": 0.921
+ },
+ "malloc": {
+  "spelling": "मॅलोक",
+  "share": 0.149,
+  "keep_rate": 0.878
+ },
+ "gates": {
+  "spelling": "गेट्सच्या",
+  "share": 0.333,
+  "keep_rate": 0.733
+ },
+ "megawatt": {
+  "spelling": "मेगावाट",
+  "share": 0.576,
+  "keep_rate": 0.881
+ },
+ "logical": {
+  "spelling": "लॉजिकल",
+  "share": 0.606,
+  "keep_rate": 0.728
+ },
+ "formal": {
+  "spelling": "फॉर्मल",
+  "share": 0.366,
+  "keep_rate": 0.545
+ },
+ "crack": {
+  "spelling": "क्रॅक",
+  "share": 0.565,
+  "keep_rate": 0.97
+ },
+ "ceiling": {
+  "spelling": "सीलिंग",
+  "share": 0.222,
+  "keep_rate": 0.286
+ },
+ "atomic": {
+  "spelling": "ऍटोमिक",
+  "share": 0.762,
+  "keep_rate": 0.838
+ },
+ "gauche": {
+  "spelling": "गॉश",
+  "share": 0.683,
+  "keep_rate": 0.933
+ },
+ "synchronous": {
+  "spelling": "सिंक्रोनस",
+  "share": 0.836,
+  "keep_rate": 0.906
+ },
+ "shunt": {
+  "spelling": "शंट",
+  "share": 0.863,
+  "keep_rate": 0.931
+ },
+ "coding": {
+  "spelling": "कोडिंग",
+  "share": 0.567,
+  "keep_rate": 0.941
+ },
+ "loads": {
+  "spelling": "लोड",
+  "share": 0.398,
+  "keep_rate": 0.566
+ },
+ "allocation": {
+  "spelling": "अलोकेशन",
+  "share": 0.106,
+  "keep_rate": 0.29
+ },
+ "overheads": {
+  "spelling": "ओव्हरहेड्स",
+  "share": 0.421,
+  "keep_rate": 0.757
+ },
+ "spectral": {
+  "spelling": "स्पेक्टरल",
+  "share": 0.636,
+  "keep_rate": 1.0
+ },
+ "relay": {
+  "spelling": "रिले",
+  "share": 0.855,
+  "keep_rate": 0.944
+ },
+ "detection": {
+  "spelling": "डिटेक्शन",
+  "share": 0.379,
+  "keep_rate": 0.627
+ },
+ "diagrams": {
+  "spelling": "डायग्राम",
+  "share": 0.231,
+  "keep_rate": 0.455
+ },
+ "diagonal": {
+  "spelling": "डायगोनल",
+  "share": 0.211,
+  "keep_rate": 0.486
+ },
+ "slack": {
+  "spelling": "स्लॅक",
+  "share": 0.556,
+  "keep_rate": 0.556
+ },
+ "harmonic": {
+  "spelling": "हार्मोनिक",
+  "share": 0.803,
+  "keep_rate": 0.957
+ },
+ "speaker": {
+  "spelling": "स्पीकर",
+  "share": 0.33,
+  "keep_rate": 0.87
+ },
+ "batch": {
+  "spelling": "बॅच",
+  "share": 0.672,
+  "keep_rate": 0.966
+ },
+ "increment": {
+  "spelling": "इन्क्रिमेंट",
+  "share": 0.255,
+  "keep_rate": 0.516
+ },
+ "capability": {
+  "spelling": "कपॅबिलिटी",
+  "share": 0.173,
+  "keep_rate": 0.333
+ },
+ "interrupts": {
+  "spelling": "इंटरप्ट",
+  "share": 0.638,
+  "keep_rate": 0.815
+ },
+ "cyclic": {
+  "spelling": "सायक्लिक",
+  "share": 0.481,
+  "keep_rate": 0.827
+ },
+ "molar": {
+  "spelling": "मोलर",
+  "share": 0.667,
+  "keep_rate": 0.897
+ },
+ "millimeter": {
+  "spelling": "मिलीमीटर",
+  "share": 0.423,
+  "keep_rate": 0.986
+ },
+ "conduction": {
+  "spelling": "कंडक्शन",
+  "share": 0.646,
+  "keep_rate": 0.887
+ },
+ "scope": {
+  "spelling": "स्कोप",
+  "share": 0.179,
+  "keep_rate": 0.726
+ },
+ "enable": {
+  "spelling": "एनेबल",
+  "share": 0.117,
+  "keep_rate": 0.541
+ },
+ "sections": {
+  "spelling": "सेक्शन",
+  "share": 0.109,
+  "keep_rate": 0.19
+ },
+ "constructor": {
+  "spelling": "कन्स्ट्रक्टर",
+  "share": 0.538,
+  "keep_rate": 0.785
+ },
+ "trans": {
+  "spelling": "ट्रान्स",
+  "share": 0.846,
+  "keep_rate": 0.968
+ },
+ "slip": {
+  "spelling": "स्लिप",
+  "share": 0.695,
+  "keep_rate": 0.903
+ },
+ "shifted": {
+  "spelling": "शिफ्ट",
+  "share": 0.241,
+  "keep_rate": 0.639
+ },
+ "creates": {
+  "spelling": "करते",
+  "share": 0.45,
+  "keep_rate": 0.612
+ },
+ "arduino": {
+  "spelling": "आर्डिनो",
+  "share": 0.333,
+  "keep_rate": 0.889
+ },
+ "centimeter": {
+  "spelling": "सेंटीमीटर",
+  "share": 0.635,
+  "keep_rate": 0.853
+ },
+ "focal": {
+  "spelling": "फोकल",
+  "share": 0.2,
+  "keep_rate": 0.2
+ },
+ "costing": {
+  "spelling": "कॉस्टिंग",
+  "share": 0.394,
+  "keep_rate": 0.493
+ },
+ "optimal": {
+  "spelling": "ऑप्टिमल",
+  "share": 0.355,
+  "keep_rate": 0.421
+ },
+ "angular": {
+  "spelling": "अँग्युलर",
+  "share": 0.466,
+  "keep_rate": 0.719
+ },
+ "ligand": {
+  "spelling": "लिगँड्स",
+  "share": 0.417,
+  "keep_rate": 0.85
+ },
+ "synthesis": {
+  "spelling": "सिंथेसिस",
+  "share": 0.344,
+  "keep_rate": 0.483
+ },
+ "equity": {
+  "spelling": "इक्विटी",
+  "share": 0.716,
+  "keep_rate": 0.949
+ },
+ "executes": {
+  "spelling": "एक्सिक्यूट",
+  "share": 0.202,
+  "keep_rate": 0.238
+ },
+ "references": {
+  "spelling": "रेफरन्स",
+  "share": 0.133,
+  "keep_rate": 0.195
+ },
+ "dimensionless": {
+  "spelling": "डिमेंसीओन्लेस",
+  "share": 0.514,
+  "keep_rate": 0.607
+ },
+ "junction": {
+  "spelling": "जंक्शन",
+  "share": 0.662,
+  "keep_rate": 0.941
+ },
+ "availability": {
+  "spelling": "उपलब्धता",
+  "share": 0.691,
+  "keep_rate": 0.979
+ },
+ "meters": {
+  "spelling": "मीटर",
+  "share": 0.831,
+  "keep_rate": 0.958
+ },
+ "stator": {
+  "spelling": "स्टेटर",
+  "share": 0.603,
+  "keep_rate": 0.937
+ },
+ "nonzero": {
+  "spelling": "नॉनझेरो",
+  "share": 0.3,
+  "keep_rate": 0.5
+ },
+ "dividend": {
+  "spelling": "डिव्हिडंड",
+  "share": 0.141,
+  "keep_rate": 0.153
+ },
+ "marked": {
+  "spelling": "मार्क",
+  "share": 0.141,
+  "keep_rate": 0.247
+ },
+ "distillation": {
+  "spelling": "डिस्टिलेशन",
+  "share": 0.705,
+  "keep_rate": 0.717
+ },
+ "entries": {
+  "spelling": "एंट्री",
+  "share": 0.175,
+  "keep_rate": 0.415
+ },
+ "fairly": {
+  "spelling": "बऱ्यापैकी",
+  "share": 0.153,
+  "keep_rate": 0.887
+ },
+ "bolt": {
+  "spelling": "बोल्ट",
+  "share": 0.571,
+  "keep_rate": 1.0
+ },
+ "elastic": {
+  "spelling": "इलास्टिक",
+  "share": 0.131,
+  "keep_rate": 0.325
+ },
+ "chloride": {
+  "spelling": "क्लोराईड",
+  "share": 0.8,
+  "keep_rate": 1.0
+ },
+ "sequences": {
+  "spelling": "सिक्वेन्स",
+  "share": 0.212,
+  "keep_rate": 0.37
+ },
+ "scan": {
+  "spelling": "स्कॅन",
+  "share": 0.851,
+  "keep_rate": 0.939
+ },
+ "header": {
+  "spelling": "हेडर",
+  "share": 0.652,
+  "keep_rate": 0.847
+ },
+ "circuited": {
+  "spelling": "सर्किट",
+  "share": 0.7,
+  "keep_rate": 0.826
+ },
+ "gauge": {
+  "spelling": "गेज",
+  "share": 0.741,
+  "keep_rate": 0.942
+ },
+ "validation": {
+  "spelling": "व्हॅलिडेशन",
+  "share": 0.47,
+  "keep_rate": 0.878
+ },
+ "protocols": {
+  "spelling": "प्रोटोकॉल",
+  "share": 0.538,
+  "keep_rate": 1.0
+ },
+ "nucleus": {
+  "spelling": "न्यूक्लिअस",
+  "share": 0.25,
+  "keep_rate": 0.7
+ },
+ "mixing": {
+  "spelling": "मिक्सिंग",
+  "share": 0.256,
+  "keep_rate": 0.556
+ },
+ "tissue": {
+  "spelling": "टिशू",
+  "share": 0.452,
+  "keep_rate": 0.847
+ },
+ "vapour": {
+  "spelling": "वॅपौर",
+  "share": 0.217,
+  "keep_rate": 0.222
+ },
+ "invoke": {
+  "spelling": "इनव्होक",
+  "share": 0.102,
+  "keep_rate": 0.482
+ },
+ "thumb": {
+  "spelling": "थंब",
+  "share": 0.478,
+  "keep_rate": 0.844
+ },
+ "domains": {
+  "spelling": "डोमेन",
+  "share": 0.49,
+  "keep_rate": 0.816
+ },
+ "deformation": {
+  "spelling": "डीफॉर्मेशन",
+  "share": 0.208,
+  "keep_rate": 0.5
+ },
+ "paste": {
+  "spelling": "पेस्ट",
+  "share": 0.846,
+  "keep_rate": 1.0
+ },
+ "stresses": {
+  "spelling": "स्ट्रेसेस",
+  "share": 0.19,
+  "keep_rate": 0.633
+ },
+ "isolation": {
+  "spelling": "आयसोलेशन",
+  "share": 0.376,
+  "keep_rate": 0.719
+ },
+ "backward": {
+  "spelling": "बॅकवर्ड",
+  "share": 0.337,
+  "keep_rate": 0.452
+ },
+ "delete": {
+  "spelling": "डिलीट",
+  "share": 0.579,
+  "keep_rate": 0.947
+ },
+ "cluster": {
+  "spelling": "क्लस्टर",
+  "share": 0.494,
+  "keep_rate": 0.931
+ },
+ "impulse": {
+  "spelling": "इम्पल्स",
+  "share": 0.649,
+  "keep_rate": 0.841
+ },
+ "margin": {
+  "spelling": "मार्जिन",
+  "share": 0.643,
+  "keep_rate": 0.851
+ },
+ "switches": {
+  "spelling": "स्विचेस",
+  "share": 0.289,
+  "keep_rate": 0.366
+ },
+ "sodium": {
+  "spelling": "सोडियम",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "manganese": {
+  "spelling": "मॅंगनीज",
+  "share": 0.875,
+  "keep_rate": 0.906
+ },
+ "depreciation": {
+  "spelling": "डेप्रिसिएशन",
+  "share": 0.164,
+  "keep_rate": 0.43
+ },
+ "poles": {
+  "spelling": "पोल",
+  "share": 0.369,
+  "keep_rate": 0.691
+ },
+ "screw": {
+  "spelling": "स्क्रू",
+  "share": 0.878,
+  "keep_rate": 0.923
+ },
+ "methane": {
+  "spelling": "मिथेन",
+  "share": 0.679,
+  "keep_rate": 0.925
+ },
+ "capture": {
+  "spelling": "कॅप्चर",
+  "share": 0.556,
+  "keep_rate": 0.895
+ },
+ "milliseconds": {
+  "spelling": "मिलीसेकंद",
+  "share": 0.3,
+  "keep_rate": 0.692
+ },
+ "bulb": {
+  "spelling": "बल्ब",
+  "share": 0.725,
+  "keep_rate": 0.961
+ },
+ "conductors": {
+  "spelling": "कंडक्टर",
+  "share": 0.657,
+  "keep_rate": 0.905
+ },
+ "carbonyl": {
+  "spelling": "कार्बोनील",
+  "share": 0.533,
+  "keep_rate": 1.0
+ },
+ "coordinates": {
+  "spelling": "कोऑर्डिनेट्स",
+  "share": 0.2,
+  "keep_rate": 0.653
+ },
+ "coupling": {
+  "spelling": "कपलिंग",
+  "share": 0.415,
+  "keep_rate": 0.619
+ },
+ "gross": {
+  "spelling": "ग्रॉस",
+  "share": 0.165,
+  "keep_rate": 0.374
+ },
+ "sinusoidal": {
+  "spelling": "सायनुसायडल",
+  "share": 0.364,
+  "keep_rate": 0.93
+ },
+ "passive": {
+  "spelling": "पॅसिव्ह",
+  "share": 0.121,
+  "keep_rate": 0.182
+ },
+ "tested": {
+  "spelling": "टेस्टिंग",
+  "share": 0.356,
+  "keep_rate": 0.674
+ },
+ "similarity": {
+  "spelling": "सिमिलॅरिटी",
+  "share": 0.277,
+  "keep_rate": 0.333
+ },
+ "supports": {
+  "spelling": "सपोर्ट",
+  "share": 0.103,
+  "keep_rate": 0.221
+ },
+ "destination": {
+  "spelling": "डेस्टिनेशन",
+  "share": 0.309,
+  "keep_rate": 0.476
+ },
+ "oxide": {
+  "spelling": "ऑक्साईड",
+  "share": 0.565,
+  "keep_rate": 0.812
+ },
+ "thin": {
+  "spelling": "थिन",
+  "share": 0.227,
+  "keep_rate": 0.421
+ },
+ "actuators": {
+  "spelling": "ॅक्ट्युएटर्स",
+  "share": 0.426,
+  "keep_rate": 0.811
+ },
+ "uavs": {
+  "spelling": "यूएव्ही",
+  "share": 0.483,
+  "keep_rate": 0.914
+ },
+ "intersection": {
+  "spelling": "इंटरसेक्शन",
+  "share": 0.185,
+  "keep_rate": 0.302
+ },
+ "centigrade": {
+  "spelling": "सेंटीग्रेड",
+  "share": 0.495,
+  "keep_rate": 0.837
+ },
+ "catalyst": {
+  "spelling": "कॅटॅलीस्ट",
+  "share": 0.568,
+  "keep_rate": 0.846
+ },
+ "propagation": {
+  "spelling": "प्रपोगेशन",
+  "share": 0.143,
+  "keep_rate": 0.364
+ },
+ "addresses": {
+  "spelling": "ऍड्रेस",
+  "share": 0.386,
+  "keep_rate": 0.625
+ },
+ "defining": {
+  "spelling": "डिफाइन",
+  "share": 0.113,
+  "keep_rate": 0.243
+ },
+ "pairs": {
+  "spelling": "पेयर",
+  "share": 0.175,
+  "keep_rate": 0.443
+ },
+ "airplane": {
+  "spelling": "एयरप्लेन",
+  "share": 0.182,
+  "keep_rate": 0.2
+ },
+ "rigid": {
+  "spelling": "रिजिड",
+  "share": 0.31,
+  "keep_rate": 0.494
+ },
+ "norton": {
+  "spelling": "नॉर्टन्स",
+  "share": 0.9,
+  "keep_rate": 0.983
+ },
+ "label": {
+  "spelling": "लेबल",
+  "share": 0.625,
+  "keep_rate": 0.889
+ },
+ "exit": {
+  "spelling": "एक्झिट",
+  "share": 0.13,
+  "keep_rate": 0.312
+ },
+ "engineer": {
+  "spelling": "इंजीनियरस",
+  "share": 0.11,
+  "keep_rate": 0.471
+ },
+ "kirchhoff": {
+  "spelling": "किरचॉफ",
+  "share": 0.48,
+  "keep_rate": 0.893
+ },
+ "eccentricity": {
+  "spelling": "ईकसेंट्रीसिटी",
+  "share": 0.194,
+  "keep_rate": 0.327
+ },
+ "resistances": {
+  "spelling": "रेजिस्टन्स",
+  "share": 0.188,
+  "keep_rate": 0.68
+ },
+ "mqtt": {
+  "spelling": "एमक्यूटीटी",
+  "share": 0.837,
+  "keep_rate": 0.878
+ },
+ "repeated": {
+  "spelling": "रिपीट",
+  "share": 0.108,
+  "keep_rate": 0.2
+ },
+ "magnet": {
+  "spelling": "मॅग्नेट",
+  "share": 0.294,
+  "keep_rate": 0.424
+ },
+ "float": {
+  "spelling": "फ्लोट",
+  "share": 0.543,
+  "keep_rate": 0.984
+ },
+ "transmitter": {
+  "spelling": "ट्रान्समीटर",
+  "share": 0.667,
+  "keep_rate": 0.75
+ },
+ "typology": {
+  "spelling": "टायपोलॉजी",
+  "share": 0.35,
+  "keep_rate": 0.808
+ },
+ "volumetric": {
+  "spelling": "व्हॉल्यूमेट्रिक",
+  "share": 0.803,
+  "keep_rate": 0.85
+ },
+ "equivalence": {
+  "spelling": "इक्विवलेन्स",
+  "share": 0.636,
+  "keep_rate": 0.956
+ },
+ "bearing": {
+  "spelling": "बेअरिंग",
+  "share": 0.173,
+  "keep_rate": 0.507
+ },
+ "span": {
+  "spelling": "स्पॅन",
+  "share": 0.163,
+  "keep_rate": 0.571
+ },
+ "mercury": {
+  "spelling": "मर्क्युरी",
+  "share": 0.171,
+  "keep_rate": 0.29
+ },
+ "curves": {
+  "spelling": "कर्व",
+  "share": 0.125,
+  "keep_rate": 0.381
+ },
+ "isolated": {
+  "spelling": "आयसोलेटेड",
+  "share": 0.304,
+  "keep_rate": 0.627
+ },
+ "utility": {
+  "spelling": "युटिलिटी",
+  "share": 0.16,
+  "keep_rate": 0.535
+ },
+ "responses": {
+  "spelling": "रिस्पॉन्स",
+  "share": 0.254,
+  "keep_rate": 0.327
+ },
+ "enclave": {
+  "spelling": "एन्क्लेव्ह",
+  "share": 0.483,
+  "keep_rate": 0.917
+ },
+ "prism": {
+  "spelling": "प्रिझम",
+  "share": 0.59,
+  "keep_rate": 0.797
+ },
+ "fiber": {
+  "spelling": "फायबर",
+  "share": 0.8,
+  "keep_rate": 0.889
+ },
+ "reactance": {
+  "spelling": "रिऍक्टन्स",
+  "share": 0.109,
+  "keep_rate": 0.708
+ },
+ "offset": {
+  "spelling": "ऑफसेट",
+  "share": 0.736,
+  "keep_rate": 0.989
+ },
+ "lift": {
+  "spelling": "लिफ्ट",
+  "share": 0.25,
+  "keep_rate": 0.615
+ },
+ "crystal": {
+  "spelling": "क्रिस्टल",
+  "share": 0.672,
+  "keep_rate": 1.0
+ },
+ "overlap": {
+  "spelling": "ओव्हरलॅप",
+  "share": 0.42,
+  "keep_rate": 0.8
+ },
+ "absorption": {
+  "spelling": "ऍबसॉरबशन",
+  "share": 0.176,
+  "keep_rate": 0.287
+ },
+ "extract": {
+  "spelling": "एक्सट्रॅक्ट",
+  "share": 0.152,
+  "keep_rate": 0.286
+ },
+ "mapping": {
+  "spelling": "मॅपिंग",
+  "share": 0.6,
+  "keep_rate": 1.0
+ },
+ "modulation": {
+  "spelling": "मॉड्यूलेशन",
+  "share": 0.545,
+  "keep_rate": 0.864
+ },
+ "enabled": {
+  "spelling": "इनएबल",
+  "share": 0.107,
+  "keep_rate": 0.443
+ },
+ "approximate": {
+  "spelling": "अप्राक्समैट",
+  "share": 0.27,
+  "keep_rate": 0.38
+ },
+ "computers": {
+  "spelling": "कम्प्युटर",
+  "share": 0.103,
+  "keep_rate": 0.491
+ },
+ "tracking": {
+  "spelling": "ट्रॅकिंग",
+  "share": 0.543,
+  "keep_rate": 0.605
+ },
+ "modeling": {
+  "spelling": "मॉडेलिंग",
+  "share": 0.257,
+  "keep_rate": 0.372
+ },
+ "remote": {
+  "spelling": "रिमोट",
+  "share": 0.714,
+  "keep_rate": 0.81
+ },
+ "continuity": {
+  "spelling": "कॉन्टीनुएटी",
+  "share": 0.41,
+  "keep_rate": 0.529
+ },
+ "rating": {
+  "spelling": "रेटिंग",
+  "share": 0.595,
+  "keep_rate": 0.735
+ },
+ "convection": {
+  "spelling": "कन्व्हेक्शन",
+  "share": 0.533,
+  "keep_rate": 0.983
+ },
+ "productivity": {
+  "spelling": "प्रॉडक्टिव्हिटी",
+  "share": 0.163,
+  "keep_rate": 0.25
+ },
+ "diaphragm": {
+  "spelling": "डायफ्राम",
+  "share": 0.536,
+  "keep_rate": 0.803
+ },
+ "relational": {
+  "spelling": "रिलेशनल",
+  "share": 0.833,
+  "keep_rate": 1.0
+ },
+ "bubble": {
+  "spelling": "बबल",
+  "share": 0.855,
+  "keep_rate": 0.922
+ },
+ "risks": {
+  "spelling": "रिस्क",
+  "share": 0.436,
+  "keep_rate": 0.716
+ },
+ "prof": {
+  "spelling": "प्रोफेसर",
+  "share": 0.57,
+  "keep_rate": 1.0
+ },
+ "steric": {
+  "spelling": "स्टिरिक",
+  "share": 0.5,
+  "keep_rate": 0.978
+ },
+ "dotted": {
+  "spelling": "डॉटच्या",
+  "share": 0.125,
+  "keep_rate": 0.442
+ },
+ "algebra": {
+  "spelling": "अल्जेब्रा",
+  "share": 0.156,
+  "keep_rate": 0.311
+ },
+ "ligands": {
+  "spelling": "लिगँड्स",
+  "share": 0.433,
+  "keep_rate": 0.85
+ },
+ "usage": {
+  "spelling": "युसेज",
+  "share": 0.238,
+  "keep_rate": 0.533
+ },
+ "digit": {
+  "spelling": "डिजिट",
+  "share": 0.34,
+  "keep_rate": 0.585
+ },
+ "keys": {
+  "spelling": "कीज",
+  "share": 0.114,
+  "keep_rate": 0.783
+ },
+ "wireless": {
+  "spelling": "वायरलेस",
+  "share": 0.963,
+  "keep_rate": 1.0
+ },
+ "neurons": {
+  "spelling": "न्यूरॉन्स",
+  "share": 0.45,
+  "keep_rate": 0.75
+ },
+ "analogy": {
+  "spelling": "अनालॉजी",
+  "share": 0.286,
+  "keep_rate": 0.722
+ },
+ "merge": {
+  "spelling": "मर्ज",
+  "share": 0.273,
+  "keep_rate": 0.429
+ },
+ "monotonic": {
+  "spelling": "मोनोटॉनिक",
+  "share": 0.9,
+  "keep_rate": 1.0
+ },
+ "planar": {
+  "spelling": "प्लेनर",
+  "share": 0.672,
+  "keep_rate": 0.933
+ },
+ "divides": {
+  "spelling": "डिव्हाइड",
+  "share": 0.123,
+  "keep_rate": 0.173
+ },
+ "pipeline": {
+  "spelling": "पाईपलाईन",
+  "share": 0.566,
+  "keep_rate": 0.885
+ },
+ "physically": {
+  "spelling": "फिजिकली",
+  "share": 0.301,
+  "keep_rate": 0.544
+ },
+ "transitions": {
+  "spelling": "ट्रांझिशन्स",
+  "share": 0.148,
+  "keep_rate": 0.174
+ },
+ "leakage": {
+  "spelling": "लिकेज",
+  "share": 0.196,
+  "keep_rate": 0.24
+ },
+ "courses": {
+  "spelling": "कोर्सेस",
+  "share": 0.181,
+  "keep_rate": 0.731
+ },
+ "lakhs": {
+  "spelling": "लाख",
+  "share": 0.709,
+  "keep_rate": 0.853
+ },
+ "cavity": {
+  "spelling": "कॅव्हिटी",
+  "share": 0.41,
+  "keep_rate": 0.737
+ },
+ "inter": {
+  "spelling": "इंटर",
+  "share": 0.25,
+  "keep_rate": 0.93
+ },
+ "programmer": {
+  "spelling": "प्रोग्रामर",
+  "share": 0.587,
+  "keep_rate": 0.909
+ },
+ "reset": {
+  "spelling": "रीसेट",
+  "share": 0.64,
+  "keep_rate": 0.952
+ },
+ "lagging": {
+  "spelling": "लैगिंग",
+  "share": 0.129,
+  "keep_rate": 0.398
+ },
+ "dash": {
+  "spelling": "डॅश",
+  "share": 0.559,
+  "keep_rate": 0.854
+ },
+ "thrust": {
+  "spelling": "थ्रस्ट",
+  "share": 0.571,
+  "keep_rate": 0.737
+ },
+ "dominant": {
+  "spelling": "मोड",
+  "share": 0.342,
+  "keep_rate": 0.703
+ },
+ "probe": {
+  "spelling": "प्रोब",
+  "share": 0.816,
+  "keep_rate": 0.938
+ },
+ "drag": {
+  "spelling": "ड्रॅग",
+  "share": 0.75,
+  "keep_rate": 0.917
+ },
+ "orbitals": {
+  "spelling": "ऑर्बिटल्स",
+  "share": 0.548,
+  "keep_rate": 0.9
+ },
+ "addressing": {
+  "spelling": "ॅड्रेसिंग",
+  "share": 0.259,
+  "keep_rate": 0.703
+ },
+ "bluetooth": {
+  "spelling": "ब्लूटूथ",
+  "share": 0.8,
+  "keep_rate": 0.975
+ },
+ "transient": {
+  "spelling": "ट्रांसीएंट",
+  "share": 0.105,
+  "keep_rate": 0.466
+ },
+ "bromine": {
+  "spelling": "ब्रोमीन",
+  "share": 0.867,
+  "keep_rate": 0.933
+ },
+ "viscous": {
+  "spelling": "विस्कस",
+  "share": 0.406,
+  "keep_rate": 0.985
+ },
+ "uncertainty": {
+  "spelling": "अन्सरट्नटी",
+  "share": 0.178,
+  "keep_rate": 0.231
+ },
+ "intangible": {
+  "spelling": "इनटँजिबल",
+  "share": 0.233,
+  "keep_rate": 0.317
+ },
+ "compile": {
+  "spelling": "कंपाईल",
+  "share": 0.453,
+  "keep_rate": 0.761
+ },
+ "propylene": {
+  "spelling": "प्रोपलीन",
+  "share": 0.277,
+  "keep_rate": 0.923
+ },
+ "tables": {
+  "spelling": "टेबल",
+  "share": 0.475,
+  "keep_rate": 0.882
+ },
+ "iterative": {
+  "spelling": "इटरेटिव्ह",
+  "share": 0.125,
+  "keep_rate": 0.541
+ },
+ "purely": {
+  "spelling": "पूर्णपणे",
+  "share": 0.593,
+  "keep_rate": 0.915
+ },
+ "arguments": {
+  "spelling": "आर्ग्युमेंट्स",
+  "share": 0.127,
+  "keep_rate": 0.787
+ },
+ "inductive": {
+  "spelling": "इंडक्टिव्ह",
+  "share": 0.532,
+  "keep_rate": 0.712
+ },
+ "container": {
+  "spelling": "कंटेनर",
+  "share": 0.41,
+  "keep_rate": 0.743
+ },
+ "printed": {
+  "spelling": "प्रिंट",
+  "share": 0.66,
+  "keep_rate": 0.812
+ },
+ "insert": {
+  "spelling": "इन्सर्ट",
+  "share": 0.418,
+  "keep_rate": 0.632
+ },
+ "inspection": {
+  "spelling": "इन्स्पेक्शन",
+  "share": 0.154,
+  "keep_rate": 0.2
+ },
+ "studying": {
+  "spelling": "असताना",
+  "share": 0.111,
+  "keep_rate": 0.175
+ },
+ "liability": {
+  "spelling": "लायबिलिटी",
+  "share": 0.131,
+  "keep_rate": 0.152
+ },
+ "asymmetric": {
+  "spelling": "असममितीक",
+  "share": 0.333,
+  "keep_rate": 0.5
+ },
+ "cathode": {
+  "spelling": "कॅथोड",
+  "share": 0.8,
+  "keep_rate": 1.0
+ },
+ "tags": {
+  "spelling": "टॅग",
+  "share": 0.556,
+  "keep_rate": 0.889
+ },
+ "passes": {
+  "spelling": "पास",
+  "share": 0.265,
+  "keep_rate": 0.487
+ },
+ "topology": {
+  "spelling": "टोपोलॉजी",
+  "share": 0.679,
+  "keep_rate": 0.852
+ },
+ "syntax": {
+  "spelling": "सिंटॅक्स",
+  "share": 0.594,
+  "keep_rate": 0.778
+ },
+ "nano": {
+  "spelling": "नॅनो",
+  "share": 0.444,
+  "keep_rate": 0.875
+ },
+ "cellular": {
+  "spelling": "सेल्युलर",
+  "share": 0.786,
+  "keep_rate": 0.897
+ },
+ "motors": {
+  "spelling": "मोटर्स",
+  "share": 0.524,
+  "keep_rate": 0.952
+ },
+ "decimal": {
+  "spelling": "डेसिमल",
+  "share": 0.482,
+  "keep_rate": 0.974
+ },
+ "operational": {
+  "spelling": "ऑपरेशनल",
+  "share": 0.431,
+  "keep_rate": 0.603
+ },
+ "zones": {
+  "spelling": "झोन",
+  "share": 0.233,
+  "keep_rate": 0.704
+ },
+ "executable": {
+  "spelling": "एक्झिक्युटेबल",
+  "share": 0.475,
+  "keep_rate": 0.797
+ },
+ "neuron": {
+  "spelling": "न्यूरॉन",
+  "share": 0.35,
+  "keep_rate": 0.776
+ },
+ "cumene": {
+  "spelling": "कुमेन",
+  "share": 0.75,
+  "keep_rate": 0.873
+ },
+ "membrane": {
+  "spelling": "मेम्ब्रेन",
+  "share": 0.25,
+  "keep_rate": 0.375
+ },
+ "residual": {
+  "spelling": "रेसिड्युल",
+  "share": 0.2,
+  "keep_rate": 0.522
+ },
+ "consistent": {
+  "spelling": "कंसिस्टन्ट",
+  "share": 0.128,
+  "keep_rate": 0.2
+ },
+ "microscope": {
+  "spelling": "मायक्रोस्कोप",
+  "share": 0.657,
+  "keep_rate": 0.798
+ },
+ "flash": {
+  "spelling": "फ्लॅश",
+  "share": 0.713,
+  "keep_rate": 0.961
+ },
+ "organic": {
+  "spelling": "ऑरगॅनिक",
+  "share": 0.4,
+  "keep_rate": 0.8
+ },
+ "flexural": {
+  "spelling": "फ्लेक्झरल",
+  "share": 0.4,
+  "keep_rate": 0.737
+ },
+ "weld": {
+  "spelling": "वेल्ड",
+  "share": 0.4,
+  "keep_rate": 0.8
+ },
+ "conformer": {
+  "spelling": "कन्फॉर्मर",
+  "share": 0.567,
+  "keep_rate": 0.966
+ },
+ "plates": {
+  "spelling": "प्लेट्स",
+  "share": 0.493,
+  "keep_rate": 0.863
+ },
+ "converges": {
+  "spelling": "कन्व्हर्जेस",
+  "share": 0.333,
+  "keep_rate": 0.4
+ },
+ "trojan": {
+  "spelling": "ट्रोजन",
+  "share": 0.656,
+  "keep_rate": 0.885
+ },
+ "disturbance": {
+  "spelling": "डिस्टर्बन्स",
+  "share": 0.324,
+  "keep_rate": 0.438
+ },
+ "bias": {
+  "spelling": "बायस",
+  "share": 0.698,
+  "keep_rate": 0.776
+ },
+ "nonlinear": {
+  "spelling": "नॉनलिनीअर",
+  "share": 0.519,
+  "keep_rate": 0.961
+ },
+ "earliest": {
+  "spelling": "अर्लीएस्ट",
+  "share": 0.385,
+  "keep_rate": 0.686
+ },
+ "libc": {
+  "spelling": "लिबसी",
+  "share": 0.667,
+  "keep_rate": 0.85
+ },
+ "arithmetic": {
+  "spelling": "अरीथमेटिक",
+  "share": 0.181,
+  "keep_rate": 0.32
+ },
+ "inertia": {
+  "spelling": "इनर्शिया",
+  "share": 0.61,
+  "keep_rate": 0.838
+ },
+ "stem": {
+  "spelling": "स्टेम",
+  "share": 0.8,
+  "keep_rate": 0.933
+ },
+ "electromagnetic": {
+  "spelling": "इलेक्ट्रोमॅग्नेटिक",
+  "share": 0.661,
+  "keep_rate": 0.755
+ },
+ "planes": {
+  "spelling": "प्लेन",
+  "share": 0.407,
+  "keep_rate": 0.66
+ },
+ "instantaneous": {
+  "spelling": "इंस्टंटेनिअस",
+  "share": 0.458,
+  "keep_rate": 0.511
+ },
+ "definitions": {
+  "spelling": "डेफिनेशन",
+  "share": 0.211,
+  "keep_rate": 0.377
+ },
+ "polar": {
+  "spelling": "पोलर",
+  "share": 0.5,
+  "keep_rate": 0.588
+ },
+ "token": {
+  "spelling": "टोकन",
+  "share": 0.333,
+  "keep_rate": 0.5
+ },
+ "specimen": {
+  "spelling": "स्पेसिमेन",
+  "share": 0.192,
+  "keep_rate": 0.208
+ },
+ "hash": {
+  "spelling": "हॅश",
+  "share": 0.545,
+  "keep_rate": 0.722
+ },
+ "boards": {
+  "spelling": "बोर्ड",
+  "share": 0.529,
+  "keep_rate": 0.738
+ },
+ "actuator": {
+  "spelling": "ॅक्ट्युएटर",
+  "share": 0.299,
+  "keep_rate": 0.782
+ },
+ "governing": {
+  "spelling": "गव्हर्निंग",
+  "share": 0.681,
+  "keep_rate": 0.895
+ },
+ "arrays": {
+  "spelling": "ॅरे",
+  "share": 0.496,
+  "keep_rate": 0.853
+ },
+ "joule": {
+  "spelling": "जूल",
+  "share": 0.429,
+  "keep_rate": 0.91
+ },
+ "epsilon": {
+  "spelling": "एप्सिलॉन",
+  "share": 0.195,
+  "keep_rate": 0.703
+ },
+ "capacitors": {
+  "spelling": "कॅपॅसिटर",
+  "share": 0.385,
+  "keep_rate": 0.961
+ },
+ "bulk": {
+  "spelling": "बल्क",
+  "share": 0.5,
+  "keep_rate": 0.576
+ },
+ "reactivity": {
+  "spelling": "रिऍक्टिव्हिटी",
+  "share": 0.381,
+  "keep_rate": 0.55
+ },
+ "convention": {
+  "spelling": "कन्व्हेन्शन",
+  "share": 0.119,
+  "keep_rate": 0.622
+ },
+ "reciprocal": {
+  "spelling": "रिसिप्रोकल",
+  "share": 0.245,
+  "keep_rate": 0.628
+ },
+ "tertiary": {
+  "spelling": "टर्शरी",
+  "share": 0.389,
+  "keep_rate": 0.417
+ },
+ "manual": {
+  "spelling": "मॅन्युअल",
+  "share": 0.5,
+  "keep_rate": 0.807
+ },
+ "milli": {
+  "spelling": "मिली",
+  "share": 0.787,
+  "keep_rate": 1.0
+ },
+ "atmospheric": {
+  "spelling": "ऐट्मस्फेरिक",
+  "share": 0.104,
+  "keep_rate": 0.167
+ },
+ "thermometer": {
+  "spelling": "थर्मोमीटर",
+  "share": 0.364,
+  "keep_rate": 0.65
+ },
+ "stationary": {
+  "spelling": "स्टेशनरी",
+  "share": 0.176,
+  "keep_rate": 0.186
+ },
+ "nodal": {
+  "spelling": "नोडल",
+  "share": 0.978,
+  "keep_rate": 1.0
+ },
+ "discount": {
+  "spelling": "डिस्काउंट",
+  "share": 0.246,
+  "keep_rate": 0.407
+ },
+ "millisecond": {
+  "spelling": "मिलिसेकंद",
+  "share": 0.406,
+  "keep_rate": 0.794
+ },
+ "capacitive": {
+  "spelling": "कॅपेसिटिव्ह",
+  "share": 0.391,
+  "keep_rate": 0.971
+ },
+ "tangible": {
+  "spelling": "टँजिबल",
+  "share": 0.265,
+  "keep_rate": 0.3
+ },
+ "pointers": {
+  "spelling": "पॉईंटर्स",
+  "share": 0.216,
+  "keep_rate": 0.924
+ },
+ "visual": {
+  "spelling": "व्हिज्युअल",
+  "share": 0.241,
+  "keep_rate": 0.639
+ },
+ "interfacing": {
+  "spelling": "इंटरफेसिंग",
+  "share": 0.338,
+  "keep_rate": 0.586
+ },
+ "stub": {
+  "spelling": "स्टब",
+  "share": 0.614,
+  "keep_rate": 0.957
+ },
+ "spaces": {
+  "spelling": "स्पेस",
+  "share": 0.221,
+  "keep_rate": 0.506
+ },
+ "inequality": {
+  "spelling": "ईक्वालिटी",
+  "share": 0.32,
+  "keep_rate": 0.761
+ },
+ "unstable": {
+  "spelling": "अनन्स्टेबल",
+  "share": 0.205,
+  "keep_rate": 0.325
+ },
+ "excitation": {
+  "spelling": "एक्साईटेशन",
+  "share": 0.25,
+  "keep_rate": 0.586
+ },
+ "flipping": {
+  "spelling": "फ्लिपिंग",
+  "share": 0.841,
+  "keep_rate": 0.917
+ },
+ "cracking": {
+  "spelling": "क्रॅकिंग",
+  "share": 0.532,
+  "keep_rate": 0.621
+ },
+ "activated": {
+  "spelling": "ऍक्टिव्हेट",
+  "share": 0.132,
+  "keep_rate": 0.18
+ },
+ "abstraction": {
+  "spelling": "ॅब्स्ट्रक्शन",
+  "share": 0.167,
+  "keep_rate": 0.5
+ },
+ "sequential": {
+  "spelling": "सीक्वेंशील",
+  "share": 0.222,
+  "keep_rate": 0.375
+ },
+ "mechanics": {
+  "spelling": "मेकॅनिक्स",
+  "share": 0.343,
+  "keep_rate": 0.774
+ },
+ "developer": {
+  "spelling": "डेव्हलपर",
+  "share": 0.284,
+  "keep_rate": 0.562
+ },
+ "conformations": {
+  "spelling": "कन्फॉर्मेशन्स",
+  "share": 0.312,
+  "keep_rate": 0.773
+ },
+ "cipher": {
+  "spelling": "सिफर",
+  "share": 0.55,
+  "keep_rate": 0.75
+ },
+ "chips": {
+  "spelling": "चिप्स",
+  "share": 0.818,
+  "keep_rate": 0.955
+ },
+ "valves": {
+  "spelling": "वाल्व्ह",
+  "share": 0.2,
+  "keep_rate": 0.4
+ },
+ "travelling": {
+  "spelling": "ट्रॅव्हलिंग",
+  "share": 0.202,
+  "keep_rate": 0.247
+ },
+ "slot": {
+  "spelling": "स्लॉट",
+  "share": 0.39,
+  "keep_rate": 0.885
+ },
+ "signature": {
+  "spelling": "सिग्नेचर",
+  "share": 0.574,
+  "keep_rate": 0.827
+ },
+ "weighted": {
+  "spelling": "वेटेड",
+  "share": 0.333,
+  "keep_rate": 0.8
+ },
+ "operand": {
+  "spelling": "ऑपरेंड",
+  "share": 0.407,
+  "keep_rate": 0.822
+ },
+ "reads": {
+  "spelling": "रीड",
+  "share": 0.167,
+  "keep_rate": 0.333
+ },
+ "calibration": {
+  "spelling": "कॅलिब्रेशन",
+  "share": 0.578,
+  "keep_rate": 0.931
+ },
+ "strings": {
+  "spelling": "स्ट्रिंग",
+  "share": 0.599,
+  "keep_rate": 0.928
+ },
+ "alkyl": {
+  "spelling": "अल्किल",
+  "share": 0.773,
+  "keep_rate": 0.909
+ },
+ "exception": {
+  "spelling": "एक्सेप्शन",
+  "share": 0.409,
+  "keep_rate": 0.59
+ },
+ "insulation": {
+  "spelling": "इन्सुलेशन",
+  "share": 0.75,
+  "keep_rate": 0.95
+ },
+ "processed": {
+  "spelling": "प्रोसेस",
+  "share": 0.121,
+  "keep_rate": 0.194
+ },
+ "permeability": {
+  "spelling": "परमियाबिलिटी",
+  "share": 0.268,
+  "keep_rate": 0.4
+ },
+ "eclipsed": {
+  "spelling": "एक्लीप्सड",
+  "share": 0.518,
+  "keep_rate": 0.927
+ },
+ "abstract": {
+  "spelling": "ऍबस्ट्रॅक्ट",
+  "share": 0.333,
+  "keep_rate": 0.696
+ },
+ "wheel": {
+  "spelling": "व्हील",
+  "share": 0.211,
+  "keep_rate": 0.404
+ },
+ "decay": {
+  "spelling": "होत",
+  "share": 0.2,
+  "keep_rate": 0.224
+ },
+ "circles": {
+  "spelling": "सर्कल्स",
+  "share": 0.151,
+  "keep_rate": 0.5
+ },
+ "identification": {
+  "spelling": "आयडेंटिफिकेशन",
+  "share": 0.159,
+  "keep_rate": 0.256
+ },
+ "hyper": {
+  "spelling": "हायपर",
+  "share": 0.863,
+  "keep_rate": 0.985
+ },
+ "interconnection": {
+  "spelling": "इंटरकनेक्शन",
+  "share": 0.385,
+  "keep_rate": 0.545
+ },
+ "cooling": {
+  "spelling": "कूलिंग",
+  "share": 0.226,
+  "keep_rate": 0.357
+ },
+ "physics": {
+  "spelling": "भौतिकशास्त्र",
+  "share": 0.37,
+  "keep_rate": 0.902
+ },
+ "servers": {
+  "spelling": "सर्व्हर",
+  "share": 0.333,
+  "keep_rate": 0.667
+ },
+ "organizational": {
+  "spelling": "ऑर्गनायझेशनल",
+  "share": 0.138,
+  "keep_rate": 0.356
+ },
+ "universal": {
+  "spelling": "युनिव्हर्सल",
+  "share": 0.207,
+  "keep_rate": 0.405
+ },
+ "swap": {
+  "spelling": "स्वॅप",
+  "share": 0.336,
+  "keep_rate": 0.735
+ },
+ "functionalities": {
+  "spelling": "फंक्शनेलिटीज",
+  "share": 0.188,
+  "keep_rate": 0.462
+ },
+ "eclipsing": {
+  "spelling": "इक्लिप्सिंग",
+  "share": 0.527,
+  "keep_rate": 0.527
+ },
+ "package": {
+  "spelling": "पॅकेज",
+  "share": 0.429,
+  "keep_rate": 0.551
+ },
+ "dependencies": {
+  "spelling": "डीपेंडेन्सी",
+  "share": 0.154,
+  "keep_rate": 0.636
+ },
+ "precedence": {
+  "spelling": "प्रिसेडन्स",
+  "share": 0.123,
+  "keep_rate": 0.286
+ },
+ "anode": {
+  "spelling": "एनोड",
+  "share": 0.75,
+  "keep_rate": 0.875
+ },
+ "sends": {
+  "spelling": "संदेश",
+  "share": 0.143,
+  "keep_rate": 0.269
+ },
+ "databases": {
+  "spelling": "डेटाबेस",
+  "share": 0.375,
+  "keep_rate": 0.625
+ },
+ "scenarios": {
+  "spelling": "सिनॅरिओज",
+  "share": 0.216,
+  "keep_rate": 0.484
+ },
+ "colour": {
+  "spelling": "कलर",
+  "share": 0.135,
+  "keep_rate": 0.417
+ },
+ "angles": {
+  "spelling": "अँगल",
+  "share": 0.273,
+  "keep_rate": 0.368
+ },
+ "proton": {
+  "spelling": "प्रोटॉन",
+  "share": 0.583,
+  "keep_rate": 0.917
+ },
+ "fails": {
+  "spelling": "अपयशी",
+  "share": 0.31,
+  "keep_rate": 0.65
+ },
+ "pointed": {
+  "spelling": "पॉइंटर",
+  "share": 0.105,
+  "keep_rate": 0.514
+ },
+ "cyber": {
+  "spelling": "सायबर",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "conductivity": {
+  "spelling": "कंडक्टिव्हिटी",
+  "share": 0.364,
+  "keep_rate": 0.909
+ },
+ "welding": {
+  "spelling": "वेल्डिंग",
+  "share": 0.829,
+  "keep_rate": 0.971
+ },
+ "ammeter": {
+  "spelling": "ॲमीटर",
+  "share": 0.2,
+  "keep_rate": 0.644
+ },
+ "toluene": {
+  "spelling": "टोल्यून",
+  "share": 0.224,
+  "keep_rate": 0.776
+ },
+ "resistive": {
+  "spelling": "रेजिस्टिव्ह",
+  "share": 0.3,
+  "keep_rate": 0.604
+ },
+ "intervals": {
+  "spelling": "इंटर्वल",
+  "share": 0.1,
+  "keep_rate": 0.261
+ },
+ "chirality": {
+  "spelling": "कायरॅलिटी",
+  "share": 0.458,
+  "keep_rate": 0.708
+ },
+ "threads": {
+  "spelling": "थ्रेड्स",
+  "share": 0.417,
+  "keep_rate": 0.909
+ },
+ "ignore": {
+  "spelling": "करू",
+  "share": 0.375,
+  "keep_rate": 0.515
+ },
+ "mutation": {
+  "spelling": "म्युटेशन",
+  "share": 0.839,
+  "keep_rate": 1.0
+ },
+ "waterfall": {
+  "spelling": "वॉटरफॉल",
+  "share": 0.438,
+  "keep_rate": 0.467
+ },
+ "charging": {
+  "spelling": "चार्जिंग",
+  "share": 0.628,
+  "keep_rate": 0.689
+ },
+ "marginal": {
+  "spelling": "मार्जिनल",
+  "share": 0.763,
+  "keep_rate": 0.912
+ },
+ "synthetic": {
+  "spelling": "सिंथेटिक",
+  "share": 0.6,
+  "keep_rate": 0.64
+ },
+ "statistical": {
+  "spelling": "स्टॅस्टिकल",
+  "share": 0.18,
+  "keep_rate": 0.455
+ },
+ "hybrid": {
+  "spelling": "हायब्रीड",
+  "share": 0.462,
+  "keep_rate": 1.0
+ },
+ "abcd": {
+  "spelling": "एबीसीडी",
+  "share": 0.475,
+  "keep_rate": 1.0
+ },
+ "compact": {
+  "spelling": "कॉम्पॅक्ट",
+  "share": 0.362,
+  "keep_rate": 0.386
+ },
+ "install": {
+  "spelling": "इंस्टॉल",
+  "share": 0.167,
+  "keep_rate": 0.361
+ },
+ "transformed": {
+  "spelling": "ट्रान्सफॉर्म",
+  "share": 0.111,
+  "keep_rate": 0.206
+ },
+ "heating": {
+  "spelling": "हीटिंग",
+  "share": 0.21,
+  "keep_rate": 0.467
+ },
+ "elimination": {
+  "spelling": "इलिमीनेशन",
+  "share": 0.35,
+  "keep_rate": 0.842
+ },
+ "radial": {
+  "spelling": "रेडियल",
+  "share": 0.789,
+  "keep_rate": 0.971
+ },
+ "sorted": {
+  "spelling": "सॉर्टेड",
+  "share": 0.184,
+  "keep_rate": 0.784
+ },
+ "pert": {
+  "spelling": "पीईआरटी",
+  "share": 0.643,
+  "keep_rate": 0.929
+ },
+ "vertically": {
+  "spelling": "व्हर्टीकली",
+  "share": 0.111,
+  "keep_rate": 0.175
+ },
+ "pier": {
+  "spelling": "पियर",
+  "share": 0.295,
+  "keep_rate": 0.588
+ },
+ "clusters": {
+  "spelling": "क्लस्टर",
+  "share": 0.345,
+  "keep_rate": 0.927
+ },
+ "defines": {
+  "spelling": "डिफाइन",
+  "share": 0.145,
+  "keep_rate": 0.293
+ },
+ "trigger": {
+  "spelling": "ट्रिगर",
+  "share": 0.839,
+  "keep_rate": 0.95
+ },
+ "bars": {
+  "spelling": "बार",
+  "share": 0.735,
+  "keep_rate": 0.916
+ },
+ "privacy": {
+  "spelling": "प्रायव्हसी",
+  "share": 0.273,
+  "keep_rate": 0.273
+ },
+ "balances": {
+  "spelling": "बॅलन्स",
+  "share": 0.25,
+  "keep_rate": 0.345
+ },
+ "conditional": {
+  "spelling": "कंडिशनल",
+  "share": 0.518,
+  "keep_rate": 0.642
+ },
+ "directory": {
+  "spelling": "डिरेक्टरी",
+  "share": 0.517,
+  "keep_rate": 0.789
+ },
+ "heater": {
+  "spelling": "हीटर",
+  "share": 0.481,
+  "keep_rate": 0.971
+ },
+ "generalization": {
+  "spelling": "जनरलायझेशन",
+  "share": 0.125,
+  "keep_rate": 0.125
+ },
+ "stereogenic": {
+  "spelling": "स्टिरिओजेनिक",
+  "share": 0.471,
+  "keep_rate": 0.824
+ },
+ "nptel": {
+  "spelling": "एनपीटीईएल",
+  "share": 0.462,
+  "keep_rate": 0.892
+ },
+ "acids": {
+  "spelling": "ऍसिडस्",
+  "share": 0.5,
+  "keep_rate": 0.833
+ },
+ "pulses": {
+  "spelling": "पल्सेस",
+  "share": 0.5,
+  "keep_rate": 0.897
+ },
+ "plain": {
+  "spelling": "प्लेन",
+  "share": 0.653,
+  "keep_rate": 1.0
+ },
+ "unix": {
+  "spelling": "युनिक्स",
+  "share": 0.846,
+  "keep_rate": 0.923
+ },
+ "replacement": {
+  "spelling": "रिप्लेसमेंट",
+  "share": 0.148,
+  "keep_rate": 0.333
+ },
+ "sender": {
+  "spelling": "सेंडर",
+  "share": 0.606,
+  "keep_rate": 0.733
+ },
+ "confusion": {
+  "spelling": "कन्फ्यूजन",
+  "share": 0.207,
+  "keep_rate": 0.296
+ },
+ "filament": {
+  "spelling": "फिलामेंट",
+  "share": 0.467,
+  "keep_rate": 0.667
+ },
+ "strategic": {
+  "spelling": "स्ट्रॅटेजिक",
+  "share": 0.15,
+  "keep_rate": 0.235
+ },
+ "mylib": {
+  "spelling": "मायलीब",
+  "share": 0.137,
+  "keep_rate": 0.961
+ },
+ "accessed": {
+  "spelling": "एक्सेस",
+  "share": 0.277,
+  "keep_rate": 0.613
+ },
+ "incremental": {
+  "spelling": "इन्क्रिमेंटल",
+  "share": 0.143,
+  "keep_rate": 0.308
+ },
+ "copied": {
+  "spelling": "कॉपी",
+  "share": 0.869,
+  "keep_rate": 0.899
+ },
+ "sulfuric": {
+  "spelling": "सल्फ्यूरिक",
+  "share": 0.769,
+  "keep_rate": 0.961
+ },
+ "correction": {
+  "spelling": "करेक्शन",
+  "share": 0.233,
+  "keep_rate": 0.333
+ },
+ "installed": {
+  "spelling": "इन्स्टॉल",
+  "share": 0.245,
+  "keep_rate": 0.333
+ },
+ "providers": {
+  "spelling": "पुरवठादार",
+  "share": 0.154,
+  "keep_rate": 0.229
+ },
+ "idle": {
+  "spelling": "आयडल",
+  "share": 0.132,
+  "keep_rate": 0.46
+ },
+ "resistors": {
+  "spelling": "रेजिस्टर्स",
+  "share": 0.184,
+  "keep_rate": 0.457
+ },
+ "bind": {
+  "spelling": "बाइंड",
+  "share": 0.382,
+  "keep_rate": 0.909
+ },
+ "generic": {
+  "spelling": "जेनेरिक",
+  "share": 0.27,
+  "keep_rate": 0.303
+ },
+ "coal": {
+  "spelling": "कोळसा",
+  "share": 0.615,
+  "keep_rate": 0.696
+ },
+ "substituent": {
+  "spelling": "सब्स्टीट्यूएन्ट",
+  "share": 0.279,
+  "keep_rate": 0.425
+ },
+ "quadratic": {
+  "spelling": "क्वाड्रॅटिक",
+  "share": 0.24,
+  "keep_rate": 0.409
+ },
+ "damped": {
+  "spelling": "डॅम्प्ड",
+  "share": 0.343,
+  "keep_rate": 0.676
+ },
+ "broker": {
+  "spelling": "ब्रोकर",
+  "share": 0.462,
+  "keep_rate": 0.538
+ },
+ "interfaces": {
+  "spelling": "इंटरफेस",
+  "share": 0.634,
+  "keep_rate": 0.923
+ },
+ "squares": {
+  "spelling": "स्क्वेअर",
+  "share": 0.277,
+  "keep_rate": 0.432
+ },
+ "semantic": {
+  "spelling": "सिमेंटीक",
+  "share": 0.333,
+  "keep_rate": 0.4
+ },
+ "rfid": {
+  "spelling": "आरएफआयडी",
+  "share": 0.844,
+  "keep_rate": 0.906
+ },
+ "magnetization": {
+  "spelling": "मॅग्नेटायझेशन",
+  "share": 0.318,
+  "keep_rate": 0.904
+ },
+ "accelerometer": {
+  "spelling": "एक्सेलेरोमीटर",
+  "share": 0.619,
+  "keep_rate": 0.756
+ },
+ "filters": {
+  "spelling": "फिल्टर्स",
+  "share": 0.41,
+  "keep_rate": 0.883
+ },
+ "collagen": {
+  "spelling": "कोलॅजिन",
+  "share": 0.882,
+  "keep_rate": 1.0
+ },
+ "porosity": {
+  "spelling": "पोरॉसिटी",
+  "share": 0.75,
+  "keep_rate": 0.85
+ },
+ "facial": {
+  "spelling": "यावरील",
+  "share": 0.2,
+  "keep_rate": 0.355
+ },
+ "cauchy": {
+  "spelling": "कॉची",
+  "share": 0.833,
+  "keep_rate": 1.0
+ },
+ "zinc": {
+  "spelling": "झिंक",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "ordering": {
+  "spelling": "ऑर्डरिंग",
+  "share": 0.125,
+  "keep_rate": 0.167
+ },
+ "dptr": {
+  "spelling": "त्यानंतर",
+  "share": 0.183,
+  "keep_rate": 0.881
+ },
+ "upward": {
+  "spelling": "वरच्या",
+  "share": 0.598,
+  "keep_rate": 0.931
+ },
+ "lens": {
+  "spelling": "लेन्स",
+  "share": 0.294,
+  "keep_rate": 0.733
+ },
+ "biology": {
+  "spelling": "बायोलॉजी",
+  "share": 0.242,
+  "keep_rate": 0.426
+ },
+ "overview": {
+  "spelling": "ओव्हर्व्ह्यू",
+  "share": 0.136,
+  "keep_rate": 0.429
+ },
+ "disc": {
+  "spelling": "डिस्क",
+  "share": 0.528,
+  "keep_rate": 0.861
+ },
+ "vswr": {
+  "spelling": "परावर्तन",
+  "share": 0.333,
+  "keep_rate": 0.889
+ },
+ "solvent": {
+  "spelling": "सॉल्व्हन्ट",
+  "share": 0.217,
+  "keep_rate": 0.609
+ },
+ "extracellular": {
+  "spelling": "एक्सट्रासेल्युलर",
+  "share": 0.543,
+  "keep_rate": 0.556
+ },
+ "recycle": {
+  "spelling": "रीसायकल",
+  "share": 0.667,
+  "keep_rate": 0.902
+ },
+ "symbols": {
+  "spelling": "सिम्बॉल",
+  "share": 0.139,
+  "keep_rate": 0.25
+ },
+ "voltmeter": {
+  "spelling": "व्होल्टमीटर",
+  "share": 0.475,
+  "keep_rate": 0.897
+ },
+ "lakh": {
+  "spelling": "लाख",
+  "share": 0.741,
+  "keep_rate": 0.904
+ },
+ "locked": {
+  "spelling": "लॉक्ड",
+  "share": 0.583,
+  "keep_rate": 0.833
+ },
+ "cracks": {
+  "spelling": "क्रॅक",
+  "share": 0.519,
+  "keep_rate": 0.902
+ },
+ "actin": {
+  "spelling": "ॅक्टिन",
+  "share": 0.786,
+  "keep_rate": 0.786
+ },
+ "clause": {
+  "spelling": "कलम",
+  "share": 0.4,
+  "keep_rate": 0.7
+ },
+ "drives": {
+  "spelling": "ड्राइव्ह",
+  "share": 0.286,
+  "keep_rate": 0.429
+ },
+ "electronics": {
+  "spelling": "इलेक्ट्रॉनिक्स",
+  "share": 0.75,
+  "keep_rate": 0.914
+ },
+ "developers": {
+  "spelling": "डेव्हलपर्स",
+  "share": 0.176,
+  "keep_rate": 0.613
+ },
+ "substituted": {
+  "spelling": "सब्स्टीट्यूटेड",
+  "share": 0.129,
+  "keep_rate": 0.32
+ },
+ "temporary": {
+  "spelling": "टेम्पररी",
+  "share": 0.109,
+  "keep_rate": 0.208
+ },
+ "superposition": {
+  "spelling": "सुपरपोझिशन",
+  "share": 0.618,
+  "keep_rate": 0.968
+ },
+ "hydration": {
+  "spelling": "हायड्रेशन",
+  "share": 0.8,
+  "keep_rate": 1.0
+ },
+ "buffers": {
+  "spelling": "बफर",
+  "share": 0.7,
+  "keep_rate": 1.0
+ },
+ "definite": {
+  "spelling": "डेफिनिट",
+  "share": 0.103,
+  "keep_rate": 0.207
+ },
+ "metric": {
+  "spelling": "मेट्रिक",
+  "share": 0.645,
+  "keep_rate": 0.787
+ },
+ "chlorine": {
+  "spelling": "क्लोरीन",
+  "share": 0.786,
+  "keep_rate": 0.929
+ },
+ "shaft": {
+  "spelling": "शाफ्ट",
+  "share": 0.635,
+  "keep_rate": 0.869
+ },
+ "rays": {
+  "spelling": "रे",
+  "share": 0.286,
+  "keep_rate": 0.333
+ },
+ "trace": {
+  "spelling": "ट्रेस",
+  "share": 0.333,
+  "keep_rate": 0.659
+ },
+ "paradigm": {
+  "spelling": "पॅराडाइम",
+  "share": 0.103,
+  "keep_rate": 0.276
+ },
+ "phones": {
+  "spelling": "फोन",
+  "share": 0.529,
+  "keep_rate": 0.794
+ },
+ "suspension": {
+  "spelling": "सस्पेन्शन",
+  "share": 0.407,
+  "keep_rate": 0.571
+ },
+ "compensation": {
+  "spelling": "कंपेंन्सेशन",
+  "share": 0.163,
+  "keep_rate": 0.381
+ },
+ "packets": {
+  "spelling": "पॅकेट",
+  "share": 0.533,
+  "keep_rate": 1.0
+ },
+ "carrier": {
+  "spelling": "कॅरियर",
+  "share": 0.2,
+  "keep_rate": 0.2
+ },
+ "elevator": {
+  "spelling": "लिफ्टमध्ये",
+  "share": 0.3,
+  "keep_rate": 0.778
+ },
+ "colon": {
+  "spelling": "कोलन",
+  "share": 0.763,
+  "keep_rate": 0.895
+ },
+ "laser": {
+  "spelling": "लेसर",
+  "share": 0.362,
+  "keep_rate": 0.913
+ },
+ "adaptive": {
+  "spelling": "अड़ाप्टिव्ह",
+  "share": 0.4,
+  "keep_rate": 0.6
+ },
+ "plotted": {
+  "spelling": "प्लॉट",
+  "share": 0.689,
+  "keep_rate": 0.884
+ },
+ "rearrange": {
+  "spelling": "रीअरेंज",
+  "share": 0.103,
+  "keep_rate": 0.145
+ },
+ "propane": {
+  "spelling": "प्रोपेन",
+  "share": 0.781,
+  "keep_rate": 0.969
+ },
+ "incremented": {
+  "spelling": "इन्क्रिमेंट",
+  "share": 0.25,
+  "keep_rate": 0.307
+ },
+ "optimize": {
+  "spelling": "ऑप्टिमाइझ",
+  "share": 0.543,
+  "keep_rate": 0.667
+ },
+ "dissipation": {
+  "spelling": "डिसीपेशन",
+  "share": 0.273,
+  "keep_rate": 0.55
+ },
+ "liter": {
+  "spelling": "लिटर",
+  "share": 0.794,
+  "keep_rate": 0.897
+ }
+}

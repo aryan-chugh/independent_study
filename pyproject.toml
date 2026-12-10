@@ -23,6 +23,8 @@ llm = ["google-genai>=1.0"]
 nlp = ["spacy>=3.8,<3.9", "wordfreq>=3.1", "sacrebleu>=2.4"]
 audio = ["librosa>=0.10", "webrtcvad-wheels>=2.0.14"]
 lm = ["torch>=2.2", "transformers>=4.44"]
+# P4 Path C: Segment-any-Text sentence boundaries (punctuation-free).
+seg = ["wtpsplit>=2.1"]
 ocr = ["easyocr>=1.7"]
 inpaint = ["simple-lama-inpainting>=0.1.2"]
 # uharfbuzz shapes Devanagari correctly (matra placement) for PDF text and width fitting.

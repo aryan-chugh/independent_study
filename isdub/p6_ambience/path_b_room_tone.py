@@ -222,18 +222,22 @@ class RoomToneResult:
     bed_level_db: float
     rt60_used: float = 0.0      # what the reverb was built with (0 = no reverb added)
     rt60_source: str = ""       # "decays" | "offsets" | "default"
+    wet_db_used: float = float("nan")
+    matched: bool = False       # timbre EQ + tail-matched wet level applied
 
 
 def room_tone_ambience(source: np.ndarray, sr: int, dub: np.ndarray, *, speech: list[Segment] | None = None,
                        wet_db: float = -8.0, bed_level_db: float | None = None, duck_db: float = 3.0,
                        default_rt60: float = 0.5, dry_rt60: float = 0.15, seed: int = 0,
-                       dub_sr: int | None = None) -> RoomToneResult:
+                       dub_sr: int | None = None, match: bool = False) -> RoomToneResult:
     """Full Path B: measure the lecture room, re-create it around the dry dub.
 
     ``source`` and ``dub`` may be stereo and may have different rates (``dub_sr``);
     the result is at the dub's rate. RT60 comes from free decays, else from
     offset T20s, else ``default_rt60``; a room measured below ``dry_rt60`` gets no
-    reverb at all.
+    reverb at all. ``match=True`` also EQs the dub towards the lecturer's long-term
+    spectrum and picks the wet level that reproduces the lecturer's decay-tail ratio
+    (:mod:`acoustic_match`) instead of using ``wet_db``.
     """
     dub_sr = dub_sr or sr
     src = prepare(source, sr)
@@ -246,6 +250,15 @@ def room_tone_ambience(source: np.ndarray, sr: int, dub: np.ndarray, *, speech: 
     else:
         t = offset_t20_rt60(src, sr, speech)
         rt60, how = (t, "offsets") if np.isfinite(t) else (default_rt60, "default")
+    if match:
+        from .acoustic_match import fit_wet_db, match_eq, tail_ratio_db
+
+        src_d = resample(src, sr, dub_sr) if dub_sr != sr else src  # speech segments are in seconds: unchanged
+        dub = match_eq(dub, dub_sr, src_d, speech)[0]
+        if rt60 >= dry_rt60:
+            target = tail_ratio_db(src, sr, speech, rt60=rt60)
+            if np.isfinite(target):
+                wet_db = fit_wet_db(dub, dub_sr, rt60, target, seed=seed)[0]
     wet = dub.astype(np.float32) if rt60 < dry_rt60 else add_reverb(dub, dub_sr, rt60, wet_db=wet_db, seed=seed)
     n_src = int(np.ceil(len(dub) * sr / dub_sr)) + 1
     bed = resample(synth_room_tone(prof, n_src, seed=seed), sr, dub_sr)[: len(dub)]
@@ -253,4 +266,5 @@ def room_tone_ambience(source: np.ndarray, sr: int, dub: np.ndarray, *, speech: 
     level = -source_snr_db(src, sr, speech) if bed_level_db is None else bed_level_db
     mix, bed_mixed = mix_under(wet, bed, dub_sr, bed_level_db=level, duck_db=duck_db)
     return RoomToneResult(mix, bed_mixed, bed.astype(np.float32), wet, rt, prof, level,
-                          0.0 if rt60 < dry_rt60 else float(rt60), how)
+                          0.0 if rt60 < dry_rt60 else float(rt60), how,
+                          float("nan") if rt60 < dry_rt60 else float(wet_db), match)

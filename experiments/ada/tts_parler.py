@@ -23,7 +23,12 @@ def main() -> None:
     if not jobs:
         return
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).to(dev)
+    print(f"[parler] {len(jobs)} clips on {dev}", flush=True)
+    if dev == "cpu" and os.environ.get("CUDA_VISIBLE_DEVICES", "") not in ("", "-1"):
+        # Exclusive-process GPU already held by the parent (job 75900): about 40x slower than on the GPU.
+        print("[parler] WARNING: a GPU is assigned but CUDA failed to start here; is the parent holding it?",
+              flush=True)
+    model =ParlerTTSForConditionalGeneration.from_pretrained(MODEL).to(dev)
     tok = AutoTokenizer.from_pretrained(MODEL)
     desc_tok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
     for k, j in enumerate(jobs):

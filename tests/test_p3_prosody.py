@@ -156,3 +156,41 @@ def test_reference_selection_avoids_silence():
     y[m] += 0.3 * np.sin(2 * np.pi * np.cumsum(f) / sr)
     ref = select_reference(y.astype(np.float32), sr, min_s=3, max_s=4)
     assert 4.5 <= ref.start <= 6.0
+
+
+# ----------------------------------------------------------------------------- emphasis realisation (sub-utterances)
+
+
+def test_split_for_emphasis_keeps_clitics_with_the_stressed_word():
+    from isdub.p3_prosody.emphasis_tts import split_for_emphasis
+
+    ch = split_for_emphasis("तो इस beam का bending moment निकालते हैं।", {2})
+    assert [c.text for c in ch] == ["तो इस", "beam का", "bending moment निकालते हैं।"]
+    assert [c.emphasised for c in ch] == [False, True, False]
+    assert ch[1].tokens == [2, 3]
+    assert [c.text for c in split_for_emphasis("beam का moment", {0, 2})] == ["beam का", "moment"]
+
+
+def test_descriptions_differ_only_in_emphasis_attributes():
+    from isdub.p3_prosody.emphasis_tts import descriptions
+
+    base, emph = descriptions()
+    assert base.startswith("Rohit") and emph.startswith("Rohit")
+    assert "high pitch" in emph and "very expressive" in emph and "high pitch" not in base
+
+
+def test_chunk_contrast_sees_a_louder_higher_chunk():
+    from isdub.p3_prosody.analysis import extract_prosody
+    from isdub.p3_prosody.emphasis_tts import Chunk, assemble, chunk_contrast
+
+    sr = 16000
+
+    def tone(f0, amp, dur):
+        t = np.arange(int(dur * sr)) / sr
+        return (amp * sum(np.sin(2 * np.pi * k * f0 * t) / k for k in range(1, 6))).astype(np.float32)
+
+    audio, spans = assemble([tone(120, 0.1, 0.6), tone(150, 0.3, 0.5), tone(120, 0.1, 0.6)], sr)
+    tr = extract_prosody(audio, sr, method="fastyin")
+    chunks = [Chunk("क ख", [0, 1], False), Chunk("ग", [2], True), Chunk("घ ङ", [3, 4], False)]
+    c = chunk_contrast(tr, chunks, spans)
+    assert c["f0_contrast_st"] > 3.0 and c["energy_contrast_db"] > 6.0

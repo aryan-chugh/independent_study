@@ -78,6 +78,25 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
     common = {"residual_total_s": plan.total_residual}
     trial("baseline", lambda: uniform_stretch_report(plan), lambda r: {**r, **common}, "uniform-stretch")
 
+    # Elasticity ladder (gap -> lead-in -> inner pauses -> rate <= 1.10 -> video) on the same dubs.
+    from isdub.p1_isochrony.ladder import pauses_from_clip_words, run_ladder
+
+    ssorted = sorted(segs, key=lambda s: s.start)
+    clips_file = os.path.join(os.path.dirname(args.segments or ""), "dub_flat_clips.json")
+    inner = None
+    if args.segments and os.path.exists(clips_file):
+        with open(clips_file, encoding="utf-8") as f:
+            clips = json.load(f)
+        if len(clips) == len(ssorted):
+            inner = [pauses_from_clip_words(c["words"]) for c in clips]
+    dubs = [st.dubbed for st in plan.segments]
+    for variant, kw in [("ladder", {}), ("ladder-no-pauses", {"order": ("gap", "lead", "rate")})]:
+        if variant == "ladder" and inner is None:
+            continue
+        trial("ladder", lambda kw=kw: run_ladder([s.start for s in ssorted], [s.end for s in ssorted], dubs, inner,
+                                                 total_s=info.duration, **kw),
+              lambda r: r.summary(), variant)
+
     out_a = os.path.join(args.out, "path_a_microhold.mp4")
     trial("A", lambda: micro_hold(video, plan, out_a, max_hold_s=args.max_hold),
           lambda s: {**M.hold_metrics(s), **M.temporal_smoothness(out_a)}, "motion-gated",

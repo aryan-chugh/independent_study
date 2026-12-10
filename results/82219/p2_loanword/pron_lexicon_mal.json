@@ -1,0 +1,5252 @@
+{
+ "algorithm": {
+  "spelling": "അൽഗോരിതം",
+  "share": 0.504,
+  "keep_rate": 0.937
+ },
+ "array": {
+  "spelling": "അറേ",
+  "share": 0.369,
+  "keep_rate": 0.844
+ },
+ "linked list": {
+  "spelling": "ലിങ്ക്ഡ്",
+  "share": 0.824,
+  "keep_rate": 0.25
+ },
+ "doubly linked list": {
+  "spelling": "ലിങ്ക്ഡ്",
+  "share": 0.6,
+  "keep_rate": 0.2
+ },
+ "stack": {
+  "spelling": "സ്റ്റാക്ക്",
+  "share": 0.482,
+  "keep_rate": 0.954
+ },
+ "queue": {
+  "spelling": "ക്യൂ",
+  "share": 0.359,
+  "keep_rate": 0.894
+ },
+ "priority queue": {
+  "spelling": "പ്രിയോറിറ്റി",
+  "share": 0.471,
+  "keep_rate": 0.0
+ },
+ "heap": {
+  "spelling": "ഹീപ്പ്",
+  "share": 0.234,
+  "keep_rate": 0.808
+ },
+ "min heap": {
+  "spelling": "മിൻ",
+  "share": 0.7,
+  "keep_rate": 1.0
+ },
+ "max heap": {
+  "spelling": "മാക്സ്",
+  "share": 0.857,
+  "keep_rate": 1.0
+ },
+ "binary tree": {
+  "spelling": "ബൈനറി",
+  "share": 0.957,
+  "keep_rate": 0.682
+ },
+ "binary search tree": {
+  "spelling": "സെർച്ച്",
+  "share": 1.0,
+  "keep_rate": 0.636
+ },
+ "b-tree": {
+  "spelling": "ട്രീ",
+  "share": 0.556,
+  "keep_rate": 0.556
+ },
+ "hash table": {
+  "spelling": "ടേബിൾ",
+  "share": 0.4,
+  "keep_rate": 0.8
+ },
+ "hash function": {
+  "spelling": "ഫംഗ്ഷൻ",
+  "share": 0.8,
+  "keep_rate": 1.0
+ },
+ "hashing": {
+  "spelling": "ഹാഷിംഗ്",
+  "share": 0.683,
+  "keep_rate": 0.878
+ },
+ "collision": {
+  "spelling": "കൊളിഷൻ",
+  "share": 0.167,
+  "keep_rate": 0.846
+ },
+ "chaining": {
+  "spelling": "ഹാഷിംഗ്",
+  "share": 0.455,
+  "keep_rate": 0.818
+ },
+ "graph": {
+  "spelling": "ഗ്രാഫ്",
+  "share": 0.536,
+  "keep_rate": 0.952
+ },
+ "directed graph": {
+  "spelling": "ഡയറക്ടഡ്",
+  "share": 0.286,
+  "keep_rate": 0.714
+ },
+ "spanning tree": {
+  "spelling": "സ്പാനിങ്",
+  "share": 0.825,
+  "keep_rate": 0.714
+ },
+ "minimum spanning tree": {
+  "spelling": "ട്രീ",
+  "share": 0.8,
+  "keep_rate": 0.6
+ },
+ "pointer": {
+  "spelling": "പോയിന്റർ",
+  "share": 0.545,
+  "keep_rate": 0.839
+ },
+ "recursion": {
+  "spelling": "റിക്കേർഷൻ",
+  "share": 0.556,
+  "keep_rate": 0.778
+ },
+ "recursive function": {
+  "spelling": "ഫംഗ്ഷനെയാണ്",
+  "share": 0.2,
+  "keep_rate": 0.8
+ },
+ "base case": {
+  "spelling": "കേസ്",
+  "share": 0.545,
+  "keep_rate": 0.273
+ },
+ "for loop": {
+  "spelling": "ലൂപ്പ്",
+  "share": 0.567,
+  "keep_rate": 0.68
+ },
+ "while loop": {
+  "spelling": "ലൂപ്പ്",
+  "share": 0.532,
+  "keep_rate": 0.352
+ },
+ "compiler": {
+  "spelling": "കംപൈലർ",
+  "share": 0.667,
+  "keep_rate": 0.991
+ },
+ "operating system": {
+  "spelling": "ഓപ്പറേറ്റിംഗ്",
+  "share": 0.909,
+  "keep_rate": 0.714
+ },
+ "kernel": {
+  "spelling": "കേർണൽ",
+  "share": 0.621,
+  "keep_rate": 0.907
+ },
+ "process": {
+  "spelling": "പ്രക്രിയ",
+  "share": 0.198,
+  "keep_rate": 1.0
+ },
+ "thread": {
+  "spelling": "ത്രെഡ്",
+  "share": 0.432,
+  "keep_rate": 0.973
+ },
+ "deadlock": {
+  "spelling": "ലോക്ക്",
+  "share": 0.544,
+  "keep_rate": 0.818
+ },
+ "semaphore": {
+  "spelling": "സെമാഫോർ",
+  "share": 0.367,
+  "keep_rate": 0.917
+ },
+ "mutex": {
+  "spelling": "മ്യൂട്ടക്സ്",
+  "share": 0.545,
+  "keep_rate": 0.938
+ },
+ "scheduler": {
+  "spelling": "ഷെഡ്യൂളർ",
+  "share": 0.615,
+  "keep_rate": 0.725
+ },
+ "context switch": {
+  "spelling": "സ്വിച്ച്",
+  "share": 0.772,
+  "keep_rate": 0.436
+ },
+ "cache": {
+  "spelling": "കാഷെ",
+  "share": 0.651,
+  "keep_rate": 0.847
+ },
+ "cache miss": {
+  "spelling": "മിസ്",
+  "share": 0.346,
+  "keep_rate": 0.038
+ },
+ "virtual memory": {
+  "spelling": "മെമ്മറി",
+  "share": 0.852,
+  "keep_rate": 0.222
+ },
+ "paging": {
+  "spelling": "പേജിംഗ്",
+  "share": 0.773,
+  "keep_rate": 0.909
+ },
+ "address space": {
+  "spelling": "അഡ്രസ്",
+  "share": 0.323,
+  "keep_rate": 0.672
+ },
+ "database": {
+  "spelling": "ഡാറ്റാബേസ്",
+  "share": 0.296,
+  "keep_rate": 0.829
+ },
+ "sql": {
+  "spelling": "എസ്ക്യൂഎൽ",
+  "share": 0.125,
+  "keep_rate": 0.821
+ },
+ "query": {
+  "spelling": "ക്വയറി",
+  "share": 0.375,
+  "keep_rate": 0.789
+ },
+ "transaction": {
+  "spelling": "ട്രാൻസാക്ഷൻ",
+  "share": 0.213,
+  "keep_rate": 0.551
+ },
+ "normalization": {
+  "spelling": "നോർമലൈസേഷൻ",
+  "share": 0.654,
+  "keep_rate": 0.773
+ },
+ "ram": {
+  "spelling": "റാം",
+  "share": 0.343,
+  "keep_rate": 0.918
+ },
+ "instruction set": {
+  "spelling": "ഇൻസ്ട്രക്ഷൻ",
+  "share": 0.652,
+  "keep_rate": 0.0
+ },
+ "bit": {
+  "spelling": "ബിറ്റ്",
+  "share": 0.219,
+  "keep_rate": 0.387
+ },
+ "byte": {
+  "spelling": "ബൈറ്റ്",
+  "share": 0.191,
+  "keep_rate": 0.359
+ },
+ "latency": {
+  "spelling": "ലേറ്റൻസി",
+  "share": 0.807,
+  "keep_rate": 0.895
+ },
+ "throughput": {
+  "spelling": "ത്രൂപുട്ട്",
+  "share": 0.69,
+  "keep_rate": 0.941
+ },
+ "protocol": {
+  "spelling": "പ്രോട്ടോക്കോൾ",
+  "share": 0.386,
+  "keep_rate": 0.93
+ },
+ "tcp": {
+  "spelling": "ടിസിപി",
+  "share": 0.419,
+  "keep_rate": 0.871
+ },
+ "udp": {
+  "spelling": "യുഡിപി",
+  "share": 0.348,
+  "keep_rate": 0.952
+ },
+ "router": {
+  "spelling": "റൂട്ടർ",
+  "share": 0.304,
+  "keep_rate": 0.761
+ },
+ "packet": {
+  "spelling": "പാക്കറ്റ്",
+  "share": 0.559,
+  "keep_rate": 0.908
+ },
+ "encryption": {
+  "spelling": "ക്രിപ്ഷൻ",
+  "share": 0.446,
+  "keep_rate": 0.821
+ },
+ "machine learning": {
+  "spelling": "മെഷീൻ",
+  "share": 0.941,
+  "keep_rate": 0.615
+ },
+ "deep learning": {
+  "spelling": "ലേണിംഗ്",
+  "share": 0.213,
+  "keep_rate": 0.1
+ },
+ "neural network": {
+  "spelling": "ന്യൂറൽ",
+  "share": 1.0,
+  "keep_rate": 0.0
+ },
+ "transformer": {
+  "spelling": "ട്രാൻസ്ഫോർമർ",
+  "share": 0.421,
+  "keep_rate": 0.758
+ },
+ "cost function": {
+  "spelling": "കോസ്റ്റ്",
+  "share": 0.4,
+  "keep_rate": 0.6
+ },
+ "dropout": {
+  "spelling": "ഡ്രോപ്പ്",
+  "share": 0.8,
+  "keep_rate": 0.889
+ },
+ "test set": {
+  "spelling": "ടെസ്റ്റ്",
+  "share": 1.0,
+  "keep_rate": 0.0
+ },
+ "classifier": {
+  "spelling": "ക്ലാസിഫയർ",
+  "share": 0.344,
+  "keep_rate": 0.667
+ },
+ "linear regression": {
+  "spelling": "റിഗ്രഷൻ",
+  "share": 0.733,
+  "keep_rate": 1.0
+ },
+ "decision tree": {
+  "spelling": "തീരുമാന",
+  "share": 0.625,
+  "keep_rate": 0.0
+ },
+ "k-means": {
+  "spelling": "ക്ലസ്റ്ററിംഗ്",
+  "share": 0.273,
+  "keep_rate": 0.6
+ },
+ "clustering": {
+  "spelling": "ക്ലസ്റ്ററിംഗ്",
+  "share": 0.808,
+  "keep_rate": 0.875
+ },
+ "embedding": {
+  "spelling": "എംബഡിംഗ്എന്നിവ",
+  "share": 0.1,
+  "keep_rate": 0.222
+ },
+ "dynamic programming": {
+  "spelling": "പ്രോഗ്രാമിംഗ്",
+  "share": 0.767,
+  "keep_rate": 0.733
+ },
+ "greedy algorithm": {
+  "spelling": "ഗ്രീഡി",
+  "share": 0.882,
+  "keep_rate": 0.706
+ },
+ "divide and conquer": {
+  "spelling": "ഡിവൈഡ്",
+  "share": 0.75,
+  "keep_rate": 0.65
+ },
+ "merge sort": {
+  "spelling": "മെർജ്",
+  "share": 0.81,
+  "keep_rate": 0.923
+ },
+ "quick sort": {
+  "spelling": "ക്വിക്ക്",
+  "share": 0.778,
+  "keep_rate": 0.875
+ },
+ "binary search": {
+  "spelling": "ബൈനറി",
+  "share": 0.975,
+  "keep_rate": 0.9
+ },
+ "linear search": {
+  "spelling": "ലീനിയർ",
+  "share": 0.909,
+  "keep_rate": 0.9
+ },
+ "time complexity": {
+  "spelling": "കോംപ്ലക്സിറ്റി",
+  "share": 0.222,
+  "keep_rate": 0.111
+ },
+ "software": {
+  "spelling": "സോഫ്റ്റ്വെയർ",
+  "share": 0.383,
+  "keep_rate": 0.498
+ },
+ "programming": {
+  "spelling": "പ്രോഗ്രാമിംഗ്",
+  "share": 0.663,
+  "keep_rate": 0.969
+ },
+ "object-oriented programming": {
+  "spelling": "പ്രോഗ്രാമിംഗിന്റെ",
+  "share": 0.333,
+  "keep_rate": 0.0
+ },
+ "polymorphism": {
+  "spelling": "പോളിമോർഫിസം",
+  "share": 0.542,
+  "keep_rate": 0.833
+ },
+ "source code": {
+  "spelling": "കോഡ്",
+  "share": 0.423,
+  "keep_rate": 0.32
+ },
+ "debugging": {
+  "spelling": "ഡീബഗ്ഗിംഗ്",
+  "share": 0.444,
+  "keep_rate": 0.778
+ },
+ "shortest path": {
+  "spelling": "പാത",
+  "share": 0.607,
+  "keep_rate": 0.143
+ },
+ "matrix": {
+  "spelling": "മാട്രിക്സ്",
+  "share": 0.565,
+  "keep_rate": 0.968
+ },
+ "symmetric matrix": {
+  "spelling": "മാട്രിക്സ്",
+  "share": 0.727,
+  "keep_rate": 0.455
+ },
+ "identity matrix": {
+  "spelling": "ഐഡന്റിറ്റി",
+  "share": 0.882,
+  "keep_rate": 0.941
+ },
+ "determinant": {
+  "spelling": "ഡിറ്റർമിനന്റ്",
+  "share": 0.608,
+  "keep_rate": 0.857
+ },
+ "eigenvector": {
+  "spelling": "ഈഗൻവെക്ടറുകൾ",
+  "share": 0.133,
+  "keep_rate": 0.5
+ },
+ "vector": {
+  "spelling": "വെക്റ്റർ",
+  "share": 0.528,
+  "keep_rate": 0.729
+ },
+ "scalar": {
+  "spelling": "സ്കെയിലർ",
+  "share": 0.554,
+  "keep_rate": 0.916
+ },
+ "vector space": {
+  "spelling": "വെക്റ്റർ",
+  "share": 1.0,
+  "keep_rate": 0.852
+ },
+ "rank": {
+  "spelling": "റാങ്ക്",
+  "share": 0.576,
+  "keep_rate": 0.978
+ },
+ "transpose": {
+  "spelling": "ട്രാൻസ്പോസ്",
+  "share": 0.5,
+  "keep_rate": 0.667
+ },
+ "orthogonal": {
+  "spelling": "ഓർത്തോഗണൽ",
+  "share": 0.748,
+  "keep_rate": 0.963
+ },
+ "dot product": {
+  "spelling": "പ്രോഡക്റ്റ്",
+  "share": 0.718,
+  "keep_rate": 0.781
+ },
+ "cross product": {
+  "spelling": "ക്രോസ്",
+  "share": 0.929,
+  "keep_rate": 0.357
+ },
+ "derivative": {
+  "spelling": "ഡെറിവേറ്റീവ്",
+  "share": 0.618,
+  "keep_rate": 0.916
+ },
+ "partial derivative": {
+  "spelling": "പാർഷ്യൽ",
+  "share": 0.506,
+  "keep_rate": 0.205
+ },
+ "integral": {
+  "spelling": "ഇന്റഗ്രൽ",
+  "share": 0.578,
+  "keep_rate": 0.902
+ },
+ "integration": {
+  "spelling": "ഇന്റഗ്രേഷൻ",
+  "share": 0.326,
+  "keep_rate": 0.596
+ },
+ "differentiation": {
+  "spelling": "ഡിഫറെൻസിയേഷൻ",
+  "share": 0.261,
+  "keep_rate": 0.925
+ },
+ "differential equation": {
+  "spelling": "ഡിഫറൻഷ്യൽ",
+  "share": 0.737,
+  "keep_rate": 0.257
+ },
+ "ordinary differential equation": {
+  "spelling": "ഓർഡിനറി",
+  "share": 0.479,
+  "keep_rate": 0.085
+ },
+ "partial differential equation": {
+  "spelling": "ഡിഫറൻഷ്യൽ",
+  "share": 0.857,
+  "keep_rate": 0.156
+ },
+ "taylor series": {
+  "spelling": "ടെയ്ലർ",
+  "share": 0.769,
+  "keep_rate": 0.949
+ },
+ "fourier series": {
+  "spelling": "ഫൊറിയർ",
+  "share": 0.561,
+  "keep_rate": 0.901
+ },
+ "fourier transform": {
+  "spelling": "ഫോറിയർ",
+  "share": 0.574,
+  "keep_rate": 0.591
+ },
+ "laplace transform": {
+  "spelling": "ലാപ്ലേസ്",
+  "share": 0.934,
+  "keep_rate": 0.333
+ },
+ "polynomial": {
+  "spelling": "പോളിനോമിയൽ",
+  "share": 0.617,
+  "keep_rate": 0.909
+ },
+ "logarithm": {
+  "spelling": "ലോഗരിതം",
+  "share": 0.935,
+  "keep_rate": 0.951
+ },
+ "exponential": {
+  "spelling": "എക്സ്പോണൻഷ്യൽ",
+  "share": 0.42,
+  "keep_rate": 0.589
+ },
+ "function": {
+  "spelling": "ഫംഗ്ഷൻ",
+  "share": 0.28,
+  "keep_rate": 0.87
+ },
+ "probability distribution": {
+  "spelling": "പ്രോബബിലിറ്റി",
+  "share": 1.0,
+  "keep_rate": 0.6
+ },
+ "random variable": {
+  "spelling": "റാൻഡം",
+  "share": 0.867,
+  "keep_rate": 0.844
+ },
+ "normal distribution": {
+  "spelling": "നോർമൽ",
+  "share": 0.643,
+  "keep_rate": 0.536
+ },
+ "gaussian": {
+  "spelling": "ഗൗസിയൻ",
+  "share": 0.449,
+  "keep_rate": 0.897
+ },
+ "variance": {
+  "spelling": "വേരിയൻസ്",
+  "share": 0.346,
+  "keep_rate": 0.54
+ },
+ "standard deviation": {
+  "spelling": "ഡീവിയേഷൻ",
+  "share": 0.56,
+  "keep_rate": 0.88
+ },
+ "theorem": {
+  "spelling": "തിയറം",
+  "share": 0.168,
+  "keep_rate": 0.645
+ },
+ "lemma": {
+  "spelling": "ലെമ്മ",
+  "share": 0.676,
+  "keep_rate": 0.886
+ },
+ "corollary": {
+  "spelling": "കൊറോളറി",
+  "share": 0.4,
+  "keep_rate": 0.583
+ },
+ "permutation": {
+  "spelling": "പെർമ്യൂറ്റേഷൻ",
+  "share": 0.25,
+  "keep_rate": 0.375
+ },
+ "combination": {
+  "spelling": "കോമ്പിനേഷൻ",
+  "share": 0.251,
+  "keep_rate": 0.929
+ },
+ "complex number": {
+  "spelling": "കോംപ്ലക്സ്",
+  "share": 0.509,
+  "keep_rate": 0.204
+ },
+ "real number": {
+  "spelling": "റിയൽ",
+  "share": 0.56,
+  "keep_rate": 0.317
+ },
+ "prime number": {
+  "spelling": "പ്രൈം",
+  "share": 0.985,
+  "keep_rate": 0.846
+ },
+ "modulo": {
+  "spelling": "മൊഡ്യൂളോ",
+  "share": 0.5,
+  "keep_rate": 0.827
+ },
+ "divergence": {
+  "spelling": "ഡൈവേർജെൻസ്",
+  "share": 0.472,
+  "keep_rate": 0.82
+ },
+ "curl": {
+  "spelling": "കേൾ",
+  "share": 0.345,
+  "keep_rate": 0.63
+ },
+ "jacobian": {
+  "spelling": "ജെക്കോബിയൻ",
+  "share": 0.345,
+  "keep_rate": 1.0
+ },
+ "linear programming": {
+  "spelling": "പ്രോഗ്രാമിംഗ്",
+  "share": 0.776,
+  "keep_rate": 0.531
+ },
+ "interpolation": {
+  "spelling": "ഇന്റർപോളേഷൻ",
+  "share": 0.568,
+  "keep_rate": 0.628
+ },
+ "sine": {
+  "spelling": "സൈൻ",
+  "share": 0.699,
+  "keep_rate": 0.867
+ },
+ "cosine": {
+  "spelling": "കോസൈൻ",
+  "share": 0.58,
+  "keep_rate": 0.948
+ },
+ "polar coordinates": {
+  "spelling": "പോളാർ",
+  "share": 0.778,
+  "keep_rate": 0.0
+ },
+ "parabola": {
+  "spelling": "പരാബോള",
+  "share": 0.25,
+  "keep_rate": 0.8
+ },
+ "hyperbola": {
+  "spelling": "ഹൈപ്പർബോള",
+  "share": 0.4,
+  "keep_rate": 1.0
+ },
+ "ellipse": {
+  "spelling": "എലിപ്സ്",
+  "share": 0.19,
+  "keep_rate": 0.562
+ },
+ "invertible": {
+  "spelling": "ഇൻവെർട്ടിബിൾ",
+  "share": 0.471,
+  "keep_rate": 0.533
+ },
+ "time domain": {
+  "spelling": "ഡൊമെയ്",
+  "share": 0.586,
+  "keep_rate": 0.964
+ },
+ "frequency domain": {
+  "spelling": "ഫ്രീക്വൻസി",
+  "share": 0.737,
+  "keep_rate": 0.921
+ },
+ "convolution": {
+  "spelling": "കൺവല്യൂഷൻ",
+  "share": 0.612,
+  "keep_rate": 0.939
+ },
+ "beam": {
+  "spelling": "ബീം",
+  "share": 0.378,
+  "keep_rate": 0.9
+ },
+ "shear force": {
+  "spelling": "ഷിയർ",
+  "share": 0.778,
+  "keep_rate": 0.444
+ },
+ "shear stress": {
+  "spelling": "ഷിയർ",
+  "share": 0.537,
+  "keep_rate": 0.75
+ },
+ "strain": {
+  "spelling": "ട്രെയിൻ",
+  "share": 0.661,
+  "keep_rate": 0.917
+ },
+ "deflection": {
+  "spelling": "ഡിഫ്ലെക്ഷൻ",
+  "share": 0.265,
+  "keep_rate": 0.485
+ },
+ "column": {
+  "spelling": "കോളം",
+  "share": 0.332,
+  "keep_rate": 1.0
+ },
+ "free body diagram": {
+  "spelling": "ബോഡി",
+  "share": 1.0,
+  "keep_rate": 0.333
+ },
+ "degree of freedom": {
+  "spelling": "ഡിഗ്രി",
+  "share": 0.69,
+  "keep_rate": 0.744
+ },
+ "reinforced concrete": {
+  "spelling": "റീഇൻഫോഴ്സ്ഡ്",
+  "share": 0.467,
+  "keep_rate": 0.433
+ },
+ "yield stress": {
+  "spelling": "യീൽഡ്",
+  "share": 0.6,
+  "keep_rate": 1.0
+ },
+ "voltage": {
+  "spelling": "വോൾട്ടേജ്",
+  "share": 0.625,
+  "keep_rate": 0.909
+ },
+ "resistor": {
+  "spelling": "റെസിസ്റ്റർ",
+  "share": 0.383,
+  "keep_rate": 0.484
+ },
+ "capacitor": {
+  "spelling": "കപ്പാസിറ്റർ",
+  "share": 0.388,
+  "keep_rate": 0.493
+ },
+ "inductor": {
+  "spelling": "ഇൻഡക്റ്റർ",
+  "share": 0.314,
+  "keep_rate": 0.731
+ },
+ "transistor": {
+  "spelling": "ട്രാൻസിസ്റ്റർ",
+  "share": 0.398,
+  "keep_rate": 0.544
+ },
+ "diode": {
+  "spelling": "ഡയോഡ്",
+  "share": 0.312,
+  "keep_rate": 0.48
+ },
+ "mosfet": {
+  "spelling": "മോസ്ഫെറ്റ്",
+  "share": 0.429,
+  "keep_rate": 0.9
+ },
+ "op-amp": {
+  "spelling": "അമ്പ്",
+  "share": 0.4,
+  "keep_rate": 0.4
+ },
+ "operational amplifier": {
+  "spelling": "ആംപ്ലിഫയർ",
+  "share": 0.8,
+  "keep_rate": 1.0
+ },
+ "amplifier": {
+  "spelling": "ആംപ്ലിഫയർ",
+  "share": 0.594,
+  "keep_rate": 0.956
+ },
+ "circuit": {
+  "spelling": "സർക്യൂട്ട്",
+  "share": 0.598,
+  "keep_rate": 1.0
+ },
+ "digital circuit": {
+  "spelling": "സർക്യൂട്ടുകൾക്കും",
+  "share": 0.333,
+  "keep_rate": 0.5
+ },
+ "impedance": {
+  "spelling": "പെഡൻസ്",
+  "share": 0.511,
+  "keep_rate": 0.719
+ },
+ "frequency response": {
+  "spelling": "ഫ്രീക്വൻസി",
+  "share": 0.969,
+  "keep_rate": 0.844
+ },
+ "sampling": {
+  "spelling": "സാംപ്ലിങ്",
+  "share": 0.278,
+  "keep_rate": 0.441
+ },
+ "transfer function": {
+  "spelling": "ട്രാൻസ്ഫർ",
+  "share": 0.956,
+  "keep_rate": 0.933
+ },
+ "feedback": {
+  "spelling": "ഫീഡ്ബാക്ക്",
+  "share": 0.258,
+  "keep_rate": 0.311
+ },
+ "control system": {
+  "spelling": "കൺട്രോൾ",
+  "share": 0.379,
+  "keep_rate": 0.318
+ },
+ "pid controller": {
+  "spelling": "കൺട്രോളർ",
+  "share": 0.4,
+  "keep_rate": 0.26
+ },
+ "microcontroller": {
+  "spelling": "മൈക്രോകൺട്രോളർ",
+  "share": 0.563,
+  "keep_rate": 0.908
+ },
+ "semiconductor": {
+  "spelling": "സെമികണ്ടക്ടർ",
+  "share": 0.174,
+  "keep_rate": 0.273
+ },
+ "thermodynamics": {
+  "spelling": "തെർമോഡൈനാമിക്സ്",
+  "share": 0.429,
+  "keep_rate": 0.9
+ },
+ "entropy": {
+  "spelling": "എൻട്രോപ്പി",
+  "share": 0.521,
+  "keep_rate": 0.849
+ },
+ "enthalpy": {
+  "spelling": "എന്തൽ",
+  "share": 0.683,
+  "keep_rate": 0.85
+ },
+ "fluid mechanics": {
+  "spelling": "ഫ്ലൂയിഡ്",
+  "share": 0.833,
+  "keep_rate": 0.667
+ },
+ "reynolds number": {
+  "spelling": "റെയ്നോൾഡ്സ്",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "laminar": {
+  "spelling": "ലാമിനാർ",
+  "share": 0.865,
+  "keep_rate": 0.962
+ },
+ "turbulent": {
+  "spelling": "ടർബുലന്റ്",
+  "share": 0.188,
+  "keep_rate": 0.214
+ },
+ "viscosity": {
+  "spelling": "വിസ്കോസിറ്റി",
+  "share": 0.896,
+  "keep_rate": 0.97
+ },
+ "turbine": {
+  "spelling": "ടർബൈൻ",
+  "share": 0.778,
+  "keep_rate": 0.882
+ },
+ "compressor": {
+  "spelling": "കംപ്രസ്സർ",
+  "share": 0.42,
+  "keep_rate": 0.9
+ },
+ "torque": {
+  "spelling": "ടോർക്ക്",
+  "share": 0.573,
+  "keep_rate": 0.905
+ },
+ "angular momentum": {
+  "spelling": "ആന്ഗുലർ",
+  "share": 0.867,
+  "keep_rate": 0.898
+ },
+ "clock signal": {
+  "spelling": "ക്ലോക്ക്",
+  "share": 0.983,
+  "keep_rate": 0.983
+ },
+ "simulation": {
+  "spelling": "സിമുലേഷൻ",
+  "share": 0.57,
+  "keep_rate": 0.832
+ },
+ "coefficient": {
+  "spelling": "കോയെഫിഷ്യന്റ്",
+  "share": 0.151,
+  "keep_rate": 0.799
+ },
+ "benchmark": {
+  "spelling": "ബെഞ്ച്മാർക്ക്",
+  "share": 0.235,
+  "keep_rate": 0.467
+ },
+ "prototype": {
+  "spelling": "പ്രോട്ടോടൈപ്പ്",
+  "share": 0.625,
+  "keep_rate": 0.944
+ },
+ "specification": {
+  "spelling": "സ്പെസിഫിക്കേഷൻ",
+  "share": 0.19,
+  "keep_rate": 0.509
+ },
+ "flowchart": {
+  "spelling": "ഫ്ലോചാർട്ട്",
+  "share": 0.5,
+  "keep_rate": 0.559
+ },
+ "notation": {
+  "spelling": "നൊട്ടേഷൻ",
+  "share": 0.423,
+  "keep_rate": 0.938
+ },
+ "formula": {
+  "spelling": "ഫോർമുല",
+  "share": 0.48,
+  "keep_rate": 0.892
+ },
+ "axis": {
+  "spelling": "ആക്സിസ്",
+  "share": 0.28,
+  "keep_rate": 0.702
+ },
+ "unit vector": {
+  "spelling": "വെക്റ്റർ",
+  "share": 0.667,
+  "keep_rate": 0.222
+ },
+ "recall": {
+  "spelling": "ഓർക്കുക",
+  "share": 0.205,
+  "keep_rate": 1.0
+ },
+ "case study": {
+  "spelling": "കേസ്",
+  "share": 0.894,
+  "keep_rate": 0.034
+ },
+ "derivation": {
+  "spelling": "ഡെറിവേഷൻ",
+  "share": 0.327,
+  "keep_rate": 0.694
+ },
+ "dimensional analysis": {
+  "spelling": "ഡൈമൻഷണൽ",
+  "share": 0.9,
+  "keep_rate": 0.7
+ },
+ "two dimensional": {
+  "spelling": "ഡൈമൻഷണൽ",
+  "share": 0.2,
+  "keep_rate": 0.0
+ },
+ "three dimensional": {
+  "spelling": "ഡൈമെൻഷനൽ",
+  "share": 0.333,
+  "keep_rate": 0.286
+ },
+ "parameter": {
+  "spelling": "പാരാമീറ്റർ",
+  "share": 0.204,
+  "keep_rate": 0.549
+ },
+ "trade-off": {
+  "spelling": "ട്രേഡ്",
+  "share": 0.714,
+  "keep_rate": 0.833
+ },
+ "always": {
+  "spelling": "എല്ലായ്പ്പോഴും",
+  "share": 0.576,
+  "keep_rate": 0.714
+ },
+ "break": {
+  "spelling": "ബ്രേക്ക്",
+  "share": 0.201,
+  "keep_rate": 0.894
+ },
+ "centre": {
+  "spelling": "സെന്റർ",
+  "share": 0.352,
+  "keep_rate": 0.721
+ },
+ "controls": {
+  "spelling": "കൺട്രോൾ",
+  "share": 0.11,
+  "keep_rate": 0.29
+ },
+ "current": {
+  "spelling": "കറന്റ്",
+  "share": 0.216,
+  "keep_rate": 0.562
+ },
+ "derive": {
+  "spelling": "ഡെറിവ്",
+  "share": 0.209,
+  "keep_rate": 0.793
+ },
+ "flow": {
+  "spelling": "ഫ്ലോ",
+  "share": 0.482,
+  "keep_rate": 1.0
+ },
+ "friday": {
+  "spelling": "പ്രൊഡക്",
+  "share": 0.273,
+  "keep_rate": 0.455
+ },
+ "general": {
+  "spelling": "ജനറൽ",
+  "share": 0.115,
+  "keep_rate": 0.211
+ },
+ "image": {
+  "spelling": "ഇമേജ്",
+  "share": 0.363,
+  "keep_rate": 0.736
+ },
+ "learning": {
+  "spelling": "ലേണിംഗ്",
+  "share": 0.104,
+  "keep_rate": 0.399
+ },
+ "leaving": {
+  "spelling": "ലീവിങ്",
+  "share": 0.198,
+  "keep_rate": 0.414
+ },
+ "maximum": {
+  "spelling": "മാക്സിമം",
+  "share": 0.148,
+  "keep_rate": 0.187
+ },
+ "minutes": {
+  "spelling": "മിനുട്ട്സ്",
+  "share": 0.112,
+  "keep_rate": 0.511
+ },
+ "model": {
+  "spelling": "മോഡൽ",
+  "share": 0.421,
+  "keep_rate": 1.0
+ },
+ "move": {
+  "spelling": "നീങ്ങുന്നു",
+  "share": 0.104,
+  "keep_rate": 1.0
+ },
+ "node": {
+  "spelling": "നോഡ്",
+  "share": 0.341,
+  "keep_rate": 0.769
+ },
+ "pattern": {
+  "spelling": "പാറ്റേൺ",
+  "share": 0.443,
+  "keep_rate": 0.78
+ },
+ "professor": {
+  "spelling": "പ്രൊഫസർ",
+  "share": 0.677,
+  "keep_rate": 0.908
+ },
+ "short": {
+  "spelling": "ഷോർട്ട്",
+  "share": 0.291,
+  "keep_rate": 0.842
+ },
+ "switch": {
+  "spelling": "സ്വിച്ച്",
+  "share": 0.553,
+  "keep_rate": 0.802
+ },
+ "train": {
+  "spelling": "ട്രെയിൻ",
+  "share": 0.259,
+  "keep_rate": 0.738
+ },
+ "minus": {
+  "spelling": "മൈനസ്",
+  "share": 0.625,
+  "keep_rate": 0.919
+ },
+ "output": {
+  "spelling": "ഔട്ട്പുട്ട്",
+  "share": 0.41,
+  "keep_rate": 0.877
+ },
+ "input": {
+  "spelling": "ഇൻപുട്ട്",
+  "share": 0.551,
+  "keep_rate": 0.957
+ },
+ "variable": {
+  "spelling": "വേരിയബിൾ",
+  "share": 0.376,
+  "keep_rate": 1.0
+ },
+ "frequency": {
+  "spelling": "ഫ്രീക്വൻസി",
+  "share": 0.474,
+  "keep_rate": 0.809
+ },
+ "angle": {
+  "spelling": "ആംഗിൾ",
+  "share": 0.502,
+  "keep_rate": 0.87
+ },
+ "linear": {
+  "spelling": "ലീനിയർ",
+  "share": 0.707,
+  "keep_rate": 0.824
+ },
+ "variables": {
+  "spelling": "വേരിയബിളുകൾ",
+  "share": 0.397,
+  "keep_rate": 1.0
+ },
+ "boundary": {
+  "spelling": "ബൗണ്ടറി",
+  "share": 0.182,
+  "keep_rate": 0.415
+ },
+ "functions": {
+  "spelling": "ഫംഗ്ഷനുകൾ",
+  "share": 0.205,
+  "keep_rate": 0.75
+ },
+ "ratio": {
+  "spelling": "റേഷ്യോ",
+  "share": 0.133,
+  "keep_rate": 0.392
+ },
+ "transform": {
+  "spelling": "ട്രാൻസ്ഫോം",
+  "share": 0.224,
+  "keep_rate": 0.324
+ },
+ "diagram": {
+  "spelling": "ഡയഗ്രം",
+  "share": 0.466,
+  "keep_rate": 0.925
+ },
+ "domain": {
+  "spelling": "ഡൊമെയ്",
+  "share": 0.391,
+  "keep_rate": 0.984
+ },
+ "instruction": {
+  "spelling": "ഇൻസ്ട്രക്ഷൻ",
+  "share": 0.129,
+  "keep_rate": 0.335
+ },
+ "loop": {
+  "spelling": "ലൂപ്പ്",
+  "share": 0.514,
+  "keep_rate": 1.0
+ },
+ "alpha": {
+  "spelling": "ആൽഫ",
+  "share": 0.719,
+  "keep_rate": 0.921
+ },
+ "fourier": {
+  "spelling": "ഫോറിയർ",
+  "share": 0.503,
+  "keep_rate": 0.978
+ },
+ "module": {
+  "spelling": "മൊഡ്യൂൾ",
+  "share": 0.35,
+  "keep_rate": 0.967
+ },
+ "parallel": {
+  "spelling": "പാരലൽ",
+  "share": 0.288,
+  "keep_rate": 0.455
+ },
+ "coil": {
+  "spelling": "കോയിൽ",
+  "share": 0.46,
+  "keep_rate": 0.849
+ },
+ "processes": {
+  "spelling": "പ്രക്രിയകൾ",
+  "share": 0.304,
+  "keep_rate": 1.0
+ },
+ "clock": {
+  "spelling": "ക്ലോക്ക്",
+  "share": 0.745,
+  "keep_rate": 0.904
+ },
+ "velocity": {
+  "spelling": "വെലോസിറ്റി",
+  "share": 0.291,
+  "keep_rate": 0.647
+ },
+ "curve": {
+  "spelling": "കർവ്",
+  "share": 0.394,
+  "keep_rate": 1.0
+ },
+ "concrete": {
+  "spelling": "കോൺക്രീറ്റ്",
+  "share": 0.475,
+  "keep_rate": 1.0
+ },
+ "layer": {
+  "spelling": "ലെയർ",
+  "share": 0.284,
+  "keep_rate": 0.565
+ },
+ "compute": {
+  "spelling": "കണക്കുകൂട്ടാൻ",
+  "share": 0.101,
+  "keep_rate": 0.774
+ },
+ "flux": {
+  "spelling": "ഫ്ലക്സ്",
+  "share": 0.752,
+  "keep_rate": 0.986
+ },
+ "liquid": {
+  "spelling": "ലിക്വിഡ്",
+  "share": 0.224,
+  "keep_rate": 0.372
+ },
+ "delta": {
+  "spelling": "ഡെൽറ്റ",
+  "share": 0.766,
+  "keep_rate": 0.949
+ },
+ "root": {
+  "spelling": "റൂട്ട്",
+  "share": 0.51,
+  "keep_rate": 0.793
+ },
+ "laplace": {
+  "spelling": "ലാപ്ലേസ്",
+  "share": 0.951,
+  "keep_rate": 0.983
+ },
+ "magnetic": {
+  "spelling": "മാഗ്നെറ്റിക്",
+  "share": 0.384,
+  "keep_rate": 0.786
+ },
+ "sequence": {
+  "spelling": "സീക്വൻസ്",
+  "share": 0.174,
+  "keep_rate": 0.512
+ },
+ "resource": {
+  "spelling": "റിസോഴ്സ്",
+  "share": 0.273,
+  "keep_rate": 0.642
+ },
+ "hydrogen": {
+  "spelling": "ഹൈഡ്രജൻ",
+  "share": 0.669,
+  "keep_rate": 0.984
+ },
+ "probability": {
+  "spelling": "പ്രോബബിലിറ്റി",
+  "share": 0.502,
+  "keep_rate": 0.708
+ },
+ "ideal": {
+  "spelling": "ഐഡിയൽ",
+  "share": 0.187,
+  "keep_rate": 0.297
+ },
+ "continuous": {
+  "spelling": "കണ്ടിന്യൂസ്",
+  "share": 0.211,
+  "keep_rate": 0.405
+ },
+ "differential": {
+  "spelling": "ഡിഫറൻഷ്യൽ",
+  "share": 0.57,
+  "keep_rate": 0.99
+ },
+ "configuration": {
+  "spelling": "കോൺഫിഗറേഷൻ",
+  "share": 0.471,
+  "keep_rate": 1.0
+ },
+ "shear": {
+  "spelling": "ഷിയർ",
+  "share": 0.548,
+  "keep_rate": 0.907
+ },
+ "delay": {
+  "spelling": "ഡിലേ",
+  "share": 0.117,
+  "keep_rate": 0.54
+ },
+ "relation": {
+  "spelling": "റിലേഷൻ",
+  "share": 0.136,
+  "keep_rate": 0.405
+ },
+ "oxygen": {
+  "spelling": "ഓക്സിജൻ",
+  "share": 0.62,
+  "keep_rate": 0.973
+ },
+ "concentration": {
+  "spelling": "കോൺസെൻട്രേഷൻ",
+  "share": 0.167,
+  "keep_rate": 0.379
+ },
+ "string": {
+  "spelling": "സ്ട്രിംഗ്",
+  "share": 0.359,
+  "keep_rate": 0.962
+ },
+ "sensor": {
+  "spelling": "സെൻസർ",
+  "share": 0.46,
+  "keep_rate": 0.944
+ },
+ "volt": {
+  "spelling": "വോൾട്ട്",
+  "share": 0.635,
+  "keep_rate": 0.929
+ },
+ "axial": {
+  "spelling": "ആക്സിയൽ",
+  "share": 0.333,
+  "keep_rate": 0.989
+ },
+ "density": {
+  "spelling": "ഡെൻസിറ്റി",
+  "share": 0.19,
+  "keep_rate": 0.461
+ },
+ "slide": {
+  "spelling": "സ്ലൈഡിൽ",
+  "share": 0.374,
+  "keep_rate": 0.97
+ },
+ "processor": {
+  "spelling": "പ്രോസസർ",
+  "share": 0.186,
+  "keep_rate": 0.957
+ },
+ "meter": {
+  "spelling": "മീറ്റർ",
+  "share": 0.598,
+  "keep_rate": 0.956
+ },
+ "cloud": {
+  "spelling": "ക്ലൗഡ്",
+  "share": 0.633,
+  "keep_rate": 0.961
+ },
+ "execution": {
+  "spelling": "എക്സിക്യൂഷൻ",
+  "share": 0.391,
+  "keep_rate": 0.606
+ },
+ "ampere": {
+  "spelling": "ആമ്പിയർ",
+  "share": 0.512,
+  "keep_rate": 0.833
+ },
+ "processing": {
+  "spelling": "പ്രോസസ്സിംഗ്",
+  "share": 0.535,
+  "keep_rate": 0.892
+ },
+ "vertical": {
+  "spelling": "വെർട്ടിക്കൽ",
+  "share": 0.247,
+  "keep_rate": 0.496
+ },
+ "sheet": {
+  "spelling": "ഷീറ്റ്",
+  "share": 0.418,
+  "keep_rate": 0.542
+ },
+ "terminal": {
+  "spelling": "ടെർമിനൽ",
+  "share": 0.572,
+  "keep_rate": 0.973
+ },
+ "inverse": {
+  "spelling": "ഇൻവേഴ്സ്",
+  "share": 0.197,
+  "keep_rate": 0.541
+ },
+ "mechanism": {
+  "spelling": "മെക്കാനിസം",
+  "share": 0.105,
+  "keep_rate": 0.421
+ },
+ "cement": {
+  "spelling": "സിമന്റ്",
+  "share": 0.533,
+  "keep_rate": 0.987
+ },
+ "partial": {
+  "spelling": "പാർഷ്യൽ",
+  "share": 0.5,
+  "keep_rate": 0.596
+ },
+ "rupees": {
+  "spelling": "രൂപ",
+  "share": 0.465,
+  "keep_rate": 0.911
+ },
+ "mole": {
+  "spelling": "മോൾ",
+  "share": 0.378,
+  "keep_rate": 0.768
+ },
+ "substrate": {
+  "spelling": "സബ്സ്ട്രേറ്റ്",
+  "share": 0.155,
+  "keep_rate": 0.682
+ },
+ "objective": {
+  "spelling": "ഒബ്ജക്റ്റീവ്",
+  "share": 0.105,
+  "keep_rate": 0.287
+ },
+ "substitute": {
+  "spelling": "സബ്സ്റ്റിട്യൂട്",
+  "share": 0.113,
+  "keep_rate": 0.302
+ },
+ "segment": {
+  "spelling": "സെഗ്മെന്റ്",
+  "share": 0.236,
+  "keep_rate": 0.469
+ },
+ "sensors": {
+  "spelling": "സെൻസറുകൾ",
+  "share": 0.436,
+  "keep_rate": 0.915
+ },
+ "electron": {
+  "spelling": "ഇലക്ട്രോൺ",
+  "share": 0.401,
+  "keep_rate": 1.0
+ },
+ "transmission": {
+  "spelling": "ട്രാൻസ്മിഷൻ",
+  "share": 0.698,
+  "keep_rate": 0.973
+ },
+ "magnitude": {
+  "spelling": "മാഗ്നിറ്റ്യൂഡ്",
+  "share": 0.366,
+  "keep_rate": 0.77
+ },
+ "beta": {
+  "spelling": "ബീറ്റ",
+  "share": 0.606,
+  "keep_rate": 0.854
+ },
+ "formation": {
+  "spelling": "ഫോർമേഷൻ",
+  "share": 0.144,
+  "keep_rate": 0.375
+ },
+ "acid": {
+  "spelling": "ആസിഡ്",
+  "share": 0.53,
+  "keep_rate": 0.759
+ },
+ "electrical": {
+  "spelling": "ഇലക്ട്രിക്കൽ",
+  "share": 0.668,
+  "keep_rate": 0.76
+ },
+ "wire": {
+  "spelling": "വയർ",
+  "share": 0.562,
+  "keep_rate": 0.719
+ },
+ "execute": {
+  "spelling": "എക്സിക്യൂട്ട്",
+  "share": 0.397,
+  "keep_rate": 0.783
+ },
+ "buffer": {
+  "spelling": "ബഫർ",
+  "share": 0.527,
+  "keep_rate": 0.826
+ },
+ "horizontal": {
+  "spelling": "ഹൊറിസോണ്ടൽ",
+  "share": 0.186,
+  "keep_rate": 0.476
+ },
+ "inventory": {
+  "spelling": "ഇൻവെന്ററി",
+  "share": 0.379,
+  "keep_rate": 0.862
+ },
+ "bonds": {
+  "spelling": "ബോണ്ടുകൾ",
+  "share": 0.573,
+  "keep_rate": 0.972
+ },
+ "blocks": {
+  "spelling": "ബ്ലോക്കുകൾ",
+  "share": 0.448,
+  "keep_rate": 0.958
+ },
+ "server": {
+  "spelling": "സെർവർ",
+  "share": 0.35,
+  "keep_rate": 0.962
+ },
+ "nodes": {
+  "spelling": "നോഡുകൾ",
+  "share": 0.398,
+  "keep_rate": 0.921
+ },
+ "transition": {
+  "spelling": "ട്രാൻസിഷൻ",
+  "share": 0.353,
+  "keep_rate": 0.807
+ },
+ "interface": {
+  "spelling": "ഇന്റർഫേസ്",
+  "share": 0.514,
+  "keep_rate": 1.0
+ },
+ "rotation": {
+  "spelling": "റൊട്ടേഷൻ",
+  "share": 0.409,
+  "keep_rate": 0.821
+ },
+ "methyl": {
+  "spelling": "മെഥൈൽ",
+  "share": 0.548,
+  "keep_rate": 0.952
+ },
+ "inputs": {
+  "spelling": "ഇൻപുട്ടുകൾ",
+  "share": 0.464,
+  "keep_rate": 0.883
+ },
+ "radiation": {
+  "spelling": "റേഡിയേഷൻ",
+  "share": 0.4,
+  "keep_rate": 0.635
+ },
+ "executed": {
+  "spelling": "എക്സിക്യൂട്ട്",
+  "share": 0.433,
+  "keep_rate": 0.694
+ },
+ "mesh": {
+  "spelling": "മെഷ്",
+  "share": 0.816,
+  "keep_rate": 0.978
+ },
+ "omega": {
+  "spelling": "ഒമേഗ",
+  "share": 0.256,
+  "keep_rate": 0.6
+ },
+ "gamma": {
+  "spelling": "ഗാമ",
+  "share": 0.515,
+  "keep_rate": 0.874
+ },
+ "gate": {
+  "spelling": "ഗേറ്റ്",
+  "share": 0.481,
+  "keep_rate": 0.733
+ },
+ "theta": {
+  "spelling": "തീറ്റ",
+  "share": 0.768,
+  "keep_rate": 0.946
+ },
+ "fraction": {
+  "spelling": "ഫ്രാക്ഷൻ",
+  "share": 0.227,
+  "keep_rate": 0.804
+ },
+ "squared": {
+  "spelling": "സ്ക്വയർ",
+  "share": 0.288,
+  "keep_rate": 0.59
+ },
+ "versus": {
+  "spelling": "വേഴ്സസ്",
+  "share": 0.16,
+  "keep_rate": 1.0
+ },
+ "compound": {
+  "spelling": "കോമ്പൗണ്ട്",
+  "share": 0.136,
+  "keep_rate": 0.463
+ },
+ "circuits": {
+  "spelling": "സർക്യൂട്ടുകൾ",
+  "share": 0.36,
+  "keep_rate": 0.959
+ },
+ "controller": {
+  "spelling": "കൺട്രോളർ",
+  "share": 0.463,
+  "keep_rate": 0.854
+ },
+ "finite": {
+  "spelling": "പരിമിതമായ",
+  "share": 0.256,
+  "keep_rate": 1.0
+ },
+ "steady": {
+  "spelling": "സ്റ്റെഡി",
+  "share": 0.422,
+  "keep_rate": 0.603
+ },
+ "radius": {
+  "spelling": "റേഡിയസ്",
+  "share": 0.393,
+  "keep_rate": 0.651
+ },
+ "computing": {
+  "spelling": "കമ്പ്യൂട്ടിംഗ്",
+  "share": 0.439,
+  "keep_rate": 0.811
+ },
+ "transformation": {
+  "spelling": "ട്രാൻസ്ഫോർമേഷൻ",
+  "share": 0.148,
+  "keep_rate": 0.338
+ },
+ "chart": {
+  "spelling": "ചാർട്ട്",
+  "share": 0.447,
+  "keep_rate": 0.942
+ },
+ "chip": {
+  "spelling": "ചിപ്പ്",
+  "share": 0.478,
+  "keep_rate": 0.817
+ },
+ "compression": {
+  "spelling": "കംപ്രഷൻ",
+  "share": 0.55,
+  "keep_rate": 0.895
+ },
+ "copper": {
+  "spelling": "കോപ്പർ",
+  "share": 0.123,
+  "keep_rate": 0.208
+ },
+ "routing": {
+  "spelling": "റൂട്ടിംഗ്",
+  "share": 0.681,
+  "keep_rate": 0.933
+ },
+ "gradient": {
+  "spelling": "ഗ്രേഡിയന്റ്",
+  "share": 0.631,
+  "keep_rate": 0.854
+ },
+ "infinity": {
+  "spelling": "ഇൻഫിനിറ്റി",
+  "share": 0.34,
+  "keep_rate": 0.651
+ },
+ "measurement": {
+  "spelling": "മെഷർമെന്റ്",
+  "share": 0.104,
+  "keep_rate": 0.471
+ },
+ "duration": {
+  "spelling": "ദൈർഘ്യം",
+  "share": 0.295,
+  "keep_rate": 0.828
+ },
+ "functional": {
+  "spelling": "ഫംഗ്ഷണൽ",
+  "share": 0.19,
+  "keep_rate": 0.454
+ },
+ "dynamic": {
+  "spelling": "ഡൈനാമിക്",
+  "share": 0.491,
+  "keep_rate": 0.809
+ },
+ "proportional": {
+  "spelling": "പ്രൊപോഷണൽ",
+  "share": 0.104,
+  "keep_rate": 0.284
+ },
+ "mechanical": {
+  "spelling": "മെക്കാനിക്കൽ",
+  "share": 0.855,
+  "keep_rate": 0.996
+ },
+ "conductor": {
+  "spelling": "കണ്ടക്ടർ",
+  "share": 0.333,
+  "keep_rate": 0.833
+ },
+ "accounting": {
+  "spelling": "അക്കൗണ്ടിംഗ്",
+  "share": 0.488,
+  "keep_rate": 0.733
+ },
+ "derived": {
+  "spelling": "ഡിറൈവ്",
+  "share": 0.103,
+  "keep_rate": 0.471
+ },
+ "conformation": {
+  "spelling": "കോൺഫർമേഷൻ",
+  "share": 0.311,
+  "keep_rate": 0.915
+ },
+ "errors": {
+  "spelling": "എറർ",
+  "share": 0.153,
+  "keep_rate": 0.259
+ },
+ "static": {
+  "spelling": "സ്റ്റാറ്റിക്",
+  "share": 0.86,
+  "keep_rate": 0.966
+ },
+ "rotor": {
+  "spelling": "റോട്ടർ",
+  "share": 0.643,
+  "keep_rate": 0.929
+ },
+ "tension": {
+  "spelling": "ടെൻഷൻ",
+  "share": 0.456,
+  "keep_rate": 0.824
+ },
+ "embedded": {
+  "spelling": "എംബെഡ്ഡ്ഡ്",
+  "share": 0.148,
+  "keep_rate": 0.715
+ },
+ "chiral": {
+  "spelling": "ചിരാൽ",
+  "share": 0.767,
+  "keep_rate": 0.983
+ },
+ "matching": {
+  "spelling": "മാച്ചിംഗ്",
+  "share": 0.186,
+  "keep_rate": 0.364
+ },
+ "momentum": {
+  "spelling": "മൊമെന്റം",
+  "share": 0.337,
+  "keep_rate": 0.747
+ },
+ "reactions": {
+  "spelling": "റിയാക്ഷൻ",
+  "share": 0.138,
+  "keep_rate": 0.468
+ },
+ "arbitrary": {
+  "spelling": "ആർബിട്രറി",
+  "share": 0.132,
+  "keep_rate": 0.456
+ },
+ "signals": {
+  "spelling": "സിഗ്നലുകൾ",
+  "share": 0.49,
+  "keep_rate": 1.0
+ },
+ "antenna": {
+  "spelling": "ആന്റിന",
+  "share": 0.412,
+  "keep_rate": 0.97
+ },
+ "eigen": {
+  "spelling": "ഐഗൻ",
+  "share": 0.142,
+  "keep_rate": 0.272
+ },
+ "evaluate": {
+  "spelling": "വിലയിരുത്താൻ",
+  "share": 0.168,
+  "keep_rate": 0.862
+ },
+ "celsius": {
+  "spelling": "സെൽഷ്യസ്",
+  "share": 0.391,
+  "keep_rate": 0.859
+ },
+ "micro": {
+  "spelling": "മൈക്രോ",
+  "share": 0.637,
+  "keep_rate": 0.91
+ },
+ "dimensional": {
+  "spelling": "ഡൈമൻഷണൽ",
+  "share": 0.481,
+  "keep_rate": 0.756
+ },
+ "format": {
+  "spelling": "ഫോർമാറ്റ്",
+  "share": 0.408,
+  "keep_rate": 1.0
+ },
+ "bound": {
+  "spelling": "ബൗണ്ട്",
+  "share": 0.201,
+  "keep_rate": 1.0
+ },
+ "summation": {
+  "spelling": "സമ്മേഷൻ",
+  "share": 0.22,
+  "keep_rate": 0.384
+ },
+ "pins": {
+  "spelling": "പിന്നുകൾ",
+  "share": 0.315,
+  "keep_rate": 0.977
+ },
+ "inversion": {
+  "spelling": "ഇൻവെർഷൻ",
+  "share": 0.24,
+  "keep_rate": 0.772
+ },
+ "flip": {
+  "spelling": "ഫ്ലിപ്പ്",
+  "share": 0.779,
+  "keep_rate": 0.988
+ },
+ "scenario": {
+  "spelling": "സാഹചര്യം",
+  "share": 0.231,
+  "keep_rate": 1.0
+ },
+ "logic": {
+  "spelling": "ലോജിക്",
+  "share": 0.505,
+  "keep_rate": 0.725
+ },
+ "pole": {
+  "spelling": "പോൾ",
+  "share": 0.505,
+  "keep_rate": 0.776
+ },
+ "attributes": {
+  "spelling": "ആട്രിബ്യൂട്ടുകൾ",
+  "share": 0.278,
+  "keep_rate": 0.819
+ },
+ "slope": {
+  "spelling": "സ്ലോപ്പ്",
+  "share": 0.425,
+  "keep_rate": 0.678
+ },
+ "electrons": {
+  "spelling": "ഇലക്ട്രോണുകൾ",
+  "share": 0.368,
+  "keep_rate": 0.92
+ },
+ "width": {
+  "spelling": "വീതി",
+  "share": 0.404,
+  "keep_rate": 1.0
+ },
+ "naught": {
+  "spelling": "നോട്ട്",
+  "share": 0.257,
+  "keep_rate": 0.808
+ },
+ "compressive": {
+  "spelling": "കംപ്രസ്സീവ്",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "pulse": {
+  "spelling": "പൾസ്",
+  "share": 0.652,
+  "keep_rate": 0.933
+ },
+ "inductance": {
+  "spelling": "ഇൻഡക്റ്റൻസ്",
+  "share": 0.443,
+  "keep_rate": 0.746
+ },
+ "amplitude": {
+  "spelling": "ആംപ്ലിട്യൂഡ്",
+  "share": 0.28,
+  "keep_rate": 0.714
+ },
+ "periodic": {
+  "spelling": "പീരിയോഡിക്",
+  "share": 0.487,
+  "keep_rate": 0.667
+ },
+ "modules": {
+  "spelling": "മൊഡ്യൂളുകൾ",
+  "share": 0.387,
+  "keep_rate": 1.0
+ },
+ "linearly": {
+  "spelling": "ലീനിയർലി",
+  "share": 0.259,
+  "keep_rate": 0.496
+ },
+ "mirror": {
+  "spelling": "മിറർ",
+  "share": 0.725,
+  "keep_rate": 0.857
+ },
+ "separation": {
+  "spelling": "സെപ്പറേഷൻ",
+  "share": 0.155,
+  "keep_rate": 0.59
+ },
+ "reverse": {
+  "spelling": "റിവേഴ്സ്",
+  "share": 0.274,
+  "keep_rate": 0.54
+ },
+ "algorithms": {
+  "spelling": "അൽഗോരിതങ്ങൾ",
+  "share": 0.377,
+  "keep_rate": 0.755
+ },
+ "nitrogen": {
+  "spelling": "നൈട്രജൻ",
+  "share": 0.678,
+  "keep_rate": 0.983
+ },
+ "composition": {
+  "spelling": "കോമ്പോസിഷൻ",
+  "share": 0.259,
+  "keep_rate": 0.756
+ },
+ "analog": {
+  "spelling": "അനലോഗ്",
+  "share": 0.913,
+  "keep_rate": 0.984
+ },
+ "sigma": {
+  "spelling": "സിഗ്മ",
+  "share": 0.759,
+  "keep_rate": 0.962
+ },
+ "projection": {
+  "spelling": "പ്രൊജക്ഷൻ",
+  "share": 0.571,
+  "keep_rate": 0.981
+ },
+ "timer": {
+  "spelling": "ടൈമർ",
+  "share": 0.63,
+  "keep_rate": 0.926
+ },
+ "receiver": {
+  "spelling": "റിസീവർ",
+  "share": 0.511,
+  "keep_rate": 1.0
+ },
+ "thermal": {
+  "spelling": "തെർമൽ",
+  "share": 0.183,
+  "keep_rate": 0.475
+ },
+ "setup": {
+  "spelling": "സെറ്റപ്പ്",
+  "share": 0.113,
+  "keep_rate": 0.427
+ },
+ "reduction": {
+  "spelling": "റിഡക്ഷൻ",
+  "share": 0.127,
+  "keep_rate": 0.381
+ },
+ "tube": {
+  "spelling": "ട്യൂബ്",
+  "share": 0.434,
+  "keep_rate": 0.772
+ },
+ "filter": {
+  "spelling": "ഫിൽട്ടർ",
+  "share": 0.425,
+  "keep_rate": 0.978
+ },
+ "columns": {
+  "spelling": "കോളങ്ങൾ",
+  "share": 0.15,
+  "keep_rate": 0.598
+ },
+ "induced": {
+  "spelling": "ഇൻഡ്യൂസ്ഡ്",
+  "share": 0.319,
+  "keep_rate": 0.579
+ },
+ "benzene": {
+  "spelling": "ബെൻസീൻ",
+  "share": 0.75,
+  "keep_rate": 0.984
+ },
+ "volts": {
+  "spelling": "വോൾട്ട്",
+  "share": 0.676,
+  "keep_rate": 0.915
+ },
+ "capacitance": {
+  "spelling": "കപ്പാസിറ്റൻസ്",
+  "share": 0.533,
+  "keep_rate": 0.955
+ },
+ "phases": {
+  "spelling": "ഫേസ്",
+  "share": 0.101,
+  "keep_rate": 0.355
+ },
+ "cube": {
+  "spelling": "ക്യൂബ്",
+  "share": 0.583,
+  "keep_rate": 0.89
+ },
+ "disk": {
+  "spelling": "ഡിസ്ക്",
+  "share": 0.371,
+  "keep_rate": 0.965
+ },
+ "convergence": {
+  "spelling": "കൺവെർജെൻസ്",
+  "share": 0.186,
+  "keep_rate": 0.798
+ },
+ "lambda": {
+  "spelling": "ലാംഡ",
+  "share": 0.351,
+  "keep_rate": 0.866
+ },
+ "loading": {
+  "spelling": "ലോഡിംഗ്",
+  "share": 0.407,
+  "keep_rate": 0.556
+ },
+ "reflection": {
+  "spelling": "റിഫ്ലക്ഷൻ",
+  "share": 0.474,
+  "keep_rate": 0.803
+ },
+ "induction": {
+  "spelling": "ഇൻഡക്ഷൻ",
+  "share": 0.732,
+  "keep_rate": 0.921
+ },
+ "thevenin": {
+  "spelling": "തെവനിയൻ",
+  "share": 0.418,
+  "keep_rate": 0.791
+ },
+ "kilo": {
+  "spelling": "കിലോ",
+  "share": 0.935,
+  "keep_rate": 1.0
+ },
+ "distributed": {
+  "spelling": "ഡിസ്ട്രിബ്യൂട്ടഡ്",
+  "share": 0.172,
+  "keep_rate": 0.433
+ },
+ "lateral": {
+  "spelling": "ലാറ്ററൽ",
+  "share": 0.893,
+  "keep_rate": 1.0
+ },
+ "variances": {
+  "spelling": "വേരിയൻസുകൾ",
+  "share": 0.155,
+  "keep_rate": 0.367
+ },
+ "scheduling": {
+  "spelling": "ഷെഡ്യൂളിംഗ്",
+  "share": 0.637,
+  "keep_rate": 0.815
+ },
+ "deviation": {
+  "spelling": "ഡീവിയേഷൻ",
+  "share": 0.2,
+  "keep_rate": 0.283
+ },
+ "monitoring": {
+  "spelling": "മോണിറ്ററിംഗ്",
+  "share": 0.17,
+  "keep_rate": 0.403
+ },
+ "locations": {
+  "spelling": "ലൊക്കേഷനുകൾ",
+  "share": 0.204,
+  "keep_rate": 0.407
+ },
+ "layers": {
+  "spelling": "ലെയറുകൾ",
+  "share": 0.1,
+  "keep_rate": 0.493
+ },
+ "roots": {
+  "spelling": "റൂട്ടുകൾ",
+  "share": 0.387,
+  "keep_rate": 0.914
+ },
+ "grid": {
+  "spelling": "ഗ്രിഡ്",
+  "share": 0.745,
+  "keep_rate": 0.933
+ },
+ "overhead": {
+  "spelling": "ഓവർഹെഡ്",
+  "share": 0.492,
+  "keep_rate": 1.0
+ },
+ "symmetry": {
+  "spelling": "സിമട്രി",
+  "share": 0.391,
+  "keep_rate": 0.93
+ },
+ "bugs": {
+  "spelling": "ബഗുകൾ",
+  "share": 0.676,
+  "keep_rate": 0.941
+ },
+ "cyclohexane": {
+  "spelling": "സൈക്ലോഹെക്സെയ്ൻ",
+  "share": 0.706,
+  "keep_rate": 1.0
+ },
+ "reflected": {
+  "spelling": "റിഫ്ലക്ട്",
+  "share": 0.237,
+  "keep_rate": 0.694
+ },
+ "valve": {
+  "spelling": "വാൽവ്",
+  "share": 0.6,
+  "keep_rate": 0.975
+ },
+ "reactor": {
+  "spelling": "റിയാക്ടർ",
+  "share": 0.253,
+  "keep_rate": 0.882
+ },
+ "connections": {
+  "spelling": "കണക്ഷനുകൾ",
+  "share": 0.657,
+  "keep_rate": 1.0
+ },
+ "slides": {
+  "spelling": "സ്ലൈഡുകളിൽ",
+  "share": 0.422,
+  "keep_rate": 0.946
+ },
+ "chemistry": {
+  "spelling": "കെമിസ്ട്രി",
+  "share": 0.343,
+  "keep_rate": 0.632
+ },
+ "channels": {
+  "spelling": "ചാനലുകൾ",
+  "share": 0.406,
+  "keep_rate": 1.0
+ },
+ "converter": {
+  "spelling": "കൺവെർട്ടർ",
+  "share": 0.466,
+  "keep_rate": 0.699
+ },
+ "hertz": {
+  "spelling": "ഹെർട്സ്",
+  "share": 0.485,
+  "keep_rate": 0.912
+ },
+ "differentiate": {
+  "spelling": "ഡിഫറെൻഷിയേറ്റ്",
+  "share": 0.208,
+  "keep_rate": 0.706
+ },
+ "mortar": {
+  "spelling": "മോർട്ടാർ",
+  "share": 0.476,
+  "keep_rate": 0.762
+ },
+ "refer": {
+  "spelling": "റഫർ",
+  "share": 0.142,
+  "keep_rate": 0.572
+ },
+ "assign": {
+  "spelling": "അസൈൻ",
+  "share": 0.127,
+  "keep_rate": 0.777
+ },
+ "phasor": {
+  "spelling": "ഫേസർ",
+  "share": 0.603,
+  "keep_rate": 0.824
+ },
+ "estimation": {
+  "spelling": "എസ്റ്റിമേഷൻ",
+  "share": 0.137,
+  "keep_rate": 0.362
+ },
+ "correlation": {
+  "spelling": "കോറിലേഷൻ",
+  "share": 0.457,
+  "keep_rate": 0.555
+ },
+ "ports": {
+  "spelling": "പോർട്ടുകൾ",
+  "share": 0.328,
+  "keep_rate": 0.891
+ },
+ "gravity": {
+  "spelling": "ഗ്രാവിറ്റി",
+  "share": 0.491,
+  "keep_rate": 0.594
+ },
+ "oriented": {
+  "spelling": "ഓറിയന്റഡ്",
+  "share": 0.364,
+  "keep_rate": 0.733
+ },
+ "python": {
+  "spelling": "പൈത്തൺ",
+  "share": 0.589,
+  "keep_rate": 1.0
+ },
+ "layout": {
+  "spelling": "ലേഔട്ട്",
+  "share": 0.298,
+  "keep_rate": 0.867
+ },
+ "rectangular": {
+  "spelling": "റെക്ടാങ്കുലർ",
+  "share": 0.108,
+  "keep_rate": 0.284
+ },
+ "codes": {
+  "spelling": "കോഡുകൾ",
+  "share": 0.485,
+  "keep_rate": 1.0
+ },
+ "transactions": {
+  "spelling": "ട്രാൻസാക്ഷനുകൾ",
+  "share": 0.12,
+  "keep_rate": 0.427
+ },
+ "timing": {
+  "spelling": "ടൈമിംഗ്",
+  "share": 0.381,
+  "keep_rate": 0.544
+ },
+ "binary": {
+  "spelling": "ബൈനറി",
+  "share": 0.872,
+  "keep_rate": 1.0
+ },
+ "enzyme": {
+  "spelling": "എൻസൈം",
+  "share": 0.562,
+  "keep_rate": 1.0
+ },
+ "tensile": {
+  "spelling": "ടെൻസൈൽ",
+  "share": 0.938,
+  "keep_rate": 0.938
+ },
+ "homogeneous": {
+  "spelling": "ഹോമോജിനിയസ്",
+  "share": 0.255,
+  "keep_rate": 0.8
+ },
+ "bounded": {
+  "spelling": "ബൗണ്ടഡ്",
+  "share": 0.16,
+  "keep_rate": 0.878
+ },
+ "samples": {
+  "spelling": "സാമ്പിളുകൾ",
+  "share": 0.485,
+  "keep_rate": 0.952
+ },
+ "quantum": {
+  "spelling": "ക്വാണ്ടം",
+  "share": 0.791,
+  "keep_rate": 0.963
+ },
+ "singular": {
+  "spelling": "സിംഗുലാർ",
+  "share": 0.352,
+  "keep_rate": 0.767
+ },
+ "modulus": {
+  "spelling": "മോഡുലസ്",
+  "share": 0.611,
+  "keep_rate": 0.98
+ },
+ "denominator": {
+  "spelling": "ഡിനോമിനേറ്റർ",
+  "share": 0.267,
+  "keep_rate": 0.492
+ },
+ "orientation": {
+  "spelling": "ഓറിയന്റേഷൻ",
+  "share": 0.54,
+  "keep_rate": 1.0
+ },
+ "structural": {
+  "spelling": "സ്ട്രക്ച്ചറൽ",
+  "share": 0.176,
+  "keep_rate": 0.319
+ },
+ "symbol": {
+  "spelling": "സിംബൽ",
+  "share": 0.133,
+  "keep_rate": 0.513
+ },
+ "uniform": {
+  "spelling": "യൂണിഫോം",
+  "share": 0.325,
+  "keep_rate": 0.683
+ },
+ "nucleophile": {
+  "spelling": "ന്യൂക്ലിയോഫിൽ",
+  "share": 0.7,
+  "keep_rate": 0.917
+ },
+ "attribute": {
+  "spelling": "ആട്രിബ്യൂട്ട്",
+  "share": 0.238,
+  "keep_rate": 0.802
+ },
+ "asset": {
+  "spelling": "അസറ്റ്",
+  "share": 0.22,
+  "keep_rate": 0.694
+ },
+ "outlet": {
+  "spelling": "ഔട്ട്ലെറ്റ്",
+  "share": 0.198,
+  "keep_rate": 0.34
+ },
+ "loaded": {
+  "spelling": "ലോഡ്",
+  "share": 0.359,
+  "keep_rate": 0.676
+ },
+ "default": {
+  "spelling": "ഡിഫാള്",
+  "share": 0.175,
+  "keep_rate": 0.667
+ },
+ "wires": {
+  "spelling": "വയറുകൾ",
+  "share": 0.426,
+  "keep_rate": 0.98
+ },
+ "optimum": {
+  "spelling": "ഒപ്റ്റിമൽ",
+  "share": 0.565,
+  "keep_rate": 0.838
+ },
+ "mineral": {
+  "spelling": "മിനറൽ",
+  "share": 0.282,
+  "keep_rate": 0.662
+ },
+ "reactive": {
+  "spelling": "റിയാക്ടീവ്",
+  "share": 0.773,
+  "keep_rate": 1.0
+ },
+ "circular": {
+  "spelling": "സർക്കുലർ",
+  "share": 0.217,
+  "keep_rate": 0.449
+ },
+ "kinetic": {
+  "spelling": "കൈനറ്റിക്",
+  "share": 0.279,
+  "keep_rate": 0.548
+ },
+ "moles": {
+  "spelling": "മോളുകളുടെ",
+  "share": 0.286,
+  "keep_rate": 0.886
+ },
+ "shell": {
+  "spelling": "ഷെൽ",
+  "share": 0.822,
+  "keep_rate": 0.96
+ },
+ "yield": {
+  "spelling": "യീൽഡ്",
+  "share": 0.133,
+  "keep_rate": 0.466
+ },
+ "laboratory": {
+  "spelling": "ലബോറട്ടറി",
+  "share": 0.488,
+  "keep_rate": 0.976
+ },
+ "cylinder": {
+  "spelling": "സിലിണ്ടർ",
+  "share": 0.547,
+  "keep_rate": 0.948
+ },
+ "files": {
+  "spelling": "ഫയലുകൾ",
+  "share": 0.328,
+  "keep_rate": 0.882
+ },
+ "inner": {
+  "spelling": "ഇന്നർ",
+  "share": 0.28,
+  "keep_rate": 0.363
+ },
+ "sensing": {
+  "spelling": "സെൻസിംഗ്",
+  "share": 0.493,
+  "keep_rate": 0.785
+ },
+ "infrastructure": {
+  "spelling": "ഇൻഫ്രാസ്ട്രക്ചർ",
+  "share": 0.474,
+  "keep_rate": 0.691
+ },
+ "terminals": {
+  "spelling": "ടെർമിനലുകൾ",
+  "share": 0.397,
+  "keep_rate": 0.857
+ },
+ "null": {
+  "spelling": "നൾ",
+  "share": 0.255,
+  "keep_rate": 0.528
+ },
+ "balanced": {
+  "spelling": "ബാലൻസ്ഡ്",
+  "share": 0.183,
+  "keep_rate": 0.333
+ },
+ "streams": {
+  "spelling": "സ്ട്രീമുകൾ",
+  "share": 0.29,
+  "keep_rate": 0.857
+ },
+ "serial": {
+  "spelling": "സീരിയൽ",
+  "share": 0.928,
+  "keep_rate": 1.0
+ },
+ "microwave": {
+  "spelling": "മൈക്രോവേവ്",
+  "share": 0.824,
+  "keep_rate": 0.97
+ },
+ "coordinate": {
+  "spelling": "കോർഡിനേറ്റ്",
+  "share": 0.417,
+  "keep_rate": 1.0
+ },
+ "tail": {
+  "spelling": "ടെയിൽ",
+  "share": 0.333,
+  "keep_rate": 0.412
+ },
+ "inlet": {
+  "spelling": "ഇൻലെറ്റ്",
+  "share": 0.436,
+  "keep_rate": 0.55
+ },
+ "damping": {
+  "spelling": "ഡാമ്പിങ്",
+  "share": 0.47,
+  "keep_rate": 0.922
+ },
+ "operate": {
+  "spelling": "പ്രവർത്തിക്കുന്നു",
+  "share": 0.138,
+  "keep_rate": 1.0
+ },
+ "paths": {
+  "spelling": "പാതകൾ",
+  "share": 0.378,
+  "keep_rate": 0.915
+ },
+ "flexible": {
+  "spelling": "ഫ്ലെക്സിബിൾ",
+  "share": 0.377,
+  "keep_rate": 0.636
+ },
+ "symmetric": {
+  "spelling": "സിമെട്രിക്",
+  "share": 0.445,
+  "keep_rate": 0.754
+ },
+ "varies": {
+  "spelling": "വ്യത്യാസപ്പെടുന്നു",
+  "share": 0.488,
+  "keep_rate": 0.872
+ },
+ "modes": {
+  "spelling": "മോഡുകൾ",
+  "share": 0.354,
+  "keep_rate": 0.829
+ },
+ "frequencies": {
+  "spelling": "ഫ്രീക്വൻസികൾ",
+  "share": 0.155,
+  "keep_rate": 0.709
+ },
+ "bracket": {
+  "spelling": "ബ്രാക്കറ്റ്",
+  "share": 0.255,
+  "keep_rate": 0.836
+ },
+ "bending": {
+  "spelling": "ബെൻഡിംഗ്",
+  "share": 0.125,
+  "keep_rate": 0.417
+ },
+ "delays": {
+  "spelling": "ഡിലെ",
+  "share": 0.11,
+  "keep_rate": 0.496
+ },
+ "friction": {
+  "spelling": "ഫ്രിക്ഷൻ",
+  "share": 0.221,
+  "keep_rate": 0.353
+ },
+ "bioreactor": {
+  "spelling": "ബയോറിയാക്ടർ",
+  "share": 0.27,
+  "keep_rate": 0.607
+ },
+ "binding": {
+  "spelling": "ബൈൻഡിംഗ്",
+  "share": 0.422,
+  "keep_rate": 0.853
+ },
+ "regression": {
+  "spelling": "റിഗ്രഷൻ",
+  "share": 0.84,
+  "keep_rate": 0.84
+ },
+ "pipe": {
+  "spelling": "പൈപ്പ്",
+  "share": 0.4,
+  "keep_rate": 0.681
+ },
+ "watt": {
+  "spelling": "വാട്ട്",
+  "share": 0.732,
+  "keep_rate": 0.966
+ },
+ "butane": {
+  "spelling": "ബ്യൂട്ടെയ്ൻ",
+  "share": 0.88,
+  "keep_rate": 0.96
+ },
+ "waves": {
+  "spelling": "വേവ്സ്",
+  "share": 0.182,
+  "keep_rate": 0.537
+ },
+ "dual": {
+  "spelling": "ഡ്യുവൽ",
+  "share": 0.306,
+  "keep_rate": 0.491
+ },
+ "mixer": {
+  "spelling": "മിക്സർ",
+  "share": 0.358,
+  "keep_rate": 0.902
+ },
+ "quantities": {
+  "spelling": "ക്വാണ്ടിറ്റി",
+  "share": 0.112,
+  "keep_rate": 0.306
+ },
+ "newton": {
+  "spelling": "ന്യൂട്ടൺ",
+  "share": 0.261,
+  "keep_rate": 0.381
+ },
+ "outputs": {
+  "spelling": "ഔട്ട്പുട്ടുകൾ",
+  "share": 0.176,
+  "keep_rate": 0.621
+ },
+ "algebraic": {
+  "spelling": "അൾജിബ്രായിക്ക്",
+  "share": 0.347,
+  "keep_rate": 0.753
+ },
+ "calcium": {
+  "spelling": "കാൽസ്യം",
+  "share": 0.947,
+  "keep_rate": 0.986
+ },
+ "ideals": {
+  "spelling": "ഐഡിയലുകൾ",
+  "share": 0.443,
+  "keep_rate": 0.917
+ },
+ "coils": {
+  "spelling": "കോയിലുകൾ",
+  "share": 0.465,
+  "keep_rate": 0.86
+ },
+ "orbital": {
+  "spelling": "ഓർബിറ്റൽ",
+  "share": 0.27,
+  "keep_rate": 0.852
+ },
+ "processors": {
+  "spelling": "പ്രോസസ്സറുകൾ",
+  "share": 0.278,
+  "keep_rate": 0.955
+ },
+ "rated": {
+  "spelling": "റേറ്റുചെയ്ത",
+  "share": 0.286,
+  "keep_rate": 1.0
+ },
+ "outer": {
+  "spelling": "ഔട്ടർ",
+  "share": 0.412,
+  "keep_rate": 0.545
+ },
+ "iiot": {
+  "spelling": "ഡാറ്റ",
+  "share": 0.217,
+  "keep_rate": 0.95
+ },
+ "torsional": {
+  "spelling": "ടോർഷണൽ",
+  "share": 0.971,
+  "keep_rate": 0.971
+ },
+ "threshold": {
+  "spelling": "ത്രെഷോൾഡ്",
+  "share": 0.453,
+  "keep_rate": 0.67
+ },
+ "diffusion": {
+  "spelling": "ഡിഫ്യൂഷൻ",
+  "share": 0.371,
+  "keep_rate": 0.556
+ },
+ "monitor": {
+  "spelling": "മോണിറ്റർ",
+  "share": 0.212,
+  "keep_rate": 0.712
+ },
+ "proteins": {
+  "spelling": "പ്രോട്ടീനുകൾ",
+  "share": 0.346,
+  "keep_rate": 0.875
+ },
+ "placement": {
+  "spelling": "പ്ലേസ്മെന്റ്",
+  "share": 0.226,
+  "keep_rate": 0.281
+ },
+ "denoted": {
+  "spelling": "കൊണ്ട്",
+  "share": 0.193,
+  "keep_rate": 0.684
+ },
+ "neutral": {
+  "spelling": "ന്യൂട്രൽ",
+  "share": 0.547,
+  "keep_rate": 0.94
+ },
+ "analytics": {
+  "spelling": "അനലിറ്റിക്സ്",
+  "share": 0.346,
+  "keep_rate": 0.529
+ },
+ "overflow": {
+  "spelling": "ഓവർഫ്ലോ",
+  "share": 0.5,
+  "keep_rate": 0.815
+ },
+ "dependency": {
+  "spelling": "ഡിപൻഡൻസി",
+  "share": 0.109,
+  "keep_rate": 0.433
+ },
+ "optical": {
+  "spelling": "ഒപ്റ്റിക്കൽ",
+  "share": 0.887,
+  "keep_rate": 1.0
+ },
+ "conjugate": {
+  "spelling": "കോഞ്ചുഗേറ്റ്",
+  "share": 0.242,
+  "keep_rate": 0.738
+ },
+ "comma": {
+  "spelling": "കോമ",
+  "share": 0.59,
+  "keep_rate": 0.863
+ },
+ "analytic": {
+  "spelling": "അനലിറ്റിക്",
+  "share": 0.285,
+  "keep_rate": 0.841
+ },
+ "summary": {
+  "spelling": "സംഗ്രഹം",
+  "share": 0.29,
+  "keep_rate": 0.785
+ },
+ "switching": {
+  "spelling": "സ്വിച്ചിംഗ്",
+  "share": 0.473,
+  "keep_rate": 0.814
+ },
+ "gram": {
+  "spelling": "ഗ്രാം",
+  "share": 0.86,
+  "keep_rate": 0.976
+ },
+ "waveform": {
+  "spelling": "ഫോം",
+  "share": 0.188,
+  "keep_rate": 0.682
+ },
+ "oscillation": {
+  "spelling": "ഓസിലേഷൻ",
+  "share": 0.306,
+  "keep_rate": 0.679
+ },
+ "transmitted": {
+  "spelling": "ട്രാൻസ്മിറ്റഡ്",
+  "share": 0.102,
+  "keep_rate": 0.402
+ },
+ "dioxide": {
+  "spelling": "ഓക്സൈഡ്",
+  "share": 0.508,
+  "keep_rate": 0.545
+ },
+ "matrices": {
+  "spelling": "മെട്രിക്സ്",
+  "share": 0.263,
+  "keep_rate": 0.959
+ },
+ "loops": {
+  "spelling": "ലൂപ്പുകൾ",
+  "share": 0.418,
+  "keep_rate": 0.887
+ },
+ "spectrum": {
+  "spelling": "സ്പെക്ട്രം",
+  "share": 0.526,
+  "keep_rate": 0.876
+ },
+ "entity": {
+  "spelling": "എന്റിറ്റി",
+  "share": 0.244,
+  "keep_rate": 0.879
+ },
+ "verify": {
+  "spelling": "പരിശോധിക്കാൻ",
+  "share": 0.151,
+  "keep_rate": 1.0
+ },
+ "non-linear": {
+  "spelling": "ലീനിയർ",
+  "share": 0.588,
+  "keep_rate": 0.758
+ },
+ "payload": {
+  "spelling": "പേലോഡ്",
+  "share": 0.476,
+  "keep_rate": 0.805
+ },
+ "wavelength": {
+  "spelling": "വെവെലെങ്ത്",
+  "share": 0.229,
+  "keep_rate": 0.353
+ },
+ "rings": {
+  "spelling": "റിങ്ങുകൾ",
+  "share": 0.132,
+  "keep_rate": 0.6
+ },
+ "humidity": {
+  "spelling": "ഹ്യൂമിഡിറ്റി",
+  "share": 0.214,
+  "keep_rate": 0.321
+ },
+ "chunk": {
+  "spelling": "ചങ്ക്",
+  "share": 0.4,
+  "keep_rate": 0.857
+ },
+ "polarity": {
+  "spelling": "പൊളാരിറ്റി",
+  "share": 0.308,
+  "keep_rate": 0.696
+ },
+ "coupled": {
+  "spelling": "കപ്പിൾഡ്",
+  "share": 0.329,
+  "keep_rate": 0.833
+ },
+ "automation": {
+  "spelling": "ഓട്ടോമേഷൻ",
+  "share": 0.719,
+  "keep_rate": 0.88
+ },
+ "arrow": {
+  "spelling": "ആരോ",
+  "share": 0.195,
+  "keep_rate": 0.585
+ },
+ "converge": {
+  "spelling": "കൺവെർജ്",
+  "share": 0.158,
+  "keep_rate": 0.554
+ },
+ "combinations": {
+  "spelling": "കോമ്പിനേഷനുകൾ",
+  "share": 0.37,
+  "keep_rate": 0.816
+ },
+ "oscillator": {
+  "spelling": "ഓസിലേറ്റർ",
+  "share": 0.434,
+  "keep_rate": 0.459
+ },
+ "inheritance": {
+  "spelling": "ഇൻഹെറിറ്റൻസ്",
+  "share": 0.465,
+  "keep_rate": 0.717
+ },
+ "vibration": {
+  "spelling": "വൈബ്രേഷൻ",
+  "share": 0.482,
+  "keep_rate": 0.832
+ },
+ "closing": {
+  "spelling": "ക്ലോസിംഗ്",
+  "share": 0.302,
+  "keep_rate": 0.9
+ },
+ "pump": {
+  "spelling": "പമ്പ്",
+  "share": 0.581,
+  "keep_rate": 0.877
+ },
+ "reinforced": {
+  "spelling": "റീഇൻഫോഴ്സ്ഡ്",
+  "share": 0.409,
+  "keep_rate": 0.462
+ },
+ "transmit": {
+  "spelling": "ട്രാൻസ്മിറ്റ്",
+  "share": 0.347,
+  "keep_rate": 0.495
+ },
+ "stereo": {
+  "spelling": "സ്റ്റീരിയോ",
+  "share": 0.95,
+  "keep_rate": 0.983
+ },
+ "cycles": {
+  "spelling": "സൈക്കിളുകൾ",
+  "share": 0.346,
+  "keep_rate": 0.839
+ },
+ "resonance": {
+  "spelling": "റെസൊണൻസ്",
+  "share": 0.571,
+  "keep_rate": 0.895
+ },
+ "ordinary": {
+  "spelling": "ഓർഡിനറി",
+  "share": 0.413,
+  "keep_rate": 0.528
+ },
+ "norm": {
+  "spelling": "മാനദണ്ഡം",
+  "share": 0.304,
+  "keep_rate": 0.887
+ },
+ "react": {
+  "spelling": "വേഗത്തിൽ",
+  "share": 0.138,
+  "keep_rate": 0.439
+ },
+ "indirect": {
+  "spelling": "ഇൻഡയറക്റ്റ്",
+  "share": 0.112,
+  "keep_rate": 0.474
+ },
+ "frames": {
+  "spelling": "ഫ്രെയിമുകൾ",
+  "share": 0.545,
+  "keep_rate": 1.0
+ },
+ "nets": {
+  "spelling": "നെറ്സ്",
+  "share": 0.129,
+  "keep_rate": 0.218
+ },
+ "aggregate": {
+  "spelling": "അഗ്രഗേറ്റ്",
+  "share": 0.214,
+  "keep_rate": 0.652
+ },
+ "detected": {
+  "spelling": "തകരാറുകൾ",
+  "share": 0.118,
+  "keep_rate": 0.675
+ },
+ "carbons": {
+  "spelling": "കാർബണുകൾ",
+  "share": 0.364,
+  "keep_rate": 0.944
+ },
+ "sensitive": {
+  "spelling": "സെൻസിറ്റീവ്",
+  "share": 0.509,
+  "keep_rate": 0.709
+ },
+ "megawatt": {
+  "spelling": "മെഗാവാട്ട്",
+  "share": 0.333,
+  "keep_rate": 0.833
+ },
+ "logical": {
+  "spelling": "ലോജിക്കൽ",
+  "share": 0.652,
+  "keep_rate": 0.867
+ },
+ "formal": {
+  "spelling": "ഫോർമൽ",
+  "share": 0.101,
+  "keep_rate": 0.44
+ },
+ "cancel": {
+  "spelling": "ക്യാൻസൽ",
+  "share": 0.142,
+  "keep_rate": 0.242
+ },
+ "crack": {
+  "spelling": "ക്രാക്ക്",
+  "share": 0.397,
+  "keep_rate": 0.697
+ },
+ "ceiling": {
+  "spelling": "സീലിംഗ്",
+  "share": 0.596,
+  "keep_rate": 0.859
+ },
+ "gases": {
+  "spelling": "ഗ്യാസ്",
+  "share": 0.114,
+  "keep_rate": 0.133
+ },
+ "saturation": {
+  "spelling": "സാച്ചുറേഷൻ",
+  "share": 0.78,
+  "keep_rate": 0.913
+ },
+ "atomic": {
+  "spelling": "ആറ്റോമിക്",
+  "share": 0.651,
+  "keep_rate": 1.0
+ },
+ "gauche": {
+  "spelling": "ഗൗഷെ",
+  "share": 0.667,
+  "keep_rate": 0.979
+ },
+ "synchronous": {
+  "spelling": "സിൻക്രണസ്",
+  "share": 0.522,
+  "keep_rate": 0.818
+ },
+ "skew": {
+  "spelling": "സ്ക്യൂ",
+  "share": 0.253,
+  "keep_rate": 0.494
+ },
+ "notion": {
+  "spelling": "ആശയം",
+  "share": 0.332,
+  "keep_rate": 0.844
+ },
+ "shunt": {
+  "spelling": "ഷണ്ട്",
+  "share": 0.833,
+  "keep_rate": 0.889
+ },
+ "irreducible": {
+  "spelling": "ഇർറെഡ്യൂസിബിൾ",
+  "share": 0.774,
+  "keep_rate": 0.8
+ },
+ "utilization": {
+  "spelling": "യൂട്ടിലൈസേഷൻ",
+  "share": 0.124,
+  "keep_rate": 0.212
+ },
+ "coding": {
+  "spelling": "കോഡിംഗ്",
+  "share": 0.712,
+  "keep_rate": 0.93
+ },
+ "acceleration": {
+  "spelling": "ആക്സിലറേഷൻ",
+  "share": 0.306,
+  "keep_rate": 0.558
+ },
+ "loads": {
+  "spelling": "ലോഡുകൾ",
+  "share": 0.383,
+  "keep_rate": 0.835
+ },
+ "allocation": {
+  "spelling": "അലോക്കേഷൻ",
+  "share": 0.574,
+  "keep_rate": 0.784
+ },
+ "numerical": {
+  "spelling": "ന്യൂമെറിക്കൽ",
+  "share": 0.174,
+  "keep_rate": 0.231
+ },
+ "overheads": {
+  "spelling": "ഓവർഹെഡുകൾ",
+  "share": 0.51,
+  "keep_rate": 0.909
+ },
+ "spectral": {
+  "spelling": "സ്പെക്ട്രൽ",
+  "share": 0.975,
+  "keep_rate": 0.987
+ },
+ "relay": {
+  "spelling": "റിലേ",
+  "share": 0.703,
+  "keep_rate": 0.835
+ },
+ "detection": {
+  "spelling": "ഡിറ്റക്ഷൻ",
+  "share": 0.333,
+  "keep_rate": 0.694
+ },
+ "diagrams": {
+  "spelling": "ഡയഗ്രമുകൾ",
+  "share": 0.341,
+  "keep_rate": 0.833
+ },
+ "diagonal": {
+  "spelling": "ഡയഗണൽ",
+  "share": 0.604,
+  "keep_rate": 0.81
+ },
+ "slack": {
+  "spelling": "സ്ലാക്ക്",
+  "share": 0.559,
+  "keep_rate": 0.8
+ },
+ "harmonic": {
+  "spelling": "ഹാർമോണിക്",
+  "share": 0.861,
+  "keep_rate": 0.97
+ },
+ "speaker": {
+  "spelling": "സ്പീക്കർ",
+  "share": 0.247,
+  "keep_rate": 0.786
+ },
+ "batch": {
+  "spelling": "ബാച്ച്",
+  "share": 0.769,
+  "keep_rate": 0.916
+ },
+ "increment": {
+  "spelling": "ഇൻക്രിമെന്റ്",
+  "share": 0.104,
+  "keep_rate": 0.353
+ },
+ "cyclic": {
+  "spelling": "സൈക്ലിക്",
+  "share": 0.726,
+  "keep_rate": 0.819
+ },
+ "molar": {
+  "spelling": "മോളാർ",
+  "share": 0.91,
+  "keep_rate": 0.985
+ },
+ "millimeter": {
+  "spelling": "മില്ലിമീറ്റർ",
+  "share": 0.68,
+  "keep_rate": 0.75
+ },
+ "conduction": {
+  "spelling": "കണ്ടക്ഷൻ",
+  "share": 0.214,
+  "keep_rate": 0.318
+ },
+ "scope": {
+  "spelling": "സ്കോപ്പ്",
+  "share": 0.201,
+  "keep_rate": 0.779
+ },
+ "residues": {
+  "spelling": "റെസിഡ്യൂ",
+  "share": 0.35,
+  "keep_rate": 0.684
+ },
+ "trans": {
+  "spelling": "ട്രാൻസ്",
+  "share": 0.611,
+  "keep_rate": 0.962
+ },
+ "slip": {
+  "spelling": "സ്ലിപ്പ്",
+  "share": 0.279,
+  "keep_rate": 0.776
+ },
+ "shifted": {
+  "spelling": "ഷിഫ്റ്റ്",
+  "share": 0.33,
+  "keep_rate": 0.76
+ },
+ "arduino": {
+  "spelling": "ആർഡുനോ",
+  "share": 0.215,
+  "keep_rate": 0.923
+ },
+ "focal": {
+  "spelling": "ഫോക്കൽ",
+  "share": 0.953,
+  "keep_rate": 0.984
+ },
+ "costing": {
+  "spelling": "കോസ്റ്റിംഗ്",
+  "share": 0.228,
+  "keep_rate": 0.442
+ },
+ "optimal": {
+  "spelling": "ഒപ്റ്റിമൽ",
+  "share": 0.612,
+  "keep_rate": 0.824
+ },
+ "angular": {
+  "spelling": "ആന്ഗുലർ",
+  "share": 0.511,
+  "keep_rate": 0.764
+ },
+ "ligand": {
+  "spelling": "ലിഗാണ്ട്",
+  "share": 0.211,
+  "keep_rate": 0.907
+ },
+ "delayed": {
+  "spelling": "കാലതാമസം",
+  "share": 0.37,
+  "keep_rate": 0.588
+ },
+ "synthesis": {
+  "spelling": "സിന്തസിസ്",
+  "share": 0.488,
+  "keep_rate": 0.752
+ },
+ "equity": {
+  "spelling": "ഇക്വിറ്റി",
+  "share": 0.615,
+  "keep_rate": 0.981
+ },
+ "executes": {
+  "spelling": "എക്സിക്യൂട്ട്",
+  "share": 0.434,
+  "keep_rate": 0.558
+ },
+ "references": {
+  "spelling": "റഫറൻസുകൾ",
+  "share": 0.425,
+  "keep_rate": 0.792
+ },
+ "junction": {
+  "spelling": "ജംഗ്ഷൻ",
+  "share": 0.391,
+  "keep_rate": 0.952
+ },
+ "nonzero": {
+  "spelling": "ജെറോ",
+  "share": 0.178,
+  "keep_rate": 0.496
+ },
+ "smooth": {
+  "spelling": "സ്മൂത്ത്",
+  "share": 0.535,
+  "keep_rate": 0.714
+ },
+ "dividend": {
+  "spelling": "ഡിവിഡന്റ്",
+  "share": 0.261,
+  "keep_rate": 0.883
+ },
+ "integrals": {
+  "spelling": "ഇന്റഗ്രൽസ്",
+  "share": 0.135,
+  "keep_rate": 0.189
+ },
+ "distillation": {
+  "spelling": "ഡിസ്റ്റിലേഷൻ",
+  "share": 0.25,
+  "keep_rate": 0.45
+ },
+ "entries": {
+  "spelling": "എൻട്രികൾ",
+  "share": 0.342,
+  "keep_rate": 0.651
+ },
+ "bolt": {
+  "spelling": "ബോൾട്ട്",
+  "share": 0.667,
+  "keep_rate": 0.833
+ },
+ "elastic": {
+  "spelling": "ഇലാസ്റ്റിക്",
+  "share": 0.906,
+  "keep_rate": 0.981
+ },
+ "chloride": {
+  "spelling": "ക്ലോറൈഡ്",
+  "share": 0.645,
+  "keep_rate": 0.968
+ },
+ "sequences": {
+  "spelling": "സീക്വൻസുകൾ",
+  "share": 0.419,
+  "keep_rate": 0.871
+ },
+ "scan": {
+  "spelling": "സ്കാൻ",
+  "share": 0.864,
+  "keep_rate": 0.932
+ },
+ "header": {
+  "spelling": "ഹെഡർ",
+  "share": 0.278,
+  "keep_rate": 0.745
+ },
+ "circuited": {
+  "spelling": "സർക്യൂട്ട്",
+  "share": 0.934,
+  "keep_rate": 0.967
+ },
+ "gauge": {
+  "spelling": "ഗേജ്",
+  "share": 0.853,
+  "keep_rate": 0.951
+ },
+ "maximal": {
+  "spelling": "മാക്സിമൽ",
+  "share": 0.808,
+  "keep_rate": 0.822
+ },
+ "validation": {
+  "spelling": "വാലിഡേഷൻ",
+  "share": 0.538,
+  "keep_rate": 0.919
+ },
+ "protocols": {
+  "spelling": "പ്രോട്ടോക്കോളുകൾ",
+  "share": 0.381,
+  "keep_rate": 0.859
+ },
+ "nucleus": {
+  "spelling": "ന്യൂക്ലിയസ്",
+  "share": 0.362,
+  "keep_rate": 0.959
+ },
+ "mixing": {
+  "spelling": "മിക്സിംഗ്",
+  "share": 0.324,
+  "keep_rate": 0.655
+ },
+ "tissue": {
+  "spelling": "ടിഷ്യു",
+  "share": 0.294,
+  "keep_rate": 0.615
+ },
+ "thumb": {
+  "spelling": "തമ്പ്",
+  "share": 0.261,
+  "keep_rate": 0.614
+ },
+ "domains": {
+  "spelling": "ഡൊമെയ്",
+  "share": 0.57,
+  "keep_rate": 0.971
+ },
+ "deformation": {
+  "spelling": "ഡിഫോർമേഷൻ",
+  "share": 0.333,
+  "keep_rate": 0.5
+ },
+ "paste": {
+  "spelling": "പേസ്റ്റ്",
+  "share": 0.631,
+  "keep_rate": 0.877
+ },
+ "stresses": {
+  "spelling": "സ്ട്രെസ്",
+  "share": 0.368,
+  "keep_rate": 0.368
+ },
+ "isolation": {
+  "spelling": "ഐസൊലേഷൻ",
+  "share": 0.206,
+  "keep_rate": 0.66
+ },
+ "backward": {
+  "spelling": "ബാക്ക്വേർഡ്",
+  "share": 0.188,
+  "keep_rate": 0.316
+ },
+ "delete": {
+  "spelling": "ഡിലീറ്റ്",
+  "share": 0.317,
+  "keep_rate": 0.623
+ },
+ "cluster": {
+  "spelling": "ക്ലസ്റ്റർ",
+  "share": 0.467,
+  "keep_rate": 0.719
+ },
+ "impulse": {
+  "spelling": "ഇംപൾസ്",
+  "share": 0.533,
+  "keep_rate": 0.927
+ },
+ "designer": {
+  "spelling": "ഡിസൈനർ",
+  "share": 0.35,
+  "keep_rate": 0.507
+ },
+ "margin": {
+  "spelling": "മാർജിൻ",
+  "share": 0.592,
+  "keep_rate": 0.924
+ },
+ "sodium": {
+  "spelling": "സോഡിയം",
+  "share": 0.972,
+  "keep_rate": 1.0
+ },
+ "manganese": {
+  "spelling": "മാംഗനീസ്",
+  "share": 0.966,
+  "keep_rate": 1.0
+ },
+ "polynomials": {
+  "spelling": "പോളിനോമിയലുകൾ",
+  "share": 0.532,
+  "keep_rate": 0.918
+ },
+ "flop": {
+  "spelling": "ഫ്ലിപ്പ്",
+  "share": 0.983,
+  "keep_rate": 1.0
+ },
+ "depreciation": {
+  "spelling": "ഡിപ്രീസിയേഷൻ",
+  "share": 0.152,
+  "keep_rate": 0.746
+ },
+ "denote": {
+  "spelling": "എന്നത്",
+  "share": 0.136,
+  "keep_rate": 0.543
+ },
+ "poles": {
+  "spelling": "പോളുകൾ",
+  "share": 0.2,
+  "keep_rate": 0.568
+ },
+ "screw": {
+  "spelling": "സ്ക്രൂ",
+  "share": 0.65,
+  "keep_rate": 0.8
+ },
+ "methane": {
+  "spelling": "മീഥെയ്ൻ",
+  "share": 0.611,
+  "keep_rate": 0.889
+ },
+ "milliseconds": {
+  "spelling": "മില്ലിസെക്കൻഡ്",
+  "share": 0.281,
+  "keep_rate": 0.753
+ },
+ "bulb": {
+  "spelling": "ബൾബ്",
+  "share": 0.662,
+  "keep_rate": 0.882
+ },
+ "conductors": {
+  "spelling": "കണ്ടക്ടറുകൾ",
+  "share": 0.333,
+  "keep_rate": 0.75
+ },
+ "carbonyl": {
+  "spelling": "കാർബോണൈൽ",
+  "share": 0.246,
+  "keep_rate": 0.852
+ },
+ "imaginary": {
+  "spelling": "ഇമാജിനറി",
+  "share": 0.224,
+  "keep_rate": 0.454
+ },
+ "coupling": {
+  "spelling": "കപ്ലിംഗ്",
+  "share": 0.472,
+  "keep_rate": 0.939
+ },
+ "gross": {
+  "spelling": "ഗ്രോസ്",
+  "share": 0.216,
+  "keep_rate": 0.69
+ },
+ "sinusoidal": {
+  "spelling": "സിനുസോയ്ഡൽ",
+  "share": 0.705,
+  "keep_rate": 0.86
+ },
+ "passive": {
+  "spelling": "പാസ്സീവ്",
+  "share": 0.27,
+  "keep_rate": 0.686
+ },
+ "tested": {
+  "spelling": "ടെസ്റ്റ്",
+  "share": 0.216,
+  "keep_rate": 0.467
+ },
+ "destination": {
+  "spelling": "ഡെസ്റ്റിനേഷൻ",
+  "share": 0.182,
+  "keep_rate": 0.214
+ },
+ "oxide": {
+  "spelling": "ഓക്സൈഡ്",
+  "share": 0.621,
+  "keep_rate": 0.86
+ },
+ "intersection": {
+  "spelling": "ഇന്റർസെക്ഷൻ",
+  "share": 0.618,
+  "keep_rate": 0.847
+ },
+ "centigrade": {
+  "spelling": "സെന്റിഗ്രേഡ്",
+  "share": 0.447,
+  "keep_rate": 0.711
+ },
+ "addresses": {
+  "spelling": "അഡ്രസ്",
+  "share": 0.105,
+  "keep_rate": 0.389
+ },
+ "norton": {
+  "spelling": "നോർട്ടൺ",
+  "share": 0.698,
+  "keep_rate": 0.937
+ },
+ "label": {
+  "spelling": "ലേബൽ",
+  "share": 0.656,
+  "keep_rate": 1.0
+ },
+ "exit": {
+  "spelling": "എക്സിറ്റ്",
+  "share": 0.393,
+  "keep_rate": 0.765
+ },
+ "engineer": {
+  "spelling": "എഞ്ചിനീയർ",
+  "share": 0.295,
+  "keep_rate": 0.921
+ },
+ "managing": {
+  "spelling": "മാനേജിംഗ്",
+  "share": 0.108,
+  "keep_rate": 0.203
+ },
+ "resistances": {
+  "spelling": "റെസിസ്റ്റൻസ്",
+  "share": 0.26,
+  "keep_rate": 0.525
+ },
+ "decomposition": {
+  "spelling": "ഡികമ്പോസിഷൻ",
+  "share": 0.265,
+  "keep_rate": 0.674
+ },
+ "bessel": {
+  "spelling": "ബെസ്സൽ",
+  "share": 0.868,
+  "keep_rate": 0.978
+ },
+ "float": {
+  "spelling": "ഫ്ലോട്ട്",
+  "share": 0.478,
+  "keep_rate": 0.881
+ },
+ "transmitter": {
+  "spelling": "ട്രാൻസ്മിറ്റർ",
+  "share": 0.289,
+  "keep_rate": 0.561
+ },
+ "volumetric": {
+  "spelling": "വോള്യൂമെട്രിക്",
+  "share": 0.907,
+  "keep_rate": 0.94
+ },
+ "equivalence": {
+  "spelling": "ഇക്വിവാലെൻസ്",
+  "share": 0.109,
+  "keep_rate": 0.413
+ },
+ "bearing": {
+  "spelling": "ബെയറിംഗ്",
+  "share": 0.267,
+  "keep_rate": 0.713
+ },
+ "span": {
+  "spelling": "സ്പാൻ",
+  "share": 0.237,
+  "keep_rate": 0.86
+ },
+ "mercury": {
+  "spelling": "മെർക്കുറി",
+  "share": 0.641,
+  "keep_rate": 0.923
+ },
+ "silica": {
+  "spelling": "സിലിക്ക",
+  "share": 0.81,
+  "keep_rate": 0.976
+ },
+ "curves": {
+  "spelling": "കർവുകൾ",
+  "share": 0.272,
+  "keep_rate": 0.918
+ },
+ "organisation": {
+  "spelling": "ഓർഗനൈസേഷൻ",
+  "share": 0.185,
+  "keep_rate": 0.792
+ },
+ "isolated": {
+  "spelling": "ഐസൊലേറ്റഡ്",
+  "share": 0.219,
+  "keep_rate": 0.5
+ },
+ "discrete": {
+  "spelling": "ഡിസ്ക്രീറ്റ്",
+  "share": 0.213,
+  "keep_rate": 0.327
+ },
+ "machinery": {
+  "spelling": "മെഷിനറി",
+  "share": 0.168,
+  "keep_rate": 0.43
+ },
+ "utility": {
+  "spelling": "യൂട്ടിലിറ്റി",
+  "share": 0.753,
+  "keep_rate": 0.932
+ },
+ "sessions": {
+  "spelling": "സെഷനുകളിൽ",
+  "share": 0.324,
+  "keep_rate": 0.757
+ },
+ "enclave": {
+  "spelling": "ക്ലേവ്",
+  "share": 0.45,
+  "keep_rate": 0.633
+ },
+ "prism": {
+  "spelling": "പ്രിസം",
+  "share": 0.333,
+  "keep_rate": 0.75
+ },
+ "fiber": {
+  "spelling": "ഫൈബർ",
+  "share": 0.448,
+  "keep_rate": 0.544
+ },
+ "reactance": {
+  "spelling": "റിയാക്റ്റൻസ്",
+  "share": 0.5,
+  "keep_rate": 0.839
+ },
+ "offset": {
+  "spelling": "ഓഫ്സെറ്റ്",
+  "share": 0.25,
+  "keep_rate": 0.534
+ },
+ "lift": {
+  "spelling": "ലിഫ്റ്റ്",
+  "share": 0.3,
+  "keep_rate": 0.483
+ },
+ "crystal": {
+  "spelling": "ക്രിസ്റ്റൽ",
+  "share": 0.443,
+  "keep_rate": 0.971
+ },
+ "overlap": {
+  "spelling": "ഓവർലാപ്പ്",
+  "share": 0.703,
+  "keep_rate": 1.0
+ },
+ "mapping": {
+  "spelling": "മാപ്പിംഗ്",
+  "share": 0.633,
+  "keep_rate": 0.878
+ },
+ "modulation": {
+  "spelling": "മോഡുലേഷൻ",
+  "share": 0.778,
+  "keep_rate": 0.923
+ },
+ "computers": {
+  "spelling": "കമ്പ്യൂട്ടറുകൾ",
+  "share": 0.312,
+  "keep_rate": 0.936
+ },
+ "tracking": {
+  "spelling": "ട്രാക്കിംഗ്",
+  "share": 0.507,
+  "keep_rate": 0.733
+ },
+ "partition": {
+  "spelling": "പാർട്ടീഷൻ",
+  "share": 0.337,
+  "keep_rate": 0.83
+ },
+ "modeling": {
+  "spelling": "മോഡലിംഗ്",
+  "share": 0.625,
+  "keep_rate": 0.932
+ },
+ "remote": {
+  "spelling": "റിമോട്ട്",
+  "share": 0.267,
+  "keep_rate": 0.431
+ },
+ "continuity": {
+  "spelling": "കണ്ടിന്യൂയിറ്റി",
+  "share": 0.102,
+  "keep_rate": 0.676
+ },
+ "rating": {
+  "spelling": "റേറ്റിംഗ്",
+  "share": 0.647,
+  "keep_rate": 0.885
+ },
+ "classical": {
+  "spelling": "ക്ലാസിക്കൽ",
+  "share": 0.862,
+  "keep_rate": 0.952
+ },
+ "pixel": {
+  "spelling": "പിക്സൽ",
+  "share": 0.6,
+  "keep_rate": 1.0
+ },
+ "hermitian": {
+  "spelling": "ഹെർമിഷ്യൻ",
+  "share": 0.542,
+  "keep_rate": 0.975
+ },
+ "diaphragm": {
+  "spelling": "ഡയഫ്രം",
+  "share": 0.793,
+  "keep_rate": 0.897
+ },
+ "relational": {
+  "spelling": "റിലേഷണൽ",
+  "share": 0.579,
+  "keep_rate": 0.924
+ },
+ "bubble": {
+  "spelling": "ബബിൾ",
+  "share": 0.293,
+  "keep_rate": 0.646
+ },
+ "risks": {
+  "spelling": "റിസ്ക്",
+  "share": 0.326,
+  "keep_rate": 0.378
+ },
+ "mathematics": {
+  "spelling": "മാത്തമാറ്റിക്സ്",
+  "share": 0.441,
+  "keep_rate": 0.692
+ },
+ "prof": {
+  "spelling": "പ്രൊഫ",
+  "share": 0.319,
+  "keep_rate": 1.0
+ },
+ "steric": {
+  "spelling": "സ്റ്റെറിക്",
+  "share": 0.764,
+  "keep_rate": 0.981
+ },
+ "dotted": {
+  "spelling": "ഇട്ട",
+  "share": 0.5,
+  "keep_rate": 1.0
+ },
+ "algebra": {
+  "spelling": "ആൾജിബ്ര",
+  "share": 0.254,
+  "keep_rate": 0.64
+ },
+ "ligands": {
+  "spelling": "ലിഗാൻഡുകൾ",
+  "share": 0.258,
+  "keep_rate": 0.951
+ },
+ "keys": {
+  "spelling": "കീകൾ",
+  "share": 0.356,
+  "keep_rate": 0.885
+ },
+ "wireless": {
+  "spelling": "വയർലെസ്",
+  "share": 0.777,
+  "keep_rate": 0.949
+ },
+ "neurons": {
+  "spelling": "ന്യൂറോണുകൾ",
+  "share": 0.266,
+  "keep_rate": 0.787
+ },
+ "merge": {
+  "spelling": "മെർജ്",
+  "share": 0.473,
+  "keep_rate": 0.691
+ },
+ "monotonic": {
+  "spelling": "മോണോടോണിക്",
+  "share": 0.919,
+  "keep_rate": 0.919
+ },
+ "planar": {
+  "spelling": "പ്ലാനർ",
+  "share": 0.614,
+  "keep_rate": 0.964
+ },
+ "pipeline": {
+  "spelling": "പൈപ്പ്ലൈൻ",
+  "share": 0.364,
+  "keep_rate": 0.955
+ },
+ "physically": {
+  "spelling": "ഫിസിക്കലി",
+  "share": 0.101,
+  "keep_rate": 0.348
+ },
+ "transitions": {
+  "spelling": "ട്രാന്സിഷൻസ്",
+  "share": 0.165,
+  "keep_rate": 0.697
+ },
+ "leakage": {
+  "spelling": "ലീക്കേജ്",
+  "share": 0.349,
+  "keep_rate": 0.512
+ },
+ "courses": {
+  "spelling": "കോഴ്സുകൾ",
+  "share": 0.281,
+  "keep_rate": 0.72
+ },
+ "lakhs": {
+  "spelling": "ലക്ഷം",
+  "share": 0.688,
+  "keep_rate": 0.922
+ },
+ "precisely": {
+  "spelling": "പറഞ്ഞാൽ",
+  "share": 0.126,
+  "keep_rate": 0.28
+ },
+ "cavity": {
+  "spelling": "ക്യാവിറ്റിയുടെ",
+  "share": 0.133,
+  "keep_rate": 0.574
+ },
+ "inter": {
+  "spelling": "ഇന്റർ",
+  "share": 0.623,
+  "keep_rate": 0.904
+ },
+ "programmer": {
+  "spelling": "പ്രോഗ്രാമർ",
+  "share": 0.511,
+  "keep_rate": 0.978
+ },
+ "reset": {
+  "spelling": "റീസെറ്റ്",
+  "share": 0.486,
+  "keep_rate": 0.714
+ },
+ "interference": {
+  "spelling": "ഇന്റർഫെറെൻസ്",
+  "share": 0.253,
+  "keep_rate": 0.578
+ },
+ "dash": {
+  "spelling": "ഡാഷ്",
+  "share": 0.616,
+  "keep_rate": 0.98
+ },
+ "flexibility": {
+  "spelling": "ഫ്ലെക്സിബിലിറ്റി",
+  "share": 0.186,
+  "keep_rate": 0.409
+ },
+ "thrust": {
+  "spelling": "ത്രസ്റ്റ്",
+  "share": 0.2,
+  "keep_rate": 0.2
+ },
+ "dominant": {
+  "spelling": "ആധിപത്യം",
+  "share": 0.28,
+  "keep_rate": 0.556
+ },
+ "probe": {
+  "spelling": "പ്രോബ്",
+  "share": 0.531,
+  "keep_rate": 1.0
+ },
+ "drag": {
+  "spelling": "ഡ്രാഗ്",
+  "share": 0.667,
+  "keep_rate": 0.889
+ },
+ "bluetooth": {
+  "spelling": "ബ്ലൂടൂത്ത്",
+  "share": 0.825,
+  "keep_rate": 0.95
+ },
+ "barrier": {
+  "spelling": "ബാരിയർ",
+  "share": 0.34,
+  "keep_rate": 0.583
+ },
+ "transient": {
+  "spelling": "ട്രാൻസിയന്റ്",
+  "share": 0.215,
+  "keep_rate": 0.5
+ },
+ "bromine": {
+  "spelling": "ബ്രോമിൻ",
+  "share": 0.889,
+  "keep_rate": 0.933
+ },
+ "viscous": {
+  "spelling": "വിസ്കോസ്",
+  "share": 0.643,
+  "keep_rate": 0.805
+ },
+ "compile": {
+  "spelling": "കംപൈൽ",
+  "share": 0.638,
+  "keep_rate": 0.831
+ },
+ "propylene": {
+  "spelling": "പ്രൊപിലീൻ",
+  "share": 0.55,
+  "keep_rate": 0.883
+ },
+ "tables": {
+  "spelling": "ടേബിളുകൾ",
+  "share": 0.139,
+  "keep_rate": 0.548
+ },
+ "purely": {
+  "spelling": "പൂർണ്ണമായും",
+  "share": 0.486,
+  "keep_rate": 0.833
+ },
+ "inductive": {
+  "spelling": "ഇൻഡക്റ്റീവ്",
+  "share": 0.95,
+  "keep_rate": 0.95
+ },
+ "container": {
+  "spelling": "കണ്ടെയ്നർ",
+  "share": 0.414,
+  "keep_rate": 0.731
+ },
+ "printed": {
+  "spelling": "പ്രിന്റ്",
+  "share": 0.362,
+  "keep_rate": 0.683
+ },
+ "gadget": {
+  "spelling": "എക്സിക്യൂട്ട്",
+  "share": 0.124,
+  "keep_rate": 0.195
+ },
+ "behave": {
+  "spelling": "പോലെ",
+  "share": 0.154,
+  "keep_rate": 0.447
+ },
+ "cathode": {
+  "spelling": "കാഥോഡ്",
+  "share": 0.913,
+  "keep_rate": 0.913
+ },
+ "tags": {
+  "spelling": "ടാഗുകൾ",
+  "share": 0.579,
+  "keep_rate": 0.946
+ },
+ "topology": {
+  "spelling": "ടോപ്പോളജി",
+  "share": 0.71,
+  "keep_rate": 0.913
+ },
+ "residue": {
+  "spelling": "റെസിഡ്യൂ",
+  "share": 0.494,
+  "keep_rate": 0.787
+ },
+ "syntax": {
+  "spelling": "സിന്റാക്സ്",
+  "share": 0.13,
+  "keep_rate": 0.389
+ },
+ "nano": {
+  "spelling": "നാനോ",
+  "share": 0.934,
+  "keep_rate": 1.0
+ },
+ "cellular": {
+  "spelling": "സെല്ലുലാർ",
+  "share": 0.783,
+  "keep_rate": 0.986
+ },
+ "motors": {
+  "spelling": "മോട്ടോറുകൾ",
+  "share": 0.528,
+  "keep_rate": 0.889
+ },
+ "decimal": {
+  "spelling": "ദശാംശ",
+  "share": 0.387,
+  "keep_rate": 0.862
+ },
+ "executable": {
+  "spelling": "എക്സിക്യൂട്ടബിൾ",
+  "share": 0.622,
+  "keep_rate": 0.887
+ },
+ "neuron": {
+  "spelling": "ന്യൂറോൺ",
+  "share": 0.246,
+  "keep_rate": 0.864
+ },
+ "cumene": {
+  "spelling": "ക്യുമെൻ",
+  "share": 0.583,
+  "keep_rate": 0.982
+ },
+ "membrane": {
+  "spelling": "മെംബ്രേയ്",
+  "share": 0.4,
+  "keep_rate": 0.763
+ },
+ "residual": {
+  "spelling": "റെസിഡ്യൂൾ",
+  "share": 0.316,
+  "keep_rate": 0.647
+ },
+ "canonical": {
+  "spelling": "കാനോനിക്കൽ",
+  "share": 0.941,
+  "keep_rate": 0.97
+ },
+ "microscope": {
+  "spelling": "മൈക്രോസ്കോപ്പ്",
+  "share": 0.423,
+  "keep_rate": 0.972
+ },
+ "flash": {
+  "spelling": "ഫ്ലാഷ്",
+  "share": 0.785,
+  "keep_rate": 0.968
+ },
+ "deposits": {
+  "spelling": "ഡെപ്പോസിറ്സ്",
+  "share": 0.25,
+  "keep_rate": 0.429
+ },
+ "organic": {
+  "spelling": "ഓർഗാനിക്",
+  "share": 0.625,
+  "keep_rate": 0.696
+ },
+ "conformer": {
+  "spelling": "കോൺഫോർമർ",
+  "share": 0.394,
+  "keep_rate": 0.812
+ },
+ "trojan": {
+  "spelling": "ട്രോജൻ",
+  "share": 0.474,
+  "keep_rate": 0.947
+ },
+ "disturbance": {
+  "spelling": "ഡിസ്റ്റർബൻസ്",
+  "share": 0.316,
+  "keep_rate": 0.458
+ },
+ "bias": {
+  "spelling": "ബയസ്",
+  "share": 0.385,
+  "keep_rate": 0.76
+ },
+ "nonlinear": {
+  "spelling": "ലീനിയർ",
+  "share": 0.891,
+  "keep_rate": 0.956
+ },
+ "arithmetic": {
+  "spelling": "അരിത്മെറ്റിക്",
+  "share": 0.167,
+  "keep_rate": 0.273
+ },
+ "trainees": {
+  "spelling": "ട്രെയിനികൾ",
+  "share": 0.2,
+  "keep_rate": 0.714
+ },
+ "inertia": {
+  "spelling": "ഇനേർഷ്യ",
+  "share": 0.265,
+  "keep_rate": 0.303
+ },
+ "formulation": {
+  "spelling": "ഫോർമുലേഷൻ",
+  "share": 0.308,
+  "keep_rate": 0.595
+ },
+ "stem": {
+  "spelling": "സ്റ്റം",
+  "share": 0.394,
+  "keep_rate": 0.618
+ },
+ "composite": {
+  "spelling": "കോമ്പോസിറ്റ്",
+  "share": 0.435,
+  "keep_rate": 0.622
+ },
+ "electromagnetic": {
+  "spelling": "ഇലക്ട്രോമാഗ്നെറ്റിക്",
+  "share": 0.351,
+  "keep_rate": 0.389
+ },
+ "planes": {
+  "spelling": "പ്ലെയിനിൽ",
+  "share": 0.156,
+  "keep_rate": 0.5
+ },
+ "polar": {
+  "spelling": "പോളാർ",
+  "share": 0.667,
+  "keep_rate": 0.944
+ },
+ "token": {
+  "spelling": "ടോക്കൺ",
+  "share": 0.768,
+  "keep_rate": 0.909
+ },
+ "migration": {
+  "spelling": "മൈഗ്രേഷൻ",
+  "share": 0.5,
+  "keep_rate": 0.949
+ },
+ "specimen": {
+  "spelling": "സ്പെസിമെൻ",
+  "share": 0.25,
+  "keep_rate": 0.404
+ },
+ "determining": {
+  "spelling": "നിർണ്ണയിക്കുന്നത്",
+  "share": 0.118,
+  "keep_rate": 1.0
+ },
+ "hash": {
+  "spelling": "ഹാഷ്",
+  "share": 0.864,
+  "keep_rate": 1.0
+ },
+ "homomorphism": {
+  "spelling": "ഹോമോമോർഫിസം",
+  "share": 0.417,
+  "keep_rate": 0.867
+ },
+ "boards": {
+  "spelling": "ബോർഡുകൾ",
+  "share": 0.213,
+  "keep_rate": 0.76
+ },
+ "equally": {
+  "spelling": "ഒരുപോലെ",
+  "share": 0.165,
+  "keep_rate": 0.284
+ },
+ "actuator": {
+  "spelling": "ആക്യുവേറ്ററുകൾ",
+  "share": 0.189,
+  "keep_rate": 0.725
+ },
+ "arrays": {
+  "spelling": "അറേ",
+  "share": 0.179,
+  "keep_rate": 0.324
+ },
+ "joule": {
+  "spelling": "ജൂൾ",
+  "share": 0.75,
+  "keep_rate": 0.952
+ },
+ "amino": {
+  "spelling": "അമിനോ",
+  "share": 0.889,
+  "keep_rate": 0.889
+ },
+ "epsilon": {
+  "spelling": "എപ്സിലോൺ",
+  "share": 0.632,
+  "keep_rate": 0.778
+ },
+ "bulk": {
+  "spelling": "ബൾക്ക്",
+  "share": 0.774,
+  "keep_rate": 0.989
+ },
+ "durability": {
+  "spelling": "ഡ്യൂറബിലിറ്റി",
+  "share": 0.387,
+  "keep_rate": 0.739
+ },
+ "convention": {
+  "spelling": "കൺവെൻഷൻ",
+  "share": 0.464,
+  "keep_rate": 0.893
+ },
+ "reciprocal": {
+  "spelling": "റെസിപ്രോക്കല്",
+  "share": 0.271,
+  "keep_rate": 0.906
+ },
+ "tertiary": {
+  "spelling": "ടെർഷ്യറി",
+  "share": 0.444,
+  "keep_rate": 0.625
+ },
+ "manual": {
+  "spelling": "മാനുവൽ",
+  "share": 0.656,
+  "keep_rate": 0.769
+ },
+ "milli": {
+  "spelling": "മില്ലി",
+  "share": 0.972,
+  "keep_rate": 1.0
+ },
+ "thermometer": {
+  "spelling": "തെർമോമീറ്റർ",
+  "share": 0.632,
+  "keep_rate": 0.706
+ },
+ "stationary": {
+  "spelling": "സ്റ്റേഷനറി",
+  "share": 0.441,
+  "keep_rate": 0.681
+ },
+ "nodal": {
+  "spelling": "നോഡൽ",
+  "share": 0.945,
+  "keep_rate": 0.986
+ },
+ "discount": {
+  "spelling": "ഡിസ്കൗണ്ട്",
+  "share": 0.178,
+  "keep_rate": 0.232
+ },
+ "millisecond": {
+  "spelling": "മില്ലിസെക്കൻഡ്",
+  "share": 0.295,
+  "keep_rate": 0.723
+ },
+ "capacitive": {
+  "spelling": "കപ്പാസിറ്റീവ്",
+  "share": 0.953,
+  "keep_rate": 0.977
+ },
+ "visual": {
+  "spelling": "വിഷ്വൽ",
+  "share": 0.515,
+  "keep_rate": 0.852
+ },
+ "interfacing": {
+  "spelling": "ഇന്റർഫേസിംഗ്",
+  "share": 0.394,
+  "keep_rate": 0.475
+ },
+ "shifting": {
+  "spelling": "ഷിഫ്റ്റിംഗ്",
+  "share": 0.137,
+  "keep_rate": 1.0
+ },
+ "stub": {
+  "spelling": "സ്റ്റബ്",
+  "share": 0.727,
+  "keep_rate": 0.906
+ },
+ "arises": {
+  "spelling": "ഉയരുന്നു",
+  "share": 0.146,
+  "keep_rate": 0.211
+ },
+ "triangular": {
+  "spelling": "ട്രൈഅംഗുലർ",
+  "share": 0.111,
+  "keep_rate": 0.281
+ },
+ "vulnerability": {
+  "spelling": "വാൾനറബിലിറ്റി",
+  "share": 0.122,
+  "keep_rate": 0.485
+ },
+ "timestamp": {
+  "spelling": "ടൈംസ്റ്റാമ്പ്",
+  "share": 0.532,
+  "keep_rate": 0.583
+ },
+ "excitation": {
+  "spelling": "എക്സൈറ്റേഷൻ",
+  "share": 0.107,
+  "keep_rate": 0.208
+ },
+ "minerals": {
+  "spelling": "മിനറലുകളുടെ",
+  "share": 0.154,
+  "keep_rate": 0.844
+ },
+ "flipping": {
+  "spelling": "ഫ്ലിപ്പിംഗ്",
+  "share": 0.5,
+  "keep_rate": 0.75
+ },
+ "cracking": {
+  "spelling": "ക്രാക്കിംഗ്",
+  "share": 0.273,
+  "keep_rate": 0.421
+ },
+ "abstraction": {
+  "spelling": "അബ്സ്ട്രാക്ഷൻ",
+  "share": 0.154,
+  "keep_rate": 0.474
+ },
+ "sequential": {
+  "spelling": "സീക്വൻഷ്യൽ",
+  "share": 0.22,
+  "keep_rate": 0.38
+ },
+ "mechanics": {
+  "spelling": "മെക്കാനിക്സ്",
+  "share": 0.376,
+  "keep_rate": 0.728
+ },
+ "developer": {
+  "spelling": "ഡവലപ്പർ",
+  "share": 0.222,
+  "keep_rate": 0.95
+ },
+ "conformations": {
+  "spelling": "കോൺഫോർമേഷനുകൾ",
+  "share": 0.25,
+  "keep_rate": 0.742
+ },
+ "cipher": {
+  "spelling": "സൈഫറിന്റെ",
+  "share": 0.25,
+  "keep_rate": 0.833
+ },
+ "theoretical": {
+  "spelling": "യഥാർത്ഥത്തിൽ",
+  "share": 0.111,
+  "keep_rate": 0.316
+ },
+ "chips": {
+  "spelling": "ചിപ്പുകൾ",
+  "share": 0.396,
+  "keep_rate": 0.944
+ },
+ "computational": {
+  "spelling": "കമ്പ്യൂട്ടേഷണൽ",
+  "share": 0.588,
+  "keep_rate": 0.753
+ },
+ "valves": {
+  "spelling": "വാൽവ്",
+  "share": 0.562,
+  "keep_rate": 0.875
+ },
+ "travelling": {
+  "spelling": "ട്രാവെല്ലിങ്",
+  "share": 0.167,
+  "keep_rate": 0.242
+ },
+ "slot": {
+  "spelling": "സ്ലോട്ട്",
+  "share": 0.402,
+  "keep_rate": 0.929
+ },
+ "signature": {
+  "spelling": "സിഗ്നേച്ചർ",
+  "share": 0.322,
+  "keep_rate": 0.738
+ },
+ "weighted": {
+  "spelling": "വെയ്റ്റഡ്",
+  "share": 0.37,
+  "keep_rate": 0.759
+ },
+ "operand": {
+  "spelling": "ഓപ്പറന്റ്",
+  "share": 0.243,
+  "keep_rate": 0.838
+ },
+ "reads": {
+  "spelling": "റീഡ്",
+  "share": 0.19,
+  "keep_rate": 0.234
+ },
+ "calibration": {
+  "spelling": "കാലിബ്രേഷൻ",
+  "share": 0.655,
+  "keep_rate": 1.0
+ },
+ "strings": {
+  "spelling": "സ്ട്രിംഗുകൾ",
+  "share": 0.294,
+  "keep_rate": 0.949
+ },
+ "alkyl": {
+  "spelling": "ആൽക്കൈൽ",
+  "share": 0.846,
+  "keep_rate": 0.974
+ },
+ "exception": {
+  "spelling": "എക്സപ്ഷൻ",
+  "share": 0.174,
+  "keep_rate": 0.68
+ },
+ "insulation": {
+  "spelling": "ഇൻസുലേഷൻ",
+  "share": 0.5,
+  "keep_rate": 0.9
+ },
+ "processed": {
+  "spelling": "പ്രോസസ്സ്",
+  "share": 0.732,
+  "keep_rate": 0.955
+ },
+ "permeability": {
+  "spelling": "പെർമിയബിലിറ്റി",
+  "share": 0.429,
+  "keep_rate": 0.714
+ },
+ "eclipsed": {
+  "spelling": "എക്ലിപ്സ്",
+  "share": 0.647,
+  "keep_rate": 1.0
+ },
+ "abstract": {
+  "spelling": "അബ്സ്ട്രാക്ട്",
+  "share": 0.308,
+  "keep_rate": 0.632
+ },
+ "wheel": {
+  "spelling": "വീൽ",
+  "share": 0.353,
+  "keep_rate": 0.652
+ },
+ "geometric": {
+  "spelling": "ജോമെട്രിക്",
+  "share": 0.109,
+  "keep_rate": 0.148
+ },
+ "decay": {
+  "spelling": "ഡീകെ",
+  "share": 0.185,
+  "keep_rate": 0.633
+ },
+ "circles": {
+  "spelling": "സർക്കിളുകൾ",
+  "share": 0.309,
+  "keep_rate": 0.847
+ },
+ "identification": {
+  "spelling": "ഐഡന്റിഫിക്കേഷൻ",
+  "share": 0.136,
+  "keep_rate": 0.34
+ },
+ "hyper": {
+  "spelling": "ഹൈപ്പർ",
+  "share": 0.805,
+  "keep_rate": 0.925
+ },
+ "interconnection": {
+  "spelling": "ഇന്റർകണക്ഷൻ",
+  "share": 0.275,
+  "keep_rate": 0.333
+ },
+ "cooling": {
+  "spelling": "കൂളിംഗ്",
+  "share": 0.256,
+  "keep_rate": 0.308
+ },
+ "physics": {
+  "spelling": "ഫിസിക്സ്",
+  "share": 0.178,
+  "keep_rate": 0.932
+ },
+ "servers": {
+  "spelling": "സെർവറുകൾ",
+  "share": 0.409,
+  "keep_rate": 0.876
+ },
+ "organizational": {
+  "spelling": "ഓർഗനൈസേഷണൽ",
+  "share": 0.212,
+  "keep_rate": 0.256
+ },
+ "swap": {
+  "spelling": "സ്വാപ്പ്",
+  "share": 0.5,
+  "keep_rate": 0.821
+ },
+ "eclipsing": {
+  "spelling": "എക്ലിപ്സിംഗ്",
+  "share": 0.263,
+  "keep_rate": 0.297
+ },
+ "package": {
+  "spelling": "പാക്കേജ്",
+  "share": 0.473,
+  "keep_rate": 0.725
+ },
+ "dependencies": {
+  "spelling": "ഡിപൻഡൻസികൾ",
+  "share": 0.116,
+  "keep_rate": 0.195
+ },
+ "precedence": {
+  "spelling": "പ്രസിഡൻസ്",
+  "share": 0.276,
+  "keep_rate": 0.296
+ },
+ "anode": {
+  "spelling": "ആനോഡ്",
+  "share": 0.781,
+  "keep_rate": 0.9
+ },
+ "databases": {
+  "spelling": "ഡാറ്റാബേസുകൾ",
+  "share": 0.184,
+  "keep_rate": 0.824
+ },
+ "angles": {
+  "spelling": "ആംഗിൾ",
+  "share": 0.179,
+  "keep_rate": 0.486
+ },
+ "pricing": {
+  "spelling": "പ്രൈസിംഗ്",
+  "share": 0.175,
+  "keep_rate": 0.375
+ },
+ "ettringite": {
+  "spelling": "എട്രിംഗൈറ്റ്",
+  "share": 0.667,
+  "keep_rate": 0.974
+ },
+ "proton": {
+  "spelling": "പ്രോട്ടോൺ",
+  "share": 0.556,
+  "keep_rate": 1.0
+ },
+ "reactant": {
+  "spelling": "റിയാക്ടന്റ്",
+  "share": 0.146,
+  "keep_rate": 0.516
+ },
+ "phrase": {
+  "spelling": "അവർ",
+  "share": 0.176,
+  "keep_rate": 0.759
+ },
+ "pointed": {
+  "spelling": "പോയിന്റുചെയ്",
+  "share": 0.16,
+  "keep_rate": 0.899
+ },
+ "cyber": {
+  "spelling": "സൈബർ",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "toluene": {
+  "spelling": "ടൊളിൻ",
+  "share": 0.357,
+  "keep_rate": 0.643
+ },
+ "resistive": {
+  "spelling": "റെസിസ്റ്റീവ്",
+  "share": 0.667,
+  "keep_rate": 0.739
+ },
+ "uniformly": {
+  "spelling": "യൂണിഫോംലി",
+  "share": 0.26,
+  "keep_rate": 0.463
+ },
+ "chirality": {
+  "spelling": "ചിരാലിറ്റി",
+  "share": 0.517,
+  "keep_rate": 1.0
+ },
+ "threads": {
+  "spelling": "ത്രെഡുകൾ",
+  "share": 0.487,
+  "keep_rate": 1.0
+ },
+ "projected": {
+  "spelling": "പ്രൊജക്റ്റ്",
+  "share": 0.65,
+  "keep_rate": 1.0
+ },
+ "mutation": {
+  "spelling": "മ്യൂട്ടേഷൻ",
+  "share": 0.667,
+  "keep_rate": 0.667
+ },
+ "charging": {
+  "spelling": "ചാർജിംഗ്",
+  "share": 0.275,
+  "keep_rate": 0.429
+ },
+ "marginal": {
+  "spelling": "മാർജിനൽ",
+  "share": 0.64,
+  "keep_rate": 0.804
+ },
+ "synthetic": {
+  "spelling": "സിന്തറ്റിക്",
+  "share": 0.744,
+  "keep_rate": 0.8
+ },
+ "non-homogeneous": {
+  "spelling": "ഹോമോജിനിയസ്",
+  "share": 0.517,
+  "keep_rate": 0.684
+ },
+ "hybrid": {
+  "spelling": "ഹൈബ്രിഡ്",
+  "share": 0.829,
+  "keep_rate": 1.0
+ },
+ "abcd": {
+  "spelling": "എബിസിഡി",
+  "share": 0.71,
+  "keep_rate": 0.968
+ },
+ "compact": {
+  "spelling": "കോംപാക്റ്റ്",
+  "share": 0.123,
+  "keep_rate": 0.297
+ },
+ "pendulum": {
+  "spelling": "പെൻഡുലം",
+  "share": 0.6,
+  "keep_rate": 0.8
+ },
+ "install": {
+  "spelling": "ഇൻസ്റ്റാൾ",
+  "share": 0.835,
+  "keep_rate": 0.937
+ },
+ "modification": {
+  "spelling": "മോഡിഫിക്കേഷൻ",
+  "share": 0.112,
+  "keep_rate": 0.205
+ },
+ "transformed": {
+  "spelling": "ട്രാൻസ്ഫോർമേഷൻ",
+  "share": 0.114,
+  "keep_rate": 0.2
+ },
+ "normalized": {
+  "spelling": "നോർമലൈസ്ഡ്",
+  "share": 0.347,
+  "keep_rate": 0.405
+ },
+ "heating": {
+  "spelling": "തണുപ്പിക്കൽ",
+  "share": 0.143,
+  "keep_rate": 0.5
+ },
+ "elimination": {
+  "spelling": "എലിമിനേഷൻ",
+  "share": 0.673,
+  "keep_rate": 0.936
+ },
+ "radial": {
+  "spelling": "റേഡിയൽ",
+  "share": 1.0,
+  "keep_rate": 1.0
+ },
+ "sorted": {
+  "spelling": "സോർട്",
+  "share": 0.243,
+  "keep_rate": 0.829
+ },
+ "pert": {
+  "spelling": "പ്രോജക്റ്റ്",
+  "share": 0.28,
+  "keep_rate": 0.84
+ },
+ "hydroxide": {
+  "spelling": "ഹൈഡ്രോക്സൈഡ്",
+  "share": 0.568,
+  "keep_rate": 0.838
+ },
+ "fractions": {
+  "spelling": "ഫ്രാക്ഷൻ",
+  "share": 0.183,
+  "keep_rate": 0.444
+ },
+ "schema": {
+  "spelling": "സ്കീമ",
+  "share": 0.549,
+  "keep_rate": 0.957
+ },
+ "concentrate": {
+  "spelling": "കോൺസെൻട്രേറ്റ്",
+  "share": 0.153,
+  "keep_rate": 0.426
+ },
+ "trigger": {
+  "spelling": "ട്രിഗർ",
+  "share": 0.4,
+  "keep_rate": 0.625
+ },
+ "bars": {
+  "spelling": "ബാറുകൾ",
+  "share": 0.5,
+  "keep_rate": 1.0
+ },
+ "privacy": {
+  "spelling": "പ്രൈവസി",
+  "share": 0.216,
+  "keep_rate": 0.413
+ },
+ "balances": {
+  "spelling": "ബാലൻസ്",
+  "share": 0.431,
+  "keep_rate": 0.838
+ },
+ "selective": {
+  "spelling": "സെലക്ടീവ്",
+  "share": 0.759,
+  "keep_rate": 0.985
+ },
+ "directory": {
+  "spelling": "ഡയറക്ടറി",
+  "share": 0.194,
+  "keep_rate": 0.771
+ },
+ "clay": {
+  "spelling": "കളിമണ്ണ്",
+  "share": 0.667,
+  "keep_rate": 1.0
+ },
+ "sulphate": {
+  "spelling": "സൾഫേറ്റ്",
+  "share": 0.5,
+  "keep_rate": 0.909
+ },
+ "acids": {
+  "spelling": "ആസിഡുകൾ",
+  "share": 0.529,
+  "keep_rate": 0.765
+ },
+ "pulses": {
+  "spelling": "പൾസുകൾ",
+  "share": 0.29,
+  "keep_rate": 0.9
+ },
+ "plain": {
+  "spelling": "പ്ലെയിൻ",
+  "share": 0.724,
+  "keep_rate": 1.0
+ },
+ "unix": {
+  "spelling": "യുണിക്സ്",
+  "share": 0.691,
+  "keep_rate": 0.855
+ },
+ "auxiliary": {
+  "spelling": "ആക്സിലറി",
+  "share": 0.273,
+  "keep_rate": 0.62
+ },
+ "sender": {
+  "spelling": "സെൻഡർ",
+  "share": 0.2,
+  "keep_rate": 0.211
+ },
+ "filament": {
+  "spelling": "ഫിലമെന്റ്",
+  "share": 0.395,
+  "keep_rate": 0.921
+ },
+ "strategic": {
+  "spelling": "സ്ട്രാറ്റജിക്",
+  "share": 0.129,
+  "keep_rate": 0.171
+ },
+ "mylib": {
+  "spelling": "ഗ്ലോബൽ",
+  "share": 0.1,
+  "keep_rate": 0.967
+ },
+ "accessed": {
+  "spelling": "ആക്സസ്",
+  "share": 0.609,
+  "keep_rate": 0.721
+ },
+ "incremental": {
+  "spelling": "ഇൻക്രിമെന്റൽ",
+  "share": 0.316,
+  "keep_rate": 0.5
+ },
+ "copied": {
+  "spelling": "കോപ്പി",
+  "share": 0.294,
+  "keep_rate": 0.587
+ },
+ "sulfuric": {
+  "spelling": "സൾഫ്യൂറിക്",
+  "share": 0.951,
+  "keep_rate": 0.951
+ },
+ "correction": {
+  "spelling": "കറക്ഷൻ",
+  "share": 0.175,
+  "keep_rate": 0.25
+ },
+ "philosophy": {
+  "spelling": "ഫിലോസഫി",
+  "share": 0.164,
+  "keep_rate": 0.349
+ },
+ "emission": {
+  "spelling": "എമിഷൻ",
+  "share": 0.565,
+  "keep_rate": 0.696
+ },
+ "generic": {
+  "spelling": "ജനറിക്",
+  "share": 0.403,
+  "keep_rate": 0.534
+ },
+ "dynamics": {
+  "spelling": "ഡൈനാമിക്സ്",
+  "share": 0.269,
+  "keep_rate": 0.533
+ },
+ "quadratic": {
+  "spelling": "ക്വാഡ്രാറ്റിക്",
+  "share": 0.833,
+  "keep_rate": 0.953
+ },
+ "damped": {
+  "spelling": "ഡാമ്പഡ്",
+  "share": 0.632,
+  "keep_rate": 0.946
+ },
+ "broker": {
+  "spelling": "ബ്രോക്കർ",
+  "share": 0.296,
+  "keep_rate": 0.936
+ },
+ "lora": {
+  "spelling": "ലോറ",
+  "share": 0.63,
+  "keep_rate": 0.825
+ },
+ "interfaces": {
+  "spelling": "ഇന്റർഫേസ്",
+  "share": 0.128,
+  "keep_rate": 0.321
+ },
+ "differentiable": {
+  "spelling": "ഡിഫറൻഷ്യബിൾ",
+  "share": 0.613,
+  "keep_rate": 0.829
+ },
+ "choices": {
+  "spelling": "ചോയ്",
+  "share": 0.357,
+  "keep_rate": 0.439
+ },
+ "forcing": {
+  "spelling": "ഫോർസിങ്",
+  "share": 0.395,
+  "keep_rate": 0.661
+ },
+ "unbounded": {
+  "spelling": "ബൗന്ദേദ്",
+  "share": 0.443,
+  "keep_rate": 0.564
+ },
+ "squares": {
+  "spelling": "സ്ക്വയറുകളുടെ",
+  "share": 0.179,
+  "keep_rate": 0.436
+ },
+ "semantic": {
+  "spelling": "സെമാന്റിക്",
+  "share": 0.405,
+  "keep_rate": 0.671
+ },
+ "accelerometer": {
+  "spelling": "ആക്സിലറോമീറ്റർ",
+  "share": 0.113,
+  "keep_rate": 0.132
+ },
+ "separator": {
+  "spelling": "സെപ്പറേറ്ററിന്റെ",
+  "share": 0.119,
+  "keep_rate": 0.205
+ },
+ "filters": {
+  "spelling": "ഫിൽട്ടറുകൾ",
+  "share": 0.581,
+  "keep_rate": 0.929
+ },
+ "collagen": {
+  "spelling": "കൊളാജൻ",
+  "share": 0.304,
+  "keep_rate": 0.883
+ },
+ "porosity": {
+  "spelling": "പൊറോസിറ്റി",
+  "share": 0.325,
+  "keep_rate": 0.757
+ },
+ "facial": {
+  "spelling": "ഭാവങ്ങൾ",
+  "share": 0.104,
+  "keep_rate": 0.509
+ },
+ "grinding": {
+  "spelling": "ഗ്രൈൻഡിങ്",
+  "share": 0.542,
+  "keep_rate": 0.912
+ },
+ "cauchy": {
+  "spelling": "കോച്ചി",
+  "share": 0.659,
+  "keep_rate": 0.971
+ },
+ "zinc": {
+  "spelling": "സിങ്ക്",
+  "share": 0.773,
+  "keep_rate": 1.0
+ },
+ "adhesions": {
+  "spelling": "അഡ്ഹീഷനുകൾ",
+  "share": 0.2,
+  "keep_rate": 0.603
+ },
+ "ordering": {
+  "spelling": "ഓർഡറിംഗ്",
+  "share": 0.246,
+  "keep_rate": 0.51
+ },
+ "proposition": {
+  "spelling": "പ്രൊപോസിഷൻ",
+  "share": 0.234,
+  "keep_rate": 0.556
+ },
+ "matched": {
+  "spelling": "മാച്ചഡ്",
+  "share": 0.136,
+  "keep_rate": 0.2
+ },
+ "spatial": {
+  "spelling": "സ്പേഷ്യൽ",
+  "share": 0.846,
+  "keep_rate": 0.892
+ },
+ "partially": {
+  "spelling": "പാർഷ്യലി",
+  "share": 0.11,
+  "keep_rate": 0.266
+ },
+ "lens": {
+  "spelling": "ലെൻസ്",
+  "share": 0.458,
+  "keep_rate": 0.913
+ },
+ "vendor": {
+  "spelling": "വെണ്ടർ",
+  "share": 0.419,
+  "keep_rate": 0.944
+ },
+ "flops": {
+  "spelling": "ഫ്ലിപ്പ്",
+  "share": 0.983,
+  "keep_rate": 1.0
+ },
+ "biology": {
+  "spelling": "ബയോളജി",
+  "share": 0.368,
+  "keep_rate": 0.808
+ },
+ "locks": {
+  "spelling": "ലോക്ക്",
+  "share": 0.452,
+  "keep_rate": 0.932
+ },
+ "disc": {
+  "spelling": "ഡിസ്ക്",
+  "share": 0.481,
+  "keep_rate": 0.885
+ },
+ "solvent": {
+  "spelling": "സോൾവെന്റ്",
+  "share": 0.188,
+  "keep_rate": 0.5
+ },
+ "rational": {
+  "spelling": "റാഷണൽ",
+  "share": 0.48,
+  "keep_rate": 0.694
+ },
+ "recycle": {
+  "spelling": "റീസൈക്കിൾ",
+  "share": 0.803,
+  "keep_rate": 0.919
+ },
+ "symbols": {
+  "spelling": "സിംബലുകൾ",
+  "share": 0.146,
+  "keep_rate": 0.48
+ },
+ "locked": {
+  "spelling": "ലോക്ക്",
+  "share": 0.618,
+  "keep_rate": 0.925
+ },
+ "cracks": {
+  "spelling": "ക്രാക്കുകൾ",
+  "share": 0.111,
+  "keep_rate": 0.308
+ },
+ "actin": {
+  "spelling": "ആക്റ്റിൻ",
+  "share": 0.697,
+  "keep_rate": 0.987
+ },
+ "roles": {
+  "spelling": "റോളുകൾ",
+  "share": 0.341,
+  "keep_rate": 0.838
+ },
+ "clause": {
+  "spelling": "ക്ലോസ്",
+  "share": 0.5,
+  "keep_rate": 0.855
+ },
+ "drives": {
+  "spelling": "ഡ്രൈവുകൾ",
+  "share": 0.373,
+  "keep_rate": 0.981
+ },
+ "electronics": {
+  "spelling": "ഇലക്ട്രോണിക്സ്",
+  "share": 0.562,
+  "keep_rate": 0.944
+ },
+ "developers": {
+  "spelling": "ഡവലപ്പർമാർ",
+  "share": 0.323,
+  "keep_rate": 0.871
+ },
+ "substituted": {
+  "spelling": "സബ്സ്റ്റിറ്റ്യൂട്ട്",
+  "share": 0.147,
+  "keep_rate": 0.357
+ },
+ "superposition": {
+  "spelling": "സൂപ്പർപോസിഷൻ",
+  "share": 0.468,
+  "keep_rate": 0.652
+ },
+ "hydration": {
+  "spelling": "ഹൈഡ്രേഷൻ",
+  "share": 0.36,
+  "keep_rate": 0.383
+ },
+ "buffers": {
+  "spelling": "ബഫറുകൾ",
+  "share": 0.639,
+  "keep_rate": 0.964
+ },
+ "definite": {
+  "spelling": "ഡെഫിനിറ്റ്",
+  "share": 0.269,
+  "keep_rate": 0.36
+ },
+ "quantitative": {
+  "spelling": "ക്വാണ്ടിറ്റേറ്റീവ്",
+  "share": 0.346,
+  "keep_rate": 0.714
+ },
+ "metric": {
+  "spelling": "മെട്രിക്",
+  "share": 0.593,
+  "keep_rate": 0.902
+ },
+ "chlorine": {
+  "spelling": "ക്ലോറിൻ",
+  "share": 0.804,
+  "keep_rate": 0.94
+ },
+ "shaft": {
+  "spelling": "ഷാഫ്റ്റ്",
+  "share": 0.727,
+  "keep_rate": 0.977
+ },
+ "maximize": {
+  "spelling": "മാക്സിമം",
+  "share": 0.13,
+  "keep_rate": 0.235
+ },
+ "rays": {
+  "spelling": "റേ",
+  "share": 0.25,
+  "keep_rate": 0.273
+ },
+ "trace": {
+  "spelling": "ട്രെയ്",
+  "share": 0.167,
+  "keep_rate": 0.677
+ },
+ "phones": {
+  "spelling": "ഫോണുകൾ",
+  "share": 0.495,
+  "keep_rate": 0.925
+ },
+ "suspension": {
+  "spelling": "സസ്പെൻഷൻ",
+  "share": 0.536,
+  "keep_rate": 0.755
+ },
+ "compensation": {
+  "spelling": "കോമ്പൻസേഷൻ",
+  "share": 0.528,
+  "keep_rate": 0.765
+ },
+ "carrier": {
+  "spelling": "കാരിയർ",
+  "share": 0.385,
+  "keep_rate": 0.84
+ },
+ "elevator": {
+  "spelling": "ലിഫ്റ്റ്",
+  "share": 0.625,
+  "keep_rate": 0.75
+ },
+ "colon": {
+  "spelling": "കോളൻ",
+  "share": 0.684,
+  "keep_rate": 0.989
+ },
+ "laser": {
+  "spelling": "ലേസർ",
+  "share": 0.774,
+  "keep_rate": 1.0
+ },
+ "adaptive": {
+  "spelling": "അഡാപ്റ്റീവ്",
+  "share": 0.929,
+  "keep_rate": 1.0
+ },
+ "plotted": {
+  "spelling": "പ്ലോട്ട്",
+  "share": 0.774,
+  "keep_rate": 0.871
+ },
+ "rearrange": {
+  "spelling": "പുനക്രമീകരിക്കുകയാണെങ്കിൽ",
+  "share": 0.134,
+  "keep_rate": 0.492
+ },
+ "shrinkage": {
+  "spelling": "ഷ്രിങ്കേജ്",
+  "share": 0.333,
+  "keep_rate": 0.486
+ },
+ "propane": {
+  "spelling": "പ്രൊപ്പെയ്ൻ",
+  "share": 0.734,
+  "keep_rate": 0.968
+ },
+ "dissipation": {
+  "spelling": "ഡിസ്പേഷൻ",
+  "share": 0.129,
+  "keep_rate": 0.304
+ },
+ "liter": {
+  "spelling": "ലിറ്റർ",
+  "share": 0.66,
+  "keep_rate": 0.75
+ }
+}

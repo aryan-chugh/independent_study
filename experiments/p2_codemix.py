@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
     ap.add_argument("--llm", help="LLM for debate / tier-2 extraction, e.g. gemini:gemini-2.5-flash")
     ap.add_argument("--student-llm", help="separate model for the Student persona (fights persona collapse)")
     ap.add_argument("--tgt", default="hi")
-    ap.add_argument("--method", default="mask", choices=["mask", "prompt"], help="constraint enforcement")
+    ap.add_argument("--method", default="mask", choices=["mask", "prompt", "soft"], help="constraint enforcement")
     ap.add_argument("--paths", default="baseline,A,B,C,hybrid")
     ap.add_argument("--max-rounds", type=int, default=4)
     ap.add_argument("--no-determinism", action="store_true", help="skip the second run used to test determinism")
@@ -150,7 +150,8 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
             {"tau_fam": 3.8, "keyness_terms": len(key)}, extra=constraint_stats)
 
     if "hybrid" in wanted:
-        tiers = [("llm", args.method), ("llm", "prompt" if args.method == "mask" else "mask"), ("keyness", args.method)]
+        tiers = [("llm", args.method), ("llm", "prompt" if args.method == "mask" else "mask"), ("llm", "soft"),
+                 ("keyness", args.method)]
         for tier2, method in tiers:
             if tier2 == "llm" and llm is None:
                 continue

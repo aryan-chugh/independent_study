@@ -228,8 +228,12 @@ def mt_cases() -> list[MTCase]:
         MTCase("refuses_first_then_ok",
                make(lambda p, s: good[s][0] if "Be concise" in p else s), True,
                "first reply untranslated; the retry/variants recover"),
-        MTCase("too_long_always", make(lambda p, s: good[s][2] + " " + good[s][2]), True,
+        # Two *different* phrasings back to back: the same sentence twice is a decoding loop, which
+        # candidate_problem rejects since jobs 58335/75009 showed such loops reaching the dub.
+        MTCase("too_long_always", make(lambda p, s: good[s][2] + " " + good[s][1]), True,
                "valid Hindi but always ~2x the budget"),
+        MTCase("sentence_twice", make(lambda p, s: good[s][2] + " " + good[s][2]), False,
+               "the whole translation repeated: a short decoding loop"),
     ]
 
 

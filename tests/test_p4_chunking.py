@@ -175,3 +175,42 @@ def test_to_segments_roundtrip(lecture):
     w = lecture.asr_words
     segs = to_segments(w, [99, len(w) - 1])
     assert len(segs) == 2 and segs[0].words[-1] is w[99] and segs[1].end == w[-1].end
+
+
+# ----------------------------------------------------------------------------- Path C (SaT)
+
+
+def test_sat_char_to_word_probs_maps_last_char_and_space():
+    from isdub.p4_chunking.path_c_sat import char_to_word_probs, word_char_spans
+
+    text, spans = word_char_spans(["so", "the", "beam", "bends", "now"])
+    assert text == "so the beam bends now"
+    cp = np.zeros(len(text))
+    cp[spans[3][1]] = 0.9      # boundary mass on the space after "bends"
+    cp[spans[1][1] - 1] = 0.4  # on the last character of "the"
+    p = char_to_word_probs(cp, spans)
+    assert p[3] == pytest.approx(0.9) and p[1] == pytest.approx(0.4)
+    assert p[0] == 0 and p[2] == 0 and p[4] == 0
+
+
+def test_sat_path_decodes_with_dp_using_a_fake_model(lecture):
+    from isdub.p4_chunking.path_c_sat import SaTBoundary, word_char_spans
+
+    gold = set(lecture.gold_ends)
+
+    class FakeSaT:  # a perfect segmenter: probability 1 after every true sentence end
+        def predict_proba(self, text):
+            toks = text.split(" ")
+            _, spans = word_char_spans(toks)
+            cp = np.zeros(len(text))
+            for i, (_, e) in enumerate(spans):
+                if i in gold:
+                    cp[e - 1] = 1.0
+            return cp
+
+    m = SaTBoundary.__new__(SaTBoundary)
+    m.model_name, m.strip_punct, m.sat = "fake", True, FakeSaT()
+    probs = m.boundary_probs([w.text for w in lecture.asr_words])
+    assert set(np.flatnonzero(probs > 0.5)) == gold
+    bounds = lm_dp_chunk(lecture.asr_words, probs, target=30, min_dur=8, max_dur=45)
+    assert M.clean_cut_rate(bounds, lecture.gold_ends) == 1.0

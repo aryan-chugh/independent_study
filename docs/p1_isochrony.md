@@ -38,6 +38,21 @@ Pause positions inside each dubbed line come from `meta.pauses`, from TTS word t
   LLM calls and tokens from the bench harness. The `unconstrained` row is the reference, so its chrF is 100 by
   construction.
 
+## Measured operating point (research result, used by the demo)
+
+The research study (`experiments/p1_anchors.py`, jobs 76999 / 77608) asked whether a lecture dub needs
+line-level isochrony at all. One LP over the lecture (`anchors.py`) places lines and video holds; conditions
+differ only in their windows. Result on 8 lectures: keeping each line inside the *visual state* (slide) it
+belongs to needs less held video than line-by-line sync in every lecture (structural 10.95% -> 6.98% of
+runtime), and with speed-up spent first (at most 1.10x) structural falls to 2.63%.
+
+That condition is now one function, `anchors.plan_referential` (constants `MAX_RATE = 1.10`, `TAU = 0.5`,
+`SPEED_FIRST_RATE_COST = 0.05`), called by the study script and by `experiments/demo_dub.py`;
+`anchors.plan_isochrony` is the line-by-line baseline on the same LP. The ladder uses the same `MAX_RATE`.
+`plan_timing` (above) keeps the BTP production band 0.92-1.15x; it is the baseline the study replaces.
+On the demo window (structural, 205-245 s, job 87271) the shared plan needs 0.99 s of holds (2.5%) against 3.12 s for
+line-by-line on the same LP and 4.5 s for the per-line greedy rule the demo used before.
+
 ## Run
 
 ```bash

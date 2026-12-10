@@ -164,3 +164,36 @@ def test_with_retries_backs_off_on_rate_limits_only():
     with pytest.raises(RuntimeError):
         llm.with_retries(always_down, attempts=3, sleep=sleeps.append)
     assert len(sleeps) == 4
+
+
+def test_repetition_ratio_flags_decoding_loops_only():
+    from isdub.core.text import repetition_ratio
+    from isdub.p1_isochrony.path_c_constrained_mt import candidate_problem
+
+    loop = "तो, " + "हम अपने अंग्रेजी में स्पेशल कर रहे हैं, एस ओ, " * 12
+    ok = "तो AI एक सामान्य शब्द है जिसका उपयोग 1956 में किया गया था और अगर आप Wikipedia पर definition देखें"
+    assert repetition_ratio(loop) > 0.8
+    assert repetition_ratio(ok) == 0.0
+    assert repetition_ratio("हाँ हाँ हाँ") == 0.0  # too short to judge
+    long_src = "And deep learning is also known as deep representation learning " * 3
+    assert candidate_problem(loop[:400], long_src, "hi") == "repetition loop"
+    assert candidate_problem(ok, "So AI is a generic term coined in 1956", "hi") == ""
+
+
+def test_restart_for_gpu_child(monkeypatch):
+    """Re-exec only when this process used the GPU, and only once (job 75900: Parler fell back to the CPU)."""
+    import sys
+
+    from isdub.core import device
+
+    calls = []
+    monkeypatch.setattr(device.os, "execv", lambda exe, argv: calls.append((exe, argv)))
+    monkeypatch.delenv(device.FRESH_ENV, raising=False)
+    device.restart_for_gpu_child(used_gpu=False)
+    assert calls == []
+    device.restart_for_gpu_child(used_gpu=True)
+    assert calls == [(sys.executable, [sys.executable, *sys.argv])]
+    assert device.os.environ[device.FRESH_ENV] == "1"
+    device.restart_for_gpu_child(used_gpu=True)  # the fresh run never restarts again
+    assert len(calls) == 1
+    assert device.cuda_context_open() in (True, False)

@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
     ap.add_argument("--inpaint", default="telea", help="comma list of telea,ns,lama")
     ap.add_argument("--burn-in", action="store_true", help="also hard-sub the Path B overlay")
     ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--readback", action="store_true",
+                    help="OCR the rendered Hindi back (EasyOCR hi+en) and report CER against what was drawn")
     ap.add_argument("--out", default="runs/p5")
     ap.add_argument("--log", default="runs/p5.jsonl")
     args = ap.parse_args(argv)
@@ -68,6 +70,14 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
         if not detector.recognises:
             print(f"warning: detector {detector.name!r} has no OCR; Paths A-C will find boxes but no text")
     translate = CachedTranslate(lambda t: translator.translate(t, src="en", tgt=args.tgt))
+    reader = None
+    if args.readback:  # target-script OCR that reads the rendered Hindi back
+        try:
+            from isdub.p5_onscreen.detect import EasyOCRDetector
+
+            reader = detector if getattr(detector, "name", "") == "easyocr" else EasyOCRDetector((args.tgt, "en"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[p5] read-back OCR unavailable ({type(e).__name__}: {e}); skipping read-back")
     results: list[bench.TrialResult] = []
 
     def trial(path, fn, ev, variant="default", params=None):
@@ -92,11 +102,17 @@ def main(argv: list[str] | None = None) -> list[bench.TrialResult]:
 
         def eval_a(res):
             slides = list(res["slides"].values())
-            return {
+            m = {
                 "residual_text": sum(residual_text_ratio(s.cleaned, s.boxes, detector) for s in slides) / len(slides),
                 "seam": sum(seam_score(s.cleaned, s.mask) for s in slides) / len(slides),
                 "keyframe_s": res["keyframe_s"], "ms_per_frame": res["ms_per_frame"],
             }
+            if reader is not None:
+                from isdub.p5_onscreen.metrics import readback
+                from isdub.p5_onscreen.render import find_font
+
+                m.update(readback(slides, reader, find_font(args.tgt)))
+            return m
 
         trial("A", lambda be=be, out_a=out_a: localize_video(video, out_a, detector, translate, track=track,
                                                              inpaint_backend=be, box_text=box_text), eval_a, be)

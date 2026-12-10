@@ -255,3 +255,172 @@ skipped (job-script bug). Indic Parler-TTS was unavailable, so there are no expr
 | hybrid | btp-4tier[llm,mask] | 118.722 | 11 | 1757/949 | 30.71 | 0.307 | 1.111 | 0 | 0.897 | 0.0121 | 61.79 | 0 | 0 |  | True |  |  |  |  |  | 58 | False |
 | hybrid | btp-4tier[llm,prompt] | 232.329 | 25 | 2284/1829 | 4.23 | 0.042 | 1.093 | 0 | 0.077 | 0.0026 | 28.23 | 61 | 0 |  | True |  |  |  |  |  | 58 | False |
 | hybrid | btp-4tier[keyness,mask] | 55.073 | 6 | 806/436 | 29.44 | 0.294 | 1.127 | 0 | 0.808 | 0.0049 | 57.24 | 0 | 0 |  | True |  |  |  |  |  | 48 | False |
+
+
+# Follow-up jobs (collected 2026-11-13)
+
+Jobs 60044, 60092 and 60081 all ended with exit code 0 on 2026-11-05, but the exit status hides gaps: two of them lost most of their
+data to API quotas and a package mismatch. Raw outputs: `results/<jobid>/` in the handoff folder (not in this repo).
+Lecture naming below follows the table sections above: `structural` is the first lecture (92 segments), `deeplearning` the second (72).
+
+## Job 60044: RIFE on both lectures, stress suites with Qwen3-8B (4-bit), 2 h 00 min on gnode056
+
+**P1 Path B, RIFE now works** (the half/float bug from 58335 is fixed). Leave-one-out interpolation quality on 20 held-out frames per lecture:
+
+| lecture | backend | LOO PSNR dB | LOO SSIM | ms per synthesised frame |
+|---|---|---|---|---|
+| first | linear (58335) | 39.89 | 0.9765 | 1.4 |
+| first | DIS (58335) | 43.58 | 0.9915 | 37.2 |
+| first | **rife-torch** | **44.23** | 0.9925 | 20.1 |
+| second | linear (58335) | 41.67 | 0.9942 | 0.8 |
+| second | DIS (58335) | 43.06 | 0.9956 | 26.7 |
+| second | **rife-torch** | **43.30** | 0.9953 | 19.7 |
+
+RIFE is ahead of DIS by 0.6 dB (first lecture) and 0.2 dB (second), and about 1.4-1.9x faster per frame on the GPU, but only 20 frames per lecture were
+scored, so the second-lecture gap (0.2 dB, SSIM slightly lower) is within noise. DIS ran on a different node, so the speed comparison is indicative.
+RIFE needs the GPU; linear stays the only CPU-cheap option and is 1.6-4.3 dB worse than RIFE.
+Whole-video render time: 370 s (second lecture, 5567 synthesised frames) vs 818 s for DIS in 58335.
+
+**Stress suites with a real 8B model** (verdict counts in each `summary.md`):
+- P1: 177 trials, **0 FAIL**, 36 WEAK (all cases beyond the design: no still frames, overflow, large motion, and the Path C garbage-reply cases that are correctly rejected).
+- P5: 202 trials, **0 FAIL**, 27 WEAK (rotated text and photo backgrounds leave English lines in place).
+- P3: 248 trials, 16 flagged. The real LLM aligner (`A-align / llm-real`) scored alignment accuracy **0.00 on 4 of 5 cases** (0.50 on the fifth), against 0.8 expected.
+  This is a genuine weakness of Qwen3-8B as aligner in this prompt format; the scripted aligner passes. Acoustic analysis fails on 0 dB white noise and babble (voicing error 0.60-0.71) and on "subtle" emphasis (F1 0.47).
+- P6: 78 trials, 18 flagged. 16 are Demucs "inconclusive" because the synthetic voice is not heard as a voice (needs real speech; the real-lecture Demucs rows already show it leaks the voice);
+  the other two are the music-ambience case, where both the gated bed and generated room tone do not resemble the room (shape LSD 24-26 dB).
+- P2 (Qwen3-8B as translator and extractor, 272 trials): the debate path fails recall on almost every case (term recall 0.0 on 5 of the 8 flagged cases),
+  B1-pos over-keeps everyday words (false keep 0.875), and every frequency-based path under-keeps polysemous technical words (recall 0.27-0.55).
+- P4 (three scorer LMs, 143 trials each): hard-constraint failures are confined to the reference baselines. The remaining flags are mid-clause rates on unpunctuated and filler-heavy text.
+
+## Job 60092: P2 translator comparison, Gemini for P1/P3 (3 h 34 min, CPU node): mostly NOT valid
+
+- **Gemini**: every call failed with `429 RESOURCE_EXHAUSTED`. The key is on the **free tier, limit 20 requests per day for `gemini-3.8-flash`**. So the Gemini P2 comparison, the P1 Path C Gemini runs and
+  the P3 `+llm-aligner` Gemini row produced no results (they appear as error rows). A paid key or a different model is required.
+- **Sarvam** also failed part-way with `402 Payment Required` (credit exhausted). It completed enough for lecture-sentence rows (no gold) but **all 26-sentence gold-set rows failed**, so there is no Sarvam term-recall number.
+- Sarvam on lecture sentences (rows that completed; CMI = code-mixing index; both lectures):
+
+| lecture | path | CMI | Latin-token share | duration ratio |
+|---|---|---|---|---|
+| first | baseline (Mayura as is) | 32.4 | 0.375 | 1.04 |
+| first | B2 zipf<4.5 | 32.2 | 0.384 | 1.05 |
+| first | C freq-tau3.8 | 32.6 | 0.384 | 1.04 |
+| first | C freq-tau3.8+keyness | 32.9 | 0.449 | 0.97 |
+| second | baseline | 28.7 | 0.366 | 1.01 |
+| second | B2 zipf<4.5 | 29.1 | 0.368 | 1.02 |
+
+  Sarvam's own translation is **already code-mixed** (CMI around 29-32, 37% Latin tokens), unlike Qwen3-8B's baseline (CMI about 1.6-2.4). With Sarvam as translator, the term-retention paths
+  change the output very little (CMI within about 1 point of the baseline except the keyness variant), so the conclusions drawn from the Qwen baseline overstate what these paths add over the production translator.
+  Whether the retained terms are the right ones needs the gold set, which failed.
+- P3 and P1: the acoustic analysis, rule/fusion tagging and SSML rows are valid; the Gemini rows are errors.
+
+## Job 60081: Indic Parler-TTS dubs, then P1/P3/P6: FAILED silently
+
+No expressive dubs were produced. `tts_parler.py` crashed when building the tokenizer: `ImportError: cannot import name 'runtime_version' from 'google.protobuf'`
+(the Parler venv had an old protobuf that the installed sentencepiece cannot import). The job continued with the stages that do not need the dubs, so its outputs are only the P3 text-side rows
+(SSML, style tags, reference selection) that repeat earlier results. **There is still no flat-vs-expressive P3 measurement, and P1/P6 with Parler dubs were never run.**
+Fix: `experiments/ada/setup_parler.sh` now tries fixes in order and keeps the first that lets the tokenizer load (pinning protobuf 5 alone was not enough:
+job 74996 showed "gencode 7.36.1 runtime 5.29.6"). On ADA the working combination was `sentencepiece==0.2.0` with `protobuf>=4.25,<6`. Verified in job 75009.
+
+## Job 75009: Indic Parler-TTS dubs (flat + expressive), then P1 / P3 / P6 (2 h 54 min on gnode025, GTX 1080 Ti)
+
+Run with `NEW_DUBS=1 P1_NO_MT=1 P1_BACKENDS=linear,rife-torch ONLY="p1 p3 p6"`. Translations and style tags were reused from earlier jobs; every dub was regenerated with Parler
+(92 + 92 clips for structural, 72 + 72 for deeplearning).
+
+**P3: the expressive voice does not follow the lecturer better.** Correlation of the dub's pitch and energy contour with the lecturer's (per sentence, then averaged):
+
+| lecture | dub | F0 corr | F0 corr (DTW) | energy corr | range ratio |
+|---|---|---|---|---|---|
+| structural | flat | 0.023 | 0.517 | 0.218 | 1.32 |
+| structural | expressive | -0.050 | 0.436 | 0.118 | 1.45 |
+| deeplearning | flat | 0.021 | 0.420 | 0.266 | 1.23 |
+| deeplearning | expressive | -0.188 | 0.509 | 0.212 | 1.24 |
+
+The expressive dub widens the pitch range on structural, but its contour matches the lecturer less on 3 of 4 correlation measures (DTW F0 on deeplearning is the exception).
+Utterance-level style descriptions change the voice, not where the emphasis falls. This motivates word-level emphasis transfer (see `docs/WORLD_CLASS_PLAN.md`, P3).
+
+**P1 with Parler dubs.** Parler speaks slower than MMS: median dub/source ratio 1.32 (structural) and 1.29 (deeplearning), 78-79% of lines overflow.
+Interpolation quality is unchanged from job 60044 (it depends on the video): RIFE 44.2 / 43.3 dB LOO PSNR vs linear 39.9 / 41.7. Micro-holds absorbed 25.9 s and 37.5 s.
+
+**P6.** The gated bed again matches the room (LSD 0.44 / 0.72 dB, leak 0.23 / -1.36 dB). Demucs failed on structural (`Network is unreachable` while downloading weights on the compute node)
+and leaked the voice on deeplearning (leak 28.5 dB, LSD 14.8 dB). The Demucs weights are now cached in `~/isdub_data/torch_hub` (SHA-256 checked) for later jobs.
+
+## Correction: P1 overflow was inflated by two broken translations (found 2026-11-13)
+
+Re-reading `segments.json` of jobs 58335 and 75009 line by line shows two LLM decoding loops and three Whisper artefacts:
+
+| lecture | line | English | Hindi | dub (MMS / Parler) |
+|---|---|---|---|---|
+| structural | 91 | "So, we deal with the" (fragment cut at 8:00, zero length) | 1 149 characters, the same phrase repeated (repetition ratio 0.95) | 52.0 s / 18.4 s |
+| deeplearning | 55 | one long sentence (10.6 s) | 1 064 characters, looping (repetition ratio 0.77) | 46.8 s / 28.6 s |
+| structural | 45, 46, 63 | Whisper repeated the previous sentence with zero duration | normal | about 1-2 s each |
+
+Total dub/source ratio and the share of runtime that the video still has to absorb after the elasticity ladder (gap, lead-in, rate <= 1.10; `isdub/p1_isochrony/ladder.py`):
+
+| job | lecture | all lines: ratio / video share | without the broken lines: ratio / video share |
+|---|---|---|---|
+| 58335 (MMS) | structural | 1.236 / 16.4% | 1.096 / 5.7% |
+| 58335 (MMS) | deeplearning | 1.248 / 16.5% | 1.160 / 9.9% |
+| 75009 (Parler) | structural | 1.201 / 11.2% | 1.143 / 6.8% |
+| 75009 (Parler) | deeplearning | 1.167 / 10.9% | 1.124 / 7.7% |
+
+So the "dub is about 17% longer" headline holds only with the broken lines included; without them the dub is 10-16% longer. About two thirds of the first lecture's
+video residual came from one line. Fix in `prepare_lecture.py`: every translation is checked (`candidate_problem` now also rejects repetition loops) and bad lines are
+re-translated; lines with no audio span get no dub. Not yet re-run on ADA.
+
+## Job 75157 (CPU, 43 min on gnode007): P4 Segment-any-Text, first world-class-plan result
+
+Path C feeds SaT sentence-end probabilities (wtpsplit) into the same DP as Paths A/B. "nopunct" strips all ASR punctuation and casing first,
+which is the hard case: every earlier path degraded there. Gold = Whisper's own punctuation (no human transcript), as in job 58335.
+
+| lecture | variant | input | clean cuts | mid-clause splits | chunks in 20-40 s | sentence-end F1 |
+|---|---|---|---|---|---|---|
+| structural | production sentence-greedy | punctuated | 1.000 | 0.000 | 1.00 | - |
+| structural | A parser+DP | no punct. | 0.667 | 0.500 | 0.61 | - |
+| structural | B distilgpt2 x pause + DP | no punct. | 0.923 | 0.077 | 0.71 | 0.459 |
+| structural | **C sat-12l-sm x pause + DP** | no punct. | **1.000** | **0.000** | **1.00** | **0.913** |
+| deeplearning | production sentence-greedy | punctuated | 1.000 | 0.000 | 0.93 | - |
+| deeplearning | A parser+DP | no punct. | 0.818 | 0.182 | 0.50 | - |
+| deeplearning | B distilgpt2 x pause + DP | no punct. | 1.000 | 0.077 | 0.86 | 0.425 |
+| deeplearning | **C sat-12l-sm x pause + DP** | no punct. | **1.000** | **0.000** | **1.00** | **0.865** |
+
+Without any punctuation, SaT-12l with pause fusion matches the punctuated production chunker on cut quality and keeps every chunk inside the
+20-40 s band, in about 1.3 s per lecture on CPU. The small model (sat-3l-sm) is weaker on deeplearning (clean 0.83 with pause fusion).
+With punctuation, SaT and the production chunker are tied. Caveat: the reference is Whisper's punctuation; a hand-corrected transcript is still needed
+to claim the SHAS-style "95% of manual segmentation" bar. The P2 lexicon and P7 parts of this job failed (see job 75192).
+
+## Job 75192 (CPU, 1 h 00 min on gnode002): P2 NPTEL lexicon and P7 specificity
+
+Reruns of the two failed parts of 75157 (P2 had mixed nine Shiksha languages; P7 lacked `pkg_resources`).
+
+**P2: keep/translate decisions mined from 300 000 English->Hindi NPTEL sentence pairs (SPRINGLab/shiksha).** 1 887 candidate terms, 625 kept
+(kept in Latin or transliterated in >= 60% of at least 5 occurrences). NPTEL's human translators transliterate rather than keep Latin script:
+"algorithm" 199/200 transliterated, "matrix" 195/200, "neural network" 87/89, "function" 170/200, while "equation" is mostly translated (24% kept).
+Against the 26-sentence gold set (terms the miner saw at least 5 times): **keep precision 0.90, keep recall 0.51** (70 gold keep-terms and 62 gold
+translated words covered). Recall is limited by the transliteration heuristic, which cannot judge terms with fewer than three consonant classes:
+"beam" (keep rate 0.04) is very likely an artefact of that, not a translator decision. The mined lexicon is in `results/75192/p2_lexicon/lexicon.json`;
+it is evidence for a Tier-1 glossary, not yet wired into the hybrid.
+
+**P7: is the language's own profile better than another language's?** Flattened FLEURS clips, transplanted toward their own language (matched),
+toward each other language (mismatched) and with a generic falling ramp; distance to the clip's language fingerprint (lower is better), paired by clip,
+one-sided Wilcoxon. The script asked for 40 clips per language but the usable-clip filter (3-10 s, quality check, not used for the fingerprint) on the
+first 400 validation clips left bn 8, or 17, te 13, hi 3.
+
+| scope | n | gain vs baseline | gain vs generic ramp | gain vs mismatched |
+|---|---|---|---|---|
+| bn | 8 | +0.073, p=0.004 | -0.007, p=0.58 | +0.003, p=0.37 |
+| or | 17 | +0.088, p=0.001 | +0.025, p=0.14 | **+0.051, p=0.015** |
+| te | 13 | +0.081, p=0.004 | **+0.091, p=0.011** | +0.032, p=0.064 |
+| hi | 3 | +0.059 | -0.001 | -0.006 |
+| **all** | **41** | **+0.081, p=8e-8** | **+0.038, p=0.020** | **+0.031, p=0.009** |
+
+Pooled over 41 clips, the language's own profile beats both the generic ramp and the other languages' profiles (p < 0.05). This is the first evidence of
+language specificity; job 58335-era runs (n=6) could not show it. It is carried by Odia and Telugu; Bengali shows none and Hindi has too few clips to say.
+It is measured on the same fingerprint the profile was built from, so it shows the transplant is language-directed, not that natives hear it as native:
+the listening test is still required.
+
+## What this changes in the conclusions
+1. P1 interpolation: RIFE is the best backend measured (small margin over DIS, large over linear), validated on both lectures with two dub voices.
+2. P1 overflow: smaller than reported (see the correction above); the video must absorb about 6-10% of runtime after audio-side elasticity.
+3. P2: results depend on the translator. The Qwen-based tables above show the paths' relative behaviour; with Sarvam the baseline is already heavily code-mixed. A fair Sarvam gold-set run needs Sarvam credit.
+4. P3: utterance-level expressive TTS does not transfer the lecturer's prosody (job 75009). The LLM aligner also needs a better prompt or a stronger model.
+5. Still open: Gemini comparison (needs quota), P7 Path B models, and everything in `docs/WORLD_CLASS_PLAN.md`.

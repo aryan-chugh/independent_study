@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from ..core.llm import LANG_NAMES, LLM
-from ..core.text import DEFAULT_SYL_RATE, LANG_SCRIPT, chrf, estimate_duration, script_of_char
+from ..core.text import DEFAULT_SYL_RATE, LANG_SCRIPT, chrf, estimate_duration, repetition_ratio, script_of_char
 
 STRATEGIES = ("prompt", "nbest-rerank", "iterative")
 
@@ -77,6 +77,8 @@ def candidate_problem(text: str, src: str, tgt: str) -> str:
         return "copy of the source"
     if len(text) > 4 * max(len(src), 20):
         return "runaway length"
+    if repetition_ratio(text) > 0.3:
+        return "repetition loop"
     return ""
 
 
@@ -172,6 +174,26 @@ class DurationConstrainedTranslator:
     def _check(self, cand: str, src: str) -> str:
         return candidate_problem(cand, src, self.tgt)
 
+    def candidate_pool(self, src: str, target_s: float, reference: str | None = None) -> tuple[list[str], str]:
+        """Usable n-best candidates (reference first, deduplicated) and the last rejection reason.
+
+        Verbosity-controlled variants plus temperature samples: Javorsky et al. 2025 find
+        that several candidates beat any single length prompt.
+        """
+        cands = [reference] if reference else []
+        for v in ("short", "normal", "long"):
+            cands += self._prompt_budgeted(src, target_s, v)
+        if self.n_samples > 0:
+            cands += self._prompt_budgeted(src, target_s, "normal", temperature=0.8, n=self.n_samples)
+        pool, last_prob = [], ""
+        for c in dict.fromkeys(c for c in cands if c):
+            prob = self._check(c, src)
+            if prob:
+                last_prob = prob
+            else:
+                pool.append(c)
+        return pool, last_prob
+
     # ------------------------------------------------------------------ strategies
 
     def translate(self, src: str, target_s: float, strategy: str = "nbest-rerank",
@@ -194,17 +216,9 @@ class DurationConstrainedTranslator:
         if strategy == "nbest-rerank":
             ref = reference or self.unconstrained(src)
             ref_ok = not self._check(ref, src)
-            cands = [ref]
-            for v in ("short", "normal", "long"):
-                cands += self._prompt_budgeted(src, target_s, v)
-            if self.n_samples > 0:
-                cands += self._prompt_budgeted(src, target_s, "normal", temperature=0.8, n=self.n_samples)
-            scored, last_prob = [], ""
-            for c in dict.fromkeys(c for c in cands if c):
-                prob = self._check(c, src)
-                if prob:
-                    last_prob = prob
-                    continue
+            pool, last_prob = self.candidate_pool(src, target_s, ref)
+            scored = []
+            for c in pool:
                 s, d, _ = self.score(c, target_s, ref if ref_ok else None)
                 scored.append((c, d, s))
             if not scored:

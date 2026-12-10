@@ -11,6 +11,8 @@
 | `mask` (default) | Replace protected spans with sentinels `⟦T1⟧` before MT, then restore the original surface form afterwards. The restore tolerates `[ T1 ]` and similar mangling. If a sentinel is lost, that sentence falls back to `prompt`. | Works with any backend, including Sarvam, which has no instruction channel. Enforcement is near-deterministic. Hindi postpositions attach naturally (`⟦T1⟧ का`). Cf. Dinu et al. 2019, *Training NMT to apply terminology constraints*; placeholder masking is the standard production variant. |
 | `prompt` | List the terms in the instruction (current BTP Tier 3). | Compliance is probabilistic, so Tier 4 has something to catch. |
 | `none` | Plain code-mixed MT. | Baseline. |
+| `inline` | Write each kept term's native spelling (`spellings`) into the English source; translate with no placeholder. Terms without a spelling are masked. | For plain NMT (NLLB, job 87310) keeps 59-88% of terms (mask 94-99%) but costs no chrF; mask costs ml -7.3, kn -4.0, ta -2.5. |
+| `auto` | `inline` for Malayalam, Kannada, Tamil; `mask` otherwise (`AUTO_METHOD`). | The per-language rule measured in job 87310 for an NMT backend. |
 
 Term matching (`terms.TermMatcher`) is a greedy longest match over normalised tokens. It ignores case, possessives (`Dijkstra's`), hyphens (`Bellman-Ford`) and plurals (`matrices`). It needs no model and gives the same answer every time.
 
@@ -47,6 +49,21 @@ Term matching (`terms.TermMatcher`) is a greedy longest match over normalised to
 - LLM calls and tokens come from the bench harness.
 
 Gold set: `data/eval_sentences.json`, 26 NPTEL-style sentences across CS, maths, civil, EE and mechanical. Each has a hand-written Hinglish reference and gold keep-terms. Three sentences are deliberately non-technical, to expose over-retention.
+
+## Measured keep lexicon (research result, used by the pipeline and the demo)
+
+The corpus study (`experiments/p2_term_propensity.py`, job 82219; 382k occurrences of 600 terms in 8
+languages and 111 courses of human NPTEL translations) found that keeping a term is mostly a property of the
+term (variance share 0.49, robust to 0.41 on technical terms only, job 83866), shared across languages (mean
+Spearman 0.70), and that kept terms are written in the target script (Latin share of kept 1-8%).
+
+`keep_lexicon.py` turns that into data: `data/keep_lexicon.json` holds, per language, each term's keep rate,
+the number of occurrences it rests on (>= 20) and its majority native spelling (from the loanword study,
+validated with the study's cross-script skeleton match). `keep_terms(lang)` returns terms kept at >= 0.5;
+`spellings(lang)` maps them to native script. `translate_constrained(..., spellings=...)` then writes kept
+terms in that spelling (verification accepts either script), and a label made only of kept terms skips the
+MT call. Without `spellings` the layer behaves as before (Latin restore), which the BTP comparison uses.
+Hindi: 766 terms kept at >= 0.5, 754 with a validated spelling.
 
 ## Running
 

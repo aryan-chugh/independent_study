@@ -249,3 +249,17 @@ def chrf(hyp: str, ref: str) -> float:
     p, r = sum(precs) / len(precs), sum(recs) / len(recs)
     beta2 = 4.0
     return 0.0 if p + r == 0 else 100 * (1 + beta2) * p * r / (beta2 * p + r)
+
+
+def repetition_ratio(text: str, n: int = 3) -> float:
+    """Share of repeated word n-grams: 0 for normal prose, near 1 for a decoding loop.
+
+    LLM translators sometimes fall into a loop ("हम अपने अंग्रेजी में ..., एस ओ, हम अपने
+    अंग्रेजी में ...") and return a paragraph for a five-word sentence. Lines shorter
+    than ``n + 5`` words score 0, since short lines repeat words legitimately.
+    """
+    w = (text or "").split()
+    if len(w) < n + 5:
+        return 0.0
+    grams = list(zip(*(w[i:] for i in range(n))))
+    return 1.0 - len(set(grams)) / len(grams)

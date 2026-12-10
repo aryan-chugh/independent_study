@@ -1,0 +1,214 @@
+[mine] SPRINGLab/shiksha: 7 files, using 5: ['data/test-00000-of-00001.parquet', 'data/train-00000-of-00004.parquet', 'data/train-00001-of-00004.parquet', 'data/train-00002-of-00004.parquet', 'data/train-00003-of-00004.parquet']
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1345.36it/s]
+/ssd_scratch/mehulag022/isdub-cpu-p7n-cpu/venv/lib/python3.10/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[p7fit] hi: 84 passages (dev 24, test 60); lecture windows 120 dev / 120 test from 6 lectures; read windows 120 / 120
+[p7fit] hi:   k: 0.7:0.381 0.8:0.357 0.9:0.395 1:0.504 1.15:0.734 1.3:1.181 1.5:1.698 1.75:2.554 -> 0.8
+[p7fit] hi:   phr: 0:0.357 0.5:0.360 1:0.351 1.5:0.346 2:0.364 3:0.480 -> 1.5
+[p7fit] hi:   decl: -2:0.661 -1.2:0.436 -0.6:0.380 0:0.346 0.6:0.342 1.2:0.342 -> 0.6
+[p7fit] hi:   fin: -4:0.410 -2:0.386 0:0.342 2:0.250 4:0.218 6:0.245 8:0.236 -> 4
+[p7fit] hi:   tempo: 0.8:0.493 0.88:0.376 0.94:0.323 1:0.218 1.07:0.252 1.15:0.204 1.25:0.170 -> 1.25
+[p7fit] hi:   flen: 0.8:0.193 0.9:0.189 1:0.170 1.15:0.205 1.3:0.207 1.5:0.229 1.75:0.218 -> 1
+[p7fit] hi:   dpause: -0.25:0.202 -0.12:0.188 0:0.170 0.15:0.191 0.3:0.200 0.45:0.184 0.6:0.172 -> 0
+[p7fit] hi:   k: 0.7:0.239 0.8:0.170 0.9:0.198 1:0.269 1.15:0.430 1.3:0.691 1.5:1.182 1.75:1.903 -> 0.8
+[p7fit] hi:   phr: 0:0.197 0.5:0.181 1:0.177 1.5:0.170 2:0.228 3:0.310 -> 1.5
+[p7fit] hi:   decl: -2:0.279 -1.2:0.254 -0.6:0.206 0:0.205 0.6:0.170 1.2:0.205 -> 0.6
+[p7fit] hi:   fin: -4:0.289 -2:0.227 0:0.220 2:0.186 4:0.170 6:0.216 8:0.217 -> 4
+[p7fit] hi:   tempo: 0.8:0.493 0.88:0.376 0.94:0.323 1:0.218 1.07:0.252 1.15:0.204 1.25:0.170 -> 1.25
+[p7fit] hi:   flen: 0.8:0.193 0.9:0.189 1:0.170 1.15:0.205 1.3:0.207 1.5:0.229 1.75:0.218 -> 1
+[p7fit] hi:   dpause: -0.25:0.202 -0.12:0.188 0:0.170 0.15:0.191 0.3:0.200 0.45:0.184 0.6:0.172 -> 0
+[p7fit] hi: teacher fit {"k": 0.8, "phr": 1.5, "decl": 0.6, "fin": 4.0, "tempo": 1.25, "flen": 1.0, "dpause": 0.0} D 0.170
+[p7fit] hi:   k: 0.7:0.428 0.8:0.577 0.9:0.774 1:1.026 1.15:1.554 1.3:2.205 1.5:3.045 1.75:4.189 -> 0.7
+[p7fit] hi:   phr: 0:0.428 0.5:0.406 1:0.427 1.5:0.492 2:0.570 3:0.785 -> 0.5
+[p7fit] hi:   decl: -2:0.847 -1.2:0.617 -0.6:0.457 0:0.406 0.6:0.372 1.2:0.386 -> 0.6
+[p7fit] hi:   fin: -4:0.487 -2:0.427 0:0.372 2:0.335 4:0.348 6:0.364 8:0.421 -> 2
+[p7fit] hi:   tempo: 0.8:0.683 0.88:0.617 0.94:0.480 1:0.335 1.07:0.331 1.15:0.280 1.25:0.246 -> 1.25
+[p7fit] hi:   flen: 0.8:0.207 0.9:0.231 1:0.246 1.15:0.244 1.3:0.244 1.5:0.258 1.75:0.273 -> 0.8
+[p7fit] hi:   dpause: -0.25:0.261 -0.12:0.248 0:0.207 0.15:0.215 0.3:0.208 0.45:0.222 0.6:0.260 -> 0
+[p7fit] hi:   k: 0.7:0.207 0.8:0.367 0.9:0.532 1:0.794 1.15:1.243 1.3:1.769 1.5:2.638 1.75:3.543 -> 0.7
+[p7fit] hi:   phr: 0:0.246 0.5:0.207 1:0.260 1.5:0.335 2:0.436 3:0.630 -> 0.5
+[p7fit] hi:   decl: -2:0.501 -1.2:0.341 -0.6:0.294 0:0.247 0.6:0.207 1.2:0.241 -> 0.6
+[p7fit] hi:   fin: -4:0.341 -2:0.263 0:0.245 2:0.207 4:0.238 6:0.267 8:0.306 -> 2
+[p7fit] hi:   tempo: 0.8:0.803 0.88:0.642 0.94:0.524 1:0.370 1.07:0.327 1.15:0.252 1.25:0.207 -> 1.25
+[p7fit] hi:   flen: 0.8:0.207 0.9:0.231 1:0.246 1.15:0.244 1.3:0.244 1.5:0.258 1.75:0.273 -> 0.8
+[p7fit] hi:   dpause: -0.25:0.261 -0.12:0.248 0:0.207 0.15:0.215 0.3:0.208 0.45:0.222 0.6:0.260 -> 0
+[p7fit] hi: readfit {"k": 0.7, "phr": 0.5, "decl": 0.6, "fin": 2.0, "tempo": 1.25, "flen": 0.8, "dpause": 0.0} D 0.207
+[p7fit] hi: [summary] AUC 0.893; P(lecture) whole-utterance flat 0.9443183371577721 | window flat 0.93 teacher 0.51 readfit 0.45 randdir 0.78; gap closed -0.70 (p 1)
+[p7fit] hi: [fpca] AUC 0.759; P(lecture) whole-utterance flat 0.2843669007566211 | window flat 0.68 teacher 0.53 readfit 0.45 randdir 0.65; gap closed -0.56 (p 1)
+[p7fit] hi: [tokens] AUC 0.515; P(lecture) whole-utterance flat 0.5826209710475879 | window flat 0.56 teacher 0.55 readfit 0.55 randdir 0.55; gap closed -9.80 (p 0.93)
+[p7fit] hi: distance to test lectures flat 0.374 -> teacher 0.217; MOS diff [-0.2386698285738627, -0.2822784544030825, -0.19422361483176553]; 7372s
+[p7fit] bn: 84 passages (dev 24, test 60); lecture windows 120 dev / 116 test from 6 lectures; read windows 120 / 120
+[p7fit] bn:   k: 0.7:0.678 0.8:0.656 0.9:0.774 1:0.846 1.15:1.150 1.3:1.607 1.5:2.085 1.75:2.778 -> 0.8
+[p7fit] bn:   phr: 0:0.656 0.5:0.701 1:0.647 1.5:0.692 2:0.716 3:0.701 -> 1
+[p7fit] bn:   decl: -2:0.990 -1.2:0.786 -0.6:0.682 0:0.647 0.6:0.689 1.2:0.682 -> 0
+[p7fit] bn:   fin: -4:0.729 -2:0.742 0:0.647 2:0.612 4:0.595 6:0.524 8:0.521 -> 8
+[p7fit] bn:   tempo: 0.8:0.846 0.88:0.678 0.94:0.574 1:0.521 1.07:0.431 1.15:0.374 1.25:0.327 -> 1.25
+[p7fit] bn:   flen: 0.8:0.321 0.9:0.375 1:0.327 1.15:0.311 1.3:0.280 1.5:0.329 1.75:0.297 -> 1.3
+[p7fit] bn:   dpause: -0.25:0.305 -0.12:0.273 0:0.280 0.15:0.317 0.3:0.301 0.45:0.320 0.6:0.361 -> -0.12
+[p7fit] bn:   k: 0.7:0.349 0.8:0.273 0.9:0.302 1:0.332 1.15:0.503 1.3:0.794 1.5:1.303 1.75:2.014 -> 0.8
+[p7fit] bn:   phr: 0:0.351 0.5:0.319 1:0.273 1.5:0.284 2:0.322 3:0.306 -> 1
+[p7fit] bn:   decl: -2:0.549 -1.2:0.328 -0.6:0.303 0:0.273 0.6:0.278 1.2:0.367 -> 0
+[p7fit] bn:   fin: -4:0.438 -2:0.419 0:0.421 2:0.409 4:0.344 6:0.339 8:0.273 -> 8
+[p7fit] bn:   tempo: 0.8:0.771 0.88:0.628 0.94:0.497 1:0.461 1.07:0.374 1.15:0.372 1.25:0.273 -> 1.25
+[p7fit] bn:   flen: 0.8:0.300 0.9:0.362 1:0.344 1.15:0.319 1.3:0.273 1.5:0.333 1.75:0.302 -> 1.3
+[p7fit] bn:   dpause: -0.25:0.305 -0.12:0.273 0:0.280 0.15:0.317 0.3:0.301 0.45:0.320 0.6:0.361 -> -0.12
+[p7fit] bn: teacher fit {"k": 0.8, "phr": 1.0, "decl": 0.0, "fin": 8.0, "tempo": 1.25, "flen": 1.3, "dpause": -0.12} D 0.273
+[p7fit] bn:   k: 0.7:0.462 0.8:0.604 0.9:0.877 1:1.094 1.15:1.638 1.3:2.330 1.5:3.035 1.75:3.995 -> 0.7
+[p7fit] bn:   phr: 0:0.462 0.5:0.486 1:0.527 1.5:0.568 2:0.600 3:0.742 -> 0
+[p7fit] bn:   decl: -2:1.187 -1.2:0.729 -0.6:0.588 0:0.462 0.6:0.469 1.2:0.579 -> 0
+[p7fit] bn:   fin: -4:0.552 -2:0.536 0:0.462 2:0.414 4:0.390 6:0.370 8:0.363 -> 8
+[p7fit] bn:   tempo: 0.8:0.754 0.88:0.491 0.94:0.424 1:0.363 1.07:0.318 1.15:0.259 1.25:0.260 -> 1.15
+[p7fit] bn:   flen: 0.8:0.258 0.9:0.293 1:0.259 1.15:0.257 1.3:0.256 1.5:0.253 1.75:0.242 -> 1.75
+[p7fit] bn:   dpause: -0.25:0.244 -0.12:0.239 0:0.242 0.15:0.257 0.3:0.272 0.45:0.288 0.6:0.310 -> -0.12
+[p7fit] bn:   k: 0.7:0.239 0.8:0.365 0.9:0.467 1:0.660 1.15:1.093 1.3:1.598 1.5:2.284 1.75:3.294 -> 0.7
+[p7fit] bn:   phr: 0:0.239 0.5:0.258 1:0.267 1.5:0.287 2:0.301 3:0.359 -> 0
+[p7fit] bn:   decl: -2:0.778 -1.2:0.467 -0.6:0.315 0:0.239 0.6:0.342 1.2:0.539 -> 0
+[p7fit] bn:   fin: -4:0.415 -2:0.370 0:0.298 2:0.249 4:0.238 6:0.231 8:0.239 -> 6
+[p7fit] bn:   tempo: 0.8:0.462 0.88:0.329 0.94:0.285 1:0.271 1.07:0.214 1.15:0.231 1.25:0.246 -> 1.07
+[p7fit] bn:   flen: 0.8:0.364 0.9:0.327 1:0.297 1.15:0.297 1.3:0.265 1.5:0.259 1.75:0.214 -> 1.75
+[p7fit] bn:   dpause: -0.25:0.228 -0.12:0.214 0:0.270 0.15:0.242 0.3:0.258 0.45:0.264 0.6:0.281 -> -0.12
+[p7fit] bn:   k: 0.7:0.214 0.8:0.379 0.9:0.527 1:0.730 1.15:1.190 1.3:1.768 1.5:2.749 1.75:3.707 -> 0.7
+[p7fit] bn:   phr: 0:0.214 0.5:0.263 1:0.258 1.5:0.284 2:0.285 3:0.374 -> 0
+[p7fit] bn:   decl: -2:0.815 -1.2:0.431 -0.6:0.294 0:0.214 0.6:0.300 1.2:0.441 -> 0
+[p7fit] bn:   fin: -4:0.406 -2:0.338 0:0.324 2:0.276 4:0.242 6:0.214 8:0.241 -> 6
+[p7fit] bn:   tempo: 0.8:0.462 0.88:0.329 0.94:0.285 1:0.271 1.07:0.214 1.15:0.231 1.25:0.246 -> 1.07
+[p7fit] bn:   flen: 0.8:0.364 0.9:0.327 1:0.297 1.15:0.297 1.3:0.265 1.5:0.259 1.75:0.214 -> 1.75
+[p7fit] bn:   dpause: -0.25:0.228 -0.12:0.214 0:0.270 0.15:0.242 0.3:0.258 0.45:0.264 0.6:0.281 -> -0.12
+[p7fit] bn: readfit {"k": 0.7, "phr": 0.0, "decl": 0.0, "fin": 6.0, "tempo": 1.07, "flen": 1.75, "dpause": -0.12} D 0.214
+[p7fit] bn: [summary] AUC 0.806; P(lecture) whole-utterance flat 0.7012923136832385 | window flat 0.62 teacher 0.43 readfit 0.26 randdir 0.63; gap closed -0.38 (p 1)
+[p7fit] bn: [fpca] AUC 0.762; P(lecture) whole-utterance flat 0.027694956447917043 | window flat 0.48 teacher 0.47 readfit 0.33 randdir 0.56; gap closed -0.00 (p 0.83)
+[p7fit] bn: [tokens] AUC 0.686; P(lecture) whole-utterance flat 0.47577423612963715 | window flat 0.52 teacher 0.47 readfit 0.47 randdir 0.50; gap closed -0.66 (p 1)
+[p7fit] bn: distance to test lectures flat 0.346 -> teacher 0.253; MOS diff [-0.12129242420196533, -0.1975708320736885, -0.036074873904387204]; 11209s
+[p7fit] mr: 84 passages (dev 24, test 60); lecture windows 120 dev / 120 test from 6 lectures; read windows 120 / 120
+[p7fit] mr:   k: 0.7:0.583 0.8:0.474 0.9:0.390 1:0.399 1.15:0.453 1.3:0.603 1.5:0.993 1.75:1.877 -> 0.9
+[p7fit] mr:   phr: 0:0.390 0.5:0.409 1:0.378 1.5:0.374 2:0.404 3:0.488 -> 1.5
+[p7fit] mr:   decl: -2:0.532 -1.2:0.412 -0.6:0.375 0:0.374 0.6:0.412 1.2:0.409 -> 0
+[p7fit] mr:   fin: -4:0.474 -2:0.482 0:0.374 2:0.347 4:0.314 6:0.245 8:0.233 -> 8
+[p7fit] mr:   tempo: 0.8:0.598 0.88:0.411 0.94:0.316 1:0.233 1.07:0.210 1.15:0.196 1.25:0.229 -> 1.15
+[p7fit] mr:   flen: 0.8:0.225 0.9:0.216 1:0.196 1.15:0.199 1.3:0.262 1.5:0.283 1.75:0.297 -> 1
+[p7fit] mr:   dpause: -0.25:0.221 -0.12:0.201 0:0.196 0.15:0.193 0.3:0.188 0.45:0.212 0.6:0.243 -> 0.3
+[p7fit] mr:   k: 0.7:0.336 0.8:0.259 0.9:0.188 1:0.156 1.15:0.149 1.3:0.254 1.5:0.522 1.75:1.082 -> 1.15
+[p7fit] mr:   phr: 0:0.145 0.5:0.139 1:0.144 1.5:0.149 2:0.175 3:0.303 -> 0.5
+[p7fit] mr:   decl: -2:0.189 -1.2:0.118 -0.6:0.124 0:0.139 0.6:0.193 1.2:0.285 -> -1.2
+[p7fit] mr:   fin: -4:0.486 -2:0.454 0:0.397 2:0.306 4:0.241 6:0.181 8:0.118 -> 8
+[p7fit] mr:   tempo: 0.8:0.419 0.88:0.353 0.94:0.254 1:0.200 1.07:0.130 1.15:0.118 1.25:0.212 -> 1.15
+[p7fit] mr:   flen: 0.8:0.193 0.9:0.146 1:0.118 1.15:0.155 1.3:0.154 1.5:0.144 1.75:0.200 -> 1
+[p7fit] mr:   dpause: -0.25:0.206 -0.12:0.153 0:0.156 0.15:0.148 0.3:0.118 0.45:0.149 0.6:0.180 -> 0.3
+[p7fit] mr:   k: 0.7:0.369 0.8:0.231 0.9:0.171 1:0.146 1.15:0.118 1.3:0.264 1.5:0.455 1.75:1.018 -> 1.15
+[p7fit] mr:   phr: 0:0.124 0.5:0.118 1:0.145 1.5:0.153 2:0.177 3:0.294 -> 0.5
+[p7fit] mr:   decl: -2:0.189 -1.2:0.118 -0.6:0.124 0:0.139 0.6:0.193 1.2:0.285 -> -1.2
+[p7fit] mr:   fin: -4:0.486 -2:0.454 0:0.397 2:0.306 4:0.241 6:0.181 8:0.118 -> 8
+[p7fit] mr:   tempo: 0.8:0.419 0.88:0.353 0.94:0.254 1:0.200 1.07:0.130 1.15:0.118 1.25:0.212 -> 1.15
+[p7fit] mr:   flen: 0.8:0.193 0.9:0.146 1:0.118 1.15:0.155 1.3:0.154 1.5:0.144 1.75:0.200 -> 1
+[p7fit] mr:   dpause: -0.25:0.206 -0.12:0.153 0:0.156 0.15:0.148 0.3:0.118 0.45:0.149 0.6:0.180 -> 0.3
+[p7fit] mr: teacher fit {"k": 1.15, "phr": 0.5, "decl": -1.2, "fin": 8.0, "tempo": 1.15, "flen": 1.0, "dpause": 0.3} D 0.118
+[p7fit] mr:   k: 0.7:0.344 0.8:0.297 0.9:0.277 1:0.320 1.15:0.453 1.3:0.696 1.5:1.163 1.75:2.219 -> 0.9
+[p7fit] mr:   phr: 0:0.277 0.5:0.281 1:0.293 1.5:0.323 2:0.417 3:0.630 -> 0
+[p7fit] mr:   decl: -2:0.569 -1.2:0.354 -0.6:0.276 0:0.277 0.6:0.290 1.2:0.360 -> -0.6
+[p7fit] mr:   fin: -4:0.408 -2:0.351 0:0.276 2:0.239 4:0.226 6:0.249 8:0.228 -> 4
+[p7fit] mr:   tempo: 0.8:0.705 0.88:0.466 0.94:0.354 1:0.226 1.07:0.236 1.15:0.129 1.25:0.116 -> 1.25
+[p7fit] mr:   flen: 0.8:0.143 0.9:0.126 1:0.116 1.15:0.140 1.3:0.151 1.5:0.195 1.75:0.229 -> 1
+[p7fit] mr:   dpause: -0.25:0.136 -0.12:0.132 0:0.116 0.15:0.151 0.3:0.175 0.45:0.204 0.6:0.254 -> 0
+[p7fit] mr:   k: 0.7:0.225 0.8:0.166 0.9:0.116 1:0.109 1.15:0.179 1.3:0.346 1.5:0.742 1.75:1.317 -> 1
+[p7fit] mr:   phr: 0:0.109 0.5:0.115 1:0.122 1.5:0.171 2:0.206 3:0.337 -> 0
+[p7fit] mr:   decl: -2:0.382 -1.2:0.153 -0.6:0.109 0:0.124 0.6:0.157 1.2:0.202 -> -0.6
+[p7fit] mr:   fin: -4:0.276 -2:0.222 0:0.182 2:0.125 4:0.109 6:0.104 8:0.150 -> 6
+[p7fit] mr:   tempo: 0.8:0.710 0.88:0.501 0.94:0.327 1:0.259 1.07:0.213 1.15:0.118 1.25:0.104 -> 1.25
+[p7fit] mr:   flen: 0.8:0.176 0.9:0.180 1:0.104 1.15:0.164 1.3:0.152 1.5:0.181 1.75:0.260 -> 1
+[p7fit] mr:   dpause: -0.25:0.094 -0.12:0.135 0:0.104 0.15:0.165 0.3:0.197 0.45:0.210 0.6:0.292 -> -0.25
+Process ForkPoolWorker-37:
+Process ForkPoolWorker-41:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 404, in _send_bytes
+    self._send(header)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 404, in _send_bytes
+    self._send(header)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+Process ForkPoolWorker-32:
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 404, in _send_bytes
+    self._send(header)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 377, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe

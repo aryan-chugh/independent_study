@@ -116,6 +116,33 @@ def run(args: argparse.Namespace) -> list[bench.TrialResult]:
     results.append(r)
     if out:
         save("pathB_roomtone", out.mix, out.bed)
+        b_plain = out
+
+    # Path B + acoustic matching: timbre EQ towards the lecturer and a tail-matched wet level.
+    def bm():
+        return room_tone_ambience(src, sr, dub, bed_level_db=level, duck_db=args.duck_db, seed=args.seed, match=True)
+
+    def ev_bm(res):
+        return {**ev_b(res), "wet_db_used": res.wet_db_used}
+
+    out, r = bench.run_trial(PROBLEM, "B", bm, ev_bm, variant="room-tone+reverb+match", log_path=log)
+    results.append(r)
+    if out:
+        save("pathB_roomtone_match", out.mix, out.bed)
+        b_match = out
+
+    # "Same room?" scores of the voice each variant puts in the mix (lower gaps = closer to the lecturer).
+    from isdub.p6_ambience.acoustic_match import match_report
+
+    voices = [("dry-dub", lambda: dub)]
+    if "b_plain" in locals():
+        voices.append(("room-tone+reverb", lambda: b_plain.wet_voice))
+    if "b_match" in locals():
+        voices.append(("room-tone+reverb+match", lambda: b_match.wet_voice))
+    for name, fn in voices:
+        _, r = bench.run_trial(PROBLEM, "match", fn, lambda v: match_report(src, v, sr, speech), variant=name,
+                               log_path=log)
+        results.append(r)
     return results
 
 

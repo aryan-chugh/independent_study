@@ -1,0 +1,22 @@
+# Extra NPTEL lectures for the P1 style-generalisation study (experiments/p1_anchors.py --styles) and P5 grounding.
+# Chosen to span subjects and presentation styles; the style of each is measured from the video (number and
+# length of visual states), not assumed from the title.
+# Pinned video IDs (official NPTEL / course channels, checked 2026-11-14). "ytsearch1:" queries were dropped:
+# they returned a 58 s promo for chem and two lectures with no transcribable speech (P5 job 77001).
+# prepare_extra() also rejects any lecture shorter than 80% of the minutes asked for or under 60 words/min.
+# name|source|minutes
+dsa|https://www.youtube.com/watch?v=9MmC_uGjBsM|10
+prob|https://www.youtube.com/watch?v=VVYLpmKRfQ8|10
+mech|https://www.youtube.com/watch?v=nGfVTNfNwnk|10
+mlintro|https://www.youtube.com/watch?v=fC7V8QsPBec|10
+chem|https://www.youtube.com/watch?v=9GMBpZZtjXM|10
+econ|https://www.youtube.com/watch?v=-VE5aU1WEFM|10
+circuits|https://www.youtube.com/watch?v=Fljk_j6VUHE|10
+# Sources (channel, title, length):
+#   dsa       NOC16 CS11      algorithms and programming: simple gcd (Madhavan Mukund, PDSA in Python)   27 min
+#   prob      nptelhrd        Mod-01 Lec-01 Algebra of Sets - I (Probability and Statistics)            55 min
+#   mech      NPTEL-NOC IITM  Lec 01 Introduction to Engineering Mechanics I                           36 min
+#   mlintro   B. Ravindran    Week 1 - Lecture 1 - Introduction to Machine Learning                     15 min
+#   chem      nptelhrd        Lec-1 Introduction and Fundamental Concepts                               60 min
+#   econ      NPTEL-NOC IITM  #1 Ten Principles of Economics, Part 1                                    30 min
+#   circuits  nptelhrd        Mod-01 Lec-01 Introduction; Current and Voltage; Kirchhoff (Basic Electrical Circuits)  69 min

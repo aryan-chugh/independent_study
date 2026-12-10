@@ -1,0 +1,3313 @@
+{
+ "config": {
+  "langs": "hi,bn,mr,gu,ta,te,kn,ml",
+  "n": 40,
+  "out": "/home2/mehulag022/isdub_results/88513/p2_tts_terms"
+ },
+ "langs": {
+  "hi": {
+   "model": "facebook/mms-tts-hin",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 6.0,
+   "rows": [
+    {
+     "term": "input",
+     "spelling": "इनपुट",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.3,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "वोल्टेज",
+     "keep_rate": 0.996,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "मॉड्यूल",
+     "keep_rate": 0.984,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "मॉडल",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "process",
+     "spelling": "प्रोसेस",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "स्लाइड",
+     "keep_rate": 0.985,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "graph",
+     "spelling": "ग्राफ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "एल्गोरिथ्म",
+     "keep_rate": 0.99,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "कॉलम",
+     "keep_rate": 0.796,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "सर्किट",
+     "keep_rate": 0.908,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.36,
+     "ratio": 0.0
+    },
+    {
+     "term": "processes",
+     "spelling": "प्रोसेस",
+     "keep_rate": 0.986,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "current",
+     "spelling": "करंट",
+     "keep_rate": 0.558,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.2,
+     "ratio": 0.0
+    },
+    {
+     "term": "after",
+     "spelling": "बाद",
+     "keep_rate": 0.995,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "मैट्रिक्स",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "आउटपुट",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.3,
+     "ratio": 0.0
+    },
+    {
+     "term": "frequency",
+     "spelling": "फ्रीक्वेंसी",
+     "keep_rate": 0.593,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "software",
+     "spelling": "सॉफ्टवेयर",
+     "keep_rate": 0.992,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "flow",
+     "spelling": "प्रवाह",
+     "keep_rate": 0.964,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "pattern",
+     "spelling": "पैटर्न",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "before",
+     "spelling": "पहले",
+     "keep_rate": 0.988,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "वेरिएबल",
+     "keep_rate": 0.589,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "vector",
+     "spelling": "वेक्टर",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "फ़ंक्शन",
+     "keep_rate": 0.838,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "axis",
+     "spelling": "अक्ष",
+     "keep_rate": 0.926,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "switch",
+     "spelling": "स्विच",
+     "keep_rate": 0.956,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameters",
+     "spelling": "पैरामीटर",
+     "keep_rate": 0.628,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "मीटर",
+     "keep_rate": 0.987,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameter",
+     "spelling": "पैरामीटर",
+     "keep_rate": 0.768,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "delta",
+     "spelling": "डेल्टा",
+     "keep_rate": 0.963,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "variables",
+     "spelling": "वेरिएबल",
+     "keep_rate": 0.55,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "short",
+     "spelling": "शॉर्ट",
+     "keep_rate": 0.762,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.2,
+     "ratio": 0.0
+    },
+    {
+     "term": "processing",
+     "spelling": "प्रोसेसिंग",
+     "keep_rate": 0.98,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "नोड",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.16,
+     "ratio": 0.0
+    },
+    {
+     "term": "functions",
+     "spelling": "फंक्शन",
+     "keep_rate": 0.641,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "domain",
+     "spelling": "डोमेन",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "loop",
+     "spelling": "लूप",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "configuration",
+     "spelling": "कॉन्फ़िगरेशन",
+     "keep_rate": 0.696,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.64,
+     "ratio": 0.0
+    },
+    {
+     "term": "alpha",
+     "spelling": "अल्फा",
+     "keep_rate": 0.979,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.2,
+     "ratio": 0.0
+    },
+    {
+     "term": "dynamic",
+     "spelling": "डायनामिक",
+     "keep_rate": 0.59,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "interaction",
+     "spelling": "इंटरेक्शन",
+     "keep_rate": 0.635,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "bn": {
+   "model": "facebook/mms-tts-ben",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 7.0,
+   "rows": [
+    {
+     "term": "after",
+     "spelling": "পরে",
+     "keep_rate": 0.974,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "write",
+     "spelling": "পারি",
+     "keep_rate": 0.718,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "ফাংশন",
+     "keep_rate": 0.79,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "ইনপুট",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "process",
+     "spelling": "প্রসেস",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "ভেরিয়েবল",
+     "keep_rate": 0.946,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "flow",
+     "spelling": "ফ্লো",
+     "keep_rate": 0.983,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "minus",
+     "spelling": "মাইনাস",
+     "keep_rate": 0.605,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "মডেল",
+     "keep_rate": 0.984,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "মডিউল",
+     "keep_rate": 0.932,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameter",
+     "spelling": "প্যারামিটার",
+     "keep_rate": 0.95,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "আউটপুট",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "element",
+     "spelling": "এলিমেন্ট",
+     "keep_rate": 0.549,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "divided",
+     "spelling": "ডিভাইডেড",
+     "keep_rate": 0.543,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "ম্যাট্রিক্স",
+     "keep_rate": 0.985,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "linear",
+     "spelling": "লিনিয়ার",
+     "keep_rate": 0.636,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "current",
+     "spelling": "কারেন্ট",
+     "keep_rate": 0.551,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "diagram",
+     "spelling": "ডায়াগ্রাম",
+     "keep_rate": 0.883,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "good",
+     "spelling": "খুব",
+     "keep_rate": 0.596,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "component",
+     "spelling": "কম্পোনেন্ট",
+     "keep_rate": 0.648,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    },
+    {
+     "term": "every",
+     "spelling": "প্রতিটি",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "সার্কিট",
+     "keep_rate": 0.926,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "স্লাইডে",
+     "keep_rate": 0.922,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "coefficient",
+     "spelling": "কোইফিশিয়েন্ট",
+     "keep_rate": 0.557,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 13,
+     "native_speech_s": 0.82,
+     "ratio": 0.0
+    },
+    {
+     "term": "variables",
+     "spelling": "ভেরিয়েবল",
+     "keep_rate": 0.904,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "flux",
+     "spelling": "ফ্লাক্স",
+     "keep_rate": 0.919,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "ভোল্টেজ",
+     "keep_rate": 0.983,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.64,
+     "ratio": 0.0
+    },
+    {
+     "term": "delta",
+     "spelling": "ডেল্টা",
+     "keep_rate": 0.963,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "curve",
+     "spelling": "কার্ভ",
+     "keep_rate": 0.646,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "axis",
+     "spelling": "অক্ষ",
+     "keep_rate": 0.992,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.36,
+     "ratio": 0.0
+    },
+    {
+     "term": "integration",
+     "spelling": "ইন্টিগ্রেশন",
+     "keep_rate": 0.978,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameters",
+     "spelling": "প্যারামিটার",
+     "keep_rate": 0.899,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    },
+    {
+     "term": "angle",
+     "spelling": "অ্যাঙ্গেল",
+     "keep_rate": 0.513,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "মিটার",
+     "keep_rate": 0.98,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "volt",
+     "spelling": "ভোল্ট",
+     "keep_rate": 0.985,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "integrate",
+     "spelling": "ইন্টিগ্রেট",
+     "keep_rate": 0.773,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "কলাম",
+     "keep_rate": 0.858,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "capacitor",
+     "spelling": "ক্যাপাসিটর",
+     "keep_rate": 0.807,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "differential",
+     "spelling": "ডিফারেনশিয়াল",
+     "keep_rate": 0.939,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 13,
+     "native_speech_s": 0.84,
+     "ratio": 0.0
+    },
+    {
+     "term": "obtain",
+     "spelling": "পেতে",
+     "keep_rate": 0.904,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "mr": {
+   "model": "facebook/mms-tts-mar",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.05,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 6.0,
+   "rows": [
+    {
+     "term": "process",
+     "spelling": "प्रोसेस",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "इनपुट",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.36,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "आउटपुट",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameter",
+     "spelling": "पॅरामीटर्स",
+     "keep_rate": 0.832,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "फंक्शन",
+     "keep_rate": 0.76,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "after",
+     "spelling": "नंतर",
+     "keep_rate": 0.872,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "current",
+     "spelling": "करंट",
+     "keep_rate": 0.63,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.18,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "व्हेरिएबल",
+     "keep_rate": 0.876,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "element",
+     "spelling": "एलिमेंट",
+     "keep_rate": 0.55,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "मॉडेल",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "flow",
+     "spelling": "फ्लो",
+     "keep_rate": 0.873,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameters",
+     "spelling": "पॅरामीटर्स",
+     "keep_rate": 0.831,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "मॉड्यूल",
+     "keep_rate": 0.951,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "कॉलम",
+     "keep_rate": 0.799,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.14,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "स्लाइड",
+     "keep_rate": 0.905,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "functions",
+     "spelling": "फंक्शन्स",
+     "keep_rate": 0.821,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "मॅट्रिक्स",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "linear",
+     "spelling": "लिनियर",
+     "keep_rate": 0.533,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "short",
+     "spelling": "शॉर्ट",
+     "keep_rate": 0.805,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.16,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "सर्किट",
+     "keep_rate": 0.971,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "other",
+     "spelling": "इतर",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.2,
+     "ratio": 0.0
+    },
+    {
+     "term": "frequency",
+     "spelling": "फ्रिक्वेन्सी",
+     "keep_rate": 0.647,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 12,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "string",
+     "spelling": "स्ट्रिंग",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "angle",
+     "spelling": "अँगल",
+     "keep_rate": 0.566,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.14,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "व्होल्टेज",
+     "keep_rate": 0.921,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "अल्गोरिदम",
+     "keep_rate": 0.978,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "delta",
+     "spelling": "डेल्टा",
+     "keep_rate": 0.969,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "stack",
+     "spelling": "स्टॅक",
+     "keep_rate": 0.991,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "processes",
+     "spelling": "प्रोसेस",
+     "keep_rate": 0.877,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "loop",
+     "spelling": "लूप",
+     "keep_rate": 0.867,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.16,
+     "ratio": 0.0
+    },
+    {
+     "term": "variables",
+     "spelling": "व्हेरिएबल्स",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "software",
+     "spelling": "सॉफ्टवेअर",
+     "keep_rate": 0.988,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "execute",
+     "spelling": "एक्झिक्युट",
+     "keep_rate": 0.618,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "नोड",
+     "keep_rate": 0.948,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.16,
+     "ratio": 0.0
+    },
+    {
+     "term": "curve",
+     "spelling": "कर्व",
+     "keep_rate": 0.515,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "switch",
+     "spelling": "स्विच",
+     "keep_rate": 0.803,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.2,
+     "ratio": 0.0
+    },
+    {
+     "term": "format",
+     "spelling": "फॉरमॅट",
+     "keep_rate": 0.529,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "programming",
+     "spelling": "प्रोग्रामिंग",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 12,
+     "native_speech_s": 0.64,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "मीटर",
+     "keep_rate": 0.965,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "segment",
+     "spelling": "सेगमेंट",
+     "keep_rate": 0.629,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "gu": {
+   "model": "facebook/mms-tts-guj",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 6.0,
+   "rows": [
+    {
+     "term": "process",
+     "spelling": "પ્રોસેસ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "ઇનપુટ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "આઉટપુટ",
+     "keep_rate": 0.991,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.3,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "મોડેલ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "flow",
+     "spelling": "ફ્લો",
+     "keep_rate": 0.925,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "ફંક્શન",
+     "keep_rate": 0.621,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "વેરીએબલ",
+     "keep_rate": 0.635,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "element",
+     "spelling": "એલિમેન્ટ",
+     "keep_rate": 0.646,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "divided",
+     "spelling": "દ્વારા",
+     "keep_rate": 0.713,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "સ્લાઇડમાં",
+     "keep_rate": 0.966,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "current",
+     "spelling": "કરંટ",
+     "keep_rate": 0.523,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "diagram",
+     "spelling": "ડાયાગ્રામ",
+     "keep_rate": 0.554,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "processes",
+     "spelling": "પ્રોસેસો",
+     "keep_rate": 0.961,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "મોડ્યુલ",
+     "keep_rate": 0.974,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "કોલમ",
+     "keep_rate": 0.903,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "minus",
+     "spelling": "માઇનસ",
+     "keep_rate": 0.745,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "curve",
+     "spelling": "કર્વ",
+     "keep_rate": 0.707,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "short",
+     "spelling": "શોર્ટ",
+     "keep_rate": 0.568,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "angle",
+     "spelling": "એંગલ",
+     "keep_rate": 0.57,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "મેટ્રિક્સ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "મીટર",
+     "keep_rate": 0.972,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "divide",
+     "spelling": "વડે",
+     "keep_rate": 0.595,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "વોલ્ટેજ",
+     "keep_rate": 0.993,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "નોડ",
+     "keep_rate": 0.984,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "સર્કિટ",
+     "keep_rate": 0.969,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.36,
+     "ratio": 0.0
+    },
+    {
+     "term": "software",
+     "spelling": "સોફ્ટવેર",
+     "keep_rate": 0.936,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "boundary",
+     "spelling": "બાઉન્ડ્રી",
+     "keep_rate": 0.61,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "અલ્ગોરિધમ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "functions",
+     "spelling": "ફંક્શન્સ",
+     "keep_rate": 0.613,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "pattern",
+     "spelling": "પેટર્ન",
+     "keep_rate": 0.875,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "loop",
+     "spelling": "લૂપ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.22,
+     "ratio": 0.0
+    },
+    {
+     "term": "axis",
+     "spelling": "અક્ષ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "frequency",
+     "spelling": "ફ્રીક્વન્સી",
+     "keep_rate": 0.577,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "vector",
+     "spelling": "વેક્ટર",
+     "keep_rate": 0.972,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "graph",
+     "spelling": "ગ્રાફ",
+     "keep_rate": 0.694,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "segment",
+     "spelling": "સેગમેન્ટ",
+     "keep_rate": 0.933,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.56,
+     "ratio": 0.0
+    },
+    {
+     "term": "switch",
+     "spelling": "સ્વીચ",
+     "keep_rate": 0.847,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "processor",
+     "spelling": "પ્રોસેસર",
+     "keep_rate": 0.986,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "delta",
+     "spelling": "ડેલ્ટા",
+     "keep_rate": 0.934,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "processing",
+     "spelling": "પ્રોસેસિંગ",
+     "keep_rate": 0.599,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "ta": {
+   "model": "facebook/mms-tts-tam",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 0.55,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 7.0,
+   "rows": [
+    {
+     "term": "model",
+     "spelling": "மாதிரி",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "இன்புட்",
+     "keep_rate": 0.51,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "மேட்ரிக்ஸ்",
+     "keep_rate": 0.869,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.36,
+     "ratio": 0.6111111111111112
+    },
+    {
+     "term": "slide",
+     "spelling": "ஸ்லைடில்",
+     "keep_rate": 0.912,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.5,
+     "ratio": 0.0
+    },
+    {
+     "term": "delta",
+     "spelling": "டெல்டா",
+     "keep_rate": 0.968,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.48,
+     "ratio": 0.45833333333333337
+    },
+    {
+     "term": "every",
+     "spelling": "ஒவ்வொரு",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "மீட்டர்",
+     "keep_rate": 0.978,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "graph",
+     "spelling": "கிராஃப்",
+     "keep_rate": 1.0,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.7857142857142857
+    },
+    {
+     "term": "contain",
+     "spelling": "கொண்ட",
+     "keep_rate": 0.772,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 5,
+     "native_speech_s": 0.3,
+     "ratio": 0.7333333333333334
+    },
+    {
+     "term": "process",
+     "spelling": "ப்ராசஸ்",
+     "keep_rate": 0.654,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "வேரியபில்",
+     "keep_rate": 0.591,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.24,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.4
+    },
+    {
+     "term": "compute",
+     "spelling": "கணக்கிட",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "minus",
+     "spelling": "மைனஸ்",
+     "keep_rate": 0.67,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.3,
+     "ratio": 0.0
+    },
+    {
+     "term": "vector",
+     "spelling": "வெக்டர்",
+     "keep_rate": 0.753,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "electron",
+     "spelling": "எலக்ட்ரான்",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "சர்க்யூட்",
+     "keep_rate": 0.629,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "versus",
+     "spelling": "வெர்சஸ்",
+     "keep_rate": 0.627,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "அல்காரிதம்",
+     "keep_rate": 0.615,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.66,
+     "ratio": 0.3333333333333333
+    },
+    {
+     "term": "molecule",
+     "spelling": "மூலக்கூறு",
+     "keep_rate": 0.975,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "decrease",
+     "spelling": "அதிகரிப்பு",
+     "keep_rate": 0.513,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.6,
+     "ratio": 0.3666666666666667
+    },
+    {
+     "term": "bound",
+     "spelling": "பௌண்ட்",
+     "keep_rate": 0.883,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "bit",
+     "spelling": "பிட்",
+     "keep_rate": 0.587,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "volt",
+     "spelling": "வோல்ட்",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "break",
+     "spelling": "பிரேக்",
+     "keep_rate": 0.638,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.7857142857142857
+    },
+    {
+     "term": "switch",
+     "spelling": "சுவிட்ச்",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "dynamic",
+     "spelling": "டைனமிக்",
+     "keep_rate": 0.718,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 7,
+     "native_speech_s": 0.46,
+     "ratio": 0.47826086956521735
+    },
+    {
+     "term": "micro",
+     "spelling": "மைக்ரோ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "format",
+     "spelling": "பார்மேட்",
+     "keep_rate": 0.51,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 8,
+     "native_speech_s": 0.42,
+     "ratio": 0.5238095238095238
+    },
+    {
+     "term": "nodes",
+     "spelling": "நோட்",
+     "keep_rate": 0.624,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "software",
+     "spelling": "சாப்ட்வேர்",
+     "keep_rate": 0.606,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.54,
+     "ratio": 0.4074074074074074
+    },
+    {
+     "term": "transmission",
+     "spelling": "டிரான்ஸ்மிஷன்",
+     "keep_rate": 0.511,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 13,
+     "native_speech_s": 0.8,
+     "ratio": 0.27499999999999997
+    },
+    {
+     "term": "domain",
+     "spelling": "டொமைன்",
+     "keep_rate": 0.756,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.46,
+     "ratio": 0.47826086956521735
+    },
+    {
+     "term": "theorem",
+     "spelling": "தேற்றம்",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "நோட்",
+     "keep_rate": 0.808,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "root",
+     "spelling": "ரூட்",
+     "keep_rate": 0.744,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "alpha",
+     "spelling": "ஆல்பா",
+     "keep_rate": 0.987,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.24,
+     "native_tokens": 5,
+     "native_speech_s": 0.34,
+     "ratio": 0.7058823529411764
+    },
+    {
+     "term": "terminal",
+     "spelling": "டெர்மினல்",
+     "keep_rate": 0.612,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.3666666666666667
+    },
+    {
+     "term": "chart",
+     "spelling": "சார்ட்",
+     "keep_rate": 0.536,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.3,
+     "ratio": 0.7333333333333334
+    },
+    {
+     "term": "interface",
+     "spelling": "இன்டர்பேஸ்",
+     "keep_rate": 0.681,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.5,
+     "ratio": 0.44
+    },
+    {
+     "term": "integral",
+     "spelling": "இன்டெக்ரல்",
+     "keep_rate": 0.67,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.22,
+     "native_tokens": 10,
+     "native_speech_s": 0.56,
+     "ratio": 0.39285714285714285
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "te": {
+   "model": "facebook/mms-tts-tel",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 7.0,
+   "rows": [
+    {
+     "term": "process",
+     "spelling": "ప్రాసెస్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "మోడల్",
+     "keep_rate": 0.908,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "ఇన్పుట్",
+     "keep_rate": 0.976,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "అవుట్పుట్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.72,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "వేరియబుల్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "every",
+     "spelling": "ప్రతి",
+     "keep_rate": 0.893,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "always",
+     "spelling": "ఎల్లప్పుడూ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "element",
+     "spelling": "ఎలిమెంట్",
+     "keep_rate": 0.76,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "ఫంక్షన్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "current",
+     "spelling": "కరెంట్",
+     "keep_rate": 0.587,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "minus",
+     "spelling": "మైనస్",
+     "keep_rate": 0.907,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "parameter",
+     "spelling": "పారామీటర్స్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "value",
+     "spelling": "విలువ",
+     "keep_rate": 0.644,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "linear",
+     "spelling": "లీనియర్",
+     "keep_rate": 0.81,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "మాడ్యూల్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.72,
+     "ratio": 0.0
+    },
+    {
+     "term": "flow",
+     "spelling": "ఫ్లో",
+     "keep_rate": 0.907,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "variables",
+     "spelling": "వేరియబుల్స్",
+     "keep_rate": 0.988,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.74,
+     "ratio": 0.0
+    },
+    {
+     "term": "domain",
+     "spelling": "డొమైన్",
+     "keep_rate": 0.998,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "functions",
+     "spelling": "ఫంక్షన్",
+     "keep_rate": 0.951,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "diagram",
+     "spelling": "డయాగ్రమ్",
+     "keep_rate": 0.58,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "అల్గోరిథం",
+     "keep_rate": 0.982,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "frequency",
+     "spelling": "ఫ్రీక్వెన్సీ",
+     "keep_rate": 0.966,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 12,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "నోడ్",
+     "keep_rate": 0.991,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "other",
+     "spelling": "ఇతర",
+     "keep_rate": 0.83,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 2,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "loop",
+     "spelling": "లూప్",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.24,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "స్లైడ్",
+     "keep_rate": 0.957,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.3,
+     "ratio": 0.0
+    },
+    {
+     "term": "divided",
+     "spelling": "డివైడెడ్",
+     "keep_rate": 0.665,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "సర్క్యూట్",
+     "keep_rate": 0.99,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "switch",
+     "spelling": "స్విచ్",
+     "keep_rate": 0.925,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "కాలమ్",
+     "keep_rate": 0.728,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "sequence",
+     "spelling": "సీక్వెన్స్",
+     "keep_rate": 0.564,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "connect",
+     "spelling": "కనెక్ట్",
+     "keep_rate": 0.955,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "vector",
+     "spelling": "వెక్టర్",
+     "keep_rate": 0.997,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.36,
+     "ratio": 0.0
+    },
+    {
+     "term": "short",
+     "spelling": "షార్ట్",
+     "keep_rate": 0.733,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "మ్యాట్రిక్స్",
+     "keep_rate": 0.762,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 12,
+     "native_speech_s": 0.78,
+     "ratio": 0.0
+    },
+    {
+     "term": "coefficient",
+     "spelling": "కోఎఫిషియంట్",
+     "keep_rate": 0.615,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "angle",
+     "spelling": "యాంగిల్",
+     "keep_rate": 0.74,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "ratio",
+     "spelling": "రేషియో",
+     "keep_rate": 0.571,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.68,
+     "ratio": 0.0
+    },
+    {
+     "term": "formula",
+     "spelling": "ఫార్ములా",
+     "keep_rate": 0.638,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.6,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "వోల్టేజ్",
+     "keep_rate": 0.958,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "kn": {
+   "model": "facebook/mms-tts-kan",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.0,
+   "share_latin_vanishes": 1.0,
+   "share_native_vanishes": 0.0,
+   "median_latin_tokens": 0.0,
+   "median_native_tokens": 6.0,
+   "rows": [
+    {
+     "term": "after",
+     "spelling": "ನಂತರ",
+     "keep_rate": 0.982,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.46,
+     "ratio": 0.0
+    },
+    {
+     "term": "write",
+     "spelling": "ಬರೆಯಬಹುದು",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.86,
+     "ratio": 0.0
+    },
+    {
+     "term": "input",
+     "spelling": "ಇನ್ಪುಟ್",
+     "keep_rate": 0.999,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "output",
+     "spelling": "ಔಟ್ಪುಟ್",
+     "keep_rate": 0.992,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "model",
+     "spelling": "ಮಾದರಿ",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.56,
+     "ratio": 0.0
+    },
+    {
+     "term": "every",
+     "spelling": "ಪ್ರತಿ",
+     "keep_rate": 0.653,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "minus",
+     "spelling": "ಮೈನಸ್",
+     "keep_rate": 0.953,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.62,
+     "ratio": 0.0
+    },
+    {
+     "term": "total",
+     "spelling": "ಒಟ್ಟು",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.4,
+     "ratio": 0.0
+    },
+    {
+     "term": "module",
+     "spelling": "ಮಾಡ್ಯೂಲ್",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.82,
+     "ratio": 0.0
+    },
+    {
+     "term": "other",
+     "spelling": "ಇತರ",
+     "keep_rate": 0.599,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 3,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "variable",
+     "spelling": "ವೇರಿಯಬಲ್",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.8,
+     "ratio": 0.0
+    },
+    {
+     "term": "slide",
+     "spelling": "ಸ್ಲೈಡ್",
+     "keep_rate": 0.982,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "function",
+     "spelling": "ಫಂಕ್ಷನ್",
+     "keep_rate": 0.682,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.66,
+     "ratio": 0.0
+    },
+    {
+     "term": "loop",
+     "spelling": "ಲೂಪ್",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "matrix",
+     "spelling": "ಮ್ಯಾಟ್ರಿಕ್ಸ್",
+     "keep_rate": 0.869,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 12,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "voltage",
+     "spelling": "ವೋಲ್ಟೇಜ್",
+     "keep_rate": 0.932,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.74,
+     "ratio": 0.0
+    },
+    {
+     "term": "graph",
+     "spelling": "ಗ್ರಾಫ್",
+     "keep_rate": 0.928,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "dynamic",
+     "spelling": "ಡೈನಾಮಿಕ್",
+     "keep_rate": 0.789,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.7,
+     "ratio": 0.0
+    },
+    {
+     "term": "node",
+     "spelling": "ನೋಡ್",
+     "keep_rate": 0.997,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    },
+    {
+     "term": "continue",
+     "spelling": "ಮುಂದಿನ",
+     "keep_rate": 0.578,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.56,
+     "ratio": 0.0
+    },
+    {
+     "term": "vector",
+     "spelling": "ವೆಕ್ಟರ್",
+     "keep_rate": 0.918,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 7,
+     "native_speech_s": 0.42,
+     "ratio": 0.0
+    },
+    {
+     "term": "column",
+     "spelling": "ಕಾಲಮ್",
+     "keep_rate": 0.947,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "domain",
+     "spelling": "ಡೊಮೇನ್",
+     "keep_rate": 0.991,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "algorithm",
+     "spelling": "ಅಲ್ಗಾರಿದಮ್",
+     "keep_rate": 0.88,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.74,
+     "ratio": 0.0
+    },
+    {
+     "term": "circuit",
+     "spelling": "ಸರ್ಕ್ಯೂಟ್",
+     "keep_rate": 0.956,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "meter",
+     "spelling": "ಮೀಟರ್",
+     "keep_rate": 0.993,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.44,
+     "ratio": 0.0
+    },
+    {
+     "term": "execute",
+     "spelling": "ಎಕ್ಸಿಕ್ಯೂಟ್",
+     "keep_rate": 0.917,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 11,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "programming",
+     "spelling": "ಪ್ರೋಗ್ರಾಮಿಂಗ್",
+     "keep_rate": 0.989,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 13,
+     "native_speech_s": 0.84,
+     "ratio": 0.0
+    },
+    {
+     "term": "stack",
+     "spelling": "ಸ್ಟ್ಯಾಕ್",
+     "keep_rate": 0.986,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.52,
+     "ratio": 0.0
+    },
+    {
+     "term": "short",
+     "spelling": "ಶಾರ್ಟ್",
+     "keep_rate": 0.612,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.54,
+     "ratio": 0.0
+    },
+    {
+     "term": "server",
+     "spelling": "ಸರ್ವರ್",
+     "keep_rate": 0.982,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.58,
+     "ratio": 0.0
+    },
+    {
+     "term": "processor",
+     "spelling": "ಪ್ರೊಸೆಸರ್",
+     "keep_rate": 0.957,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.74,
+     "ratio": 0.0
+    },
+    {
+     "term": "switch",
+     "spelling": "ಸ್ವಿಚ್",
+     "keep_rate": 0.884,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.26,
+     "ratio": 0.0
+    },
+    {
+     "term": "curve",
+     "spelling": "ಕರ್ವ್",
+     "keep_rate": 0.767,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.32,
+     "ratio": 0.0
+    },
+    {
+     "term": "static",
+     "spelling": "ಸ್ಥಿರ",
+     "keep_rate": 0.992,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "variables",
+     "spelling": "ವೇರಿಯೇಬಲ್",
+     "keep_rate": 0.881,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.88,
+     "ratio": 0.0
+    },
+    {
+     "term": "axis",
+     "spelling": "ಅಕ್ಷದ",
+     "keep_rate": 0.852,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 5,
+     "native_speech_s": 0.38,
+     "ratio": 0.0
+    },
+    {
+     "term": "string",
+     "spelling": "ಸ್ಟ್ರಿಂಗ್",
+     "keep_rate": 1.0,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 9,
+     "native_speech_s": 0.48,
+     "ratio": 0.0
+    },
+    {
+     "term": "protocol",
+     "spelling": "ಪ್ರೋಟೋಕಾಲ್",
+     "keep_rate": 0.949,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 10,
+     "native_speech_s": 0.78,
+     "ratio": 0.0
+    },
+    {
+     "term": "nodes",
+     "spelling": "ನೋಡ್",
+     "keep_rate": 0.984,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 4,
+     "native_speech_s": 0.34,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": true
+  },
+  "ml": {
+   "model": "facebook/mms-tts-mal",
+   "uses_uroman": false,
+   "n_terms": 40,
+   "median_latin_over_native": 0.5339366515837104,
+   "share_latin_vanishes": 0.35,
+   "share_native_vanishes": 0.05,
+   "median_latin_tokens": 2.0,
+   "median_native_tokens": 7.5,
+   "rows": [
+    {
+     "term": "model",
+     "spelling": "മോഡൽ",
+     "keep_rate": 1.0,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.1,
+     "native_tokens": 4,
+     "native_speech_s": 0.24,
+     "ratio": 0.4166666666666667
+    },
+    {
+     "term": "output",
+     "spelling": "ഔട്ട്പുട്ട്",
+     "keep_rate": 0.877,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.32,
+     "native_tokens": 11,
+     "native_speech_s": 0.4,
+     "ratio": 0.7999999999999999
+    },
+    {
+     "term": "process",
+     "spelling": "പ്രോസസ്സ്",
+     "keep_rate": 1.0,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.14,
+     "native_tokens": 9,
+     "native_speech_s": 0.5,
+     "ratio": 0.28
+    },
+    {
+     "term": "input",
+     "spelling": "ഇൻപുട്ട്",
+     "keep_rate": 0.957,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 8,
+     "native_speech_s": 0.24,
+     "ratio": 1.9166666666666667
+    },
+    {
+     "term": "variable",
+     "spelling": "വേരിയബിൾ",
+     "keep_rate": 1.0,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 8,
+     "native_speech_s": 0.5,
+     "ratio": 0.92
+    },
+    {
+     "term": "current",
+     "spelling": "കറന്റ്",
+     "keep_rate": 0.562,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.38,
+     "native_tokens": 6,
+     "native_speech_s": 0.2,
+     "ratio": 1.9
+    },
+    {
+     "term": "element",
+     "spelling": "എലമെന്റ്",
+     "keep_rate": 0.655,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.24,
+     "native_tokens": 8,
+     "native_speech_s": 0.56,
+     "ratio": 0.4285714285714285
+    },
+    {
+     "term": "flow",
+     "spelling": "ഫ്ലോ",
+     "keep_rate": 1.0,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.32,
+     "native_tokens": 4,
+     "native_speech_s": 0.18,
+     "ratio": 1.777777777777778
+    },
+    {
+     "term": "minus",
+     "spelling": "മൈനസ്",
+     "keep_rate": 0.919,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.12,
+     "native_tokens": 5,
+     "native_speech_s": 0.28,
+     "ratio": 0.4285714285714285
+    },
+    {
+     "term": "function",
+     "spelling": "ഫംഗ്ഷൻ",
+     "keep_rate": 0.87,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.18,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.5294117647058822
+    },
+    {
+     "term": "linear",
+     "spelling": "ലീനിയർ",
+     "keep_rate": 0.824,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 6,
+     "native_speech_s": 0.46,
+     "ratio": 1.0
+    },
+    {
+     "term": "module",
+     "spelling": "മൊഡ്യൂൾ",
+     "keep_rate": 0.967,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.1,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 0.2631578947368421
+    },
+    {
+     "term": "matrix",
+     "spelling": "മാട്രിക്സ്",
+     "keep_rate": 0.968,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.12,
+     "native_tokens": 10,
+     "native_speech_s": 0.46,
+     "ratio": 0.2608695652173913
+    },
+    {
+     "term": "processes",
+     "spelling": "പ്രോസസ്സ്",
+     "keep_rate": 1.0,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.14,
+     "native_tokens": 9,
+     "native_speech_s": 0.5,
+     "ratio": 0.28
+    },
+    {
+     "term": "functions",
+     "spelling": "ഫംഗ്ഷൻ",
+     "keep_rate": 0.75,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.18,
+     "native_tokens": 6,
+     "native_speech_s": 0.34,
+     "ratio": 0.5294117647058822
+    },
+    {
+     "term": "algorithm",
+     "spelling": "അൽഗോരിതം",
+     "keep_rate": 0.937,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.12,
+     "native_tokens": 8,
+     "native_speech_s": 0.56,
+     "ratio": 0.21428571428571425
+    },
+    {
+     "term": "slide",
+     "spelling": "സ്ലൈഡിൽ",
+     "keep_rate": 0.97,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 7,
+     "native_speech_s": 0.38,
+     "ratio": 1.2105263157894737
+    },
+    {
+     "term": "parameter",
+     "spelling": "പാരാമീറ്റർ",
+     "keep_rate": 0.549,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.24,
+     "native_tokens": 10,
+     "native_speech_s": 0.52,
+     "ratio": 0.4615384615384615
+    },
+    {
+     "term": "variables",
+     "spelling": "വേരിയബിൾ",
+     "keep_rate": 1.0,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 8,
+     "native_speech_s": 0.5,
+     "ratio": 0.92
+    },
+    {
+     "term": "frequency",
+     "spelling": "ഫ്രീക്വൻസി",
+     "keep_rate": 0.809,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.32,
+     "native_tokens": 10,
+     "native_speech_s": 0.34,
+     "ratio": 0.9411764705882353
+    },
+    {
+     "term": "dynamic",
+     "spelling": "ഡൈനാമിക്",
+     "keep_rate": 0.809,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.22,
+     "native_tokens": 8,
+     "native_speech_s": 0.48,
+     "ratio": 0.45833333333333337
+    },
+    {
+     "term": "formula",
+     "spelling": "ഫോർമുല",
+     "keep_rate": 0.892,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.22,
+     "native_tokens": 6,
+     "native_speech_s": 0.4,
+     "ratio": 0.5499999999999999
+    },
+    {
+     "term": "integral",
+     "spelling": "ഇന്റഗ്രൽ",
+     "keep_rate": 0.902,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.46,
+     "native_tokens": 8,
+     "native_speech_s": 0.38,
+     "ratio": 1.2105263157894737
+    },
+    {
+     "term": "circuit",
+     "spelling": "സർക്യൂട്ട്",
+     "keep_rate": 1.0,
+     "latin_tokens": 4,
+     "latin_speech_s": 0.2,
+     "native_tokens": 10,
+     "native_speech_s": 0.44,
+     "ratio": 0.4545454545454546
+    },
+    {
+     "term": "coefficient",
+     "spelling": "കോയെഫിഷ്യന്റ്",
+     "keep_rate": 0.799,
+     "latin_tokens": 5,
+     "latin_speech_s": 0.34,
+     "native_tokens": 13,
+     "native_speech_s": 0.62,
+     "ratio": 0.5483870967741936
+    },
+    {
+     "term": "graph",
+     "spelling": "ഗ്രാഫ്",
+     "keep_rate": 0.952,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 6,
+     "native_speech_s": 0.28,
+     "ratio": 0.0
+    },
+    {
+     "term": "domain",
+     "spelling": "ഡൊമെയ്",
+     "keep_rate": 0.984,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.1,
+     "native_tokens": 6,
+     "native_speech_s": 0.24,
+     "ratio": 0.4166666666666667
+    },
+    {
+     "term": "across",
+     "spelling": "കുറുകെ",
+     "keep_rate": 0.927,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.16,
+     "native_tokens": 6,
+     "native_speech_s": 0.2,
+     "ratio": 0.7999999999999999
+    },
+    {
+     "term": "resource",
+     "spelling": "റിസോഴ്സ്",
+     "keep_rate": 0.642,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.14,
+     "native_tokens": 8,
+     "native_speech_s": 0.38,
+     "ratio": 0.368421052631579
+    },
+    {
+     "term": "root",
+     "spelling": "റൂട്ട്",
+     "keep_rate": 0.793,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.28,
+     "native_tokens": 6,
+     "native_speech_s": 0.24,
+     "ratio": 1.1666666666666667
+    },
+    {
+     "term": "curve",
+     "spelling": "കർവ്",
+     "keep_rate": 1.0,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.38,
+     "native_tokens": 4,
+     "native_speech_s": 0.14,
+     "ratio": 2.714285714285714
+    },
+    {
+     "term": "processing",
+     "spelling": "പ്രോസസ്സിംഗ്",
+     "keep_rate": 0.892,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.16,
+     "native_tokens": 12,
+     "native_speech_s": 0.54,
+     "ratio": 0.2962962962962963
+    },
+    {
+     "term": "short",
+     "spelling": "ഷോർട്ട്",
+     "keep_rate": 0.842,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.32,
+     "native_tokens": 7,
+     "native_speech_s": 0.26,
+     "ratio": 1.2307692307692308
+    },
+    {
+     "term": "sensor",
+     "spelling": "സെൻസർ",
+     "keep_rate": 0.944,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.32,
+     "native_tokens": 5,
+     "native_speech_s": 0.32,
+     "ratio": 1.0
+    },
+    {
+     "term": "column",
+     "spelling": "കോളം",
+     "keep_rate": 1.0,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.14,
+     "native_tokens": 4,
+     "native_speech_s": 0.26,
+     "ratio": 0.5384615384615385
+    },
+    {
+     "term": "compute",
+     "spelling": "കമ്പ്യൂട്ട്",
+     "keep_rate": 0.774,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.14,
+     "native_tokens": 11,
+     "native_speech_s": 0.42,
+     "ratio": 0.33333333333333337
+    },
+    {
+     "term": "diagram",
+     "spelling": "ഡയഗ്രം",
+     "keep_rate": 0.925,
+     "latin_tokens": 2,
+     "latin_speech_s": 0.26,
+     "native_tokens": 6,
+     "native_speech_s": 0.36,
+     "ratio": 0.7222222222222223
+    },
+    {
+     "term": "voltage",
+     "spelling": "വോൾട്ടേജ്",
+     "keep_rate": 0.909,
+     "latin_tokens": 1,
+     "latin_speech_s": 0.32,
+     "native_tokens": 9,
+     "native_speech_s": 0.32,
+     "ratio": 1.0
+    },
+    {
+     "term": "processor",
+     "spelling": "പ്രോസസർ",
+     "keep_rate": 0.957,
+     "latin_tokens": 3,
+     "latin_speech_s": 0.1,
+     "native_tokens": 7,
+     "native_speech_s": 0.36,
+     "ratio": 0.2777777777777778
+    },
+    {
+     "term": "break",
+     "spelling": "ബ്രേക്ക്",
+     "keep_rate": 0.894,
+     "latin_tokens": 0,
+     "latin_speech_s": 0.0,
+     "native_tokens": 8,
+     "native_speech_s": 0.14,
+     "ratio": 0.0
+    }
+   ],
+   "H_latin_loses_most_speech": false
+  }
+ }
+}

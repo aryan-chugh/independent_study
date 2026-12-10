@@ -1,0 +1,1305 @@
+================================================================================================
+ RESEARCH NOTES: Educational dubbing of English lectures into Indian languages (IIIT-H IS)
+ Repository: isdub (D:\independent_study_handoff\repo).   Started: 2026-11-13.   Plain-text working notes.
+================================================================================================
+
+How to use this file
+--------------------
+These notes collect, in one place, everything needed to continue the research later:
+- the problem definitions;
+- infrastructure lessons;
+- every measured result so far, with job ids;
+- each research question, its hypotheses, method, prior work and status;
+- the "sounding native" program;
+- open items and a bibliography.
+
+Companion documents in docs/:
+- RESEARCH_DIRECTIONS.md: the polished research plan;
+- RESULTS_real_lecture.md: result tables per job;
+- WORLD_CLASS_PLAN.md: the engineering upgrade plan;
+- SOTA_SURVEY.md: the original survey;
+- p1_...p7_*.md: per-problem documentation of the implemented paths.
+
+Status words: MEASURED = a number from a real run; BUILT = code and tests exist, a run is pending; PLANNED = not built.
+Every number below is quoted from a results file. Nothing is estimated unless it says so.
+
+
+================================================================================================
+ 1. THE SEVEN PROBLEMS (one line each)
+================================================================================================
+P1 Isochrony / visual-acoustic desync. Hindi renderings of dense English speech run 15-30% longer, with a long
+   tail. Speeding the voice past about 1.15x sounds wrong; freezing video at random breaks the lecturer's flow.
+P2 Code-mixing. Which English technical terms should stay English (and in which script) in an Indian-language
+   dub, and which should be translated?
+P3 Prosody / pedagogical emphasis. TTS reads flat; the lecturer's stress on key concepts is lost.
+P4 Chunking. Cutting the ASR stream into translation and synchronisation units without splitting thoughts.
+P5 On-screen text. English slides under Indian-language audio split the learner's attention.
+P6 Ambience / room. A dry TTS voice sounds "dead" next to a live classroom recording.
+P7 Regional tonality. A Bengali or Tamil dub should sound like Bengali or Tamil speech (and, per the latest
+   request, like a Bengali or Tamil *teacher*), not one prosody laid over every language.
+
+
+================================================================================================
+ 2. INFRASTRUCTURE LESSONS (ADA cluster and local machine)
+================================================================================================
+- Gateway: D:/ada_gateway, run with C:/Users/dell/AppData/Local/Programs/Python/Python310/python.exe gateway.py
+  call <cmd>. Commands: health, jobs, run, upload, download, sbatch, cancel, wait. In Git Bash prefix
+  MSYS_NO_PATHCONV=1. "wait" returns after about 50 minutes even with a longer timeout.
+- GPU limit: account cvit, user association GrpTRES gres/gpu=1, and only QOS "normal" is allowed (medium/high
+  are refused with "Invalid qos specification"). One GPU job at a time, shared with the user's radar jobs.
+  The user prefers working in tandem over asking admins for more. Always queue GPU jobs behind a pending
+  radar job with --dependency=afterany:<id>. Job 75900 accidentally blocked radar job 75933 for 7 h and was
+  cancelled.
+- CPU jobs: partition u22 without --gres have no limit and run alongside. ADA bills CPUs by memory:
+  --mem=48G shows about 17 CPUs. The u22-cpu partition is for another account.
+- GPUs behave as exclusive-process. If the parent process already holds CUDA (LLM or Whisper), a child Parler
+  process gets "CUDA unknown error" and silently runs on the CPU at about 40 s per clip (job 75900). Fix:
+  isdub.core.device.restart_for_gpu_child() re-execs the script once its GPU results are on disk. It is used
+  in prepare_lecture.py and p1_synth_pick.py; tts_parler.py now prints its device and warns.
+- Compute nodes cannot reach dl.fbaipublicfiles.com (Demucs). Weights are cached in ~/isdub_data/torch_hub.
+- Scratch is node-local. To look inside a running job: srun --jobid=<id> --overlap bash script.sh (upload the
+  script first; inline quoting through the gateway breaks).
+- CPU jobs must use the CPU torch wheel (TORCH_FLAVOR=cpu, the run_cpu.sbatch default). The CUDA build pulls
+  about 3 GB from pypi.nvidia.com, which timed out on ADA: jobs 76883-76942 sat in setup for over an hour and
+  were cancelled, then resubmitted as 76997-77003.
+- PyPI downloads fail transiently (job 76885: nvidia-curand). run_cpu.sbatch and run_real.sbatch retry setup 3 times.
+- PyPI itself is slow from ADA: 55-80 KB/s from files.pythonhosted.org (2026-11-14, login and compute nodes),
+  against 3 MB/s from Hugging Face, 0.7 MB/s from download.pytorch.org and 1.7 MB/s from the Tsinghua TUNA
+  mirror. A download can also stall outright. uv never times out on a stalled download: 76819 and 76997-77003
+  sat 70-90 min on one idle socket. experiments/ada/uvi.sh wraps every `uv pip install` and restarts uv when its
+  cache has not grown for 10 min. There is no wall-clock limit, because a 114 MB wheel needs about 30 min at
+  that speed. A mirror is opt-in: put a simple-index URL in ~/.isdub_pypi_mirror.
+- Mirror enabled 2026-11-14 at the user's request: ~/.isdub_pypi_mirror and ~/isdub_src/uv.toml (ADA only, so
+  the plain `uv pip install` in already-spooled jobs also uses it) both point at TUNA. Delete both to go back to
+  PyPI. TUNA's first burst was 1.7 MB/s. With 7 nodes pulling, it settled at about 155 KB/s, against PyPI
+  54 KB/s and Aliyun 213 KB/s; Hugging Face gave 8 MB/s in the same minute.
+  CPU_TAG gives parallel CPU jobs separate environments, so they don't race when installing.
+- Local machine: 7.7 GB RAM, no GPU. Run heavy work serially and only small tests locally. The venv
+  C:\Users\dell\.venvs\isdub imports a stale isdub copy unless PYTHONPATH=. (from the repo root). The venv has
+  no pip; use "uv pip install --python <venv python>".
+- Seeds to skip LLM time: ~/isdub_data/seed/<lecture>/{translations.txt, candidates.json}, saved from 75900.
+
+
+================================================================================================
+ 3. METHOD PRINCIPLES AND RELIABILITY RULES
+================================================================================================
+Principles:
+ (a) Restate each constraint in terms of what the *learner* needs; lecture dubbing is not film dubbing.
+ (b) Verify in the medium: choose candidates by measuring them in the real output (seconds of synthesised
+     speech, rendered pixels, room-convolved audio), not by a proxy. Examples: synth-pick (P1), render-pick (P5),
+     informed room identification (P6).
+ (c) Judge independently: the evaluation measure must not be the optimised objective (this fixes the circular
+     P7 evidence).
+
+Reliability rules every claim must pass:
+ 1. Hypotheses and tests are written down before results (RESEARCH_DIRECTIONS.md).
+ 2. Split discipline: the data that trains, the data that defines a target and the data that evaluates never
+    overlap. P7: FLEURS train for judges, validation for fingerprints, test for evaluation.
+ 3. Every comparison has a negative control: vocoder-only resynthesis, mismatched-language profiles, the same
+    optimiser with other constraints, the old miner on the same gold set.
+ 4. Holm correction over languages. Effect sizes come with bootstrap CIs (cluster bootstrap by speaker or
+    lecture where clips are nested).
+ 5. Validity before use: judges must beat chance on unseen speakers and on a second corpus; miners report
+    coverage per language.
+ 6. Human calibration: every automatic judge is checked against a small listening test before it supports a
+    perceptual claim.
+ 7. Failures are reported as results.
+ 8. Generalisation scope: more than one language, corpus, lecture and style wherever the question allows
+    (Section 6 lists the axes).
+
+
+================================================================================================
+ 4. MEASURED RESULTS SO FAR (real NPTEL lectures "structural" and "deeplearning", about 8 min each)
+================================================================================================
+Lectures: structural = NPTEL Structural Analysis I lecture 1 (IIT); deeplearning = NPTEL Deep Learning, IIT
+Madras (M. Khapra), lecture 1. ASR faster-whisper large-v3, MT Qwen3-8B (4-bit), TTS Indic Parler-TTS (speaker
+Rohit) from job 75009; earlier MMS-TTS (job 58335).
+
+P1 (jobs 58335, 75009)
+- Parler dubs overflow on 78-79% of lines; median dub/source ratio 1.29-1.32.
+- Interpolation, job 75009: RIFE 44.2 / 43.3 dB vs linear 39.9 / 41.7 dB (structural / deeplearning).
+- Correction: two runaway translations inflated the overflow.
+  - structural line 91: 1,149 characters; 52.0 s (MMS) / 18.4 s (Parler);
+  - deeplearning line 55: 1,064 characters; 46.8 / 28.6 s;
+  - Whisper zero-length lines 45, 46, 63.
+- Elasticity ladder, dub/source ratio and video share of runtime (all lines -> without the broken lines):
+
+    | Job | Lecture | All lines | Without broken lines |
+    |---|---|---|---|
+    | 58335 | structural | 1.236 / 16.4% | 1.096 / 5.7% |
+    | 58335 | deeplearning | 1.248 / 16.5% | 1.160 / 9.9% |
+    | 75009 | structural | 1.201 / 11.2% | 1.143 / 6.8% |
+    | 75009 | deeplearning | 1.167 / 10.9% | 1.124 / 7.7% |
+
+- Path C (iterative constrained MT): duration error 0.16, but chrF falls to 58.
+- Repair guard (job 75900): line 91 fixed (1,149 -> 29 characters); line 58 stayed untranslated after 3 tries.
+
+P2
+- BTP 4-tier hybrid on the 26-sentence gold set: term recall 0.90, chrF 61.8. The debate path fails
+  (recall <= 0.04).
+- Job 75192, lexicon mined from Shiksha (SPRINGLab/shiksha) English->Hindi NPTEL human translations:
+  - 300,000 pairs, 1,887 terms, 625 kept;
+  - against the gold set: precision 0.90, recall 0.51;
+  - translators keep terms but write them in DEVANAGARI: "algorithm" 199/200, "matrix" 195/200,
+    "neural network" 87/89; "equation" is kept only 24% of the time.
+  - "beam" at 0.04 is an artefact. Short words broke the old skeleton matcher ("array" 0.11, "queue" 0.0,
+    "trie" 0.0); the new cross-script miner fixes this (Section 5, P2).
+  - The 75157 run had mixed languages: Shiksha is many-to-many, so it is now filtered to eng->hin.
+
+P3 (job 75009): F0 correlation with the lecturer, DTW, energy, range ratio.
+
+    | Lecture | Dub | F0 corr | DTW | Energy | Range |
+    |---|---|---|---|---|---|
+    | structural | flat | 0.023 | 0.517 | 0.218 | 1.32 |
+    | structural | expressive | -0.050 | 0.436 | 0.118 | 1.45 |
+    | deeplearning | flat | 0.021 | 0.420 | 0.266 | 1.23 |
+    | deeplearning | expressive | -0.188 | 0.509 | 0.212 | 1.24 |
+
+   Conclusion: utterance-level style prompts do not carry word emphasis. The expressive dub follows the
+   lecturer *less* than the flat one does.
+
+P4 (job 75157, Segment-any-Text)
+- structural: sat-12l-sm x pause + DP without punctuation: clean cuts 1.0, mid-clause 0, duration band 1.00,
+  boundary F1 0.913. Compare parser+DP without punctuation 0.667 / 0.5 / 0.61, and distilgpt2 x pause
+  0.923 / 0.077 / 0.71 / 0.459.
+- deeplearning: SaT 1.0 / 0 / 1.00 / 0.865.
+- So SaT matches the punctuated baseline without punctuation; P4 is near its ceiling on this metric.
+
+P5
+- ASS overlay is fast; inpainting leaves 0.12 residual text on the slide-heavy lecture.
+- OCR read-back and slide-state gating are built.
+
+P6
+- Gated room-tone bed: LSD 0.44 dB, leak 0.23 dB.
+- Job 75009: gated LSD 0.44 / 0.72 dB. Demucs failed on structural and leaked 28.5 dB on deeplearning.
+- Acoustic matching on synthetic rooms: timbre distance 5.5 -> 3.5 dB, tail gap 3.45 -> 0.52 dB.
+- Blind RT60 is noisy on real lectures.
+
+P7 (job 75192): specificity test on flattened FLEURS validation clips. Clips per language: bn 8, or 17,
+   te 13, hi 3 (41 in total).
+- Pooled gains: vs baseline +0.081 (p = 8e-8); vs generic ramp +0.038 (p = 0.020); vs mismatched profile
+  +0.031 (p = 0.009).
+- Odia vs mismatched p = 0.015; Telugu vs generic p = 0.011.
+- WEAKNESS: the score is distance to the same fingerprint the transplant targets, so it is circular. Fixed by
+  the independent judges (Section 5, P7).
+- Few clips per language because the fingerprints used most of the validation split; evaluation now uses the
+  test split.
+
+Local smoke results of the new studies (toy inputs only; NOT evidence):
+- P7 judges on synthetic held-out speakers: accuracy tokens 0.47, FPCA 0.56, CNN 0.69 (chance 0.25).
+- P6, 4 synthetic rooms: blind RT60 MAE 0.105 s, envelope-oracle 0.102, envelope clone-proxy at 0 dB 0.252,
+  at 4 dB 1.396, waveform-oracle 0.172. Suggests a clone needs to be accurate to within a few dB.
+- P2 cross-script matcher: 25/25 hand-made cases correct across 9 scripts.
+
+ADA research-study results, 2026-11-14 (results/<jobid>; first pass, read the caveats):
+
+P7 independent judges (76997; 9 languages, 360 FLEURS test clips, chance 1/9 = 0.111)
+- Judge validity on unseen speakers is weak. The prosody-only judges barely beat chance:
+    tokens  FLEURS 0.158, IndicTTS 0.169
+    FPCA    FLEURS 0.136, IndicTTS 0.135
+    CNN     FLEURS 0.289, IndicTTS 0.212 (macro-F1 0.27 / 0.14)
+  The CNN's errors stay inside the language family 66% of the time, against 44% for random errors: it hears
+  family more than language.
+- H7 (the matched transplant raises the target-language posterior), pooled over the 9 languages:
+    tokens  matched - resynth +0.002 (p=0.19)
+    FPCA    -0.003
+    CNN     -0.011
+    steering  approximately 0 for all three judges
+  Only the "fingerprint" score shows a gain (+0.055, p=3e-31), but it measures the very features the
+  transplant edits. So that result is circular and not evidence.
+- Per language, the token judge sees gains in ta (+0.033, Holm p=3e-7) and mr (+0.020, Holm p=0.009),
+  but the other judges do not confirm them.
+- Conclusion: global F0/rate statistics do not make speech sound more like the target language to any
+  independent listener-model. This is a real negative result. Sounding native must come from somewhere else:
+  the voice, loanword pronunciation and discourse markers (section 7), and register (77359). A judge needs
+  more validity before it can carry a claim; next step is a human listening test or an SSL-based LID judge.
+
+P4 monotone units + P3 focus devices (77000; 8 languages x 3000 pairs, mBERT L8 IterMax)
+- Anchor recall: 0.72 hin; 0.62-0.64 for the other Indo-Aryan languages; 0.53-0.63 Dravidian.
+- Monotone gaps: 0.44-0.47 Indo-Aryan, 0.40-0.42 Dravidian.
+- Mean monotone unit 2.0-2.35 words; longest 8-10 words.
+- Splitting before an English relativizer keeps order in 0.62 of Indo-Aryan cases and 0.40 of Dravidian.
+  Family is a real factor, as predicted: Dravidian prenominal relatives reorder.
+- The boundary classifier trained on Hindi transfers with small loss: AUC 0.63-0.69 vs 0.65-0.69 in-language.
+- 'only' maps to a single dominant particle in Hindi (केवल 75%), Tamil (மட்டுமே 47%) and Telugu (మాత్రమే 57%).
+  Bengali, Marathi and Gujarati spread it over several forms. In Marathi it is unaligned 52% of the time,
+  which suggests a clitic or restructuring. The clitic-candidate lists are substring noise and need
+  morphological segmentation.
+
+P1 referential synchrony (76999; LP timeline)
+- Video holds needed, real lectures:
+    structural: isochrony 10.95% of runtime; state anchors 6.98% (mean drift 0.68 s, max 4.4 s);
+      capping drift at 1.5 s needs 8.54%.
+    deeplearning: 16.1% vs 13.2% (mean drift 1.2 s, max 8.3 s); drift <= 3 s is infeasible.
+- Style lectures (Monte Carlo over dub ratios): state anchoring lowers holds in every lecture with speech
+  (prob 9.8 -> 8.2%, mech 15.4 -> 13.6%, econ 11.8 -> 9.7%, circuits 7.9 -> 2.9%) at 0.4-2.4 s mean drift.
+- CAVEAT: rate_removed_s is 0 and max_speed is 1.0 in every LP solution, so speed-up was not used; check the
+  rate bounds. The style list is unreliable (see P5).
+
+P6 known-room benchmark (77002; 40 measured SLR28 rooms + 40 simulated)
+- Measured rooms: only the waveform oracle improves the match. Log-spectral distance 1.19 dB, against 4.03
+  for blind (p=4e-15) and 4.47 for no room. The envelope oracle (4.01) and every clone proxy (4.03-4.06)
+  are no better than blind.
+- RT60 errors on measured rooms are dominated by bad ground truth: truth values reach 31.5 s, a Schroeder
+  fit on a noise-floor tail. Truncate the decay first (Lundeby) or use the median before quoting RT60 MAE.
+- Simulated rooms: blind RT60 MAE 0.077 s, envelope oracle 0.099, clones 0.12-0.13, waveform oracle 0.085.
+- Conclusion: knowing a room's decay envelope is not enough to reproduce it. A usable "known room" needs the
+  actual impulse response, a measured IR or a clean-reference recording of the same room.
+
+Second wave, designed for showcaseable results (submitted 2026-11-14; each has a fair baseline and a measure it
+was not tuned on; outcomes are reported as they come):
+- P3 emphasis transfer (job 77611, experiments/p3_emphasis_transfer.py).
+  - Source: sentences on real NPTEL lectures with one clearly emphasised word.
+  - Pipeline: NLLB translation, mBERT alignment, MMS-TTS with exact word spans from the VITS duration
+    predictor, then a WORLD edit of that word (pitch, level, duration).
+  - Conditions: vocoder-only flat, transfer, misplaced control, and a dose-response at three strengths.
+  - Scores: a blind prominence detector (top-1 hit vs chance, exact McNemar, Holm), SQUIM MOS for
+    non-inferiority, and a listening kit with answer key.
+  - ADA smoke run (Bengali): pipeline OK, SQUIM MOS 4.32 on an emphasised clip. In that one example the
+    phrase-initial word stayed more prominent, hence the pre-declared dose-response rather than tuning.
+- P4 chunk-wise translation (job 77610, experiments/p4_chunk_mt.py).
+  - The same number of cuts is placed by the Hindi-trained boundary classifier, evenly, randomly, or by an
+    oracle (true monotone gaps).
+  - Chunks are translated separately (NLLB) and scored with chrF++ against the Shiksha reference.
+  - H: predicted cuts lose much less than even/random cuts.
+- P6 room coloration (job 77609).
+  - Estimators that use only the lecture: room EQ from the long-term spectrum against a reference speech
+    spectrum from other languages and speakers (full and regularised), WPE dereverberation + H1 response,
+    and both combined.
+  - Ground-truth RT60 now truncates the IR at its noise floor.
+  - Second measured set: the MIT IR survey (271 places).
+  - Rationale: the envelope oracle did not help while the waveform oracle did, so coloration is the gap.
+- P7 native lexical register (job 77611, experiments/p7_native_text.py).
+  - Data: YouTube "<lang>-orig" speech-recognition captions of native-language lectures (up to 40 per
+    language), against Shiksha translations.
+  - Measures: code-mixing (Latin share; loanwords via a sentence-constrained cross-script lexicon, which is
+    high precision and conservative) and native discourse markers (Monroe log-odds, dispersion >= 30% of
+    lectures, lecture-bootstrap stability). Writes markers_<lang>.tsv for register-adapted dubs.
+  - Check: a bn-orig caption showed তো, আচ্ছা, একটু and loans such as প্রবলেম and চ্যানেল.
+  - Rejected detectors: open-vocabulary loanword keys (skeleton or vowel-aware) were too imprecise.
+- P5 plan: the GPU job 77173 renders slide translations with Telea, Navier–Stokes and LaMa inpainting and OCR
+  read-back. The showcase will compare inpainting residual and legibility, combined with grounding (77572),
+  to time each translated line to when the lecturer refers to it.
+
+P6 rooms v2 (77609, done in 17 min; results/77609)
+- Log-spectral distance of the matched dub (dB, lower is better), blind / eq+blind / eq-soft+blind / wpe-h1 /
+  waveform oracle:
+  - measured (40 rooms): 4.03 / 4.02 / 3.95 / 4.15 / 1.19
+  - MIT (40 sampled): 3.40 / 3.18 / 3.17 / 3.24 / 1.04
+  - simulated: 4.90 / 5.13 / 4.92 / 6.15 / 1.20
+- EQ from the long-term spectrum helps a little on MIT rooms (-0.23 dB) and on measured rooms only when
+  regularised (-0.08 dB). WPE + H1 is worse. The full EQ overcorrects: long-term spectrum error rises from
+  2.4 to 3.5 dB. No paired test is in the report yet.
+- Verdict: marginal. The waveform-oracle gap (about 3 dB) stays. Blind estimation from the lecture alone does
+  not recover the room's colour well enough to matter; that needs a clean reference of the same room.
+- RT60 MAE after noise-floor truncation: blind 0.14 s on both measured sets, and 46% / 40% within 0.1 s.
+
+Second-wave RESULTS (2026-11-14)
+- P4 chunk-wise translation (77610): POSITIVE.
+  - Setup: 300 sentences per language, about one cut per 8 words, NLLB-600M, chrF++ against the human
+    reference.
+  - Predicted cuts (Hindi-trained classifier) lose less than even cuts in all 8 languages:
+    | lang | predicted − even (chrF++) | Holm p |
+    |---|---|---|
+    | hin | +2.26 | 2e-5 |
+    | ben | +0.75 | 0.086 |
+    | mar | +1.75 | 2e-5 |
+    | guj | +2.94 | 2e-9 |
+    | tam | +1.44 | 0.019 |
+    | tel | +2.06 | 8e-5 |
+    | kan | +2.98 | 1e-7 |
+    | mal | +0.76 | 0.093 |
+  - Significant against even cuts in 6 of 8 languages, and against random cuts in 8 of 8 (Holm p ≤ 0.016).
+  - Pooled chunking cost (full-sentence chrF++ minus chunked): predicted 2.74, even 4.61, random 4.49,
+    oracle 2.89. Predicted cuts match the true-monotone-gap oracle, and transfer from Hindi to Dravidian
+    languages (cost 2.98 vs oracle 3.09).
+  - Claim: a boundary model trained on one language roughly halves the quality cost of chunked
+    translation across Indo-Aryan and Dravidian languages.
+- P7 native lexical register (77611): POSITIVE on markers; code-mixing measure confounded.
+  - Native lectures found: hi 40, bn 40, kn 40, te 36, gu 34, ml 28, ta 26, mr 24.
+  - The top-10 native markers in every language have bootstrap stability ≥ 0.88, most at 1.00.
+    - Hindi: ठीक, क्या, ना, ये, वो
+    - Bengali: মানে, তো, তাহলে, ঠিক, কিন্তু
+    - Marathi: बघा, काय, पण
+    - Gujarati: તો, એટલે, બરાબર
+    - Tamil: சரி, மாதிரி, வந்து
+    - Telugu: అంటే, ఓకే
+    - Kannada: ಅಂದ್ರೆ, ಅಂತ
+    - Malayalam: പറഞ്ഞാൽ, ഓക്കേ, ഇങ്ങനെ
+  - Finding: native teachers in at least 6 languages mix English *function and discourse* words in native
+    script ("of", "and", "so", "to", "okay"), such as ಆಫ್, ఆఫ్, ഓഫ്, ऑफ, அண்ட், అండ్, ಸೋ, சோ, ಟು, टू,
+    ఓకే, ഓക്കേ. Translations never do this.
+  - Transliterated-English share came out *lower* in native lectures (16-27%) than in translations (24-47%).
+    This is not a valid comparison: the loan lexicon is attested in translations (translator spellings,
+    NPTEL engineering terms), and the native lectures are mostly school or exam level. It is not reported
+    as a finding.
+- P1 anchors rerun (77608): POSITIVE, consistent across lectures.
+  - Video-hold share of runtime, iso → state anchors:
+    | lecture | iso | state |
+    |---|---|---|
+    | structural | 10.95% | 6.98% |
+    | deeplearning | 16.1% | 13.2% |
+    | dsa | 13.7% | 7.5% |
+    | prob | 9.8% | 8.3% |
+    | mech | 15.4% | 13.6% |
+    | mlintro | 11.6% | 8.8% |
+    | chem | 9.8% | 8.4% |
+    | econ | 11.8% | 9.7% |
+  - With speed-first (speed-up of at most 1.10x spent before any hold), state+deictic gets structural to
+    2.63%, dsa 3.8%, prob 5.4%, mech 7.7%. iso,speed-first gives 6.6%, 8.2%, 7.0% and 9.7%.
+  - Some drift-capped variants are infeasible on mlintro, chem and deeplearning (too few anchor windows).
+- P3 emphasis transfer (77611): FAILED (no result). The step segfaulted (rc=139) after 5.5 h while
+  transcribing the last style lecture on CPU. Style-lecture preparation now runs in a child process
+  (p1_anchors.prepare_extra_isolated), so a crash loses one lecture. Rerun: 78227 (after 77751, gnode049,
+  cached lectures).
+- P5 localisation bench (77752): PARTIAL; it crashed when EasyOCR's Tamil model failed to load with "en"
+  (143 vs 127 classes).
+  - Results before the crash:
+    | script | share of phrases changed by shaping | read-back CER, shaped | CER, basic |
+    |---|---|---|---|
+    | hi | 99% | 0.005 | 0.082 |
+    | mr | 98% | 0.005 | 0.070 |
+    | bn | 100% | 0.023 | 0.274 |
+    | gu | 99% | no OCR model | no OCR model |
+  - So without shaping, Bengali read-back errors are 12x higher.
+  - Fixed with a per-language reader fallback; rerun as 78228.
+- P2 propensity (76998): TIMEOUT at 12 h. Most of the time went to stalled installs before the mirror fix;
+  the study itself got under an hour. Resubmitted as 78229 on gnode052 (environment cached), time limit
+  2 days.
+
+Third wave (2026-11-14), CPU, built so the measure is independent of what was tuned
+- P7 native-register rewrite (77751, experiments/p7_native_rewrite.py).
+  - Native captions are split by lecture into A (mining) and B (judge); Shiksha by course into L (loan
+    lexicon), M (mining contrast), J (judge) and T (rewritten).
+  - Operations mined on A vs M only:
+    (1) discourse markers inserted at the start or end of the sentence, at the rate native teachers use
+        them there. Position comes from caption word timings: a pause over 1 s ends an utterance.
+    (2) loan register: a translator's coinage n_w is replaced by the English loan when teachers in A use
+        the loan at least half the time and more often than translators. It applies only when the English
+        source sentence contains w.
+  - Control: random insertion of neutral native tokens (|z| < 1) at the same positions.
+  - Judge: word + char n-gram logistic regression, B vs J, punctuation stripped, grouped-CV AUC.
+    Effect = share of the native-translated logit gap closed.
+  - Meaning: NLLB back-translation chrF++ against the English source, non-inferiority margin 2 points.
+  - A kit of 30 A/B pairs per language for native readers, with answer key.
+  - Local synthetic test recovered the planted loan table (equation→इक्वेशन, 0.65 native vs 0.07
+    translator).
+- P5 localisation bench (77752, experiments/p5_localise_bench.py).
+  - A: 150 Shiksha phrases per script are drawn with HarfBuzz shaping (raqm) and with Pillow's basic
+    layout. Measured: share of phrases whose pixels change, and read-back CER by EasyOCR (bn, hi, kn, mr,
+    ta, te; gu and ml have no EasyOCR model).
+  - B: about 320 synthetic English lines are placed in text-free regions of real lecture keyframes (77572
+    label kit), so the untouched region is ground truth. Methods: Telea, NS, LaMa, flat fill, and a
+    texture-gated flat/LaMa hybrid with its threshold set on a calibration half. Measures: PSNR in the
+    mask (capped at 60), SSIM, OCR residual and time, overall and by texture tertile.
+  - Fonts: Noto Sans for all 8 scripts, in ~/isdub_data/fonts on ADA. Compute nodes had only Droid/DejaVu,
+    with no Bengali, Gujarati, Telugu, Kannada or Malayalam coverage.
+
+P5 grounding (77001, still running)
+- structural: 32% of slide lines are spoken about while on screen; median lag 5.4 s; 36% of speech words are
+  on the slide. deeplearning and prob: 0% on-slide speech, probably handwritten/tablet slides that EasyOCR
+  cannot read; check label_kit images.
+- Style-list defect: "ytsearch1:" picked wrong or empty videos. dsa and mlintro have 0 transcribed words;
+  chem is a 58 s Hinglish promo. Pin video IDs and reject lectures with too few words per minute before
+  rerunning P1 styles and P5.
+
+
+================================================================================================
+ 5. RESEARCH QUESTIONS, ONE PER PROBLEM (method, hypotheses, prior work, status)
+================================================================================================
+
+--- P1: Referential synchrony instead of isochrony --------------------------------------------
+Question: Without visible lips, does a lecture dub need line-level isochrony, or only sync at referential
+  anchors (slide changes, a spoken term appearing on screen, deictic words during pointer motion)?
+Method (BUILT; isdub/p1_isochrony/anchors.py, experiments/p1_anchors.py; job 76919):
+- one linear program over the whole lecture (scipy HiGHS);
+- variables: line output starts o_i, lengths l_i in [d_i / 1.10, d_i], holds h_j on a 0.5 s source grid;
+- W(t) = t + sum of holds before t;
+- costs: holds weighted by runtime plus motion visibility; speed-up; a small drift term.
+Conditions differ only in their windows:
+- iso: each line inside its own slot, which may extend into the silence before the next line;
+- state: each line inside the visual states it overlaps, +-tau of 0.5 s;
+- state+deictic;
+- state+deictic with |drift| <= 3 s or 1.5 s.
+Cross-violations are measured both ways.
+Data: 2 real dubs (75009 Parler durations, broken lines excluded) and 7 NPTEL lectures of other styles
+  (experiments/ada/lectures_styles.txt), with dub durations drawn 30 times from length-binned real dub/source
+  ratios. The style of each lecture is measured: number of visual states, median state length, share of
+  runtime in states longer than 20 s.
+Hypotheses:
+- H1a: at equal anchor error, anchor-constrained alignment needs far less video change than isochrony
+  (prediction: under 2% of runtime vs 6.8-7.7%).
+- H1b (perception): drift between anchors is unnoticed up to some tau, to be measured (3 drift levels x 2
+  anchor types). Lip-sync thresholds (ITU-R BT.1359, about +45 / -125 ms) are the wrong reference without lips.
+Prior work: Matousek & Vit (ICASSP 2012) used video cuts to time subtitles; SliTraNet detects slide
+  transitions; the lecture-dubbing pipeline arXiv 2211.01338 does not sync on slides. No referential-anchor
+  dubbing work was found.
+Risks: sparse anchors make drift accumulate (hence the drift bounds); deictic detection is noisy (needs hand
+  labels); talking-head lectures have a single visual state.
+
+--- P2: What makes a technical term resist translation? ---------------------------------------
+Question: Is the keep decision a property of the term, the language, the course, or the translator?
+Method (BUILT; isdub/p2_codemix/term_propensity.py, experiments/p2_term_propensity.py; job 76884):
+- 8 Shiksha languages (hin, ben, mar, guj, tam, tel, kan, mal), about 400k pairs each, with course_id.
+- Cross-script miner: Indic Unicode blocks share the ISCII layout, so U+0900 + (cp & 0x7F) folds all nine
+  scripts. Malayalam chillus and Tamil letters are mapped explicitly; V is merged with P, because Bengali and
+  Odia write /b/ and /v/ with one letter. The nukta bug in the old miner is fixed.
+- Renderings are discovered by association (share and lift against a background excluding the term's own
+  sentences), then labelled transliteration (skeleton match, with prefix matching for agglutinated suffixes)
+  or translation (a native competitor word).
+- Each occurrence is labelled latin / translit / translated / undecided, with its course.
+Analyses:
+- Spearman of term keep rates between language pairs;
+- split-half agreement over disjoint course sets;
+- flip share: terms some courses keep (>= 0.7) and others translate (<= 0.3);
+- crossed random-effects logit by variational Bayes (statsmodels BinomialBayesMixedGLM):
+  keep ~ (1|term) + (1|language) + (1|course) + (1|term:language) + (1|course:language);
+- prediction from English-only features (Zipf frequency, length, syllables, acronym, course breadth,
+  suffixes), with GroupKFold by term and transfer from Hindi to the other languages;
+- script choice (Latin vs native) per language;
+- the old vs new miner on the gold set.
+H2: the term component dominates course and translator, and keep rates correlate across languages. If
+  course:language is large, a dub needs per-course adaptation.
+Policy against practice: CSTT says international terms should be transliterated. The mined rates show where
+  NPTEL translators follow or depart from that, term by term.
+Prior work: Patro et al. EMNLP 2017 (likelihood of borrowing from social-media signals, Spearman 0.62);
+  arXiv 2602.08698 (NPTEL MT challenges for bn, ml, te; WITHDRAWN; not about keep decisions); LEVOS
+  (Sanskrit-based technical lexicons); CSTT principles.
+
+--- P3: When should spoken emphasis become a word? --------------------------------------------
+Question: Hindi and other Indian languages mark focus lexically and syntactically:
+  - Hindi ही (exclusive) and भी (additive), तो (topic or contrast), and the position before the verb;
+  - Tamil =ē (a focus-sensitive scalar enclitic) and =um ("also, even").
+  Should English prosodic stress be realised with these devices, prosodically, or both, without changing the
+  meaning? (ही asserts exclusivity, which plain English stress often does not.)
+Built (CPU corpus part; experiments/align_studies.py; job 76920):
+- what each language aligns English only / just / even / also / too / itself / exactly / merely /
+  particularly / especially to;
+- unaligned share;
+- word endings over-represented on aligned words (lift), so focus clitics emerge from data.
+GPU part (PLANNED):
+- the LLM realises focus with the discovered per-language devices;
+- three conditions (prosodic / lexical / both) rendered with Parler sub-utterances;
+- listeners identify the emphasised word, plus meaning preservation and a false-exclusivity rate.
+Hypothesis: "both" beats "prosodic only" on identification at equal meaning preservation.
+Prior work: StressTransfer 2025 (LLM emphasis tags, en->zh); Do et al. Interspeech 2015 (CRF emphasis
+  translation, F 91.6% objective / 87.8% subjective); Anumanchipalli et al. 2012 (intonation transfer);
+  Ramamurthy (FASAL) on Tamil =ē; Schiffman's Tamil grammar on =um. All keep emphasis prosodic.
+
+--- P4: How finely can English be synchronised in each Indian language? -----------------------
+Question: A cut is a valid resync point only if no word-alignment link crosses it. How fine are the
+  "monotone units" for each target language?
+Typological prediction (H4a): Dravidian languages put participial relative clauses before the noun, while
+  Indo-Aryan languages allow post-nominal जो clauses. So the gap before an English relative pronoun is
+  monotone less often for Dravidian targets.
+Built (isdub/p4_chunking/alignment.py, experiments/align_studies.py; job 76920):
+- SimAlign-style aligner (mBERT layer 8, IterMax), 3,000 pairs per language;
+- per language: share of monotone gaps, mean and longest minimal unit, fully monotone share, rates before
+  relative pronouns and after commas, by family;
+- gap classifier on English-only features (GroupKFold by sentence), transferred from Hindi to the other 7;
+- alignment checked without a gold set: transliteration anchors found by the P2 matcher.
+H4b (GPU, PLANNED): at equal granularity, monotone cuts lose less MT quality than SaT or pause cuts.
+Prior work: meaning units for simultaneous MT (Zhang et al. EMNLP 2020; ACL 2022); SimAlign (Jalili Sabet
+  et al. 2020). Differences: offline dubbing, sync-unit framing, 8 Indian languages, in-domain data, typology.
+
+--- P5: Translate what the lecturer talks about, when they talk about it ----------------------
+Theory: Mayer's multimedia principles. Signalling (highlight what is being spoken about) and redundancy (full
+  text that repeats the narration can hurt).
+Built (isdub/p5_onscreen/grounding.py, experiments/p5_grounding.py; job 76921):
+- per visual state, EasyOCR of the keyframe; each slide line grounded in the words spoken while the slide is
+  visible (content-word overlap at thresholds 0.34 / 0.5 / 0.75);
+- reports the share of lines referenced, median lag to first reference, share of speech that is about the
+  slide, and term consistency with P2 (slide terms that the audio translates);
+- writes a labelling kit (label_kit/labels.csv plus keyframe JPEGs).
+GPU part (PLANNED): render-pick (k candidates rendered and checked by OCR read-back) for referenced lines only.
+Then compare policies: full replacement, grounded overlay, glossed overlay.
+
+--- P6: Is room matching for a dub really blind? ----------------------------------------------
+Idea: the transcript is known and a clone can re-say it dry, turning room identification into system
+  identification. CONSTRAINT FOUND: a clone is never sample-coherent with the original, so waveform
+  deconvolution (H1) is only an oracle upper bound. The deployable method must be PHASE-FREE: band power
+  envelopes, wet = a*dry + b*(dry * exp decay), giving RT60 and DRR (direct-to-reverberant ratio) per band.
+Built (isdub/p6_ambience/room_benchmark.py, experiments/p6_room_benchmark.py; job 76922):
+- known rooms from OpenSLR SLR28 measured RIRs (if the download works) plus simulated shoeboxes
+  (pyroomacoustics);
+- dry IndicTTS speech with pauses; pink noise at 30 dB SNR;
+- estimators: blind (Path B), envelope oracle, envelope clone-proxy (random phase plus 0 / 2 / 4 / 6 dB
+  magnitude error), waveform oracle;
+- matching scored against the ORACLE in-room dub (the dub convolved with the true RIR) by frame-wise
+  log-spectral distance, tail-ratio gap and long-term-spectrum distance; one-sided Wilcoxon vs blind.
+The sweep says how accurate a clone must be. Real cloning (IndicF5 / F5) runs on the GPU only if the
+  sweep shows a window where informed estimation beats blind.
+Prior work: contrastive room embeddings (arXiv 2302.11205); FiNS (2021); EchoMark (arXiv 2511.06458);
+  visual acoustic matching (Chen et al. 2022); Gamper 2018 (blind T60). A learned matcher alone is not new.
+
+--- P7: An independent judge for "sounds like the language" ----------------------------------
+Built (isdub/p7_regional/judge.py, experiments/p7_judge.py; job 76883):
+- 9 languages: hi, bn, mr, gu, or (Indo-Aryan) and ta, te, kn, ml (Dravidian);
+- three judges that never see the fingerprint:
+  1. prosodic-token n-grams (Rouas-style: per-nucleus F0 move, energy move, duration class, pause symbols),
+  2. phrase-contour FPCA (Gubian et al.; only partly independent),
+  3. a dilated 1-D CNN on F0 / voicing / energy / delta-F0 tracks (F0 relative to the clip median: no
+     timbre, no absolute pitch);
+- validity on FLEURS test (unseen speakers) and IndicTTS (an unseen corpus);
+- family confusion (H7c: errors stay within the family more than chance);
+- H7: matched vs resynth / generic / mismatched on the target-language posterior, plus steering (does a
+  transplant toward Y raise P(Y)?); Holm correction;
+- the old fingerprint measure is computed on the same clips for comparison.
+Prior work: Rouas et al. 2003-2007 (prosodic language ID; 67% rhythm-only on 7-language MULTEXT); Mary &
+  Yegnanarayana 2005/2008; Reddy, Maity & Rao 2013 (within-family discrimination is hard); FPCA of intonation:
+  Gubian, Torreira & Boves 2015, Turco & Gubian 2012.
+
+
+================================================================================================
+ 6. SCOPE AXES (generalisation; every claim is tested on more than one of each)
+================================================================================================
+P1: 2 real dubs + 7 style lectures; style measured from the video.
+P2: 8 languages x courses x terms; transfer of the term model from Hindi to the other languages.
+P3: 8 languages for the focus corpus study; more than one TTS voice later.
+P4: 8 languages in two families; cut classifier transferred from Hindi.
+P5: 9 lectures in several styles; three matching thresholds.
+P6: measured and simulated rooms; clone fidelity swept.
+P7: 9 languages, two families, two corpora, three judges; read vs lecture register (Section 7).
+
+
+================================================================================================
+ 7. "SOUNDING NATIVE": a Bengali dub that sounds like a Bengali teacher, Tamil like Tamil, ...
+================================================================================================
+Question: What makes a dubbed lecture sound native to a language community, and which of those cues can a
+  pipeline control? Nativeness is split into four levers, each measured by a judge that does not optimise it:
+  L1 voice casting: the language's own TTS speaker vs another language's;
+  L2 prosody: P7 transplant toward a *teacher* fingerprint vs a *read-speech* fingerprint;
+  L3 English-term pronunciation: spelling terms the way the language's translators do (native script, local
+     adaptation) vs Latin script;
+  L4 teaching register: speech rate, pausing, pitch span and discourse markers of real native-language lectures.
+
+Known facts that motivate it:
+- Indic Parler-TTS (ai4bharat/indic-parler-tts) Native Speaker Score (NSS %), pretrained / finetuned:
+  Bengali 77.41 / 86.16; Gujarati 75.28 / 75.36; Hindi 83.43 / 84.79; Kannada 77.97 / 88.17;
+  Malayalam 82.02 / 86.54; Marathi 73.81 / 76.96; Odia 90.28 / 88.94; Tamil 69.68 / 75.48 (the lowest
+  of these); Telugu 89.77 / 88.54.
+- Recommended speakers:
+    Bengali Arjun, Aditi (also Tapan, Rashmi, Arnav, Riya); Gujarati Yash, Neha;
+    Hindi Rohit, Divya (also Aman, Rani); Kannada Suresh, Anu (also Chetan, Vidya);
+    Malayalam Anjali, Harish (also Anju); Marathi Sanjay, Sunita (also Nikhil, Radha, Varun, Isha);
+    Odia Manas, Debjani; Tamil Jaya (also Kavitha; both female); Telugu Prakash, Lalitha (also Kiran).
+- Description controls: gender, pitch, pace, expressivity, noise, reverberation, voice quality. Indian
+  English accents are supported.
+- Code-mixed TTS: Latin spans inside Indic text are often dropped or mispronounced; native-script
+  transliteration is the usual fix (Flipkart arXiv 2312.01103; Praxy Voice arXiv 2604.25441). Prior bilingual
+  TTS maps CMU phonemes to ONE Indian phone set (arXiv 2106.10870). The per-language adaptation profiles here
+  are the novelty.
+- PSP benchmark (arXiv 2604.25476, Apr 2026, single-author preprint, not validated against MOS): per-dimension
+  Indic TTS accent probes (retroflex collapse, aspiration fidelity, vowel length, Tamil zha, FAD, prosodic
+  signature divergence). Retroflex collapse grows Hindi < Telugu < Tamil (~1%, ~40%, ~68%). Useful as extra
+  segmental probes.
+- "Rethinking MUSHRA" (AI4Bharat/IITM, TMLR 2025, arXiv 2411.12719): reference-matching bias and judgement
+  problems in MUSHRA for Indian languages; score pronunciation and prosody separately. Follow it in the
+  listening kit.
+- Loanword phonology: Bengali epenthesis (Karim, OT; iskul for "school", CVC maximum syllable; spoken vs
+  standard differ); Tamil vowel epenthesis (Malaysian Tamil loanwords).
+- Lecture vs read speech: Tseng et al. (Mandarin lecture corpus vs read); acoustic effects are often weak,
+  with timing and rate the best predictors of style; read speech is less disfluent.
+- Discourse markers: Tamil "vanthu" (topic marker, quotative, discourse marker; FASAL); Hindi markers
+  (Kostina; Kachru 2006). Classroom fillers are under-studied for Indian languages.
+
+Part 1, BUILT (experiments/p7_native_register.py; job 76942): native lecture register in 9 languages.
+- YouTube lecture search per language; Whisper (medium) language ID check (Odia marked unverified);
+  6 lectures x 6 minutes; 8 s clips.
+- Register shift per feature: Cohen's d (lecture - read) with a lecture-cluster bootstrap. Features:
+  CORE_FEATURES + speech_rate, pause_rate, pause_mean_s, phrase_level_std_st. Same-sign share across
+  languages separates universal teaching style from language-specific teaching style.
+- Does the language ordering of feature means persist across registers (Spearman)?
+- Judges cross-register: read -> lecture (clip and lecture accuracy), lecture -> lecture (GroupKFold by
+  lecture), lecture -> read.
+- Saves the TEACHER fingerprint set (lecture_<langs>.json), usable as transplant targets, and judges.pkl.
+- Discourse markers: Whisper transcripts vs FLEURS sentences, log-odds with an informative Dirichlet prior
+  (Monroe et al. 2008). Undercounts fillers, because Whisper drops them.
+Hypotheses:
+- HN1: lecture register differs from read speech consistently (more pausing, lower or higher rate, larger
+  pitch-level variation) AND in language-specific ways;
+- HN2: language ordering persists across registers for intonation features;
+- HN3: judges trained on read speech recognise the language of lecture speech above chance, but below
+  within-register accuracy.
+
+Part 2, BUILT (isdub/p2_codemix/loanword_phonology.py, experiments/p2_loanword_phonology.py; runs on P2 output):
+- (term, translators' native spelling) -> English phones (CMUdict) vs native phones (script parser with
+  per-language inherent-vowel rules, Bengali ya-phala /æ/, Malayalam റ്റ = /t/, samvruthokaram) -> alignment.
+- Profile per language: retroflex rendering of English t/d, v -> bh/b, f -> ph/p, z -> j, th -> aspirated
+  stop, /æ/ handling, prothesis (iskul), anaptyxis, final-vowel rate. Family separation of profiles.
+- Writes a pron_lexicon_<lang>.json per language for the TTS.
+Hypotheses:
+- HN4: retroflex t/d is near-universal across all 8 languages;
+- HN5: v -> bh is specific to Bengali (and Odia/Assamese);
+- HN6: final-vowel and epenthesis rates separate Dravidian from Indo-Aryan.
+Caveat: spelling is a proxy for pronunciation (Bengali স is usually /ʃ/; Tamil pulli-final words are often
+  spoken with a vowel).
+
+Part 3, BUILT, GPU (experiments/p7_native_dub.py; run_real.sbatch ONLY="p7n" with P7N_LEX and P7N_NATIVE):
+- per language, 20 human-written NPTEL sentences that contain one kept English term;
+- factors:
+  - voice: native speaker (female) vs cross (Divya; Aditi for Hindi);
+  - terms: native spelling vs Latin;
+  - prosody, on native voice + native spelling: none / teacher / read transplant;
+- scores: Whisper language-ID P(L), P7 judges (read and lecture), term survival in Whisper's L transcript;
+- paired Wilcoxon per factor, Holm over languages;
+- listening kit: manifest.csv (shuffled, conditions hidden) + manifest_key.json, with MUSHRA-style
+  nativeness and intelligibility columns.
+Hypotheses:
+- HN7: native voice > cross voice on P(L) and listener nativeness;
+- HN8: native spelling > Latin on term survival and nativeness;
+- HN9: teacher prosody > read prosody on lecture-register judges and listener "sounds like a teacher".
+Reverse angle (not built): preserving the ORIGINAL lecturer's regional identity, e.g. keeping a Bengali
+  professor's Bengali-flavoured delivery in a Hindi dub. This is an identity-vs-nativeness trade-off worth a
+  listener study.
+
+
+================================================================================================
+ 8. JOB LEDGER
+================================================================================================
+58335   GPU  first real-lecture benchmark (MMS dubs)                               done
+74996   GPU  cancelled (Parler dependency problem)                                 cancelled
+75009   GPU  Parler dubs; P1, P3, P6 on real lectures                              done (results/75009)
+75157   CPU  P4 SaT, P2 lexicon (mixed-language bug), P7 (pkg_resources failure)   done (results/75157)
+75192   CPU  P2 lexicon (eng->hin filter), P7 specificity                          done (results/75192)
+75900   GPU  repaired translations + P1 synth / P3 emph / P5 / P6 / P2             cancelled (Parler on CPU; blocked radar)
+76819   GPU  same as 75900 with the GPU fix and seeds                              cancelled (stalled PyPI download 77 min)
+77173   GPU  resubmit of 76819 (ONLY='p1 p2 p3 p5 p6'), --dependency=afterany:77038 (radar)   pending
+76883   CPU  P7 independent judges, 9 languages                                    running
+76884   CPU  P2 term propensity, 8 languages                                       running
+76885   CPU  P1 anchors                                                            failed at setup (download)
+76916-8 CPU  cancelled and resubmitted with setup retries
+76919   CPU  P1 anchors (resubmitted)                                              running
+76920   CPU  P4 monotone units + P3 focus devices                                  running
+76921   CPU  P5 grounding + labelling kit                                          running
+76922   CPU  P6 known-room benchmark                                               running
+76942   CPU  Sounding native part 1: lecture register, 9 languages                running
+  (76883, 76884, 76919-76922, 76942 were stuck installing CUDA torch; cancelled 2026-11-14)
+76997   CPU  P7 judges (CPU torch)          76998  P2 propensity       76999  P1 anchors
+77000   CPU  P4+P3 alignment                77001  P5 grounding        77002  P6 rooms
+77003   CPU  sounding native, part 1 (lecture register)
+  (76997-77003 stalled 85 min on a PyPI download; uv restarted in place with uvi.sh, no resubmit)
+  77003 failed: one yt-dlp fetch hit its 900 s timeout and the uncaught TimeoutExpired ended the study.
+        Fixed (a stuck or corrupt video is skipped); resubmitted as 77359 on gnode033 (env already built).
+  77002: the extras install (old spooled script, no retry) failed, and openslr.org gave ~15 KB/s for the
+        1.3 GB SLR28 zip. The same zip was fetched from HF (EaseZh/rirs_noises, Apache-2.0), checked against
+        openslr's size and the first 33 MB that wget had already downloaded, and unpacked into the job's
+        scratch. Extras were installed with uvi, then the wget was stopped.
+  Another measured-RIR set for later: davidscripka/MIT_environmental_impulse_responses (271 rooms, 7 MB, 16 kHz).
+77359   CPU  sounding native, part 1 (resubmit of 77003)
+77001   CPU  P5 grounding: cancelled; its style lectures were wrong videos (results for the 2 real lectures
+             are in its log)
+77571   CPU  P1 anchors rerun: pinned style lectures, lecture_ok() validation, plus "speed-first" conditions
+             (speed-up up to 1.10x spent before any hold)
+77572   CPU  P5 grounding rerun with the pinned style lectures
+77173   GPU  started 2026-11-14 after radar 77038; radar 77525/77546 queue behind it
+77571   CPU  (cancelled; resubmitted as 77608 with -c 8 to fit gnode025)
+77608   CPU  P1 anchors rerun (pinned styles, speed-first)       77609  CPU  P6 rooms v2 (EQ, WPE, MIT IRs)
+77610   CPU  P4 chunk-wise translation (NLLB)                    77611  CPU  P3 emphasis transfer + P7 native text
+77751   CPU  P7 native-register rewrite (gnode049, after 77611; reuses its caption cache)
+77752   CPU  P5 localisation bench (gnode042, after 77572; keyframes from 77572's label kit): crashed at ta OCR
+78227   CPU  P3 emphasis transfer rerun (crash-isolated lecture prep), gnode049 after 77751
+78228   CPU  P5 localisation bench rerun (OCR fallback), gnode042
+78229   CPU  P2 propensity rerun, gnode052, -t 2 days (76998 timed out); waits for gnode052 (full)
+77751   CPU  P7 rewrite: CANCELLED after hi/bn.
+             - No marker passed the ">= 30% of uses at an utterance edge" rule, so no markers were inserted.
+             - Judge AUC 0.99 (topic and ASR vs written text). Loans closed 2-3% of the gap (73 and 70
+               substitutions).
+             - Captions copied to ~/isdub_data/native_captions.
+78366   CPU  P7 rewrite v2 (gnode055, p4a-cpu env).
+             - Positional markers by edge enrichment (>= 2x the base rate, >= 20 uses), fixed before seeing
+               any v2 output.
+             - Adds a topic-free "register" judge: word 1-2-grams over the 300 most frequent tokens of A+M.
+               The full n-gram judge is kept alongside.
+             RESULT (COMPLETED, 6150 s; results/78366):
+             - Register judge cross-validated AUC 0.956-0.994; native-minus-translated gap 3.3-4.8 logit.
+             - Positional markers now found in all 8 languages, e.g.
+                 hi: ठीक/ऐसे initial, देखो/लो final;  bn: তাহলে/এবার/আর initial;
+                 ta: சோ/சரி/சரியா; kn: ಓಕೆ/ಸೋ/ರೈಟ್; te: ఓకే; ml: ഓക്കേ/ഇനി.
+               They are inserted at the native per-utterance rate, which changes 7-20% of sentences.
+             - On the sentences that changed, markers close this share of the register gap:
+                 hi 8%, bn 8%, mr 9%, gu 16%, te 12%, kn 20%, ml 21%, ta 35%.
+               Markers beat random insertion at the same positions in 8/8 languages (Holm p < 1e-4).
+               The random control moves the judge by ~0.
+             - Meaning: back-translation chrF++ moves by <= 0.4 for markers, non-inferior (margin 2) in 8/8.
+             - Loans: on changed sentences they close 4-15% of the gap, at a cost of 0.4-2.6 chrF.
+               Non-inferior in 6/8; gu and ta fail (CI lower bound below -2).
+             - Corpus level (both edits, all sentences): only 2-8% of the gap closes. A light rewrite is
+               specific and safe, but most of the register difference remains.
+             - Caveat: the judge and the markers both rest on token frequencies (from disjoint lecture
+               splits). Judge gains are necessary, not sufficient; kit/pairs_<l>.csv is the human test.
+77359   CPU  sounding native part 1: TIMEOUT at 12 h. Collecting lectures took 7 h (54 lectures, 2154 clips,
+             9 languages). The judges finished at 05:29. The Whisper discourse-marker stage then ran 4.5 h
+             without finishing, and report.json was only written at the end, so the register-shift
+             statistics were lost. Partial (p7_native.jsonl, 9-way, chance 0.11):
+               prosody-only language ID   read->lecture 0.12-0.13;  lecture->lecture (grouped CV)
+                                          0.12-0.19;  lecture->read 0.12-0.14
+               -> NEGATIVE: prosody alone does not identify the language across speakers or registers.
+             Fix: --lectures-json reuses the collected audio; the report is written before ASR;
+             P7N_ASR_S=0 skips ASR (caption markers in 77611/78366 cover it).
+78738   CPU  native register rerun on gnode033 (reuses 77359's audio, ASR skipped)
+78227   CPU  P3 rerun: segfault (rc=139) in the parent after 109 s with an empty log (buffered stdout).
+             Debug (78746, faulthandler): segfault in numba gufunc localmin <- librosa.yin <- extract_prosody,
+             i.e. the same crash as 77611. With a fresh NUMBA_CACHE_DIR the run completes (78751), so the
+             stale shared JIT cache was the cause. run_cpu.sbatch now sets a per-job NUMBA_CACHE_DIR and
+             PYTHONUNBUFFERED=1.
+78765   CPU  P3 emphasis transfer rerun #2 (gnode049, -c 12, 1 day).
+             RESULT (COMPLETED, 5682 s; results/78765), POSITIVE in 4/8 after Holm:
+             - Measure: share of sentences where the intended target word becomes the acoustically most
+               prominent word (top-1), flat MMS-TTS vs transfer (+3 st, +3 dB, x1.2 stretch on the aligned
+               word).
+             - ben 0.07->0.30, mar 0.07->0.38, guj 0.03->0.20, kan 0.08->0.31 (Holm p <= 0.005).
+               tam 0.12->0.25 (p 0.08), mal 0.08->0.20 (p 0.10).
+             - hin 0.07->0.09 and tel 0.14->0.14 fail at medium strength. hin's target z still rises
+               -0.02 -> +0.48, and "strong" reaches 0.17 (p 0.02).
+             - Dose-response is monotone (mild < medium < strong) in 8/8. Strong reaches 0.36-0.67 in bn, mr,
+               gu, kn, ta, ml.
+             - Predicted MOS is unchanged (95% CI of the difference within +-0.11 everywhere; non-inferior).
+               STOI, PESQ and SI-SDR are also unchanged.
+             - Placing the emphasis on a wrong word moves the detector to that word at the same rate, so
+               prominence goes where we put it.
+             - Caveats: the evaluation detector is acoustic (F0/energy/duration), as is the manipulation.
+               This shows controllable, quality-neutral prominence, not that listeners hear emphasis (kit/
+               is the listening test). Source-side detector validity is weak (content vs function z: 0.08
+               vs -0.07).
+78228   CPU  P5 localisation bench: COMPLETED in 7636 s (results/78228).
+             A, POSITIVE: shaped (HarfBuzz/raqm) vs basic layout, 150 Shiksha phrases per language.
+               98-100% of phrases change when shaped. EasyOCR read-back CER, shaped vs basic:
+                 hi 0.005 vs 0.082, mr 0.005 vs 0.070, bn 0.023 vs 0.274, te 0.007 vs 0.082,
+                 kn 0.005 vs 0.136 (Holm p <= 8e-12).
+               Exact phrase read: shaped 81-97%, basic 3-55%.
+               gu/ta/ml have no usable EasyOCR model (ta's checkpoint does not load).
+             B, INVALID for LaMa: big-lama.pt from torch hub was truncated ("failed finding central
+               directory"). The bench scored the untouched input 293 times (0.001 s/box, 96% residual text),
+               so the lama and gated columns are void. The classical numbers are valid (144 held-out boxes):
+                 PSNR in mask: NS 31.6, Telea 29.9, flat 27.8 dB.
+                 Plain backgrounds: flat 52.7 = NS 52.7 > Telea 47.8.
+                 Textured backgrounds: NS/Telea 17.9 >> flat 10.2.
+             Fix: a probe makes a broken inpainter stop Part B instead of being scored. run_cpu.sbatch
+             fetches big-lama.pt with curl retries, checks it is a valid zip, and keeps a copy in
+             ~/isdub_data/torch_hub. P5L_PARTS selects parts.
+79495   CPU  P5 Part B rerun with a verified LaMa checkpoint (gnode042). COMPLETED in 1944 s; results/79495.
+             POSITIVE: 144 held-out synthetic English lines on 153 real keyframes, PSNR inside the mask.
+               Overall: telea 29.9, ns 31.6, lama 32.5, flat 27.8, gated 35.3 dB.
+               Gated = flat fill if ring texture < tau, else LaMa; tau = 1.8 from the calibration half;
+               LaMa on 72% of boxes.
+               gated vs telea +5.36 dB [4.35, 6.38], p 1e-19.  gated vs lama +2.77 dB, p 5e-8.
+               lama vs telea +2.59 dB, p 1e-8.
+               Plain backgrounds: gated 53.5 dB (flat 52.7; lama only 45.2: LaMa adds texture to flat colour).
+               Textured backgrounds: lama 24.8 vs telea 17.9 dB.
+             Residual OCR text is 0 for every method. LaMa costs 2.2 s/box on CPU; the gate cuts that by 25%.
+             examples/removal_*.png show LaMa rebuilding a face where Telea/NS smear it.
+79524   CPU  P2 propensity, moved off gnode052 (78229 cancelled after waiting on a full node) to gnode003.
+             Mining finished for all 8 languages in about 8 minutes of compute. The crossed-random-effects VB
+             GLMM then ran single-threaded for 21 h. Cause: statsmodels' default BFGS keeps a dense inverse
+             Hessian over ~10k random effects. Nothing was written, because the report was saved only at the
+             end. Cancelled at 21h57m; the log was saved to ~/isdub_results/79524_partial.
+             INTERIM (from the log, model-free):
+               - Term keep rates agree across languages: mean Spearman 0.72 over 28 language pairs.
+               - Split-half over disjoint course sets, within language, rho 0.78-0.89:
+                 hin 0.88, ben 0.78, mar 0.83, guj 0.86, tam 0.81, tel 0.85, kan 0.82, mal 0.89.
+               - Yet 20-37% of terms are kept by some courses and translated by others (flip share).
+               - Labelling coverage 0.74 (tam) to 0.93 (hin).
+               - Hindi gold check (new miner): keep precision 0.69, recall 0.33.
+             So keep/translate is largely a property of the term, shared across languages, with a sizeable
+             course-dependent minority. (SUPERSEDED: multiword terms were mislabelled; see 82078.)
+             Fix: fit_vb(fit_method="L-BFGS-B"). Synthetic recovery at 3.2k levels in 107 s: shares term 0.36
+             (true 0.41), language 0.029 (0.031), course 0.013 (0.020), term:lang 0.086 (0.081),
+             course:lang 0.039 (0.045). report.json and terms_by_language.json are now checkpointed before
+             the mixed model.
+82078   CPU  P2 propensity rerun with the fix (gnode003, 2-day limit). COMPLETED in 43 min (results/82078).
+             The variance model now fits (382k observations; 600 terms, 8 languages, 111 courses).
+             Latent shares: term 0.50, term x language 0.15, course x language 0.04, language 0.01,
+             course 0.00, residual 0.31. English-only features predict the pooled keep rate at rho 0.65
+             (grouped CV).
+             INVALID for multiword terms, found while auditing the term lists:
+               - "logistic regression", "Taylor series", "virtual memory" and "symmetric matrix" all came out
+                 at keep rate 0.00 in hin and tam, although the top renderings were transliterations
+                 (लॉजिस्टिक रिग्रेशन, லாஜிஸ்டிக்).
+               - Cause: discover_renderings tested each word against the WHOLE term's skeleton, so the
+                 per-word transliterations were taken for native translations.
+               - So every multiword term was scored "always translated" in every language. That biases the
+                 term share and inflates cross-language agreement.
+             The numbers above are therefore not reported. 79524's interim figures carry the same bug.
+             Fix:
+               - Each content word is matched on its own (term_parts, part_match: whole word within one
+                 edit, or an exact prefix; the looser prefix rule let native श्रृंखला pass for "series").
+               - An occurrence counts as kept only if every content word is transliterated; a partial
+                 rendering (टेलर श्रृंखला) counts as translated.
+               - Regression test: tests/test_p2_codemix.py::test_multiword_terms_...
+               - The empty "least_kept" list was a separate NaN-ordering bug, also fixed.
+82219   CPU  P2 propensity with the multiword fix: COMPLETED in 23 min (results/82219). POSITIVE.
+             Miner check (Hindi gold set): keep precision 0.69 -> 0.81, keep recall 0.33 -> 0.64.
+             Coverage is unchanged: 0.74 (tam) to 0.93 (hin).
+             Fixed multiword terms now vary sensibly:
+               logistic regression hin 0.85, mar 1.0, guj 0.90, tam 0.84;
+               Taylor series kan 1.0, mal 0.95, mar 0.0, tam 0.05.
+             Findings, which barely moved from 82078, so they are robust to the bug:
+             - Crossed-random-effects logit (VB, 382k occurrences, 600 terms, 8 languages, 111 courses).
+               Latent variance shares:
+                 term 0.49; term x language 0.15; course x language (translator proxy) 0.04;
+                 language 0.01; course 0.00; residual 0.31.
+             - Keep rates agree across languages: mean Spearman 0.70 over 28 pairs.
+             - Split-half over disjoint course sets, within language: 0.78-0.89.
+             - Yet 20-38% of terms are kept by some courses and translated by others.
+             - English-only term features predict the pooled keep rate at rho 0.60 (grouped CV by term);
+               per language 0.42-0.55.
+             - Kept terms are written in the target script, not Latin: Latin share of kept 1-8%.
+             Claim: whether an English term survives is mostly a property of the term, and largely shared
+             across 8 languages. The language explains ~1% and the translator team ~4%. So a single
+             cross-language keep lexicon is justified, with a per-language adjustment (term x language 15%).
+             Caveat: the candidate list contains general words (irrespective, importantly, subsequently),
+             which are always translated and inflate the term share. A technical-terms-only refit is the
+             obvious follow-up.
+83866   CPU  P2 general-vs-technical robustness (the 82219 caveat), gnode002, submitted 2026-11-16.
+             Keyness against general English (wordfreq) was tried locally first and rejected: multiword compounds
+             score negative and generic academic words land mid-range. Instead: Gries' DP (deviation of
+             proportions) of each term over courses, from ALL occurrences (by_course is a capped sample).
+             DP 0 = spread like the corpus (general), towards 1 = concentrated (technical). Terms split into DP
+             terciles; per tercile: VB GLMM variance shares, cross-language rho, flip share, examples.
+             Declared before the run: the "term property" claim survives if, in the technical tercile, term is
+             the largest random-effect share AND mean cross-language rho >= 0.5.
+             Local synthetic smoke: DP ranks single-course terms 0.79, two-course 0.66, filler 0.00.
+             COMPLETED in 44 min (results/83866). CRITERION MET (both parts). Full-set numbers reproduce 82219
+             exactly (term 0.49, term x lang 0.15, course x lang 0.04, rho 0.70).
+             | tercile   | DP        | mean keep | term | term x lang | course x lang | lang | resid | rho  |
+             | general   | 0.16-0.66 | 0.28      | 0.47 | 0.14        | 0.04          | 0.01 | 0.34  | 0.69 |
+             | middle    | 0.66-0.83 | 0.51      | 0.43 | 0.16        | 0.06          | 0.01 | 0.34  | 0.63 |
+             | technical | 0.83-1.00 | 0.64      | 0.41 | 0.16        | 0.07          | 0.03 | 0.34  | 0.58 |
+             (~632 terms per tercile; 28 language pairs each; 74k-383k occurrences per fit.)
+             Examples: general = after, whether, should, process, model, function; middle = voltage, circuit,
+             algorithm, vector, theorem; technical = molecule, sensor, protocol, operating system, fourier, inductor.
+             Reading:
+             - The "term property" claim holds for technical vocabulary: term remains by far the largest
+               component (0.41) and languages still agree (rho 0.58). The caveat inflated it only modestly
+               (0.49 -> 0.41).
+             - Keep rate rises monotonically with course concentration (0.28 -> 0.51 -> 0.64): the more
+               domain-specific the word, the more likely translators keep it in English (in native script).
+             - Translator-team proxy (course x lang) roughly doubles for technical terms (0.04 -> 0.07) but
+               stays small; language main effect stays <= 0.03.
+             - Flip share (some courses keep, others translate) 11-35% in the technical tercile.
+p2l     LOCAL P2 loanword phonology (experiments/p2_loanword_phonology.py) on 82219 terms_by_language.json,
+             results/82219/p2_loanword (run locally: pure Python, no models). 665-1055 single-word terms per
+             language (top transliterated spelling, share >= 0.1, CMUdict pronunciation).
+             Two bugs found on the first run and fixed before reading results (tests added):
+             - indic_phones used NFD, which splits two-part vowel signs (Bengali ো, Tamil ோ, Malayalam ോ,
+               Kannada ೋ); only the first half was read, so English /oʊ/ came out "e" (0.83-0.91) in exactly
+               those four languages. Now NFC (nukta letters still split). After the fix Bengali /oʊ/ -> o 0.92.
+             - prothesis counted initial inserted vowels in ALL words but divided by s+C-initial words only
+               (0.41-0.65, meaningless). Now restricted to s+C words: 0.00-0.03 everywhere.
+             RESULT (95% bootstrap CI over terms, 300 reps):
+             - Validity, known phonology recovered: Bengali v -> bh 0.95 [0.91-0.99] (no /v/; others 0.00-0.02);
+               Bengali w -> y 0.70; Tamil f -> p 0.96 (no f letter); English alveolar t/d -> retroflex
+               0.87-0.95 in 7 languages, Malayalam 0.62 [0.57-0.65] because it alone writes an alveolar t
+               (റ്റ, 0.38 of English t).
+             - /æ/ splits three ways: dedicated æ letter in mar 0.52 [0.44-0.61] and ben 0.50 [0.41-0.59];
+               ai/e in hin 0.72 and guj 0.71; long a: in tel 0.86, kan 0.84, mal 0.86, tam 0.50.
+             - /ɔ/: Bengali writes inherent অ (= /ɔ/ in Bengali) 0.72; hin/mar use ऑ 0.54/0.64; Dravidian a:.
+             - Script artefacts named, not claimed: Tamil th-aspiration 0 (no aspirate letters); Malayalam final
+               vowel 0.48 comes from my rule reading word-final virama as ŭ (samvruthokaram), i.e. an
+               assumption, not a measurement.
+             - Family grouping: within-family distance 4.21 vs between 4.92, exact permutation p = 0.057 over 70
+               relabellings. NOT significant; the profiles are language-specific (Marathi groups with Bengali
+               on /æ/, with Hindi on v) rather than family-wide.
+             Output for the TTS: pron_lexicon_<lang>.json (term -> majority native spelling, share, keep rate).
+79547   CPU  P7 teacher prosody (experiments/p7_teacher_prosody.py), gnode033 (p7n-cpu: lecture audio + FLEURS).
+             Edits MMS-TTS toward the 78738 teacher register (pitch range, phrase offsets, pauses).
+             - Judges: lecture vs read (summary features / fpca contours / prosodic tokens, grouped CV).
+             - Controls: equal-variance random jitter and randomly placed pauses.
+             - Quality: SQUIM MOS non-inferiority. A/B listening kit.
+             INTERIM (5 of 8 languages): edits ~0. Mean k 1.00-1.04 except gu 1.35; +0.0-0.3 pauses per passage.
+             Teacher never beats unstructured. Only gu moves (gap closed 0.29 summary / 0.45 fpca).
+             DIAGNOSIS (checked on downloaded clips, same analyser):
+             - The pitch trackers agree (DIO sd 3.75 vs analyser 3.81), so the measurement is not at fault.
+             - Plain MMS-TTS already sits at or beyond the teacher median on the targeted features:
+               hi/bn f0_std 3.8-4.5 st vs teacher 3.0-3.9; pause rate 0.33-0.65/s vs 0.31-0.40.
+               Pauses are shorter (0.33-0.52 s vs 0.42-0.64 s), which v1 never edited.
+             - BUG: make_passages writes the danda as a free token (" ।"); MMS drops it. So the text token
+               count never matched the TTS words, and phrase_breaks fell back to a break every 7 words.
+               The "teacher" pauses and phrase offsets therefore sat at arbitrary words, not sentence ends,
+               which is why teacher could not beat the random-position control.
+               Fixed in phrase_breaks (text_words drops punctuation-only tokens).
+             - DESIGN CONFOUND: lecture clips are 8 s windows cut out of running speech; read and TTS clips
+               are whole utterances. Boundary features (final tone, declination, final lengthening, pause
+               rate) separate the two framings, so TTS lands on the read side whatever its prosody.
+             Superseded by experiments/p7_register_fit.py (v2), which fixes all three.
+80516   CPU  P7 v2 register fit, 8 languages (gnode033, -c 12, 2 days). Design declared in the module docstring:
+             - DEV/TEST split by lecture; edits fitted to DEV lecture feature medians, no judge involved.
+             - Seven two-sided edit parameters: range, phrase offsets, declination, boundary tone, tempo,
+               final lengthening, pause change.
+             - All clips are 8 s windows cut inside running speech.
+             - Conditions: flat / teacher / teacher_half / readfit / randdir / pitch-only / timing-only.
+             - Judges trained on TEST lectures vs TEST read windows. H1-H5 as declared.
+             Checks before submission:
+             - Unit check: every edit moves its feature monotonically.
+             - Local parameter recovery (4 dev passages): fin and dpause exact; k, tempo, flen close;
+               readfit returns to neutral.
+             - ADA smoke 80475 (real hi lectures, 8 dev passages; forked pool OK, 26 min).
+               fpca judge P(lecture): whole-utterance flat 0.04 vs window flat 0.17 (the framing confound,
+               measured); teacher 0.54, half 0.29, readfit 0.10, randdir 0.27.
+               teacher > flat p 2e-4; teacher > randdir p 0.013; readfit < flat p 0.002.
+               MOS teacher - flat -0.07 [-0.15, 0.00]; half -0.03.
+               The tokens judge was invalid at smoke size (AUC 0.06). Recovery of flen is weak (0.8 vs 1.3).
+             Framing-matched register re-check (hi, smoke): f0_range d +2.65, f0_std +3.18, phrase_level_std
+             +1.15, pause_mean_s +1.92 all survive. art_rate -2.18: teachers articulate slower.
+             pause_rate -0.77 reverses, so 78738's pause-rate effect was partly framing.
+             RESULT (2026-11-15): OUT_OF_MEMORY at 40 GB after 5h50m. hi and bn finished; it died during
+             mr's fit (memory grew across languages in one process). NEGATIVE on the declared H1-H3.
+             - Lecture-vs-read P(lecture), flat -> teacher:
+                 hi summary 0.93 -> 0.51, fpca 0.68 -> 0.53;
+                 bn summary 0.62 -> 0.43, fpca 0.48 -> 0.47.
+               Teacher < flat and teacher < randdir on every valid judge (p ~ 1 for the declared direction).
+             - Tokens judge near chance in hi (AUC 0.52); bn 0.69.
+             - H3 held: readfit < flat, p < 1e-6 in both languages, on all judges.
+             - H5 held: distance to held-out lecture medians hi 0.37 -> 0.22 [+0.02, +0.22],
+               bn 0.35 -> 0.25 [+0.03, +0.19].
+             - H4: hi FAILED (MOS -0.24 [-0.28, -0.19]); bn passed (-0.12 [-0.20, -0.04]).
+             - Fitted edits: hi k 0.8, phr 1.5, decl +0.6, fin +4, tempo 1.25 (25% slower);
+               bn k 0.8, phr 1.0, fin +8, tempo 1.25, flen 1.3, dpause -0.12.
+             - The smoke result (80475: flat 0.17 -> teacher 0.54) did not replicate at full size.
+             DIAGNOSIS: flat MMS-TTS is not "read-like". It lies BEYOND the teachers on the lecture-read
+             axis.
+               hi window medians, TTS / teacher / read:
+                 f0_range 13.1 / 10.1 / 6.5 st; final_delta -2.1 / -0.5 / -0.1 st;
+                 pause_rate 0.50 / 0.30 / 0.38.
+             Moving TTS toward the teachers therefore also moves it toward read speech. A monotone
+             lecture-vs-read classifier scores that as "less lecture" and rewards the TTS's overshoot.
+             So P(lecture) is the wrong measure of "closer to a teacher" for speech outside the
+             lecture-read segment. The smoke test placed flat TTS at 0.06-0.17 because its two-lecture
+             judge had a different boundary; the full judge puts flat at 0.93 (hi).
+82xxx   CPU  P7 v3 (same file, docstring "v3"). Changes declared before any v3 run:
+             - Primary measure = teacher-vs-TTS DETECTORS: TEST lecture windows vs flat TTS windows from a
+               third disjoint passage set (DET, flat only). P(teacher) on TEST passages per condition.
+             - Classifier-free check: kNN distance to TEST lecture / read windows.
+             - Interpolated WORLD frames for the time warp (v2 repeated frames, the likely cause of hi's MOS
+               loss).
+             - One process per language (fixes the OOM).
+             - Confirmatory languages mr, gu, ta, te, kn, ml (no v2 judge result seen); hi and bn are
+               rerun as exploratory. Holm within each set.
+             Hypotheses: P1 summary detector teacher > flat (primary); P1r fpca detector teacher > flat;
+             P2 teacher > randdir; P3 teacher > readfit, and readfit nearer read (kNN); P4 MOS
+             non-inferior (0.2); P5 kNN teacher nearer lectures than flat.
+             P6 was added before the full run: half > flat on the summary detector, and half MOS
+             non-inferior.
+             Quality check (local, hi, SQUIM):
+               - Single parameters cost <= 0.11 MOS.
+               - The combined v2 edit costs 0.19 (own-flat reference) / 0.33 (unrelated reference) with the
+                 new warp, vs 0.26 / 0.41 with the old nearest-frame warp.
+               - So the warp recovers about a quarter of the loss; the parameters interact.
+               - Retracted: my earlier guess that SQUIM reference bias explained the loss. An unrelated
+                 reference gives larger drops, not smaller.
+             Also fixed: SQUIM's reference is now a flat clip from the never-tested DET set (v2 used test row
+             0's own flat). The smoke 82185 skipped both languages: a minimum of 45 passages was hard-coded
+             while the smoke asked for 40. The minimum now scales with the request, and the orchestrator
+             flags children that return no result. Rerun 82327.
+             82327 (hi smoke): detectors skipped (10 negatives vs a fixed threshold of 20); threshold now
+             scales with the DET size. MOS teacher - flat +0.07 [-0.01, +0.15].
+             82508 (hi smoke, DEV 8 / DET 13 / TEST 31 passages, 2 sweeps; exploratory, not evidence):
+               - summary detector AUC 0.73: P(teacher) flat 0.33 -> half 0.52 -> teacher 0.80
+                 (readfit 0.62, randdir 0.49); teacher > flat p 1.5e-8, > randdir 1e-5, > readfit 3.5e-5.
+               - fpca detector AUC 0.66: flat 0.30 -> half 0.46 -> teacher 0.68; teacher > flat p 5e-8.
+               - tokens detector AUC 0.21 (below chance, logit effects NaN): invalid at this size; it was
+                 declared secondary and will be reported as invalid if it stays below 0.5.
+               - kNN (P5): teacher NOT nearer lectures than flat (3.70 vs 3.51, p 0.9); readfit nearer
+                 read than flat (p 6.5e-9).
+               - MOS teacher - flat +0.10 [+0.04, +0.17]; half +0.02 [-0.03, +0.07].
+               - v2 lecture-vs-read judges still score teacher < flat, as diagnosed.
+               - Tokens detector diagnosis: P(teacher) ~0.6 for every condition, i.e. no signal; AUC far below
+                 0.5 with 13 negatives in 5 grouped folds is consistent with the small-sample anti-learning bias
+                 of cross-validation (held-out negatives sit away from the training negatives' centroid).
+               - The kNN null with a lower median distance (0.25 -> 0.16): one fixed edit moves the passage
+                 medians toward teachers but does not make individual windows typical of a teacher.
+82603   CPU  P7 v3 FULL, gnode023, 32 CPUs / 72 GB / 2 days. Langs mr,gu,ta,te,kn,ml (confirmatory) +
+             hi,bn (exploratory); DEV 24, DET 40, TEST 60, 3 sweeps. Submitted 2026-11-15.
+             Declared after submission, before any full result was seen: a detector is valid only with CV
+             AUC >= 0.6 (DET_MIN_AUC); invalid rows are marked and not used for claims. Summary cells for
+             detectors now show the mean logit change with a bootstrap CI (gap-closed is undefined when the
+             CV gap <= 0, which printed "+nan"). Applied locally only; ADA's copy is untouched while the run's
+             per-language children re-read the script. Summary is regenerated from report.json after download.
+             RESULT (2026-11-17): COMPLETED (results/82603; summary.md regenerated locally with the AUC gate,
+             summary_ada.md is ADA's original). Primary detector = summary features (AUC 0.64-0.96, all valid);
+             the tokens detectors are INVALID in 7/8 languages and Tamil fpca is INVALID, none used for claims.
+             P(teacher) flat -> teacher (readfit control); teacher > flat / > readfit (Holm p); MOS teacher - flat:
+               mr 0.12 -> 0.55 (0.19)  p 1.6e-12 / 2.4e-12   MOS -0.00 [-0.01, +0.00]   POSITIVE, teacher-specific
+               gu 0.19 -> 0.70 (0.41)  p 2.7e-12 / 5.9e-12   MOS -0.00 [-0.01, +0.01]   POSITIVE, teacher-specific
+               te 0.13 -> 0.72 (0.89)  p 1.6e-12 / 1         MOS -0.21 [-0.27, -0.15]   not specific; fails MOS margin
+               ml 0.18 -> 0.49 (0.82)  p 3.9e-12 / 1         MOS -0.04 [-0.09, +0.01]   not teacher-specific
+               ta 0.13 -> 0.15 (0.19)  p 1 / 1                                          NULL
+               kn 0.24 -> 0.21 (0.09)  p 1 / (readfit lower) MOS -0.05                  NULL
+             Exploratory (seen in v2; no confirmatory weight):
+               hi 0.22 -> 0.59 (0.51)  p 6.2e-13 / 1.6e-4    MOS +0.08 [+0.06, +0.11]   positive, teacher-specific
+               bn 0.20 -> 0.45 (0.29)  p 2e-9 / 4.2e-10      MOS -0.32 [-0.38, -0.25]   specific; fails MOS margin
+             kNN typicality (no classifier) does not support the edit except in Telugu (teacher nearer lectures
+             than flat, p 3e-8): one fixed per-language edit shifts the detector but does not make individual
+             windows typical. The secondary lecture-vs-read judges move only for mr and gu, as in v2.
+             Honest reading: 2/6 confirmatory languages positive and teacher-specific with quality kept (mr, gu);
+             2/6 move off TTS without teacher specificity (te, ml); 2/6 null (ta, kn).
+             Listening pack: listening_pack_v3_full (8 langs x passage p055 x 4 conditions, shuffled),
+             key results/listening_pack_key/answer_key_82603.json.
+consist LOCAL 2026-11-17: P1 and P2 made consistent across study, library and demo (audit found three gaps).
+             - P1: the demo timed lines with its own greedy per-line rule (4.5 s of holds in the 40 s window),
+               not the study's LP. Now anchors.plan_referential (state windows, tau 0.5, speed-first, MAX_RATE
+               1.10) is the single implementation, used by experiments/p1_anchors.py and demo_dub.py; ladder
+               shares MAX_RATE. plan_timing keeps the BTP 1.15 band as the baseline. On the demo window
+               (MMS-TTS line durations, measured motion; job 87271): referential 0.99 s (2.5%), iso on the same LP 3.12 s (7.9%).
+             87271 also: slide label LOADS -> लोड (no MT call); the long definition paragraph lost its sentinel in
+             NLLB and fell back to plain MT (भारों), logged in slide_log. P6 wet level now fits at -9 dB (the old
+             -24 dB was the grid floor); pause energy -23 dB vs -34 dB re speech.
+             - P2: the demo's keep list was hand-typed; the slide text ignored it (LOADS -> भार while the speech
+               said लोड); translate_constrained restored kept terms in Latin, against the 82219 finding.
+               Now isdub/p2_codemix/keep_lexicon.py compiles 82219 (+ p2l spellings, validated by the study's
+               skeleton match; e.g. Tamil "graph" -> வரைபடத்தில் rejected) into data/keep_lexicon.json;
+               translate_constrained(spellings=...) writes kept terms in native script and accepts either
+               script in verification; a label made only of kept terms skips the MT call.
+             - Tests: 4 new P2 tests, 1 new P1 test; P1/P2 suites and stress suites pass (136 tests).
+79550   CPU  P6 same-room judge (experiments/p6_same_room.py), gnode049 (p7j-cpu: real style lectures).
+             - Judge trained on 135 MIT rooms, tested on the other 136; rooms and voices disjoint.
+             - Dub conditions: dry / noise bed / Path B / Path B + match / wrong-room Path B / true-room
+               oracle; real NPTEL lectures without the oracle.
+             - Local smoke test (20 rooms): channel judge AUC 0.77; P(same) dry 0.08, pathB 0.48,
+               pathB-match 0.63, oracle 0.60, wrong-room 0.28.
+             COMPLETED in 633 s; results/79550. POSITIVE.
+             Judge validity, held-out rooms and voices: channel AUC 0.959, MFCC AUC 0.922.
+             Held-out MIT rooms (n=135), P(same room) under the channel / MFCC judges:
+               dry 0.00/0.00, noise bed 0.36/0.30, Path B 0.48/0.33, Path B + match 0.56/0.58,
+               wrong-room 0.11/0.06, true-room oracle 0.77/0.65.
+               Gap to the oracle closed: Path B + match 72% (channel) / 89% (MFCC).
+               Path B > wrong-room: +0.38 [0.31, 0.44] p 2e-17 (channel); +0.26, p 1e-13 (MFCC).
+               So the gain comes from this room's estimate, not from adding any reverb or noise.
+               Match > Path B: +0.08 p 0.001 (channel); +0.25 p 2e-15 (MFCC).
+             Real NPTEL lectures (7 lectures x 4 dub voices, no oracle):
+               Channel judge: dry 0.001, Path B 0.12, Path B + match 0.21, wrong-room 0.03.
+                 Same-speaker reference from the same lecture: 0.43.
+                 Path B > wrong-room +0.09 [0.02, 0.17], p 5e-4. Match > Path B +0.08, p 0.07.
+               MFCC judge: only Path B + match moves, 0.005 to 0.049 (p 0.001). Path B = wrong-room.
+             Honest reading: decisive on measured rooms. On real lectures the direction holds, but the
+             absolute level stays low (0.21 vs 0.43 for the same speaker), so the remaining gap is real.
+             Blind RT60 MAE 0.22 s.
+             Audio: examples/{sim*,real_*}_{lecture,dry,pathB,pathB-match}.wav, plus a 39-file A/B kit with
+             answer_key.csv. The rsync include missed flat examples/*.wav and kit/*.wav (now fixed);
+             these were copied off gnode049 by hand.
+80325   CPU  P3 CONFIRMATORY run (gnode049, -c 12, 1 day). Declared before seeing any data:
+             - Material: only sentences starting at or after 600 s of the style lectures, fetched longer
+               (lectures_styles_p3c.txt). 78765 used the first 10 minutes only, so there is no overlap.
+               The structural and deeplearning lectures are left out (P3T_NO_MAIN=1).
+             - Primary condition: the "strong" level from 78765 (+4.5 st, +4.5 dB, x1.3 duration).
+               Medium and mild are the dose levels.
+             - H: top-1 on the intended word rises above flat in each language (Holm), with MOS
+               non-inferior within 0.2.
+             RESULT (2026-11-15): COMPLETED in 35688 s (results/80325). POSITIVE, 8/8 languages.
+             250 source sentences with one clear emphasis. Detector validity: content-word z 0.07 vs
+             function-word z -0.07.
+             Top-1 on the intended word, flat -> transfer (Holm p); MOS flat -> transfer [95% CI of diff]:
+               hin 0.09 -> 0.16 (0.0026)   4.40 -> 4.39 [-0.03, +0.01]
+               ben 0.08 -> 0.37 (2e-13)    4.21 -> 4.20 [-0.03, +0.01]
+               mar 0.12 -> 0.65 (2e-24)    4.07 -> 4.04 [-0.06, +0.00]
+               guj 0.06 -> 0.33 (8e-12)    4.57 -> 4.55 [-0.04, -0.01]
+               tam 0.09 -> 0.47 (3e-17)    3.65 -> 3.63 [-0.05, -0.00]
+               tel 0.11 -> 0.20 (0.0063)   3.95 -> 3.87 [-0.13, -0.05]
+               kan 0.05 -> 0.30 (1e-12)    4.25 -> 4.24 [-0.04, +0.01]
+               mal 0.10 -> 0.44 (7e-14)    4.46 -> 4.45 [-0.02, +0.00]
+             - Chance is 0.07-0.13. MOS is non-inferior everywhere (worst lower bound -0.13, tel).
+             - Dose-response is monotone in all 8 languages (mild < medium < primary).
+             - Weakest: hin and tel. Their MMS voices respond least to the edit.
+             - This replicates 78765 on later, non-overlapping material with the condition fixed in
+               advance, and extends it from 4/8 to 8/8 significant languages.
+78738   CPU  native register rerun: COMPLETED in 639 s (reused 77359's audio; results/78738). POSITIVE.
+             - Teaching register vs FLEURS read speech, 9 languages (53 lectures, 6 per language; Cohen's d
+               with a lecture-cluster bootstrap).
+             - Same sign in 9/9 languages, CI excluding 0 in 9/9: f0_range_st +0.75, phrase_level_std_st
+               +0.74, pause_rate +0.70, f0_std_st +0.64.
+             - Also: pause_mean_s +0.59 (7/9) and phrase_span_st +0.54 (8/9).
+             - So native teachers speak with wider pitch range, more phrase-to-phrase pitch variation and
+               more (and longer) pauses than read speech, in every language. A dub voiced in read-speech
+               style misses all of this: a concrete, measurable "sound like a teacher" target for P7.
+             - Prosody-only language ID stays near chance (0.12-0.20; chance 0.11): the shift is shared
+               across languages (a register effect), not language-specific.
+             - Caveat: YouTube channels vs FLEURS microphones; F0 range in semitones and pause measures are
+               relatively channel-robust, spectral features were not used.
+FAILURE ANALYSIS, 2026-11-17 (declared before any result; follow-ups on what still does not work)
+fa-p2   CPU  P2 placeholder survival (experiments/p2_placeholder.py; 87301 held in the gnode055 queue, run as 87310 on gnode023). The demo's NLLB dropped a
+             placeholder. 200 held-out Shiksha sentences x 8 languages with a kept term; plain / sentinel ⟦T1⟧ /
+             bracket [T1] / inline native spelling. H1: sentinel survival < 0.9 (descriptive). H2: inline >= 0.95
+             and > sentinel (Holm). H3: inline chrF++ non-inferior to plain (CI lower bound > -1).
+             RESULT (87310, 70 min; results/87310): H1 REJECTED, H2 REJECTED, H3 held in 6/8 (ta, kn inconclusive).
+               Term survival plain / sentinel / inline: hin .51/.99/.78  ben .55/.97/.84  mar .43/.94/.64
+               guj .49/.96/.80  tam .24/.96/.73  tel .39/.99/.81  kan .56/.98/.88  mal .29/.95/.59.
+               Sentinels are lost in only 1-6% of sentences: the demo's drop was the rare case.
+               UNEXPECTED: sentinels cost chrF++ in three Dravidian languages: mal -7.25 [-9.63, -5.07],
+               kan -3.95 [-5.68, -2.36], tam -2.46 [-4.41, -0.59]; placeholder debris in 20% (mal), 12% (kan) of
+               outputs. Elsewhere neutral or better (ben +1.61, tel +2.24). Inline costs nothing (hin +1.91
+               [0.86, 3.03], tel +3.00 [1.49, 4.59], guj +1.42). Plain NLLB keeps only 24-56% of the terms.
+             Reading: the quality loss is the placeholder mechanics in agglutinative languages (case suffixes
+             attach to a token the model cannot inflect), not the decision to keep the term, since inline keeps
+             it too at no cost. Rule for NMT backends: sentinels for Indo-Aryan and Telugu; inline spelling (or
+             sentinel plus debris repair) for Malayalam, Kannada, Tamil. Caveat: the human references kept these
+             terms only 39-69% of the time, so chrF also reflects the keep policy, equally for both methods.
+             IMPLEMENTED (2026-11-17): translate_constrained(method="inline" | "auto"); auto_method() maps ml/kn/ta
+             to inline and the rest to mask (AUTO_METHOD). Default stays "mask". 4 tests; P2 suites pass (68).
+fa-p3   CPU  87303: P3 dose in the weak voices (hin, tel), same 250 source sentences as 80325 (lectures_styles_p3c,
+             min-start 600): primary +6 st / +6 dB / x1.4, levels strong (4.5:4.5:1.3, = 80325) and 7.5:7.5:1.5.
+             Why: in 80325 the same edit raised the target word's prominence z by only 0.74 (hin) and 0.55 (tel)
+             against 1.0-1.5 elsewhere. H: top-1 keeps rising with dose (6 st > 4.5 st) and MOS stays non-inferior
+             (0.2); if top-1 rises but MOS fails, these voices are quality-limited, not dose-limited.
+             RESULT (87303, 67 min; results/87303): H HOLDS, dose-limited. The 4.5 st level reproduces 80325 exactly.
+               top-1, flat -> 4.5 / 6 / 7.5 st:  hin 0.09 -> 0.16 / 0.23 / 0.37;  tel 0.11 -> 0.20 / 0.28 / 0.44.
+               6 st vs flat: hin Holm p 3.5e-6, tel 1.2e-5; 7.5 st vs flat p < 1e-4 in both.
+               MOS: 6 st hin -0.02 [-0.04, +0.00], tel -0.09 [-0.14, -0.05] (non-inferior, margin 0.2);
+               7.5 st point estimates hin 4.40 -> 4.39, tel 3.95 -> 3.89. Wrong-word control 0.21 / 0.31.
+             Reading: these two voices need a larger edit for the same prominence; at 7.5 st they reach the level
+             bn/ta/ml reach at 4.5 st. Caveat: larger pitch moves may sound exaggerated to listeners although
+             SQUIM does not penalise them; the strength should be set per voice and checked by ear.
+fa-p6   CPU  87302: P6 real-lecture gap (p6_same_room.py rerun, gnode049): adds other-lecture-ref, dry+chain,
+             pathB-match+chain (lecture bandwidth + AAC 48 kbps). H-chain: pathB-match+chain > pathB-match.
+             RESULT (87302, 23 min; results/87302): H-chain REJECTED. Existing conditions reproduce 79550 exactly.
+               channel judge, 7 lectures x 4 voices: pathB-match 0.206 -> +chain 0.211 (+0.006 [-0.016, +0.028], p 0.31);
+               dry 0.001 -> dry+chain 0.004 (p 0.58). Measured lecture bandwidth 40 Hz to 6.0-7.9 kHz; AAC applied.
+               other-lecture-ref (a real voice from another NPTEL lecture): 0.001 (mfcc 0.026).
+               pathB-match > other-lecture-ref +0.20 [0.12, 0.31] (channel); same-lecture-ref > other +0.43.
+             Reading: the judge separates real rooms sharply (another real recording scores ~0), and our matched
+             dub sits far above it. Bandwidth and compression are not the gap. What remains is what the
+             same-lecture reference shares beyond the room (same speaker, same mic distance), so 0.43 overstates
+             the room-only ceiling. Next: a different-speaker, same-room reference (lectures with student Q&A).
+fa-p7   LOCAL P7 failure diagnosis from results/82603/report.json (no new run): fit generalisation (DEV vs TEST
+             lecture distance), TTS headroom (flat distance to teachers), detector validity, tempo vs MOS.
+NEW STUDIES, 2026-11-17 (declared before running; no human labelling)
+zs-p4   CPU  P4 zero-shot: the Hindi-trained cut model, unchanged, on FLORES-200 devtest (general domain) in six
+             languages never used in this project (Odia, Assamese, Punjabi, Urdu, Nepali, Maithili) plus Hindi on
+             FLORES (separates domain shift from language shift). Same cut rules, NLLB-600M, chrF++ vs reference.
+             H: predicted cuts lose less than even and random cuts in each new language (Holm).
+             Caveat declared: the oracle needs mBERT alignment, which is weak or absent for Odia and Assamese.
+             RESULT (88512, 2 h 10 min; results/88512): H HOLDS in 6/6 new languages (Holm over 7 incl. hinF).
+               predicted - even chrF++ [95% CI]: pan +2.50 [1.52, 3.45], npi +2.20 [1.25, 3.12], urd +2.13
+               [1.30, 2.99], mai +1.71 [1.05, 2.40], ory +1.41 [0.60, 2.20], asm +0.80 [0.12, 1.51];
+               all Holm p <= 0.0055; predicted beats random in 6/6 too. Hindi on FLORES +2.45 (domain check).
+               Pooled cost over the 6 new languages: predicted 1.60, even 3.31, random 3.36, oracle 1.87 (the
+               oracle is below our model where mBERT alignment is weak, e.g. Odia 39.5 vs 40.8, as declared).
+             Reading: a cut model trained only on Hindi NPTEL alignments halves the chunking cost in six languages
+             it never saw, including Urdu in Arabic script and Assamese, on general-domain text. Assamese gains
+             least; NLLB's Assamese is weak overall (whole-sentence chrF++ 34.2).
+tts-p2  CPU  experiments/p2_tts_terms.py: 40 most-attested kept terms per language, synthesised by that
+             language's MMS-TTS voice in Latin letters vs native spelling. H: median Latin/native speech-duration
+             ratio < 0.5 in most languages (a kept term must reach the voice in native script).
+             RESULT (88513; results/88513/p2_tts_terms): H HOLDS in 7/8. MMS tokenizers drop Latin letters
+             (no uroman in any of the 8). Latin terms vanish entirely (0 tokens, 0 s) in hi, bn, mr, gu, te, kn
+             (100% of 40 terms); ta 55% vanish, ml 35%, and where something survives it is 1-2 characters
+             (e.g. ta "matrix" 1 token, 0.22 s), not the word. Native spellings are spoken in 95-100%.
+             ml median Latin/native ratio 0.53 (just misses the 0.5 threshold). So the native-script rule is
+             necessary for the voice to say the term at all, not only a style choice.
+rt      CPU  experiments/rt_profile.py: per-stage real-time factor on the 40 s demo window, one CPU node.
+             H: with ASR small or medium, the summed RTF is below 1 (a live dub is feasible); large-v3 may not be.
+             RESULT (88513; results/88513/rt_profile; 39.4 s window, 9 threads, models preloaded): H REJECTED.
+               RTF: ASR small 0.137, medium 0.35, large-v3 0.651; NLLB one sentence at a time 0.368; MMS-TTS 0.325;
+               P1 0.172 (slide detection 6.78 s of 6.79 s; the LP itself 0.44 s for a whole 481 s lecture);
+               P6 0.017; P5 0.134 (3 slide states). Sequential total without ASR 1.016; with small 1.153,
+               medium 1.366, large-v3 1.667.
+             Reading: run one after another on one node, the chain is about 15% too slow for live dubbing with
+             the small ASR. The costs are spread (MT, TTS, ASR), not one bottleneck; batching translation, running
+             stages concurrently on separate cores, or a second node would likely close the gap (not measured).
+next   CPU  p2l loanword profiles (P2L_TERMS=~/isdub_results/76998/p2_propensity/terms_by_language.json)
+next    GPU  p7n native dub (P7N_LEX=<p2l out>, P7N_NATIVE=~/isdub_results/77003/p7_native), behind radar
+Results arrive in ~/isdub_results/<jobid>/ on ADA; download them to D:\independent_study_handoff\results\<jobid>.
+
+
+================================================================================================
+ 9. OPEN ITEMS AND NEXT STEPS
+================================================================================================
+- Collect the 7 running CPU jobs; write the results into RESULTS_real_lecture.md and RESEARCH_DIRECTIONS.md.
+  Then run p2l, then the GPU jobs (76819; p7n; GPU follow-ups for P3, P4, P5, P6).
+- One human session covering:
+  - P1 drift tolerance;
+  - P3 emphasis identification;
+  - P6 same-room A/B;
+  - P7 nativeness;
+  - native-dub MUSHRA, per the Rethinking-MUSHRA guidance: separate pronunciation and prosody scales;
+  - P5 hand labels (label_kit/labels.csv, about 30 minutes per lecture).
+  Recruiting participants is the user's part; the kits are produced by the jobs.
+- P2: obtain the CSTT glossary for the policy-vs-practice comparison; a general-domain register control
+  (Samanantar or BPCC) for P2 and P4.
+- P6: install the IndicF5 / F5 cloning backbone (Sprint 2) if the clone-proxy sweep justifies it.
+- P7: add a PSP-style retroflex / aspiration probe as a segmental judge; consider a learned speaker-invariant
+  language embedding as a fourth judge.
+- Nothing is committed to git yet. Ask the user before any push.
+
+
+================================================================================================
+ 10. BIBLIOGRAPHY (as found; check each before citing)
+================================================================================================
+Isochrony / dubbing
+- Federico et al. 2020: relaxed synchrony in automatic dubbing (cited in the survey).
+- Brannon et al. 2023: dubbing naturalness over strict timing (survey).
+- Matousek & Vit, ICASSP 2012: subtitle timing optimisation with video cut detection for dubbing.
+- SliTraNet: slide-transition detection, https://arxiv.org/abs/2202.03540
+- Technology pipeline for cross-lingual dubbing of lecture videos into Indian languages,
+  https://arxiv.org/abs/2211.01338
+- ITU-R BT.1359: audio-video sync detectability thresholds (lip sync).
+Code-mixing / terminology
+- Patro et al., EMNLP 2017, "All that is English may be Hindi", https://aclanthology.org/D17-1240/
+- CSTT principles for evolving terminology, https://cstt.education.gov.in/principles-evolving-terminology
+- LEVOS (Sanskrit overlap for technical lexicons), https://arxiv.org/html/2407.06331v2
+- Challenges in translating technical lectures: NPTEL (withdrawn), https://arxiv.org/abs/2602.08698
+- Shiksha dataset: SPRINGLab/shiksha on Hugging Face (NPTEL parallel corpus, 8 Indian languages, course ids).
+Emphasis / focus
+- StressTransfer 2025, https://arxiv.org/abs/2510.13194
+- Do, Sakti, Nakamura, Interspeech 2015, https://www.isca-archive.org/interspeech_2015/do15_interspeech.html
+- Anumanchipalli, Oliveira, Black 2012: intonation transfer across languages.
+- Ramamurthy, Tamil =ē as a focus-sensitive scalar operator (FASAL),
+  https://ojs.ub.uni-konstanz.de/jsal/index.php/fasal/article/view/353
+- Schiffman, Tamil clitics, https://www.sas.upenn.edu/~haroldfs/dravling/clitics/clitics.html
+- Kidwai 2000: Hindi-Urdu word order / focus (preverbal focus position; check before citing).
+Chunking / alignment
+- Zhang et al., EMNLP 2020, meaning units, https://preview.aclanthology.org/setup/2020.emnlp-main.178
+- Zhang et al., ACL 2022, https://aclanthology.org/2022.acl-long.542
+- Jalili Sabet et al. 2020, SimAlign (Findings of EMNLP 2020).
+- Frohmann et al. 2024, Segment any Text (wtpsplit).
+On-screen text / learning
+- Mayer, multimedia learning: signalling and redundancy principles.
+Room acoustics
+- Contrastive representation learning for acoustic parameter estimation, https://arxiv.org/abs/2302.11205
+- EchoMark 2025, https://arxiv.org/abs/2511.06458
+- Visual acoustic matching (Chen et al. 2022), https://arxiv.org/abs/2202.06875
+- FiNS 2021 (filtered noise shaping RIR estimation); Gamper 2018 (blind T60).
+- ISO 3382 (Schroeder backward integration, T20 / T30); OpenSLR SLR28 RIR and noise database.
+Prosody / language ID
+- Rouas et al. 2003-2007 prosodic language ID, e.g. https://www.labri.fr/perso/rouas/Papers/IntConf/Eurospeech2005.pdf
+- Mary & Yegnanarayana 2005 (IEEE, phonotactic and prosodic features, 3 Indian languages); 2008 (Speech
+  Communication, prosodic feature extraction).
+- Reddy, Maity, Rao 2013, https://link.springer.com/article/10.1007/s10772-013-9193-5
+- Gubian, Torreira, Boves 2015 (J. Phonetics, FDA); Turco & Gubian 2012,
+  https://pure.mpg.de/pubman/item/item_1381614_11/component/file_1672215/Turco_2012.pdf
+- Grabe & Low 2002 (nPVI).
+Sounding native / TTS
+- Indic Parler-TTS model card (speakers, NSS), https://huggingface.co/ai4bharat/indic-parler-tts
+- PSP accent benchmark for Indic TTS (preprint), https://arxiv.org/abs/2604.25476
+- Rethinking MUSHRA (TMLR 2025), https://arxiv.org/abs/2411.12719
+- Hindi dialect DMOS study, ICON 2023, https://aclanthology.org/2023.icon-1.2.pdf
+- Code-mixed e-commerce TTS (Flipkart), https://arxiv.org/abs/2312.01103
+- Praxy Voice (Latin spans dropped), https://arxiv.org/abs/2604.25441
+- Non-native English lexicon for bilingual TTS, https://arxiv.org/abs/2106.10870
+- Code-switched Indic ASR, https://arxiv.org/abs/2203.16578
+- Bengali vowel epenthesis (Karim, OT), https://journals.uvic.ca/index.php/WPLC/article/view/5670/2196
+- Tamil loanword epenthesis (Malaysian Tamil), https://ilomata.org/index.php/ijss/article/download/438/266
+- Lecture vs read speech (Tseng et al.), https://www.ling.sinica.edu.tw/upload/researcher_manager_result/25ffb3fe32c1dc8c0f66ce5791b53f08.pdf
+- Tamil "vanthu" as a discourse marker, https://ojs.ub.uni-konstanz.de/jsal/index.php/fasal/article/view/314
+- Monroe, Colaresi, Quinn 2008, "Fightin' Words" (log-odds with an informative Dirichlet prior).
+- Unicode Standard ch. 12 (Indic block layout), https://www.unicode.org/versions/latest/core-spec/chapter-12/
+
+
+================================================================================================
+ 11. GLOSSARY OF MEASURES
+================================================================================================
+- dub/source ratio: dubbed line duration / source line duration.
+- video % of runtime: held or slowed video time / lecture length.
+- chrF: character n-gram F-score against a reference.
+- CMI: code-mixing index.
+- LSD: log-spectral distance (dB). The P6 benchmark uses a frame-wise, level-matched version that registers
+  reverberant smearing over time.
+- RT60: reverberation time (T20 x 3 from the Schroeder curve, 500-4000 Hz).
+- DRR: direct-to-reverberant energy ratio (dB).
+- nPVI / varcoV / %V: rhythm metrics. In this repo they are proxies (sonorant-voiced intervals), not labelled
+  vowels.
+- Monotone cut: a word gap that no alignment link crosses.
+- Keep rate: (Latin + transliterated) / (Latin + transliterated + translated) occurrences of a term.
+- Steering: posterior of language Y after transplanting toward Y, minus after resynthesis only.
+- NSS: native speaker score (Indic Parler-TTS evaluation).
+- MUSHRA: multi-stimulus listening test with hidden reference and anchors.

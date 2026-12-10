@@ -106,3 +106,34 @@ def test_room_tone_pipeline(room):
     m = evaluate_bed(res.raw_bed, room.sr, reference=room.noise, source=room.source, speech=room.speech,
                      voice=room.dub)
     assert abs(m["leak_db"]) < 2.0 and m["lsd_shape_db"] < 4.0
+
+
+# ----------------------------------------------------------------------------- acoustic matching
+
+
+def test_acoustic_match_closes_timbre_and_tail_gaps():
+    from scipy import signal as sg
+
+    from isdub.p6_ambience.acoustic_match import match_report, tail_ratio_db
+    from isdub.p6_ambience.path_b_room_tone import room_tone_ambience
+    from isdub.p6_ambience.synthetic import make_classroom
+
+    room = make_classroom(sr=16000, seconds=12.0, rt60=0.6, seed=3)
+    sr = room.sr
+    # A lapel mic: low-cut and a 3 kHz presence peak that the dry TTS does not have.
+    sos = np.vstack([sg.butter(2, 250, "high", fs=sr, output="sos"),
+                     sg.butter(2, [2500, 3500], "band", fs=sr, output="sos")])
+    hp = sg.sosfilt(sos[:1], room.source)
+    src = (hp + 1.5 * sg.sosfilt(sos[1:], room.source)).astype(np.float32)
+
+    plain = room_tone_ambience(src, sr, room.dub, speech=room.speech, seed=0)
+    match = room_tone_ambience(src, sr, room.dub, speech=room.speech, seed=0, match=True)
+    r_dry = match_report(src, room.dub, sr, room.speech)
+    r_plain = match_report(src, plain.wet_voice, sr, room.speech)
+    r_match = match_report(src, match.wet_voice, sr, room.speech)
+    assert match.matched and np.isfinite(match.wet_db_used)
+    # measured: timbre 5.5 -> 3.5 dB, tail gap 3.5 -> 0.5 dB, RT60 unchanged
+    assert r_match["ltass_dist_db"] < 0.75 * r_plain["ltass_dist_db"]
+    assert r_match["tail_gap_db"] < 0.5 * r_plain["tail_gap_db"]
+    assert r_match["rt60_gap"] < 0.1 and r_plain["rt60_gap"] < 0.1 < r_dry["rt60_gap"]
+    assert np.isfinite(tail_ratio_db(src, sr, room.speech, rt60=0.6))

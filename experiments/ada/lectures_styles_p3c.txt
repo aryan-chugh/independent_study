@@ -1,0 +1,12 @@
+# P3 confirmatory run (experiments/p3_emphasis_transfer.py --min-start 600): the same style lectures as
+# lectures_styles.txt, fetched for longer. Job 78765 used only the first 10 minutes of each, so sentences from
+# minute 10 on are material that run never saw. Minutes stay under each lecture's length (prepare_extra rejects
+# a lecture shorter than 80% of the minutes asked for). mlintro (15 min) adds only ~4 minutes.
+# name|source|minutes
+dsa|https://www.youtube.com/watch?v=9MmC_uGjBsM|26
+prob|https://www.youtube.com/watch?v=VVYLpmKRfQ8|45
+mech|https://www.youtube.com/watch?v=nGfVTNfNwnk|35
+mlintro|https://www.youtube.com/watch?v=fC7V8QsPBec|14
+chem|https://www.youtube.com/watch?v=9GMBpZZtjXM|45
+econ|https://www.youtube.com/watch?v=-VE5aU1WEFM|29
+circuits|https://www.youtube.com/watch?v=Fljk_j6VUHE|45

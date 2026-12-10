@@ -133,3 +133,49 @@ def test_coursebook(synth, translate, tmp_path):
     assert all(os.path.exists(p.image) for p in res["pages"])
     if want_pdf:
         assert os.path.getsize(res["pdf"]) > 1000
+
+
+# ----------------------------------------------------------------------------- read-back CER
+
+
+def test_cer_ignores_space_and_case_and_counts_edits():
+    from isdub.p5_onscreen.metrics import cer
+
+    assert cer("बीम का moment", "बीम का Moment") == 0.0
+    assert cer("बीमका", "बीम का") == 0.0
+    assert cer("", "abc") == 1.0 and cer("", "") == 0.0
+    assert cer("abd", "abc") == pytest.approx(1 / 3)
+
+
+def test_readback_separates_ocr_error_from_rendering_error():
+    from isdub.p5_onscreen.detect import TextBox
+    from isdub.p5_onscreen.metrics import readback
+    from isdub.p5_onscreen.path_a_inpaint import LocalizedSlide
+
+    img = np.full((120, 400, 3), 255, np.uint8)
+    box = TextBox(20, 40, 300, 30, "Bending moment")
+    slide = LocalizedSlide([box], ["झुकाव moment"], img, img, np.zeros((120, 400), np.uint8),
+                           np.zeros((120, 400), bool), overflow=[False], replaced=[True])
+
+    class Perfect:  # an OCR that reads the intended text everywhere
+        def __call__(self, frame):
+            return [TextBox(0, 0, 10, 10, "झुकाव moment")]
+
+    class Garbled:  # reads the white card correctly but the slide badly
+        def __init__(self):
+            self.calls = 0
+
+        def __call__(self, frame):
+            self.calls += 1
+            return [TextBox(0, 0, 10, 10, "झुकाव moment" if self.calls % 2 == 0 else "ज्ञ mom")]
+
+    from isdub.p5_onscreen.render import find_font
+
+    try:
+        font = find_font("hi")
+    except Exception:  # noqa: BLE001
+        pytest.skip("no Devanagari font on this machine")
+    ok = readback([slide], Perfect(), font)
+    assert ok["readback_n"] == 1 and ok["readback_cer"] == 0 and ok["readback_cer_control"] == 0
+    bad = readback([slide], Garbled(), font)
+    assert bad["readback_cer"] > 0.3 and bad["readback_cer_control"] == 0

@@ -12,3 +12,6 @@ data/raw/
 *.flac
 *.mp3
 !tests/fixtures/**
+
+# blind listening-test answer keys stay private
+results/listening_pack_key/

@@ -1,0 +1,1378 @@
+{
+ "languages": [
+  "hin",
+  "ben",
+  "mar",
+  "guj",
+  "tam",
+  "tel",
+  "kan",
+  "mal"
+ ],
+ "n_terms": 1929,
+ "coverage": {
+  "hin": {
+   "occurrences": 466541,
+   "decided_share": 0.9294938708495073,
+   "latin": 0.011956076743523078,
+   "translit": 0.3934380901142665,
+   "translated": 0.5240997039917178,
+   "undecided": 0.07050612915049267
+  },
+  "ben": {
+   "occurrences": 119802,
+   "decided_share": 0.8941503480743226,
+   "latin": 0.03016644129480309,
+   "translit": 0.3765379542912472,
+   "translated": 0.4874459524882723,
+   "undecided": 0.10584965192567737
+  },
+  "mar": {
+   "occurrences": 220403,
+   "decided_share": 0.8429558581326025,
+   "latin": 0.01004977246226231,
+   "translit": 0.3824902564847121,
+   "translated": 0.45041582918562817,
+   "undecided": 0.15704414186739746
+  },
+  "guj": {
+   "occurrences": 276758,
+   "decided_share": 0.897462765303984,
+   "latin": 0.005629466898879165,
+   "translit": 0.3944745951336547,
+   "translated": 0.49735870327145015,
+   "undecided": 0.10253723469601601
+  },
+  "tam": {
+   "occurrences": 436901,
+   "decided_share": 0.7424221963328077,
+   "latin": 0.007919414238008153,
+   "translit": 0.2668384828599614,
+   "translated": 0.4676642992348381,
+   "undecided": 0.25757780366719235
+  },
+  "tel": {
+   "occurrences": 210301,
+   "decided_share": 0.8711037988407093,
+   "latin": 0.00553967884127988,
+   "translit": 0.4483763748151459,
+   "translated": 0.4171877451842835,
+   "undecided": 0.12889620115929074
+  },
+  "kan": {
+   "occurrences": 196273,
+   "decided_share": 0.8296250630499356,
+   "latin": 0.0119170746867883,
+   "translit": 0.3386660416868342,
+   "translated": 0.4790419466763131,
+   "undecided": 0.17037493695006445
+  },
+  "mal": {
+   "occurrences": 246306,
+   "decided_share": 0.7657872727420363,
+   "latin": 0.012147491331920456,
+   "translit": 0.3827312367542813,
+   "translated": 0.3709085446558346,
+   "undecided": 0.23421272725796366
+  }
+ },
+ "script": {
+  "hin": {
+   "latin_share_of_kept": 0.029492473550358743
+  },
+  "ben": {
+   "latin_share_of_kept": 0.07417289220917823
+  },
+  "mar": {
+   "latin_share_of_kept": 0.02560190482795289
+  },
+  "guj": {
+   "latin_share_of_kept": 0.014070006863417982
+  },
+  "tam": {
+   "latin_share_of_kept": 0.028823245197514204
+  },
+  "tel": {
+   "latin_share_of_kept": 0.012204192375784368
+  },
+  "kan": {
+   "latin_share_of_kept": 0.03399215230344427
+  },
+  "mal": {
+   "latin_share_of_kept": 0.030762587265193653
+  }
+ },
+ "gold_hin_new": {
+  "gold_keep_terms": 78,
+  "gold_translate_terms": 64,
+  "covered_keep": 67,
+  "covered_translate": 62,
+  "keep_precision": 0.811,
+  "keep_recall": 0.642
+ },
+ "cross_language": {
+  "pairs": {
+   "ben-guj": {
+    "rho": 0.7456892712563502,
+    "n": 1271
+   },
+   "ben-hin": {
+    "rho": 0.7632931820695071,
+    "n": 1274
+   },
+   "ben-kan": {
+    "rho": 0.6841516429458946,
+    "n": 1228
+   },
+   "ben-mal": {
+    "rho": 0.6606146129134743,
+    "n": 1244
+   },
+   "ben-mar": {
+    "rho": 0.7546128873737086,
+    "n": 1220
+   },
+   "ben-tam": {
+    "rho": 0.6127549626186206,
+    "n": 1275
+   },
+   "ben-tel": {
+    "rho": 0.7207896600925441,
+    "n": 1189
+   },
+   "guj-hin": {
+    "rho": 0.8306329542080281,
+    "n": 1666
+   },
+   "guj-kan": {
+    "rho": 0.6867796211573266,
+    "n": 1514
+   },
+   "guj-mal": {
+    "rho": 0.6753608745283439,
+    "n": 1577
+   },
+   "guj-mar": {
+    "rho": 0.7884866655073971,
+    "n": 1544
+   },
+   "guj-tam": {
+    "rho": 0.6322481019573498,
+    "n": 1663
+   },
+   "guj-tel": {
+    "rho": 0.7331882587090058,
+    "n": 1514
+   },
+   "hin-kan": {
+    "rho": 0.699827304512921,
+    "n": 1554
+   },
+   "hin-mal": {
+    "rho": 0.6588103818248056,
+    "n": 1629
+   },
+   "hin-mar": {
+    "rho": 0.7971381596884268,
+    "n": 1562
+   },
+   "hin-tam": {
+    "rho": 0.6468009547527224,
+    "n": 1737
+   },
+   "hin-tel": {
+    "rho": 0.7535347061088195,
+    "n": 1559
+   },
+   "kan-mal": {
+    "rho": 0.6548220338787322,
+    "n": 1513
+   },
+   "kan-mar": {
+    "rho": 0.709054542256447,
+    "n": 1429
+   },
+   "kan-tam": {
+    "rho": 0.6568497573752462,
+    "n": 1548
+   },
+   "kan-tel": {
+    "rho": 0.729062008761956,
+    "n": 1440
+   },
+   "mal-mar": {
+    "rho": 0.6684766787218459,
+    "n": 1483
+   },
+   "mal-tam": {
+    "rho": 0.6268685470406798,
+    "n": 1627
+   },
+   "mal-tel": {
+    "rho": 0.6995384551834922,
+    "n": 1505
+   },
+   "mar-tam": {
+    "rho": 0.6665147044741738,
+    "n": 1557
+   },
+   "mar-tel": {
+    "rho": 0.745472371590069,
+    "n": 1439
+   },
+   "tam-tel": {
+    "rho": 0.6391375990751235,
+    "n": 1559
+   }
+  },
+  "mean_rho": 0.7014468178779648
+ },
+ "split_half": {
+  "hin": {
+   "rho_mean": 0.8772277993853074,
+   "rho_sd": 0.0047288858207540484,
+   "n_terms_mean": 1592.5
+  },
+  "ben": {
+   "rho_mean": 0.7795547248687015,
+   "rho_sd": 0.01817950623456323,
+   "n_terms_mean": 689.65
+  },
+  "mar": {
+   "rho_mean": 0.8259510720047301,
+   "rho_sd": 0.011464022721285019,
+   "n_terms_mean": 1130.45
+  },
+  "guj": {
+   "rho_mean": 0.858572300696028,
+   "rho_sd": 0.006477502003431955,
+   "n_terms_mean": 1343.5
+  },
+  "tam": {
+   "rho_mean": 0.7956760617550891,
+   "rho_sd": 0.01002118306169405,
+   "n_terms_mean": 1525.55
+  },
+  "tel": {
+   "rho_mean": 0.8457539159377573,
+   "rho_sd": 0.013472038507294845,
+   "n_terms_mean": 1099.95
+  },
+  "kan": {
+   "rho_mean": 0.8123986822601674,
+   "rho_sd": 0.009252864939788582,
+   "n_terms_mean": 1070.45
+  },
+  "mal": {
+   "rho_mean": 0.8884684583632614,
+   "rho_sd": 0.006529065385433418,
+   "n_terms_mean": 1213.9
+  }
+ },
+ "flips": {
+  "hin": {
+   "terms_tested": 1460,
+   "flip_share": 0.3527397260273973,
+   "examples": [
+    [
+     "data structure",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "cpu",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "derivative",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "variance",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "precision",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "image",
+     0.0,
+     1.0,
+     17
+    ],
+    [
+     "learning",
+     0.0,
+     1.0,
+     17
+    ],
+    [
+     "zero",
+     0.0,
+     1.0,
+     31
+    ],
+    [
+     "variables",
+     0.0,
+     1.0,
+     23
+    ],
+    [
+     "element",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "curve",
+     0.0,
+     1.0,
+     23
+    ],
+    [
+     "liquid",
+     0.0,
+     1.0,
+     13
+    ],
+    [
+     "root",
+     0.0,
+     1.0,
+     21
+    ],
+    [
+     "magnetic",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "ideal",
+     0.0,
+     1.0,
+     12
+    ]
+   ]
+  },
+  "ben": {
+   "terms_tested": 402,
+   "flip_share": 0.2960199004975124,
+   "examples": [
+    [
+     "eigenvalue",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "deflection",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "lecture",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "define",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "root",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "continuous",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "electrical",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "wire",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "horizontal",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "signals",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "pole",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "homogeneous",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "acceleration",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "eigenvalues",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "viscous",
+     0.0,
+     1.0,
+     3
+    ]
+   ]
+  },
+  "mar": {
+   "terms_tested": 801,
+   "flip_share": 0.2746566791510612,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "differentiation",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "combination",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "approximation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "calculate",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "angle",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "linear",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "functions",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "define",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "differential",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "calculated",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "transition",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "functional",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "expressions",
+     0.0,
+     1.0,
+     7
+    ]
+   ]
+  },
+  "guj": {
+   "terms_tested": 1073,
+   "flip_share": 0.2851817334575955,
+   "examples": [
+    [
+     "iteration",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "orthogonal",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "derivative",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "integral",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "polynomial",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "expectation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "resistor",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "feedback",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "parameter",
+     0.0,
+     1.0,
+     20
+    ],
+    [
+     "current",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "image",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "frequency",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "element",
+     0.0,
+     1.0,
+     26
+    ],
+    [
+     "curve",
+     0.0,
+     1.0,
+     15
+    ]
+   ]
+  },
+  "tam": {
+   "terms_tested": 1319,
+   "flip_share": 0.3775587566338135,
+   "examples": [
+    [
+     "array",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "bit",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "classifier",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "vector space",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "differentiation",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "fourier transform",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "combination",
+     0.0,
+     1.0,
+     13
+    ],
+    [
+     "strain",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "deflection",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "stiffness",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "approximation",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "parameter",
+     0.0,
+     1.0,
+     18
+    ],
+    [
+     "centre",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "linear",
+     0.0,
+     1.0,
+     18
+    ]
+   ]
+  },
+  "tel": {
+   "terms_tested": 747,
+   "flip_share": 0.2918340026773762,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     19
+    ],
+    [
+     "polynomial",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "coefficient",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "student",
+     0.0,
+     1.0,
+     12
+    ],
+    [
+     "equation",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "ratio",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "component",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "multiply",
+     0.0,
+     1.0,
+     10
+    ],
+    [
+     "inverse",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "objective",
+     0.0,
+     1.0,
+     11
+    ],
+    [
+     "horizontal",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "representation",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "displacement",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "radius",
+     0.0,
+     1.0,
+     6
+    ]
+   ]
+  },
+  "kan": {
+   "terms_tested": 667,
+   "flip_share": 0.2098950524737631,
+   "examples": [
+    [
+     "bit",
+     0.0,
+     1.0,
+     20
+    ],
+    [
+     "feedback",
+     0.0,
+     1.0,
+     7
+    ],
+    [
+     "across",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "never",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "parameters",
+     0.0,
+     1.0,
+     16
+    ],
+    [
+     "clock",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "concentration",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "substrate",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "controller",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "expressions",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "attributes",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "composition",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "damping",
+     0.0,
+     1.0,
+     3
+    ],
+    [
+     "acceleration",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "excitation",
+     0.0,
+     1.0,
+     3
+    ]
+   ]
+  },
+  "mal": {
+   "terms_tested": 781,
+   "flip_share": 0.2023047375160051,
+   "examples": [
+    [
+     "transaction",
+     0.0,
+     1.0,
+     4
+    ],
+    [
+     "current",
+     0.0,
+     1.0,
+     19
+    ],
+    [
+     "total",
+     0.0,
+     1.0,
+     21
+    ],
+    [
+     "velocity",
+     0.0,
+     1.0,
+     9
+    ],
+    [
+     "objective",
+     0.0,
+     1.0,
+     14
+    ],
+    [
+     "select",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "slope",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "distributed",
+     0.0,
+     1.0,
+     8
+    ],
+    [
+     "construct",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "varying",
+     0.0,
+     1.0,
+     6
+    ],
+    [
+     "inner",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "entries",
+     0.0,
+     1.0,
+     5
+    ],
+    [
+     "angular",
+     0.0,
+     0.98,
+     3
+    ],
+    [
+     "outer",
+     0.0,
+     0.97,
+     4
+    ],
+    [
+     "fraction",
+     0.04,
+     1.0,
+     6
+    ]
+   ]
+  }
+ },
+ "variance": {
+  "n_obs": 382135,
+  "levels": {
+   "term": 600,
+   "language": 8,
+   "course": 111,
+   "term:language": 4799,
+   "course:language": 331
+  },
+  "sd": {
+   "term": 2.2808159072132224,
+   "language": 0.29788010347001753,
+   "course": 0.0058647643876437484,
+   "term:language": 1.259777366649743,
+   "course:language": 0.633603384560603
+  },
+  "share": {
+   "term": 0.49219404557148216,
+   "language": 0.008395351440687798,
+   "course": 3.254295814792688e-06,
+   "term:language": 0.15015627705015855,
+   "course:language": 0.037983140146443786
+  },
+  "intercept": -0.370451581882444,
+  "residual_share": 0.31126793149541293
+ },
+ "prediction": {
+  "ben": {
+   "spearman": 0.4965035992863702,
+   "n": 1287
+  },
+  "guj": {
+   "spearman": 0.520310217263085,
+   "n": 1689
+  },
+  "hin": {
+   "spearman": 0.5519750254342809,
+   "n": 1772
+  },
+  "kan": {
+   "spearman": 0.4740511435416418,
+   "n": 1572
+  },
+  "mal": {
+   "spearman": 0.4607802789382724,
+   "n": 1656
+  },
+  "mar": {
+   "spearman": 0.513455644699467,
+   "n": 1580
+  },
+  "tam": {
+   "spearman": 0.4196686194504149,
+   "n": 1768
+  },
+  "tel": {
+   "spearman": 0.5205557769614513,
+   "n": 1575
+  },
+  "pooled": {
+   "spearman": 0.5991960678758832,
+   "n": 1815
+  },
+  "transfer_from_hin": {
+   "tam": {
+    "spearman_unseen_terms": 0.39987901599486064,
+    "n": 31
+   }
+  }
+ },
+ "examples": {
+  "most_kept": [
+   [
+    "flops",
+    1.0
+   ],
+   [
+    "foreign key",
+    1.0
+   ],
+   [
+    "hessian",
+    1.0
+   ],
+   [
+    "flop",
+    1.0
+   ],
+   [
+    "cyber",
+    0.99
+   ],
+   [
+    "sodium",
+    0.99
+   ],
+   [
+    "python",
+    0.99
+   ],
+   [
+    "calcium",
+    0.99
+   ],
+   [
+    "neural network",
+    0.99
+   ],
+   [
+    "nano",
+    0.99
+   ],
+   [
+    "chloride",
+    0.99
+   ],
+   [
+    "model",
+    0.99
+   ],
+   [
+    "chiral",
+    0.99
+   ],
+   [
+    "mylib",
+    0.99
+   ],
+   [
+    "propane",
+    0.99
+   ],
+   [
+    "analog",
+    0.98
+   ],
+   [
+    "proton",
+    0.98
+   ],
+   [
+    "electron",
+    0.98
+   ],
+   [
+    "bluetooth",
+    0.98
+   ],
+   [
+    "milli",
+    0.98
+   ],
+   [
+    "cement",
+    0.98
+   ],
+   [
+    "scan",
+    0.98
+   ],
+   [
+    "cosine",
+    0.98
+   ],
+   [
+    "volt",
+    0.98
+   ],
+   [
+    "hydrogen",
+    0.98
+   ]
+  ],
+  "least_kept": [
+   [
+    "irrespective",
+    0.0
+   ],
+   [
+    "validation set",
+    0.0
+   ],
+   [
+    "newton-raphson method",
+    0.0
+   ],
+   [
+    "importantly",
+    0.0
+   ],
+   [
+    "convex function",
+    0.0
+   ],
+   [
+    "studied",
+    0.0
+   ],
+   [
+    "resolved",
+    0.0
+   ],
+   [
+    "completes",
+    0.0
+   ],
+   [
+    "advantages",
+    0.0
+   ],
+   [
+    "subsequent",
+    0.0
+   ],
+   [
+    "similarly",
+    0.0
+   ],
+   [
+    "represents",
+    0.0
+   ],
+   [
+    "simultaneously",
+    0.0
+   ],
+   [
+    "subsequently",
+    0.0
+   ],
+   [
+    "explained",
+    0.0
+   ],
+   [
+    "suggests",
+    0.0
+   ],
+   [
+    "give",
+    0.0
+   ],
+   [
+    "discussing",
+    0.0
+   ],
+   [
+    "technologies",
+    0.0
+   ],
+   [
+    "simplest",
+    0.0
+   ],
+   [
+    "improving",
+    0.0
+   ],
+   [
+    "strengths",
+    0.0
+   ],
+   [
+    "satisfying",
+    0.0
+   ],
+   [
+    "unknowns",
+    0.0
+   ],
+   [
+    "discussions",
+    0.0
+   ],
+   [
+    "interestingly",
+    0.0
+   ],
+   [
+    "supposing",
+    0.0
+   ],
+   [
+    "respectively",
+    0.0
+   ],
+   [
+    "successfully",
+    0.0
+   ],
+   [
+    "two dimensional",
+    0.01
+   ],
+   [
+    "likewise",
+    0.01
+   ],
+   [
+    "alternatives",
+    0.01
+   ],
+   [
+    "substituting",
+    0.01
+   ],
+   [
+    "analyzing",
+    0.01
+   ],
+   [
+    "representing",
+    0.01
+   ],
+   [
+    "carbon-carbon",
+    0.01
+   ],
+   [
+    "discussed",
+    0.01
+   ],
+   [
+    "comparing",
+    0.01
+   ],
+   [
+    "gene",
+    0.01
+   ],
+   [
+    "temperatures",
+    0.01
+   ]
+  ]
+ }
+}
