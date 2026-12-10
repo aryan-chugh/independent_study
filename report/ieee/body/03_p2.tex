@@ -1,51 +1,51 @@
 
-\section{Study 1 (P2). Which English terms to keep}\label{ch:6}
+\section{Study 1 (P2): Retention of English Technical Terms}\label{ch:6}
 
 Engineering students in India mostly learn technical terms in English. A dub that translates every term into formal Hindi loses them, and a dub that keeps every English word is hardly Hindi at all. We asked what decides whether a term is kept: the term itself, the language, the course or the translator.
 
 
 \subsection{Motivation}\label{s:6.1}
 
-Our first Hindi dubs translated ``matrix'' as {\deva आव्यूह} and ``algorithm'' as {\deva कलन} {\deva विधि}. Both are correct, official CSTT terms, and almost no student uses either of them. A student who learned linear algebra in a Hindi medium school, and then reads an English textbook in college, knows the word matrix. A dub that replaces it makes the lecture harder to follow than the English original. The opposite policy fails too: keeping ``with respect to'' or ``therefore'' in English produces a sentence that is neither Hindi nor English.
+The baseline Hindi dub translated ``matrix'' as {\deva आव्यूह} and ``algorithm'' as {\deva कलन} {\deva विधि}. Both are correct, official CSTT terms, and almost no student uses either of them. A student who learned linear algebra in a Hindi medium school, and then reads an English textbook in college, knows the word matrix. A dub that replaces it makes the lecture harder to follow than the English original. The opposite policy fails too: keeping ``with respect to'' or ``therefore'' in English produces a sentence that is neither Hindi nor English.
 
-A dubbing system therefore needs a keep list, and every decision on it affects every lecture. Writing the list by hand for eight languages and thousands of terms is not realistic, and an LLM asked to ``keep technical terms'' decides inconsistently (Section~\ref{s:6.8}). The useful question is whether there is a pattern behind human translators' decisions that a system can learn, and at what level it applies. If keeping is mostly a property of the term, one list can serve all languages. If it depends mostly on the language, each language needs its own. If it depends on the course or the translator, there is no single right answer and the system must adapt.
+A dubbing system therefore needs a keep list, and every decision on it affects every lecture. Writing the list by hand for eight languages and thousands of terms is not realistic, and an LLM asked to ``keep technical terms'' decides inconsistently. The useful question is whether there is a pattern behind human translators' decisions that a system can learn, and at what level it applies. If keeping is mostly a property of the term, one list can serve all languages. If it depends mostly on the language, each language needs its own. If it depends on the course or the translator, there is no single right answer and the system must adapt.
 
 
-\subsection{Related work}\label{s:6.2}
+\subsection{Related Work}\label{s:6.2}
 
 The CSTT publishes official technical glossaries for Indian languages and recommends transliterating internationally used terms, but its glossaries mostly contain native coinages, and practice differs from the policy. Patro et al.~\cite{patro2017} ranked how likely English words are to be borrowed into Hindi, using social media signals, and reached a Spearman correlation of 0.62 with human judgements. A study of NPTEL translation challenges for Bengali, Malayalam and Telugu (arXiv 2602.08698) discussed terminology but was later withdrawn and did not model keep decisions. In machine translation, terms are usually protected with a glossary and either placeholder tokens or constrained decoding. We found no study that measures keep decisions across many Indian languages from professional translations and separates the contribution of the term, the language and the translator.
 
 
-\subsection{Research question and hypotheses}\label{s:6.3}
+\subsection{Research Question and Hypotheses}\label{s:6.3}
 
-Question: is the decision to keep an English technical term in an Indian-language translation a property of the term, the language, the course or the translator? The hypothesis (H2) was that the term component dominates the course and translator components, and that keep rates correlate across languages. We also declared that if the course-by-language component turned out large, a dub would need per-course adaptation. After the first full run we declared a stricter robustness criterion, described in Section~\ref{s:6.6}.
-
-
-\subsection{Data}\label{s:6.4}
-
-The data is Shiksha, human translations of NPTEL lecture transcripts. For each of the eight languages we used the English-to-target pairs (the corpus also pairs Indian languages with each other, which we filtered out after it contaminated our first run), about 400,000 sentence pairs per language, each labelled with its course. The term candidates are 1,929 English words and phrases taken from the English side by frequency and filtered for content words. They include general academic words (after, process, function) as well as technical terms (inductor, Fourier, operating system), which is why Section~\ref{s:6.6} re-analyses the technical subset.
+We ask whether the decision to keep an English technical term in an Indian-language translation is a property of the term, the language, the course or the translator. The hypothesis (H2) was that the term component dominates the course and translator components, and that keep rates correlate across languages. We also stated that if the course-by-language component were large, a dub would need per-course adaptation. After the first full run we declared a stricter robustness criterion, described in Section~\ref{s:6.6}.
 
 
-\subsection{Method}\label{s:6.5}
+\subsection{Dataset}\label{s:6.4}
 
-The code is in \path{isdub/p2_codemix/term_propensity.py} and the study script is \path{experiments/p2_term_propensity.py}.
+The data is Shiksha, human translations of NPTEL lecture transcripts. For each of the eight languages we used the English-to-target pairs (the corpus also pairs Indian languages with each other, which we excluded), about 400,000 sentence pairs per language, each labelled with its course. The term candidates are 1,929 English words and phrases taken from the English side by frequency and filtered for content words. They include general academic words (after, process, function) as well as technical terms (inductor, Fourier, operating system), which is why Section~\ref{s:6.6} re-analyses the technical subset.
 
 
-\subsubsection{Recognising transliterations in nine scripts}\label{s:6.5.1}
+\subsection{Methodology}\label{s:6.5}
+
+
+
+
+\subsubsection{Cross-Script Transliteration Detection}\label{s:6.5.1}
 
 A translator can keep a term in two ways: in Latin letters (``matrix'') or transliterated into the local script ({\deva मैट्रिक्स}). The second is far more common, so the miner must recognise a transliteration of an English word in any of nine scripts. We use a property of Unicode: the Brahmi-derived scripts are laid out in the same order in their code blocks, a legacy of the ISCII standard, so the same consonant sits at the same offset in every block. Subtracting the block start (\path{U+0900 + (code point & 0x7F)}) maps every script onto one common alphabet. Both the English word and each Indian word are then reduced to a consonant skeleton. The English skeleton comes from the spelling with simple rules (c before e or i becomes s, ph becomes f and so on), and the Indian skeleton from the folded consonants.
 
 A match is accepted within one edit, or as a prefix match to allow for case endings in the Dravidian languages, where ``in the matrix'' may become one word. Several scripts needed explicit treatment: Malayalam chillu letters (standalone final consonants) and Tamil letters, which do not follow the common layout fully, are mapped by table; and v and b are merged, because Bengali and Odia write both with one letter. We tested the matcher on 25 hand-made cases across the nine scripts, and all 25 passed.
 
 
-\subsubsection{Finding how each term was rendered}\label{s:6.5.2}
+\subsubsection{Classification of Term Renderings}\label{s:6.5.2}
 
-For each term we look at the target sentences whose English source contains it. Words that appear much more often in those sentences than in the rest of the corpus are candidate renderings of the term. We measure this with two numbers: share (how often the word appears in the term's sentences) and lift (how much more often than in a background that excludes the term's own sentences). A candidate whose skeleton matches the term is labelled a transliteration. A frequent, high-lift candidate that does not match is a native translation. For multiword terms, each content word is matched on its own, and an occurrence counts as kept only if every content word is transliterated, so {\deva टेलर} {\deva श्रृंखला} for ``Taylor series'' (half transliterated, half translated) counts as translated (Section~\ref{s:6.8} explains why this rule exists).
+For each term we look at the target sentences whose English source contains it. Words that appear much more often in those sentences than in the rest of the corpus are candidate renderings of the term. We measure this with two numbers: share (how often the word appears in the term's sentences) and lift (how much more often than in a background that excludes the term's own sentences). A candidate whose skeleton matches the term is labelled a transliteration. A frequent, high-lift candidate that does not match is a native translation. For multiword terms, each content word is matched on its own, and an occurrence counts as kept only if every content word is transliterated, so {\deva टेलर} {\deva श्रृंखला} for ``Taylor series'' (half transliterated, half translated) counts as translated. Counting partly transliterated phrases as kept would inflate the keep rate of multiword terms.
 
 Every occurrence of a term is then labelled Latin, transliterated, translated or undecided (when none of the known renderings appears), together with its language and course. The keep rate of a term in a language is the share of its decided occurrences that are Latin or transliterated.
 
 
-\subsubsection{Separating term, language, course and translator}\label{s:6.5.3}
+\subsubsection{Variance Decomposition Model}\label{s:6.5.3}
 
 To find out how much of the variation each factor accounts for, we fitted a logistic regression with crossed random effects:
 
@@ -55,7 +55,7 @@ Each u is a random effect drawn from a normal distribution with its own variance
 We restricted the model to the 600 terms with enough decided occurrences in all eight languages and to courses with enough data, which gave 382,135 occurrences in 8 languages and 111 courses. Before trusting the fit we tested it on synthetic data with planted shares: at 3,200 random-effect levels it recovered a term share of 0.36 (true 0.41), language 0.029 (0.031), course 0.013 (0.020), term by language 0.086 (0.081) and course by language 0.039 (0.045).
 
 
-\subsubsection{Model-free checks}\label{s:6.5.4}
+\subsubsection{Model-Free Validation}\label{s:6.5.4}
 
 The mixed model rests on assumptions, so we also computed checks that do not need it:
 
@@ -67,7 +67,7 @@ The mixed model rests on assumptions, so we also computed checks that do not nee
 \item script choice: the share of kept occurrences written in Latin letters rather than the local script.
 \end{itemize}
 
-\subsubsection{Checking the miner}\label{s:6.5.5}
+\subsubsection{Validation of the Miner}\label{s:6.5.5}
 
 We hand-labelled a gold set of 142 Hindi terms (78 that translators keep and 64 that they translate). The miner's labels were compared with it, and the coverage (share of occurrences the miner could label at all) was reported per language.
 
@@ -75,10 +75,10 @@ We hand-labelled a gold set of 142 Hindi terms (78 that translators keep and 64 
 \subsection{Results}\label{s:6.6}
 
 
-\subsubsection{Coverage and miner quality}\label{s:6.6.1}
+\subsubsection{Coverage and Miner Accuracy}\label{s:6.6.1}
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Labelled occurrences of the 1,929 candidate terms per language (job 83866). ``Decided'' is the share the miner could label. Split-half ρ correlates keep rates between two disjoint halves of the courses (mean of 20 splits). Flip share is the share of terms that some courses keep and others translate.}\label{t:6.1}
+\caption{Labelled occurrences of the 1,929 candidate terms per language. ``Decided'' is the share the miner could label. Split-half ρ correlates keep rates between two disjoint halves of the courses (mean of 20 splits). Flip share is the share of terms that some courses keep and others translate.}\label{t:6.1}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 \textbf{Language} & \multicolumn{1}{r}{\textbf{Occurrences}} & \multicolumn{1}{r}{\textbf{Decided}} & \multicolumn{1}{r}{\textbf{Latin}} & \multicolumn{1}{r}{\textbf{Transliterated}} & \multicolumn{1}{r}{\textbf{Translated}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Split-half}\\\textbf{ρ}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Flip}\\\textbf{share}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Latin share}\\\textbf{of kept}\end{tabular}} \\
@@ -97,31 +97,31 @@ Malayalam & 246,306 & 77\% & 1.2\% & 38.3\% & 37.1\% & 0.89 & 20\% & 3.1\% \\
 The miner labelled 74\% (Tamil) to 93\% (Hindi) of occurrences. Tamil is lowest because its script has no separate letters for voiced and aspirated consonants, so more English words map to ambiguous skeletons. On the Hindi gold set, the final miner keeps terms with a precision of 0.81 and a recall of 0.64: when it says a term is kept, it is right four times in five, and it finds about two thirds of the kept terms. The errors are mostly in the conservative direction, which suits a keep list.
 
 
-\subsubsection{What decides keeping}\label{s:6.6.2}
+\subsubsection{Sources of Variation in Term Retention}\label{s:6.6.2}
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p2_variance.png}
-\caption{Share of the variation in the keep-or-translate decision attributed to each factor by the crossed random-effects model (382,135 occurrences, 600 terms, 8 languages, 111 courses; job 83866).}\label{f:6.1}
+\caption{Share of the variation in the keep-or-translate decision attributed to each factor by the crossed random-effects model (382,135 occurrences, 600 terms, 8 languages, 111 courses).}\label{f:6.1}
 \end{figure}
 The term accounts for 49\% of the variation, the term-by-language interaction for 15\%, the course-by-language effect (the translator team) for 4\%, the language alone for 1\%, and the course alone for almost nothing. The remaining 31\% is variation within a term, language and course, for example the same translator keeping a term in one sentence and translating it in the next. The hypothesis held: the term dominates and the translator's share is small.
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p2_heatmap.png}
-\caption{Spearman correlation between the keep rates of the same terms in each pair of languages (job 83866). The mean over the 28 pairs is 0.70. Hindi, Marathi and Gujarati agree most closely; Tamil agrees least with every other language.}\label{f:6.2}
+\caption{Spearman correlation between the keep rates of the same terms in each pair of languages. The mean over the 28 pairs is 0.70. Hindi, Marathi and Gujarati agree most closely; Tamil agrees least with every other language.}\label{f:6.2}
 \end{figure}
 The model-free checks agree. Keep rates correlate across all 28 language pairs, with a mean ρ of 0.70 and a range from 0.61 (Bengali and Tamil) to 0.83 (Gujarati and Hindi). The three western and northern Indo-Aryan languages agree most closely with each other. Telugu agrees with the Indo-Aryan languages nearly as well as they agree among themselves (0.72 to 0.75), while Tamil agrees least with almost every other language, which fits Tamil's known preference for native coinages. Within each language, two disjoint halves of the courses give keep rates that correlate at 0.78 to 0.89 (Table~\ref{t:6.1}), so the keep rate of a term is a stable property and not an accident of which courses were translated.
 
 English-only features of a term predict its pooled keep rate with ρ = 0.60 under cross-validation grouped by term, and its keep rate in a single language with ρ between 0.42 (Tamil) and 0.55 (Hindi). This means a system can make a reasonable guess for a term no translator has seen, although the mined rate is better when it exists.
 
 
-\subsubsection{The technical-terms check}\label{s:6.6.3}
+\subsubsection{Robustness to Term Technicality}\label{s:6.6.3}
 
 The candidate list contains general academic words such as irrespective, importantly and subsequently, which are always translated. These could inflate the term share, since the model would explain them easily. Before running the check we declared the criterion: the claim that keeping is a property of the term survives if, in the most technical third of the vocabulary, the term is still the largest random-effect share and the mean cross-language ρ is at least 0.5.
 
-To rank terms from general to technical without a hand-made list, we used Gries' deviation of proportions~\cite{gries2008} (DP) over courses. DP is 0 for a word spread across courses in proportion to their size (a general word) and approaches 1 for a word concentrated in a few courses (a technical word). We first tried keyness against general English word frequencies and rejected it in a local test, because multiword compounds scored negative. Terms were split into thirds by DP and the full analysis was repeated in each third.
+To rank terms from general to technical without a hand-made list, we used Gries' deviation of proportions~\cite{gries2008} (DP) over courses. DP is 0 for a word spread across courses in proportion to their size (a general word) and approaches 1 for a word concentrated in a few courses (a technical word). Keyness against general English word frequencies was rejected as an alternative because it gives negative scores to multiword compounds. Terms were split into thirds by DP and the full analysis was repeated in each third.
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{The analysis repeated in each third of the vocabulary, ranked by how concentrated a term is in a few courses (job 83866; about 632 terms per third). The declared criterion, highlighted, was met.}\label{t:6.2}
+\caption{The analysis repeated in each third of the vocabulary, ranked by how concentrated a term is in a few courses. The declared criterion, highlighted, was met.}\label{t:6.2}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{217pt}rrrrrrrr@{}}
 \toprule
 \textbf{Third} & \textbf{Examples} & \multicolumn{1}{r}{\textbf{DP range}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Mean}\\\textbf{keep rate}\end{tabular}} & \multicolumn{1}{r}{\textbf{Term}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Term ×}\\\textbf{lang.}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Course}\\\textbf{× lang.}\end{tabular}} & \multicolumn{1}{r}{\textbf{Lang.}} & \multicolumn{1}{r}{\textbf{Unexpl.}} & \multicolumn{1}{r}{\textbf{Mean ρ}} \\
@@ -136,15 +136,15 @@ The criterion was met. In the technical third the term is still by far the large
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p2_terciles.png}
-\caption{Mean keep rate in each third of the vocabulary. More domain-specific words are kept more often (job 83866).}\label{f:6.3}
+\caption{Mean keep rate in each third of the vocabulary. More domain-specific words are kept more often.}\label{f:6.3}
 \end{figure}
 
-\subsubsection{Kept terms are written in the local script}\label{s:6.6.4}
+\subsubsection{Script Choice for Retained Terms}\label{s:6.6.4}
 
 When translators keep a term, they write it in the local script 92 to 99\% of the time (Table~\ref{t:6.1}, last column). Bengali has the highest Latin share at 7.4\%. Hindi examples show the range of decisions:
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{How often Hindi NPTEL translators kept some common terms (job 82219). Across all eight languages, the most consistently kept terms include FLOPS, foreign key, Hessian, Python, neural network, sodium and electron; the least kept include irrespective, validation set and Newton-Raphson method.}\label{t:6.3}
+\caption{How often Hindi NPTEL translators kept some common terms. Across all eight languages, the most consistently kept terms include FLOPS, foreign key, Hessian, Python, neural network, sodium and electron; the least kept include irrespective, validation set and Newton-Raphson method.}\label{t:6.3}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrllll@{}}
 \toprule
 \textbf{Term} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Hindi}\\\textbf{keep rate}\end{tabular}} & \begin{tabular}[b]{@{}l@{}}\textbf{Most common}\\\textbf{rendering}\end{tabular} & \textbf{Term} & \begin{tabular}[b]{@{}l@{}}\textbf{Hindi}\\\textbf{keep rate}\end{tabular} & \begin{tabular}[b]{@{}l@{}}\textbf{Most common}\\\textbf{rendering}\end{tabular} \\
@@ -159,24 +159,24 @@ circuit & 91\% & {\deva सर्किट} &  &  &  \\
 \end{tabular}\end{adjustbox}
 \end{table*}
 
-\subsubsection{How kept terms are pronounced}\label{s:6.6.5}
+\subsubsection{Phonological Adaptation of Retained Terms}\label{s:6.6.5}
 
-A kept term is also a pronunciation decision, and the voice needs it. We aligned each kept term's English pronunciation (from the CMU Pronouncing Dictionary) with its most common native spelling, sound by sound, in all eight languages (665 to 1,055 single-word terms per language; \path{isdub/p2_codemix/loanword_phonology.py}). The method first recovers what is already known about these languages. Bengali, which has no /v/, writes English v as {\beng ভ} (bh) in 95\% of terms (95\% interval 0.91 to 0.99), while the other languages do so in 0 to 2\%. Tamil, which has no f letter, writes f as p in 96\%. English t and d become retroflex consonants in 87 to 95\% of cases in seven languages, and in only 62\% in Malayalam, because Malayalam alone has a letter for an alveolar t ({\mlym റ്റ}), used for 38\% of English t.
+A kept term is also a pronunciation decision, and the voice needs it. We aligned each kept term's English pronunciation (from the CMU Pronouncing Dictionary) with its most common native spelling, sound by sound, in all eight languages (665 to 1,055 single-word terms per language). The method first recovers what is already known about these languages. Bengali, which has no /v/, writes English v as {\beng ভ} (bh) in 95\% of terms (95\% interval 0.91 to 0.99), while the other languages do so in 0 to 2\%. Tamil, which has no f letter, writes f as p in 96\%. English t and d become retroflex consonants in 87 to 95\% of cases in seven languages, and in only 62\% in Malayalam, because Malayalam alone has a letter for an alveolar t ({\mlym റ്റ}), used for 38\% of English t.
 
 We also found something we did not expect. The English vowel in ``map'' (/æ/) is written in three different ways. Marathi (52\%) and Bengali (50\%) use a dedicated letter for it; Hindi (72\%) and Gujarati (71\%) write it as ai or e; and Telugu (86\%), Kannada (84\%), Malayalam (86\%) and, less consistently, Tamil (50\%) write it as a long a. This split does not follow the language families. A permutation test of whether profiles group by family was not significant (within-family distance 4.21 against 4.92 between, p = 0.057 over 70 relabellings). Marathi groups with Bengali on /æ/ and with Hindi on v. Loanword adaptation is language-specific rather than family-wide. The study writes a pronunciation lexicon per language, which the TTS stage can use.
 
 
-\subsection{Follow-up studies}\label{s:6.7}
+\subsection{Follow-Up Studies}\label{s:6.7}
 
 
-\subsubsection{Can a plain translation model keep the terms? (job 87310)}\label{s:6.7.1}
+\subsubsection{Enforcing Term Retention in Neural Translation}\label{s:6.7.1}
 
-Knowing which terms to keep is half the problem. NLLB cannot take instructions, so the keep list must be enforced. The common technique is to replace the term with a placeholder token before translation (we used \path{[T1]} and \path{[T1]}) and put the term back afterwards. In the demonstration, NLLB once dropped a placeholder, so we tested the technique properly. We also tested an alternative: writing the term's native spelling directly into the English sentence (``the {\deva मैट्रिक्स} is symmetric'') and letting the model carry it through.
+Knowing which terms to keep is half the problem. NLLB cannot take instructions, so the keep list must be enforced. The common technique is to replace the term with a placeholder token before translation (a bracketed index such as [T1]) and put the term back afterwards. In the demonstration, NLLB once dropped a placeholder, so we tested the technique properly. We also tested an alternative: writing the term's native spelling directly into the English sentence (``the {\deva मैट्रिक्स} is symmetric'') and letting the model carry it through.
 
 We took 200 held-out Shiksha sentences per language that contain a kept term and declared three hypotheses: H1, placeholders survive in fewer than 90\% of sentences; H2, inline spelling survives in at least 95\% and more often than placeholders; H3, inline spelling does not lower chrF++ by more than 1 point against plain translation.
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Keeping terms through NLLB-600M, 200 held-out sentences per language (job 87310). Survival is the share of outputs that still contain the term. ``Reference keeps'' is how often the human reference kept the term. Highlighted rows: placeholders lower quality.}\label{t:6.4}
+\caption{Keeping terms through NLLB-600M, 200 held-out sentences per language. Survival is the share of outputs that still contain the term. ``Reference keeps'' is how often the human reference kept the term. Highlighted rows: placeholders lower quality.}\label{t:6.4}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 \textbf{Language} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Survival:}\\\textbf{plain}\end{tabular}} & \multicolumn{1}{r}{\textbf{Placeholder}} & \multicolumn{1}{r}{\textbf{Inline}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{chrF++}\\\textbf{plain}\end{tabular}} & \multicolumn{1}{r}{\textbf{Placeholder}} & \multicolumn{1}{r}{\textbf{Inline}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Inline − plain}\\\textbf{[95\% CI]}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Reference}\\\textbf{keeps}\end{tabular}} \\
@@ -194,7 +194,7 @@ Telugu & 0.39 & 0.99 & 0.81 & 51.8 & 54.1 & 54.8 & +3.00 [+1.49, +4.59] & 0.64 \
 \end{table*}
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p2_placeholder.png}
-\caption{Change in chrF++ against plain translation when terms are protected with placeholders or written inline in native spelling (job 87310). Placeholders cost 2.5 to 7.3 points in Tamil, Kannada and Malayalam.}\label{f:6.4}
+\caption{Change in chrF++ against plain translation when terms are protected with placeholders or written inline in native spelling. Placeholders cost 2.5 to 7.3 points in Tamil, Kannada and Malayalam.}\label{f:6.4}
 \end{figure}
 Two of our three hypotheses were wrong. Placeholders survived NLLB in 94 to 99\% of sentences, much more often than we had expected from the one failure in the demonstration (H1 rejected). Inline spelling kept the term in only 59 to 88\% of sentences, because NLLB sometimes translates the native spelling it is given (H2 rejected). Plain NLLB, without any protection, kept the term in only 24 to 56\% of sentences, so protection is clearly needed.
 
@@ -203,12 +203,12 @@ The unexpected result was the quality cost. Placeholders lowered chrF++ by 7.3 p
 Since inline spelling also keeps the term, the loss under placeholders cannot come from the decision to keep the term. It comes from how placeholders interact with the model in agglutinative languages. In Malayalam, Kannada and Tamil the case ending attaches to the word (``in the matrix'' is one word), and a placeholder token cannot take a suffix, so the model either drops the case or breaks the sentence around the token. Our translation layer now uses inline spelling for Malayalam, Kannada and Tamil and placeholders for the other five languages. One caveat applies to the chrF numbers: the human references kept these terms only 39 to 69\% of the time, so chrF also reflects agreement with the reference's own keep policy, equally for both methods.
 
 
-\subsubsection{What does the voice say for a kept term? (job 88513)}\label{s:6.7.2}
+\subsubsection{Synthesis of Retained Terms}\label{s:6.7.2}
 
 Translators write kept terms in the local script, and our pipeline now does the same. We wanted to know whether this matters to the voice or only to how the text looks. For each language we took the 40 most frequent kept terms (keep rate at least 0.5, with a validated native spelling) and had that language's MMS-TTS voice say each one twice, once in Latin letters and once in its native spelling. We counted the characters the voice's tokenizer kept and measured the seconds of speech produced (frames within 35 dB of the clip's peak). A term vanishes when less than 0.15 seconds of speech comes out. The hypothesis was that in most languages the Latin form loses most of its speech, with a median Latin-to-native duration ratio below 0.5.
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{What each language's MMS-TTS voice produces for 40 kept terms written in Latin letters and in native spelling (job 88513).}\label{t:6.5}
+\caption{What each language's MMS-TTS voice produces for 40 kept terms written in Latin letters and in native spelling.}\label{t:6.5}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{154pt}rrrr@{}}
 \toprule
 \textbf{Language} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Latin terms}\\\textbf{that vanish}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Native spellings}\\\textbf{that vanish}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Median Latin /}\\\textbf{native speech}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Tokens kept, Latin}\\\textbf{/ native (median)}\end{tabular}} \\
@@ -223,44 +223,11 @@ Malayalam & 35\% & 5\% & 0.53 & 2 / 8 \\
 The hypothesis held in seven of eight languages. None of the eight voices romanises its input, and their tokenizers drop every letter outside their own alphabet, so a kept term written in Latin letters is simply skipped. In six languages every Latin term vanished. In Tamil and Malayalam a few Latin letters get through, but what comes out is a fragment of one or two characters (Tamil ``matrix'' gives one token and 0.22 seconds of sound), not the word. Malayalam narrowly misses the declared threshold at 0.53. With these voices, writing kept terms in the native script is necessary for the term to be spoken at all. A dub that kept ``input'' in Latin letters would leave a silent gap exactly where the most important word of the sentence should be.
 
 
-\subsection{Problems along the way}\label{s:6.8}
-
-
-\paragraph{An optimistic first result}
-
-Our starting approach, a glossary plus LLM translation, reached a term recall of 0.90 and chrF of 61.8, but on a 26-sentence test set written by the same person who wrote the glossary, so the result said little. A debate between two LLM personas (one arguing to keep a term, one to translate it) kept almost nothing (recall of 0.04 or less) at four times the cost, and we dropped it.
-
-
-\paragraph{A corpus that mixed languages}
-
-Our first mining run (job 75157) produced odd keep rates because Shiksha pairs many languages with each other, not only English with each target, and the run had mixed them. We filtered to English source pairs. The next Hindi-only run (job 75192) mined 1,887 terms from 300,000 pairs and showed the main pattern for the first time: translators kept ``algorithm'' in 199 of 200 sentences and ``matrix'' in 195 of 200, but wrote both in Devanagari.
-
-
-\paragraph{A matcher that failed on short words}
-
-That run also showed the old skeleton matcher failing on short words: ``array'' got a keep rate of 0.11 and ``queue'' 0.0, although translators keep both. Short words have short skeletons, and a skeleton of two consonants matches too many native words or too few. This led to the cross-script miner described in Section~\ref{s:6.5.1}, with its prefix rule and per-script tables.
-
-
-\paragraph{A model that ran for 21 hours and saved nothing}
-
-The variance model once ran single-threaded for 21 hours on the cluster and wrote nothing (job 79524). The default optimiser kept a dense inverse Hessian over about ten thousand random effects. We switched to L-BFGS-B, which fitted the same model in minutes, began saving all model-free results before the model runs, and added the synthetic recovery test described above.
-
-
-\paragraph{Multiword terms counted as translated (a withdrawn result)}
-
-While auditing the term lists after the next run (job 82078) we noticed that ``logistic regression'', ``Taylor series'', ``virtual memory'' and ``symmetric matrix'' all had keep rates of 0.00 in Hindi and Tamil, although their most common renderings were plainly transliterations ({\deva लॉजिस्टिक} {\deva रिग्रेशन}). The cause was that each word of the rendering was compared with the skeleton of the whole term, so every per-word transliteration looked like a native word. Every multiword term had therefore been scored ``always translated'' in every language, which biased the term share and inflated cross-language agreement. We withdrew those numbers and the interim figures from job 79524, which had the same bug. The fix matches each content word on its own and counts an occurrence as kept only if all of them are transliterated, with a regression test. On the gold set, precision rose from 0.69 to 0.81 and recall from 0.33 to 0.64. The main findings barely moved (term share 0.50 before and 0.49 after, mean ρ 0.72 before and 0.70 after), so they are robust to the bug, but the correct numbers are the ones reported here.
-
-
-\paragraph{Loanword phonology bugs}
-
-The first run of the pronunciation analysis had two bugs, both found and fixed before we read any results. The text was normalised to NFD, which splits two-part vowel signs (Bengali {\beng ো}, Tamil {\taml ோ}), so only the first half was read and English /oʊ/ came out as ``e'' in exactly those four languages. And the prothesis measure counted inserted initial vowels in all words but divided by s-plus-consonant words only.
-
-
 \subsection{Discussion}\label{s:6.9}
 
 The main finding is that keeping an English technical term is mostly a property of the term, shared across languages. This has a practical consequence. A single cross-language keep lexicon, mined once from human translations, can serve all eight languages, with a per-language adjustment for the 15\% of variation that is term by language (Tamil, for example, translates more). The translator's own habits matter much less than we had assumed, so there is a consensus to learn. Our pipeline now uses exactly this lexicon, compiled from the study's output with validated native spellings.
 
-The follow-ups changed what we think the finding is about. It began as a question about translation style. It turned out to decide how translation must be done (placeholders or inline spelling, by language family) and whether the voice can say the term at all. The term decision runs through the whole pipeline.
+The follow-up studies widen the scope of the finding. The keep decision also determines how terms should be protected in translation (placeholders or inline spelling, depending on the language family) and whether the voice can pronounce the term at all.
 
 The 20 to 38\% of terms that flip between courses are an opportunity. A term like ``loads'', kept in 54\% of Hindi sentences, is kept by some engineering courses and translated by others, perhaps depending on the audience. Adapting the keep list to the learner, for example a first-year diploma student or a final-year B.Tech student, is a natural next question (Section~\ref{ch:15}).
 

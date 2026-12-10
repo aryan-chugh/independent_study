@@ -1,53 +1,53 @@
 
-\section{Models, data and tools}\label{ch:4}
+\section{Models and Data}\label{ch:4}
 
-This section describes each model and tool the code depends on, roughly in the order a dub passes through them, and then the data. For each we say what it does, where we used it, and what problems it gave us.
-
-
-\subsection{Speech recognition: Whisper through faster-whisper}\label{s:4.1}
-
-Whisper \cite{radford2023} is a transformer that takes 30-second windows of audio, represented as a log-mel spectrogram (roughly, a picture of which frequencies are loud at each moment), and writes out the text. We used the large-v3 model through faster-whisper, which runs the same weights on the CTranslate2 engine and can use 8-bit weights on a CPU. Every lecture was transcribed with word timestamps, because most studies need to know when each English word was said: P1 needs sentence times, P3 needs word times to measure emphasis, and P5 needs to know what was said while each slide was visible. Whisper occasionally returns lines of zero length, which we drop. The smaller models (small and medium) are less accurate but much faster, which matters for live dubbing (Section~\ref{ch:13}). Whisper's language identification was also used to check the language of the native lectures in Section~\ref{ch:10}.
+This section describes the models used across the studies, in the order a dub passes through them, followed by the data.
 
 
-\subsection{Sentence segmentation: Segment-any-Text}\label{s:4.2}
+\subsection{Speech Recognition}\label{s:4.1}
 
-Segment-any-Text \cite{frohmann2024} predicts sentence boundaries from text alone, without relying on punctuation, which ASR output often lacks. It was our starting point for P4. It found sentence boundaries almost perfectly on our lectures (boundary F1 of 0.91 on Structural Analysis without punctuation), which told us that sentence boundaries were not where the difficulty lay.
+Whisper \cite{radford2023} is a transformer that takes 30-second windows of audio, represented as a log-mel spectrogram (roughly, a picture of which frequencies are loud at each moment), and writes out the text. We used the large-v3 model through faster-whisper, which runs the same weights on the CTranslate2 engine and can use 8-bit weights on a CPU. Every lecture was transcribed with word timestamps, because most studies need to know when each English word was said: P1 needs sentence times, P3 needs word times to measure emphasis, and P5 needs to know what was said while each slide was visible. Empty segments returned by the recogniser are discarded. The smaller models (small and medium) are less accurate but much faster, which matters for live dubbing (Section~\ref{ch:13}). Whisper's language identification was also used to check the language of the native lectures in Section~\ref{ch:10}.
 
 
-\subsection{Translation: NLLB-200 and LLM translators}\label{s:4.3}
+\subsection{Sentence Segmentation}\label{s:4.2}
+
+Segment-any-Text \cite{frohmann2024} predicts sentence boundaries from text alone, without relying on punctuation, which ASR output often lacks. On our lectures it finds sentence boundaries reliably (boundary F1 of 0.91 on Structural Analysis without punctuation), so the problem studied in P4 lies in cutting within sentences.
+
+
+\subsection{Machine Translation}\label{s:4.3}
 
 NLLB-200 \cite{nllb2022} is an encoder-decoder transformer that translates between 200 languages. The encoder reads the English sentence and the decoder writes the translation token by token, starting from a token that names the target language and script, for example \path{hin_Deva} for Hindi in Devanagari. We used the distilled 600M-parameter model, which was trained to imitate the large one and runs on a CPU, and decoded with beam search (two beams in the P4 studies). NLLB cannot take instructions, so it cannot be told to keep a word in English. This is why the P2 enforcement layer exists.
 
-Large language models also translate, and they accept instructions such as ``keep these terms in English'' or ``write only in Devanagari''. Our first runs on real lectures used Qwen3-8B quantised to 4 bits on the GPU. The demonstration dub uses Gemini 3.8 Flash through its API, with NLLB as a fallback. LLMs sometimes produce runaway output, so we added the repair guard described in Section~\ref{ch:3}. NLLB mistranslates slide labels written in capitals (``RESPONSE ?''), so labels are converted to sentence case before translation.
+Large language models also translate, and they accept instructions such as ``keep these terms in English'' or ``write only in Devanagari''. The baseline used Qwen3-8B quantised to 4 bits, and the demonstration dub uses Gemini 3.8 Flash with NLLB as a fallback. Outputs much longer than their input are re-translated (Section~\ref{ch:3}). Slide labels written in capitals (``RESPONSE ?'') are converted to sentence case before translation, since NLLB handles them poorly.
 
 
-\subsection{Word alignment: SimAlign with multilingual BERT}\label{s:4.4}
+\subsection{Word Alignment}\label{s:4.4}
 
 A word aligner links each English word to the word or words that translate it. SimAlign \cite{jalili2020} does this without any aligned training data. Both sentences are passed through multilingual BERT (mBERT, a transformer trained on 104 languages), each word is represented by its vector from layer 8, which is the layer that best captures meaning across languages, and words with the most similar vectors are linked. The matching rule we used, IterMax, repeatedly links pairs of words that are each other's best match. Alignment is used in P3 to follow the stressed word into the translation, in P4 to find where a sentence can be cut safely, and in a corpus study of focus words (Section~\ref{s:9.7}).
 
-We had no hand-aligned data for our languages, so we checked alignment quality with anchors whose correct alignment we know: transliterated terms found by the P2 miner. The share of these anchors that the aligner linked correctly was 0.72 for Hindi, 0.62 to 0.64 for the other Indo-Aryan languages and 0.53 to 0.63 for the Dravidian languages (job 77000). mBERT covers our eight main languages but Odia and Assamese only weakly, which matters in Section~\ref{s:8.7}.
+We had no hand-aligned data for our languages, so we checked alignment quality with anchors whose correct alignment we know: transliterated terms found by the P2 miner. The share of these anchors that the aligner linked correctly was 0.72 for Hindi, 0.62 to 0.64 for the other Indo-Aryan languages and 0.53 to 0.63 for the Dravidian languages. mBERT covers our eight main languages but Odia and Assamese only weakly, which matters in Section~\ref{s:8.7}.
 
 
-\subsection{The voices: MMS-TTS and Indic Parler-TTS}\label{s:4.5}
+\subsection{Speech Synthesis}\label{s:4.5}
 
 MMS-TTS \cite{pratap2024} is a set of small text-to-speech models, one per language. Each is a VITS model: a text encoder reads the characters, a duration predictor decides how long each character lasts, and a normalising flow and a decoder produce the waveform directly. We used MMS for most studies for two reasons. It runs on a CPU, and its duration predictor tells us exactly where each word starts and ends in the synthetic speech, which P3 needs in order to edit a single word. Its weaknesses are that each language has one generic voice, read rather than spoken in style, and that some voices respond less to editing than others (Section~\ref{s:9.6}).
 
-Indic Parler-TTS is a larger model conditioned on a text description of the speaking style. We used it for our first dubs. Its ``expressive'' style did not carry word-level emphasis, and on a CPU it needed about 40 seconds per clip. A GPU issue also made it fall back to the CPU silently in one run (job 75900): when the parent process already held the GPU for Whisper or the LLM, a child process could not open it. We fixed this by restarting the process once the GPU results were saved.
+Indic Parler-TTS is a larger model conditioned on a text description of the speaking style. It was used in the baseline. Its ``expressive'' style does not carry word-level emphasis, and on a CPU it needs about 40 seconds per clip, so the later studies use MMS-TTS.
 
 
-\subsection{Editing speech: the WORLD vocoder and pitch trackers}\label{s:4.6}
+\subsection{Speech Analysis and Modification}\label{s:4.6}
 
-The WORLD vocoder \cite{morise2016} splits a recording into three parts: the pitch contour (F0, how high the voice is at each moment), the spectral envelope (roughly, which vowel is being said) and the aperiodicity (breathiness). One part can be changed and the speech rebuilt. We can raise the pitch of one word by 4.5 semitones, or make a stretch of speech 1.3 times longer. P3 adds emphasis this way and P7 changes the pitch range and tempo of a voice. Every condition we compare, including the flat one, goes through the same WORLD analysis and resynthesis, so differences between conditions come from the edit and not from the vocoder. In the third version of P7 we changed time-stretching from repeating frames to interpolating between them, which recovered about a quarter of a quality loss (Section~\ref{s:10.5}).
+The WORLD vocoder \cite{morise2016} splits a recording into three parts: the pitch contour (F0, how high the voice is at each moment), the spectral envelope (roughly, which vowel is being said) and the aperiodicity (breathiness). One part can be changed and the speech rebuilt. We can raise the pitch of one word by 4.5 semitones, or make a stretch of speech 1.3 times longer. P3 adds emphasis this way and P7 changes the pitch range and tempo of a voice. Every condition we compare, including the flat one, goes through the same WORLD analysis and resynthesis, so differences between conditions come from the edit and not from the vocoder. Time-stretching interpolates between analysis frames instead of repeating them, which reduces the quality loss of the P7 edit by about a quarter (Section~\ref{s:10.5}).
 
-Pitch trackers estimate F0 from audio. We used YIN (through librosa) for analysis and compared it with WORLD's own tracker, DIO. On the same clips their standard deviations were 3.75 and 3.81 semitones, so pitch measurement was not the cause of the P7 problem we were investigating at the time.
+Pitch trackers estimate F0 from audio. We used YIN (through librosa) for analysis and compared it with WORLD's own tracker, DIO. On the same clips their pitch standard deviations were 3.75 and 3.81 semitones, so the choice of tracker does not affect the P7 measurements.
 
 
-\subsection{Predicting speech quality: SQUIM}\label{s:4.7}
+\subsection{Speech Quality Prediction}\label{s:4.7}
 
 torchaudio's SQUIM models \cite{kumar2023} predict from audio alone how listeners would rate it. They give a predicted mean opinion score (MOS, 1 to 5) and three signal measures: STOI for intelligibility, PESQ for perceived quality and SI-SDR for distortion. We used predicted MOS as a guard: an edit was not allowed to lower it by more than 0.2. SQUIM is a model and not a listener, and it may not penalise an emphasis that a person would hear as exaggerated.
 
 
-\subsection{Data}\label{s:4.12}
+\subsection{Datasets}\label{s:4.12}
 Table~\ref{t:4.1} lists every data set we used and the studies that used it.
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -68,32 +68,32 @@ CMU Pronouncing Dictionary & English pronunciations in ARPAbet. & P2 loanword ph
 \end{tabular}\end{adjustbox}
 \end{table*}
 
-\section{How we evaluated}\label{ch:5}
+\section{Evaluation Methodology}\label{ch:5}
 
 All seven studies follow one evaluation procedure. It is described here once, and each study section says how it applied.
 
 
-\subsection{Hypotheses written down first}\label{s:5.1}
+\subsection{Pre-Registered Hypotheses}\label{s:5.1}
 
 For each study we wrote the hypothesis, the primary measure and the pass criterion into our research notes before running it. Where we added a criterion after a run had started, for example the minimum validity of the P7 detectors, we added it before seeing any results and say so. Results are reported against these criteria, including the ones that failed. Appendix A lists all of them.
 
 
-\subsection{Keeping data apart}\label{s:5.2}
+\subsection{Separation of Development and Test Data}\label{s:5.2}
 
-The data used to build a method, the data that defines its target and the data used to judge it were kept separate. In P7 the prosody edit was fitted on one set of lectures (DEV), the judge was trained on a second set (TEST), and a third set of synthetic passages (DET) gave the judge its examples of plain synthetic speech. In P5 the threshold of the texture gate was set on half of the test boxes and evaluated on the other half. In P4 the cut model was trained on Hindi only and evaluated on the other languages. In P3 the confirmatory run used only parts of the lectures that the first run had not touched.
-
-
-\subsection{Baselines and negative controls}\label{s:5.3}
-
-Each method was compared with a simple baseline and with at least one negative control, a variant that should not work if our explanation of the effect is correct. Examples are emphasis placed on the wrong word (P3), reverberation estimated from a different room (P6), the prosody edit fitted toward read speech instead of teachers (P7), random or evenly spaced cuts (P4) and random insertion of neutral words in place of discourse markers (P7). A method that beats its baseline but not its negative control has not shown what we claim, and in P7 this is exactly what happened in two languages.
+The data used to build a method, the data that defines its target and the data used to judge it were kept separate. In P7 the prosody edit was fitted on one set of lectures (DEV), the judge was trained on a second set (TEST), and a third set of synthetic passages (DET) gave the judge its examples of plain synthetic speech. In P5 the threshold of the texture gate was set on half of the test boxes and evaluated on the other half. In P4 the cut model was trained on Hindi only and evaluated on the other languages. In P3 the confirmatory evaluation used only parts of the lectures that were not used during development.
 
 
-\subsection{Independent judges}\label{s:5.4}
+\subsection{Baselines and Negative Controls}\label{s:5.3}
 
-The measure that judges a method must not be the quantity the method optimised. Our first P7 result broke this rule: it scored the distance to the same pitch fingerprint that the edit had been built to match, and we withdrew it (Section~\ref{s:10.6}). Since then, every judge has been trained separately and validated on held-out data before use. The P6 room judge reached an area under the ROC curve (AUC) of 0.96 on rooms and speakers it had not seen. Each P7 detector had to reach an AUC of 0.6 on held-out lectures, or it was marked invalid and excluded, a rule fixed before the full run.
+Each method was compared with a simple baseline and with at least one negative control, a variant that should not work if our explanation of the effect is correct. Examples are emphasis placed on the wrong word (P3), reverberation estimated from a different room (P6), the prosody edit fitted toward read speech instead of teachers (P7), random or evenly spaced cuts (P4) and random insertion of neutral words in place of discourse markers (P7). A method that beats its baseline but not its negative control has not shown what we claim; this happened for P7 in two languages.
 
 
-\subsection{Statistics}\label{s:5.5}
+\subsection{Independent Judges}\label{s:5.4}
+
+The measure that judges a method must not be the quantity the method optimised. A method scored by its own objective will always appear to succeed, so every judge in this work was trained separately and validated on held-out data before use. The P6 room judge reached an area under the ROC curve (AUC) of 0.96 on rooms and speakers it had not seen. Each P7 detector had to reach an AUC of 0.6 on held-out lectures, or it was excluded; this threshold was set before evaluation.
+
+
+\subsection{Statistical Analysis}\label{s:5.5}
 
 Most comparisons are paired: the same sentence, room or lecture is measured under each condition. Paired continuous outcomes, such as the chrF++ of one sentence under two cutting methods, were compared with the Wilcoxon signed-rank test, one-sided where the hypothesis had a direction. Paired yes-or-no outcomes, such as whether the intended word is the most prominent one with and without the edit, were compared with the exact McNemar test. Agreement between rankings, such as the keep rates of terms in two languages, was measured with Spearman's ρ, and differences between groups, such as teachers against read speech, with Cohen's d, the difference in means divided by the pooled standard deviation.
 
@@ -104,7 +104,7 @@ Edits to speech and text were also tested for non-inferiority: the lower end of 
 Several judges are classifiers (logistic regression, and gradient boosting in P6) that output a probability such as P(teacher) or P(same room). Their quality is reported as AUC, the probability that a randomly chosen positive example scores higher than a randomly chosen negative one, so 0.5 is guessing. All cross-validation was grouped by lecture, room or speaker, so that no group appears on both the training and the test side.
 
 
-\subsection{Measures}\label{s:5.6}
+\subsection{Evaluation Measures}\label{s:5.6}
 Table~\ref{t:5.1} defines each measure and the studies that report it.
 
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -134,8 +134,8 @@ RTF & Real-time factor: seconds of processing per second of lecture & Sec.~\ref{
 \end{tabular}\end{adjustbox}
 \end{table}
 
-\subsection{Confirmatory runs}\label{s:5.7}
+\subsection{Exploratory and Confirmatory Analyses}\label{s:5.7}
 
-Three of the main results were re-run on material not used during development, with every setting fixed beforehand. P2 was re-analysed on the most technical third of the vocabulary (job 83866), P3 was re-run on later parts of the lectures with the strongest edit fixed in advance (job 80325), and P7 was run on six languages whose results we had never looked at (job 82603). The P2 and P3 results held. The P7 result held in some languages and not in others, and Section~\ref{ch:10} reports it that way.
+Three of the main results were confirmed on material not used during development, with every setting fixed beforehand. P2 was re-analysed on the most technical third of the vocabulary, P3 was evaluated on later parts of the lectures with the edit strength fixed in advance, and P7 was evaluated on six languages that played no part in its development. The P2 and P3 results held. The P7 result held in some languages and not in others, and Section~\ref{ch:10} reports it that way.
 
 

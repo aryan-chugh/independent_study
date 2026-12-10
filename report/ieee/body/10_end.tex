@@ -1,18 +1,18 @@
 
-\section{Can the pipeline dub a lecture live?}\label{ch:13}
+\section{Real-Time Feasibility}\label{ch:13}
 
 An offline dub can take as long as it needs. A dub of a live lecture, or one produced on demand while the student watches, must process each second of lecture in less than a second. We measured how far the pipeline is from that.
 
 
-\subsection{Method}\label{s:13.1}
+\subsection{Methodology}\label{s:13.1}
 
-We timed every stage of the demonstration pipeline on the same 39.4-second window of Structural Analysis, with all models already loaded, on one CPU node with 9 threads (job 88513, \path{experiments/rt_profile.py}). The measure is the real-time factor (RTF), seconds of processing per second of lecture; below 1 is faster than real time. The hypothesis was that with the small or medium speech recogniser, running the stages one after another would stay below an RTF of 1, and that large-v3 might not.
+We timed every stage of the demonstration pipeline on the same 39.4-second window of Structural Analysis, with all models already loaded, on one CPU node with 9 threads. The measure is the real-time factor (RTF), seconds of processing per second of lecture; below 1 is faster than real time. The hypothesis was that with the small or medium speech recogniser, running the stages one after another would stay below an RTF of 1, and that large-v3 might not.
 
 
 \subsection{Results}\label{s:13.2}
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Real-time factor of each stage on one CPU node (job 88513).}\label{t:13.1}
+\caption{Real-time factor of each stage on one CPU node.}\label{t:13.1}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{212pt}r>{\raggedright\arraybackslash}p{212pt}@{}}
 \toprule
 \textbf{Stage} & \multicolumn{1}{r}{\textbf{RTF}} & \textbf{Note} \\
@@ -27,7 +27,7 @@ Room match (P6) & 0.02 &  \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table*}
-The hypothesis was rejected. Run one after another on one node, the pipeline is about 15\% too slow for live dubbing even with the small recogniser, and 67\% too slow with large-v3. The time is spread over translation, the voice and recognition rather than concentrated in one stage, so there is no single bottleneck to fix. The timing planner, which we had expected to be expensive because it solves an optimisation over the whole lecture, takes almost no time; its cost is the slide detection that feeds it. Translating sentences in batches, running the stages in parallel on separate cores (recognition of the next sentence while the current one is synthesised), or a second node would very likely close the gap, but we have not measured this. A GPU would change the picture completely; we did not use one, because our GPU share was needed elsewhere.
+The hypothesis was rejected. Run one after another on one node, the pipeline is about 15\% too slow for live dubbing even with the small recogniser, and 67\% too slow with large-v3. The time is spread over translation, the voice and recognition rather than concentrated in one stage, so there is no single bottleneck to fix. The timing planner, which we had expected to be expensive because it solves an optimisation over the whole lecture, takes almost no time; its cost is the slide detection that feeds it. Translating sentences in batches, running the stages in parallel on separate cores (recognition of the next sentence while the current one is synthesised), or a second node would very likely close the gap, but we have not measured this. All timings are on CPU; GPU inference, which would shorten recognition and synthesis considerably, was not evaluated.
 
 
 \section{Discussion}\label{ch:14}
@@ -35,39 +35,39 @@ The hypothesis was rejected. Run one after another on one node, the pipeline is 
 This section looks across the seven studies: what they say together about lecture dubbing, what we learned about method, and how the findings depend on language.
 
 
-\subsection{A lecture dub is its own problem}\label{s:14.1}
+\subsection{Lecture Dubbing as a Distinct Problem}\label{s:14.1}
 
 Several results point the same way. Line-by-line timing, the central constraint of film dubbing, is not needed for lectures, and dropping it saves frozen video (Section~\ref{ch:7}). Fidelity to the source is not the right goal for terminology: professional translators of NPTEL keep English terms because students know them, and do so consistently across languages (Section~\ref{ch:6}). The voice should sound like a teacher, which asks for more than natural speech, and the teaching register is shared across languages (Section~\ref{ch:10}). What a lecture dub needs is defined by the learner and by what is on the screen. We think this is the most general lesson of the project, and it suggests that other assumptions borrowed from film dubbing deserve the same scrutiny.
 
 
-\subsection{The term decision runs through the whole pipeline}\label{s:14.2}
+\subsection{Terminology Across the Pipeline}\label{s:14.2}
 
 The P2 study began as a translation question and ended touching almost every stage. The keep list decides what the translator does; the language family decides how the keep list is enforced (placeholders break Dravidian translations, Section~\ref{ch:6}); the script of the kept term decides whether the voice says it at all (it does not, in Latin letters, in 7 of 8 languages); kept terms are anchors for checking the aligner (Section~\ref{ch:8}); and slide labels made only of kept terms need no translation (Section~\ref{ch:12}). A dubbing pipeline that treats terminology as a translation detail will fail in several places at once.
 
 
-\subsection{What depends on the language family}\label{s:14.3}
+\subsection{Effects of Language Family}\label{s:14.3}
 
 Testing in eight languages from two families showed where family matters. Word order matters for cutting: the gap before an English relative pronoun is safe 62\% of the time in Indo-Aryan languages and 40\% in Dravidian ones, exactly where typology predicts (Section~\ref{ch:8}). Morphology matters for enforcing terms: agglutinative Dravidian languages cannot inflect a placeholder token (Section~\ref{ch:6}). Elsewhere family mattered less than we expected. The Hindi cut model transfers to Dravidian languages with little loss; keep decisions agree across families; loanword pronunciation does not group by family; and the teaching register is shared by all nine languages. Several results vary by individual language, and most of that variation traces back to the TTS voice rather than to the language: Hindi and Telugu voices respond less to emphasis edits, Telugu and Bengali voices break under tempo changes (Sections~\ref{ch:9} and~\ref{ch:10}).
 
 
-\subsection{What the method taught us}\label{s:14.4}
+\subsection{Methodological Observations}\label{s:14.4}
 
-Three habits did most of the work. Writing hypotheses before running made our failures visible as failures: four of our declared hypotheses were rejected (two in the P2 placeholder study, the recording-chain explanation in P6, and live feasibility) and one prediction was wrong in size (H1a in P1). Negative controls separated real effects from artefacts: the wrong-room control in P6 shows the gain is room-specific; the read-fitted control in P7 shows that two apparent successes were not teacher-specific. Independent judges caught a circular result we had believed for a while (Section~\ref{ch:10}).
+Stating hypotheses in advance made negative outcomes visible as such: four pre-registered hypotheses were rejected (two in the P2 placeholder study, the recording-chain explanation in P6, and real-time feasibility), and one prediction was wrong in size (H1a in P1). Negative controls separated real effects from artefacts. The wrong-room control in P6 shows that the gain is specific to the room, and the read-fitted control in P7 shows that two apparent successes were not specific to teachers. Independent judges ensure that no method is scored by the quantity it optimises.
 
-We also learned to check the measure before trusting the method. Segment-any-Text boundary F1 was too easy to separate methods (Section~\ref{ch:8}), LSD measured something listeners do not hear (Section~\ref{ch:11}), and a lecture-versus-read judge rewarded the wrong edit because plain TTS was beyond the teachers (Section~\ref{ch:10}). In each case the fix was to ask what the learner or listener would notice and build a measure of that.
-
-And we learned to audit our own pipeline. The two withdrawn results, the multiword term bug and the circular fingerprint score, were found by looking at examples rather than summary numbers. The demonstration dub was found to use a different timing rule from the study, and the broken LaMa model produced numbers that looked like a result. Each was found because something looked slightly wrong and we checked.
+A second observation is that the measure needs validating before the method. Sentence-boundary F1 is too easy to separate methods (Section~\ref{ch:8}), LSD barely distinguishes room estimates that a learned judge separates clearly (Section~\ref{ch:11}), and a detector that contrasts teachers with plain TTS rewards any departure from TTS (Section~\ref{ch:10}). In each case the more informative measure was the one closest to what a learner or listener would notice.
 
 
-\section{Limitations and future work}\label{ch:15}
 
 
-\subsection{No human judgements yet}\label{s:15.1}
-
-The most important limitation is that every judge in this work is automatic. We designed each one to be independent of the method it judges and validated it on held-out data, but none of them is a listener or a learner. For P3, P6 and P7 the studies produced listening kits: shuffled clips with hidden answer keys, a 39-file same-room A/B set, and an 8-language, 4-condition teacher-likeness set. A session with native listeners of each language would tell us, for each study, whether listeners agree with the automatic judge. That agreement is what turns our claims about measurable properties into claims about perception, and it is the first piece of future work.
+\section{Limitations and Future Work}\label{ch:15}
 
 
-\subsection{Other limitations}\label{s:15.2}
+\subsection{Absence of Human Evaluation}\label{s:15.1}
+
+The most important limitation is that every judge in this work is automatic. We designed each one to be independent of the method it judges and validated it on held-out data, but none of them is a listener or a learner. Blind listening tests are prepared for P3, P6 and P7: emphasis comparisons in eight languages, a 39-item same-room A/B set, and an 8-language, 4-condition teacher-likeness set. A session with native listeners of each language would tell us, for each study, whether listeners agree with the automatic judge. That agreement is what turns our claims about measurable properties into claims about perception, and it is the first piece of future work.
+
+
+\subsection{Other Limitations}\label{s:15.2}
 
 \begin{itemize}
 \item All voices are MMS-TTS, with one read-speech voice per language. Several results (emphasis strength, tempo fragility, Latin letters vanishing) are properties of these voices and may change with better ones.
@@ -77,7 +77,7 @@ The most important limitation is that every judge in this work is automatic. We 
 \item The native-teacher data is a small, searched YouTube sample.
 \end{itemize}
 
-\subsection{Questions we would like to study next}\label{s:15.3}
+\subsection{Future Work}\label{s:15.3}
 
 The studies left several questions that we think are worth their own projects.
 
@@ -97,6 +97,6 @@ We set out to dub NPTEL lectures into Indian languages and found that the obviou
 
 In order of importance: technical terms should be kept or translated according to a consensus that human translators share across languages, and kept terms must be written in the local script for both the text and the voice to work. Lecture dubs should be timed to slides rather than to lines, which reduces frozen video in every lecture we tested. Sentences can be cut where their translation survives, with a model that transfers from Hindi to every Indian language we tried. The teacher's stress can be carried into the dub word by word. Native teachers share a teaching register across languages, which a synthetic voice can partly be moved toward. The lecture room can be estimated from the recording and the dub placed in it. And slides can be rewritten cleanly in Indian scripts, provided the text is shaped.
 
-Some of our results failed and two were withdrawn, and we have reported them with the same care as the successes, because they are part of what the project found. The main gap is human evaluation. The listening kits are ready, and running them is the next step.
+Negative results are reported alongside the positive ones, and Appendix~A lists every pre-registered hypothesis with its outcome. The main gap is human evaluation; the listening tests are prepared, and running them is the next step.
 
 

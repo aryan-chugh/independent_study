@@ -21,3 +21,9 @@ report/ieee/*.aux
 report/ieee/*.log
 report/ieee/*.out
 report/ieee/main.pdf
+
+# blind listening-kit answer keys
+**/answer_key.csv
+
+# demonstration videos are tracked
+!demo/*.mp4

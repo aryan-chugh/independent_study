@@ -1,5 +1,5 @@
 
-\section{Study 7 (P5). Rewriting the slides}\label{ch:12}
+\section{Study 7 (P5): Slide Text Localisation}\label{ch:12}
 
 Hearing Hindi while reading English splits the student's attention. We asked which slide lines a dub should translate, and whether English text on a slide can be erased cleanly and replaced with correctly drawn Indian text.
 
@@ -9,12 +9,12 @@ Hearing Hindi while reading English splits the student's attention. We asked whi
 An NPTEL slide is part of the lecture. The lecturer reads from it, points at it and builds on it. In a Hindi dub with English slides, the student hears {\deva भार} or {\deva लोड} and sees ``LOADS'', and has to translate between the two. Redrawing every slide in the target language solves that but raises two problems. Technically, the English must be erased without leaving a smudge on a textured or photographic background, and the Indian text must be drawn with its conjuncts and vowel signs correct. Pedagogically, a slide full of translated text that repeats the narration word for word may not help, according to the redundancy principle.
 
 
-\subsection{Related work}\label{s:12.2}
+\subsection{Related Work}\label{s:12.2}
 
 Mayer's multimedia principles \cite{mayer2009} state that highlighting what is being talked about helps (signalling), and that printed text repeating the narration can hurt (redundancy). Scene-text translation systems combine text detection \cite{baek2019}, inpainting (Telea, 2004; Navier-Stokes, Bertalmio et al., 2001; LaMa, Suvorov et al., 2022) and re-rendering. For Indian scripts the rendering step needs a shaping engine, which is well known among font engineers but rarely measured in translation papers.
 
 
-\subsection{Research questions and hypotheses}\label{s:12.3}
+\subsection{Research Questions and Hypotheses}\label{s:12.3}
 
 \begin{itemize}
 \item Grounding: how much of a slide does the lecturer actually talk about, and when? This decides which lines to translate and when to show them.
@@ -22,26 +22,26 @@ Mayer's multimedia principles \cite{mayer2009} state that highlighting what is b
 \item Drawing: how much does shaping matter for the legibility of Indian text on slides, measured by OCR read-back?
 \end{itemize}
 
-\subsection{Grounding: what the lecturer talks about}\label{s:12.4}
+\subsection{Grounding of Speech in Slide Content}\label{s:12.4}
 
-For each visual state (Section~\ref{ch:7}) we read the slide with EasyOCR and match each slide line with the words spoken while that slide is on screen, by overlap of content words at three thresholds (0.34, 0.5 and 0.75). The code is in \path{isdub/p5_onscreen/grounding.py}. On Structural Analysis, 32\% of slide lines are spoken about while they are visible, with a median delay of 5.4 seconds after the slide appears, and 36\% of the lecturer's words are on the slide. Two other lectures, Deep Learning and probability, gave 0\%, because their slides were handwritten on a tablet and OCR could not read them. On the lecture where it works, the result says that two thirds of the text on a slide is never spoken about, which supports translating the lines the lecturer refers to rather than everything. We have not yet tested the three translation policies (full replacement, overlay of referenced lines, overlay with a gloss) with learners.
+For each visual state (Section~\ref{ch:7}) we read the slide with EasyOCR and match each slide line with the words spoken while that slide is on screen, by overlap of content words at three thresholds (0.34, 0.5 and 0.75). On Structural Analysis, 32\% of slide lines are spoken about while they are visible, with a median delay of 5.4 seconds after the slide appears, and 36\% of the lecturer's words are on the slide. Two other lectures, Deep Learning and probability, gave 0\%, because their slides were handwritten on a tablet and OCR could not read them. On the lecture where it works, the result says that two thirds of the text on a slide is never spoken about, which supports translating only the lines the lecturer refers to. We have not yet tested the three translation policies (full replacement, overlay of referenced lines, overlay with a gloss) with learners.
 
 
-\subsection{Erasing: method}\label{s:12.5}
+\subsection{Text Removal: Method}\label{s:12.5}
 
-The study script is \path{experiments/p5_localise_bench.py}. To measure erasing we need the true background under the text, which a real slide never gives us. So we built a test with a known answer. We took 153 real keyframes from the lectures, found text-free regions, and pasted synthetic English lines onto them. The untouched region is the ground truth. Each method erases the pasted line and we compute PSNR inside the box against the original pixels, plus SSIM, whether OCR still finds any text, and time per box.
+ To measure erasing we need the true background under the text, which a real slide never gives us. We therefore built a test with a known answer. We took 153 real keyframes from the lectures, found text-free regions, and pasted synthetic English lines onto them. The untouched region is the ground truth. Each method erases the pasted line and we compute PSNR inside the box against the original pixels, plus SSIM, whether OCR still finds any text, and time per box.
 
 The methods are Telea, Navier-Stokes, LaMa, flat fill with the median colour around the box, and our texture gate. The gate measures how much texture there is in a ring of pixels around each box and uses flat fill below a threshold and LaMa above it. The threshold, 1.8, was chosen on a calibration half of the boxes; all results are on the other 144 boxes. Boxes are also split into thirds by background texture: plain, mid and textured.
 
 
-\subsection{Erasing: results}\label{s:12.6}
+\subsection{Text Removal: Results}\label{s:12.6}
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p5_psnr.png}
-\caption{PSNR inside the erased box against the true background, on 144 held-out boxes (job 79495).}\label{f:12.1}
+\caption{PSNR inside the erased box against the true background, on 144 held-out boxes.}\label{f:12.1}
 \end{figure}
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Erasing English text from real slide frames (job 79495; 48 boxes per texture third). No method left any text that OCR could read.}\label{t:12.1}
+\caption{Erasing English text from real slide frames. No method left any text that OCR could read.}\label{t:12.1}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \textbf{Method} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{PSNR,}\\\textbf{all (dB)}\end{tabular}} & \multicolumn{1}{r}{\textbf{SSIM}} & \multicolumn{1}{r}{\textbf{Plain}} & \multicolumn{1}{r}{\textbf{Mid}} & \multicolumn{1}{r}{\textbf{Textured}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Seconds}\\\textbf{per box}\end{tabular}} \\
@@ -57,12 +57,12 @@ LaMa & 32.49 & 0.982 & 45.23 & 27.49 & 24.75 & 2.236 \\
 The gate scored 35.3 dB, against 29.9 for Telea (+5.4 dB, interval 4.4 to 6.4, p = 1e-19), 32.5 for LaMa (+2.8 dB, p = 5e-8), 31.6 for Navier-Stokes and 27.8 for flat fill. The texture split explains why. On plain backgrounds flat fill is nearly perfect (52.7 dB) and LaMa is worse (45.2 dB), because it adds texture to flat colour. On textured backgrounds LaMa is far better than anything else (24.8 against 17.9 dB for Telea), and the example images show it rebuilding part of a face that Telea and Navier-Stokes smear. The gate takes the best of both. It used LaMa on 72\% of boxes, which also saves 25\% of LaMa's time; LaMa needs about 2.2 seconds per box on a CPU.
 
 
-\subsection{Drawing: does shaping matter?}\label{s:12.7}
+\subsection{Rendering of Indic Text}\label{s:12.7}
 
 We rendered 150 real phrases per script from Shiksha with HarfBuzz shaping and with Pillow's basic layout, which draws code points one after another, and let EasyOCR read them back.
 
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Legibility of rendered text, measured by OCR read-back of 150 phrases per script (job 78228).}\label{t:12.2}
+\caption{Legibility of rendered text, measured by OCR read-back of 150 phrases per script.}\label{t:12.2}
 \begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 \textbf{Script} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Phrases changed}\\\textbf{by shaping}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{CER,}\\\textbf{shaped}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{CER,}\\\textbf{basic}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Exact read,}\\\textbf{shaped / basic}\end{tabular}} & \multicolumn{1}{r}{\textbf{Holm p}} \\
@@ -78,7 +78,7 @@ Gujarati, Tamil, Malayalam & 99–100\% & \multicolumn{4}{l}{no usable OCR model
 \end{table}
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p5_cer.png}
-\caption{Character error rate of OCR read-back with and without shaping (job 78228).}\label{f:12.2}
+\caption{Character error rate of OCR read-back with and without shaping.}\label{f:12.2}
 \end{figure}
 Shaping changes the pixels of 98 to 100\% of phrases, so almost no real phrase is drawn correctly without it. It reduced the read-back error in Bengali from 0.274 to 0.023, about twelve times lower, in Kannada from 0.136 to 0.005, and in Hindi from 0.082 to 0.005. Without shaping, OCR read only 3\% of Bengali phrases and 12\% of Kannada phrases exactly. OCR is a stand-in for a reader, but a reader would find unshaped text at least as hard to read: vowel signs in the wrong place and broken conjuncts are exactly what makes it look wrong.
 

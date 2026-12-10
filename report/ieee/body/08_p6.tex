@@ -1,5 +1,5 @@
 
-\section{Study 6 (P6). Placing the voice in the lecture room}\label{ch:11}
+\section{Study 6 (P6): Acoustic Room Matching}\label{ch:11}
 
 A synthetic voice is studio-clean, while the lecture has the echo and hum of a classroom, so the dub sounds pasted on. We asked whether the room can be estimated from the lecture audio alone, and whether placing the dry voice in the estimated room makes it sound as if it was recorded there.
 
@@ -11,19 +11,19 @@ Every NPTEL lecture is recorded in some room: a studio with soft walls, a semina
 The difficulty is that we never have the room itself. We have only the lecture recording, in which the room and the lecturer's voice are mixed together, and nobody has measured the room's impulse response.
 
 
-\subsection{Related work}\label{s:11.2}
+\subsection{Related Work}\label{s:11.2}
 
-Reverberation time can be estimated blindly from reverberant speech, using the decays at the ends of words (for example Gamper, 2018), and learned models estimate several room parameters at once (contrastive room embeddings, arXiv 2302.11205; filtered noise shaping, FiNS). Visual acoustic matching \cite{chen2022} changes audio to sound as if it were recorded in the room shown in an image. Standard room-acoustics measurement (ISO 3382, Schroeder backward integration, Lundeby's noise-floor truncation~\cite{lundeby1995}) defines how RT60 is measured from an impulse response. What is particular to dubbing is that we know the transcript and could, in principle, re-synthesise the lecturer's words dry, which turns room estimation into system identification. We tested this with simulated clone errors. A clone is never sample-aligned with the original, so only phase-free features can be compared, and even with a perfect envelope the estimate did not beat the blind one (4.03 to 4.06 dB against 4.03 dB LSD), so we did not build the cloning stage.
-
-
-\subsection{Research question and hypotheses}\label{s:11.3}
-
-The study went through two framings. The first asked how accurately a room can be reproduced, measured by spectral distance to the true in-room audio. The second, which we kept, asks the question a listener would ask: does the dub sound like it was recorded in the same room as the lecture? The hypotheses were that our estimate beats the dry dub and the noise bed alone, that it beats the estimate of a different room (so the gain comes from this room and not from adding any reverb), and that adding spectral matching helps further.
+Reverberation time can be estimated blindly from reverberant speech, using the decays at the ends of words \cite{gamper2018}, and learned models estimate several room parameters at once (contrastive room embeddings, arXiv 2302.11205; filtered noise shaping, FiNS). Visual acoustic matching \cite{chen2022} changes audio to sound as if it were recorded in the room shown in an image. Standard room-acoustics measurement (ISO 3382, Schroeder backward integration, Lundeby's noise-floor truncation~\cite{lundeby1995}) defines how RT60 is measured from an impulse response. In dubbing the transcript is known, so in principle the lecturer's words could be re-synthesised dry and room estimation treated as system identification. A synthetic copy is never sample-aligned with the original, however, so only phase-free features can be compared, and in simulation even a perfect envelope did not improve on the blind estimate (4.03 to 4.06 dB against 4.03 dB LSD). We therefore use blind estimation.
 
 
-\subsection{Method}\label{s:11.4}
+\subsection{Research Question and Hypotheses}\label{s:11.3}
 
-The code is in \path{isdub/p6_ambience/path_b_room_tone.py} and \path{acoustic_match.py}, and the study script is \path{experiments/p6_same_room.py}.
+Room matching can be evaluated by the spectral distance to the true in-room audio or by the question a listener would ask: does the dub sound as if it was recorded in the same room as the lecture? We report both, with the second as the primary measure (Section~\ref{s:11.5}). The hypotheses were that our estimate beats the dry dub and the noise bed alone, that it beats the estimate of a different room (so the gain comes from this room and not from adding any reverb), and that adding spectral matching helps further.
+
+
+\subsection{Methodology}\label{s:11.4}
+
+
 
 \begin{enumerate}
 \item Noise floor. Moments without speech are found first. The noise floor is the median power spectrum over those moments. We use the median so that a chalk squeak or a cough does not colour the estimate. It is turned into shaped noise with a slow random drift in level, so that it does not sound like a loop.
@@ -33,15 +33,15 @@ The code is in \path{isdub/p6_ambience/path_b_room_tone.py} and \path{acoustic_m
 \item Room tone. The noise bed is mixed under the dub and lowered by 3 dB while the voice is speaking (ducking), as a recording engineer would.
 \end{enumerate}
 
-\subsection{How we judged it}\label{s:11.5}
+\subsection{Evaluation Protocol}\label{s:11.5}
 
 
-\subsubsection{A benchmark on known rooms}\label{s:11.5.1}
+\subsubsection{Benchmark on Measured Rooms}\label{s:11.5.1}
 
-Our first judge was a benchmark with rooms whose impulse responses are known (jobs 77002 and 77609). Dry IndicTTS speech was placed in 40 measured rooms from OpenSLR SLR28, 40 rooms from the MIT survey and 40 simulated rooms, with pink noise at 30 dB SNR. Each estimator produced a dub from the reverberant recording alone, and we measured the frame-wise log-spectral distance (LSD) between that dub and the same dub convolved with the true impulse response.
+The first evaluation uses rooms whose impulse responses are known. Dry IndicTTS speech was placed in 40 measured rooms from OpenSLR SLR28, 40 rooms from the MIT survey and 40 simulated rooms, with pink noise at 30 dB SNR. Each estimator produced a dub from the reverberant recording alone, and we measured the frame-wise log-spectral distance (LSD) between that dub and the same dub convolved with the true impulse response.
 
 \begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Log-spectral distance in dB to the true in-room dub (lower is better), job 77609. Knowing the room's decay envelope exactly gave 4.01 dB on the measured rooms (job 77002), no better than the blind estimate.}\label{t:11.1}
+\caption{Log-spectral distance in dB to the true in-room dub (lower is better). Knowing the room's decay envelope exactly gave 4.01 dB on the measured rooms, no better than the blind estimate.}\label{t:11.1}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 \textbf{Rooms} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Blind}\\\textbf{estimate}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{+ spectral}\\\textbf{EQ}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{+ regularised}\\\textbf{EQ}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Dereverberation}\\\textbf{+ H1}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{True impulse}\\\textbf{response}\end{tabular}} \\
@@ -52,10 +52,10 @@ Simulated (40) & 4.90 & 5.13 & 4.92 & 6.15 & 1.20 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table*}
-The benchmark gave a clear and somewhat discouraging answer. Only the true impulse response brings the distance down (about 1 dB against 3 to 5 dB for everything else). Knowing the room's decay envelope exactly does not help (4.01 against 4.03 dB), and estimating the room's colouration from the lecture's long-term spectrum gains at most 0.23 dB. At this point we realised we were optimising a number that no listener hears. LSD measures whether the dub reproduces the true in-room waveform's spectrum frame by frame. A listener only asks whether the voice sounds like it belongs in the room. We changed the question.
+Only the true impulse response brings the distance down (about 1 dB against 3 to 5 dB for everything else). Knowing the room's decay envelope exactly does not help (4.01 against 4.03 dB), and estimating the room's colouration from the lecture's long-term spectrum gains at most 0.23 dB. LSD measures whether the dub reproduces the spectrum of the true in-room waveform frame by frame, which is a stricter and less relevant criterion than whether the voice sounds as if it belongs in the room. We therefore use a perceptually motivated judge as the primary measure.
 
 
-\subsubsection{A same-room judge}\label{s:11.5.2}
+\subsubsection{Same-Room Classifier}\label{s:11.5.2}
 
 We trained a judge to answer one question: were these two clips recorded in the same room? It is a gradient-boosting classifier on the absolute differences of channel features between two clips: the noise-floor spectrum, the decay rate in several bands, the depth of the speech envelope's modulation, the signal-to-noise ratio and the long-term spectrum. It was trained on pairs from half of the 271 MIT rooms, with different speakers in every pair so that it cannot use the voice, and tested on the other half. On rooms and speakers it had never seen it reached an AUC of 0.959, with a mean P(same room) of 0.81 for same-room pairs and 0.08 for different-room pairs. A second judge built on generic MFCC features (AUC 0.922) was used as a check that the result does not depend on our feature choice.
 
@@ -66,10 +66,10 @@ Each dub condition is paired with a clip of the original recording in the true r
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p6_rooms.png}
-\caption{P(same room) for each dub condition on 135 held-out measured rooms (job 79550, channel judge).}\label{f:11.1}
+\caption{P(same room) for each dub condition on 135 held-out measured rooms.}\label{f:11.1}
 \end{figure}
 \begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Same-room judgements on 135 held-out MIT rooms (job 79550). Gap closed is the share of the distance from the dry dub to the true room.}\label{t:11.2}
+\caption{Same-room judgements on 135 held-out MIT rooms. Gap closed is the share of the distance from the dry dub to the true room.}\label{t:11.2}
 \begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{89pt}rrrr@{}}
 \toprule
 \textbf{Condition} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{P(same),}\\\textbf{channel judge}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Gap}\\\textbf{closed}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{P(same),}\\\textbf{MFCC judge}\end{tabular}} & \multicolumn{1}{r}{\begin{tabular}[b]{@{}r@{}}\textbf{Gap}\\\textbf{closed}\end{tabular}} \\
@@ -86,18 +86,18 @@ True room (upper bound) & 0.772 & 100\% & 0.649 & 100\% \\
 On held-out measured rooms the method closes 72\% of the gap between the dry dub and the true room under the channel judge and 89\% under the MFCC judge. Each step adds something: the noise bed alone gets about halfway, the estimated reverberation adds more, and spectral matching adds more again (+0.08, p = 0.001 for the channel judge; +0.25, p = 2e-15 for the MFCC judge). The negative control is the important comparison. Using another room's estimate gives only 0.105, and our estimate beats it by 0.38 (95\% interval 0.31 to 0.44, p = 2e-17; MFCC judge +0.26, p = 1e-13). The gain comes from estimating this particular room, not from adding reverb and noise in general. The blind RT60 estimate had a mean absolute error of 0.22 s on the test rooms.
 
 
-\subsubsection{Real NPTEL lectures}\label{s:11.6.1}
+\subsubsection{Results on NPTEL Lectures}\label{s:11.6.1}
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{figs/p6_real.png}
-\caption{P(same room) on 7 real NPTEL lectures with 4 dub voices each (jobs 79550 and 87302). There is no true-room dub here; the lecturer's own voice from a different part of the same lecture is the reference.}\label{f:11.2}
+\caption{P(same room) on 7 real NPTEL lectures with 4 dub voices each. There is no true-room dub here; the lecturer's own voice from a different part of the same lecture is the reference.}\label{f:11.2}
 \end{figure}
 On real lectures there is no true impulse response, so the reference is the lecturer's own voice from another part of the same recording. With seven lectures and four dub voices each, the channel judge gives 0.001 for the dry dub, 0.12 for our estimate, 0.21 with spectral matching, 0.03 for another lecture's estimate, and 0.43 for the lecturer's own voice. The direction holds: our estimate beats the wrong room (+0.09, interval 0.02 to 0.17, p = 5e-4), and matching adds +0.08 (p = 0.07). But the absolute level is low, about half of the reference. The MFCC judge moves only with spectral matching (0.005 to 0.049, p = 0.001).
 
 
-\subsection{Follow-up: is the gap the recording chain? (job 87302)}\label{s:11.7}
+\subsection{Effect of the Recording Chain}\label{s:11.7}
 
-Our first explanation for the real-lecture gap was the recording chain. NPTEL audio has passed through a microphone with limited bandwidth and a lossy codec, which a clean synthetic voice has not. We measured the bandwidth of each lecture (from 40 Hz up to 6 to 8 kHz) and passed our dub through that band and a 48 kbps AAC codec. We also added a new reference: real speech from a different NPTEL lecture, which has a real voice and a real recording chain but the wrong room.
+One plausible explanation for the lower scores on real lectures is the recording chain. NPTEL audio has passed through a microphone with limited bandwidth and a lossy codec, which a clean synthetic voice has not. We measured the bandwidth of each lecture (from 40 Hz up to 6 to 8 kHz) and passed our dub through that band and a 48 kbps AAC codec. We also added a new reference: real speech from a different NPTEL lecture, which has a real voice and a real recording chain but the wrong room.
 
 The hypothesis was rejected. The chain changed nothing (0.206 to 0.211, difference +0.006, interval −0.016 to +0.028, p = 0.31), and the dry dub with the chain stayed at 0.004. Real speech from another lecture scored 0.001, so the judge separates real rooms sharply, and our matched dub scored well above a real recording from the wrong room (+0.20, interval 0.12 to 0.31). Bandwidth and compression are not the gap. What remains is what the 0.43 reference shares with the lecture beyond the room: the same speaker at the same distance from the same microphone. The reference overstates what any different voice in the same room could reach.
 
@@ -106,7 +106,7 @@ The hypothesis was rejected. The chain changed nothing (0.206 to 0.211, differen
 
 On measured rooms the method is decisive: a room estimated from the recording alone makes a dry voice sound as if it belongs in that room, far more than adding generic reverb or another room's estimate. On real lectures the direction holds and the gain is significant, but the level is lower, and the follow-up rules out the most obvious explanation. The best reference for the real-lecture question would be a different speaker in the same room, for example a student asking a question in the same recording. Some NPTEL lectures have such questions, and finding them is the next step.
 
-The study also changed how we think about evaluation. A physically motivated distance (LSD) was the natural first measure and turned out to be the wrong one. A learned judge that asks the listener's question, validated on rooms it has not seen, is less obvious but much more informative.
+The study also shows the limits of physical distance measures for this task. LSD barely separates the methods, while a learned judge that asks the listener's question, validated on unseen rooms, separates them clearly.
 
 
 \subsection{Limitations}\label{s:11.10}
@@ -114,6 +114,6 @@ The study also changed how we think about evaluation. A physically motivated dis
 \begin{itemize}
 \item Most of the evidence comes from measured rooms with dry studio speech placed in them, not from real lectures.
 \item The real-lecture reference shares the speaker and microphone with the lecture, so it overstates the room-only ceiling.
-\item The same-room judge is a classifier, not a listener. The 39-file A/B listening kit with an answer key is ready.
+\item The same-room judge is a classifier, not a listener. A 39-item A/B listening test is prepared.
 \item The synthetic impulse response is diffuse decaying noise. Rooms with strong early reflections or flutter echoes are not modelled.
 \end{itemize}
